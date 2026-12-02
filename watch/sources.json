@@ -1,0 +1,38 @@
+{
+  "$comment": "Official pages the daily watcher reads. 'static' pages are read as plain HTML; 'rendered' pages build their list in the browser, so they are opened in headless Chromium. 'linkPattern' is a regular expression an href must match to count as an item. 'related' names the guide a new item may affect.",
+  "sources": [
+    {
+      "id": "prefeitura-concursos",
+      "name": "Prefeitura: Concursos e Processos Seletivos",
+      "url": "https://valenca.rj.gov.br/page/8d2fa037-7196-4c39-8c9a-67816552c6bb/concursos",
+      "mode": "static",
+      "linkPattern": "^https://(valenca\\.rj\\.gov\\.br/page/|gestor\\.valenca\\.rj\\.gov\\.br/uploads/)",
+      "exclude": "/page/8d2fa037-7196-4c39-8c9a-67816552c6bb/",
+      "related": null
+    },
+    {
+      "id": "prefeitura-concurso-2026",
+      "name": "Prefeitura: página do Concurso Público 2026 (professores)",
+      "url": "https://valenca.rj.gov.br/page/0319571a-d6c0-4d57-878d-224a5648fed4/concurso-publico-edital-0012026",
+      "mode": "static",
+      "linkPattern": "^https://gestor\\.valenca\\.rj\\.gov\\.br/uploads/",
+      "related": "concurso-professores-valenca-2026"
+    },
+    {
+      "id": "quadrix-concurso-2026",
+      "name": "Quadrix: documentos do Concurso Público 2026",
+      "url": "https://quadrix.org.br/informacoes/3073/",
+      "mode": "static",
+      "linkPattern": "^https://anexos-r2\\.selecao\\.net\\.br/uploads/.*/concursos/3073/",
+      "related": "concurso-professores-valenca-2026"
+    },
+    {
+      "id": "prefeitura-noticias",
+      "name": "Prefeitura: notícias",
+      "url": "https://valenca.rj.gov.br/todas-as-noticias",
+      "mode": "rendered",
+      "linkPattern": "^https://valenca\\.rj\\.gov\\.br/todas-as-noticias/[0-9a-f-]{36}$",
+      "related": null
+    }
+  ]
+}

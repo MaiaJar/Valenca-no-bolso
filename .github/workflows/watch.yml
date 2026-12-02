@@ -1,0 +1,39 @@
+# Daily watcher (ADR 0011): reads the official pages in watch/sources.json and
+# opens an issue labelled "vigia" listing what is new. It never edits the site.
+# Runs every day at 18:07 in Brasília (21:07 UTC) and on demand (Actions tab >
+# Vigia diário > Run workflow).
+#
+# To be notified: GitHub notifies the repository owner of new issues by e-mail
+# and in the mobile app (Settings > Notifications, "Watching" this repository).
+name: Vigia diário
+on:
+  schedule:
+    - cron: '7 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Tests
+        run: python -m unittest discover -s watch
+      - name: Headless browser for pages built in the browser
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+      - name: Read sources and open issue
+        run: python watch/watch.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

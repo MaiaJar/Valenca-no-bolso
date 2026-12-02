@@ -22,6 +22,8 @@ jobs:
         run: npm run schema:check
       - name: Contract tests
         run: npm test
+      - name: Watcher tests (Python)
+        run: python3 -m unittest discover -s watch
       - name: Type check
         run: npm run check
       - name: Build
