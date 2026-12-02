@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "slug": "pss-educacao-valenca-2027",
+  "title": "Processo seletivo da Educação de Valença 2027",
+  "question": "posso me inscrever?",
+  "summary": "Seleção da Prefeitura para contratos temporários na rede municipal: professores, monitor de creche, cozinheira escolar, motorista e outras funções. A inscrição é gratuita e só presencial, de 15 a 18/12, na Secretaria de Educação.",
+  "kind": "job",
+  "status": "upcoming",
+  "cost": "free",
+  "theme": "base",
+  "shortLinks": [
+    "educacao"
+  ],
+  "highlights": [
+    {
+      "value": "15 a 18/12",
+      "label": "inscrição presencial, das 9h às 16h",
+      "sourceIds": [
+        "edital",
+        "errata"
+      ]
+    },
+    {
+      "value": "16",
+      "label": "funções, todas para cadastro de reserva",
+      "sourceIds": [
+        "edital"
+      ]
+    },
+    {
+      "value": "R$ 1.986,75 a R$ 4.733,03",
+      "label": "de salário, conforme a função",
+      "sourceIds": [
+        "edital"
+      ]
+    },
+    {
+      "value": "Sem prova escrita",
+      "label": "contam formação, tempo de serviço e a nota na PND 2025",
+      "sourceIds": [
+        "edital"
+      ]
+    }
+  ],
+  "eligibility": {
+    "intro": "As perguntas são os requisitos gerais do edital (item 5). Cada função ainda tem a sua escolaridade mínima, listada no Anexo I. Suas respostas não saem do seu aparelho.",
+    "questions": [
+      {
+        "id": "nationality",
+        "question": "Você é brasileiro nato ou naturalizado?",
+        "passIf": true,
+        "failMessage": "O edital exige ser brasileiro nato ou naturalizado (item 5.1).",
+        "sourceId": "edital"
+      },
+      {
+        "id": "age",
+        "question": "Você terá 18 anos completos no dia da inscrição?",
+        "passIf": true,
+        "failMessage": "É preciso ter 18 anos completos no ato da inscrição (item 5.2).",
+        "sourceId": "edital"
+      },
+      {
+        "id": "education",
+        "question": "Você já tem a escolaridade exigida para a função que quer, concluída até 18/12/2026?",
+        "passIf": true,
+        "failMessage": "A escolaridade mínima da função precisa estar concluída até o fim das inscrições, com diploma (itens 5.4 e 5.8). A tabela de funções e requisitos está no Anexo I do edital.",
+        "sourceId": "edital"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "title": "Publicação do edital",
+      "start": "2026-11-25",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Inscrições",
+      "description": "Só presencial, na Secretaria Municipal de Educação, das 9h às 16h. Quem concorre às vagas para pessoas negras passa pela heteroidentificação na hora da inscrição.",
+      "start": "2026-12-15",
+      "end": "2026-12-18",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Avaliação do laudo de quem concorre como pessoa com deficiência",
+      "description": "Na sala do Médico do Trabalho da Prefeitura, 1º andar, às 8h. A errata publicada à parte traz outra data, veja as divergências.",
+      "start": "2027-01-11",
+      "end": "2027-01-12",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Prova prática, só para Motorista de Transporte Escolar",
+      "description": "Na Secretaria Municipal de Educação, conforme convocação.",
+      "start": "2027-01-19",
+      "end": "2027-01-20",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Classificação preliminar",
+      "description": "No site da Prefeitura, às 16h.",
+      "start": "2027-01-21",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Recurso contra a classificação preliminar",
+      "description": "Presencial, na Secretaria Municipal de Educação, das 9h às 16h, com o modelo do Anexo VII.",
+      "start": "2027-01-22",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Resultado final",
+      "description": "No site da Prefeitura, às 16h, e no Boletim Oficial.",
+      "start": "2027-01-25",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Entrega de documentos e escolha de vaga",
+      "description": "A partir desta data, conforme convocação publicada no Boletim Oficial e no site da Prefeitura.",
+      "start": "2027-01-27",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Início do trabalho",
+      "description": "A partir desta data.",
+      "start": "2027-02-01",
+      "sourceId": "edital"
+    }
+  ],
+  "registration": {
+    "url": "https://valenca.rj.gov.br/page/00edd2ec-f837-43d8-9c9e-5514098756ae/processo-seletivo-0032026-secretaria-municipal-de-educacao",
+    "channel": "in_person",
+    "opensAt": "2026-12-15",
+    "closesAt": "2026-12-18",
+    "sourceId": "edital"
+  },
+  "steps": [
+    {
+      "title": "Escolha uma função só",
+      "description": "Cada pessoa se inscreve em uma única função. Quem se inscrever em mais de uma é eliminado (item 3.8). As funções, a escolaridade exigida, a carga horária e o salário estão no Anexo I do edital.",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Preencha a ficha de inscrição com cuidado",
+      "description": "A ficha (Anexo III) está no edital. Nela você informa formação e tempo de serviço, com o período exato trabalhado. Ainda não precisa levar diplomas nem declarações, mas informação que não puder ser comprovada depois elimina o candidato (item 1.10).",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Separe os documentos da inscrição",
+      "description": "Ficha preenchida e CPF, original e cópia. Quem concorre como pessoa com deficiência leva o laudo médico, original e cópia. Quem concorre às vagas para pessoas negras leva a autodeclaração do Anexo VIII. Para Motorista de Transporte Escolar, a CNH profissional categoria D válida, original e cópia. Documento ilegível ou faltando elimina (itens 3.4 e 3.5).",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Vá pessoalmente à Secretaria de Educação",
+      "description": "De 15 a 18 de dezembro, das 9h às 16h, na Av. Nilo Peçanha, 506, Centro. Não vale inscrição pela internet, por correio nem por procuração (itens 3.3 e 3.11).",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Acompanhe os resultados",
+      "description": "A classificação preliminar e o resultado final saem no site da Prefeitura e no Boletim Oficial. O recurso é entregue pessoalmente na Secretaria, no dia previsto no cronograma. A seleção vale por 1 ano, prorrogável uma vez.",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Se for convocado, leve a documentação completa",
+      "description": "Na convocação, entre outros, pedem identidade, comprovante de residência recente, certidão de quitação eleitoral, diploma, certidão de antecedentes criminais do TJRJ, número do PIS/PASEP/NIS e os comprovantes de tudo o que foi informado na ficha (item 6.1). Estar classificado não garante contratação (item 14.7).",
+      "sourceId": "edital"
+    }
+  ],
+  "location": {
+    "name": "Secretaria Municipal de Educação",
+    "address": "Av. Nilo Peçanha, 506, Centro",
+    "city": "Valença",
+    "state": "RJ"
+  },
+  "organizers": [
+    {
+      "name": "Prefeitura de Valença",
+      "role": "organizer",
+      "description": "Secretaria Municipal de Educação e Comissão Permanente de Processos Seletivos Simplificados.",
+      "url": "https://valenca.rj.gov.br/page/00edd2ec-f837-43d8-9c9e-5514098756ae/processo-seletivo-0032026-secretaria-municipal-de-educacao",
+      "sourceId": "edital"
+    }
+  ],
+  "contact": {
+    "url": "https://valenca.rj.gov.br/page/00edd2ec-f837-43d8-9c9e-5514098756ae/processo-seletivo-0032026-secretaria-municipal-de-educacao"
+  },
+  "discrepancies": [
+    {
+      "topic": "Data da avaliação do laudo de pessoa com deficiência",
+      "description": "O cronograma do edital retificado diz 11 e 12/01/2027. A errata publicada separadamente diz 19 e 20/01/2027.",
+      "guidance": "Quem concorre como pessoa com deficiência deve confirmar a data na Secretaria Municipal de Educação no dia da inscrição.",
+      "sourceIds": [
+        "edital",
+        "errata"
+      ]
+    },
+    {
+      "topic": "Link da certidão de antecedentes criminais",
+      "description": "O item 6.1 pede a certidão do Tribunal de Justiça do Rio de Janeiro (TJRJ), mas o link ao lado leva à página de certidões eleitorais do TSE.",
+      "guidance": "Vale o texto: a certidão é a do TJRJ, emitida no site do Tribunal de Justiça.",
+      "sourceIds": [
+        "edital"
+      ]
+    }
+  ],
+  "unknowns": [
+    "Quantas pessoas serão contratadas em cada função (todas são cadastro de reserva)",
+    "Percentual de vagas reservadas a pessoas com deficiência (o edital prevê a opção, mas não informa o percentual)",
+    "Telefone ou e-mail para dúvidas (o edital indica só o endereço da Secretaria)"
+  ],
+  "sources": [
+    {
+      "id": "edital",
+      "title": "Edital nº 003/PMV/2026 retificado",
+      "publisher": "Prefeitura de Valença",
+      "kind": "edital",
+      "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/EDITAL_PSS_VALENCA_Educacao_2027_ERRATA.pdf"
+    },
+    {
+      "id": "errata",
+      "title": "Errata ao Edital nº 003/PMV/2026",
+      "publisher": "Prefeitura de Valença",
+      "kind": "edital",
+      "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/ERRATA_Educacao.pdf"
+    },
+    {
+      "id": "pagina-prefeitura",
+      "title": "Página do processo seletivo no site da Prefeitura",
+      "publisher": "Prefeitura de Valença",
+      "kind": "site",
+      "url": "https://valenca.rj.gov.br/page/00edd2ec-f837-43d8-9c9e-5514098756ae/processo-seletivo-0032026-secretaria-municipal-de-educacao"
+    }
+  ],
+  "verifiedAt": "2026-12-02",
+  "origin": {
+    "kind": "manual"
+  }
+}

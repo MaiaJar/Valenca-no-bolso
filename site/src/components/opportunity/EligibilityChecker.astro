@@ -14,9 +14,14 @@ interface Props { opportunity: Opportunity; status: Status }
 const { opportunity: o, status } = Astro.props;
 const { questions, intro } = o.eligibility!;
 const edital = o.sources.find((s) => s.kind === 'edital');
+const inPerson = o.registration.channel === 'in_person';
+const where = o.location ? (o.location.name ?? o.location.address) : undefined;
+const answers = ['uma resposta', 'duas respostas', 'três respostas', 'quatro respostas', 'cinco respostas'];
+const heading = `Confira em ${answers[questions.length - 1] ?? `${questions.length} respostas`}`;
+const officialLabel = inPerson ? 'Ver o edital e a ficha' : 'Abrir o formulário oficial';
 ---
 <section class="section checker" aria-labelledby="verificador">
-  <h2 id="verificador">Confira em três respostas</h2>
+  <h2 id="verificador">{heading}</h2>
   {intro && <p class="section__intro">{intro}</p>}
 
   <form class="checker__form" data-checker data-total={questions.length} novalidate>
@@ -52,9 +57,16 @@ const edital = o.sources.find((s) => s.kind === 'edital');
       </p>
       {status === 'open' && (
         <>
-          <p>A inscrição {o.cost === 'free' && 'é gratuita e '}só vale pelo formulário oficial. Ela não garante vaga.</p>
+          {inPerson ? (
+            <p>
+              A inscrição {o.cost === 'free' && 'é gratuita e '}é só presencial{where && <>, na {where}</>}. Leve os
+              documentos do passo a passo abaixo. Ela não garante vaga.
+            </p>
+          ) : (
+            <p>A inscrição {o.cost === 'free' && 'é gratuita e '}só vale pelo formulário oficial. Ela não garante vaga.</p>
+          )}
           <a class="btn btn--primary" href={o.registration.url} target="_blank" rel="noopener">
-            Abrir o formulário oficial <Icon name="external" size={18} />
+            {officialLabel} <Icon name="external" size={18} />
           </a>
         </>
       )}
@@ -62,6 +74,7 @@ const edital = o.sources.find((s) => s.kind === 'edital');
         <p>
           As inscrições ainda não abriram
           {o.registration.opensAt && <> e começam em {formatDate(o.registration.opensAt)}</>}.
+          {inPerson && <> Serão só presenciais{where && <>, na {where}</>}.</>}
         </p>
       )}
       {status === 'closed' && <p>Mas as inscrições estão encerradas.</p>}
@@ -87,7 +100,7 @@ const edital = o.sources.find((s) => s.kind === 'edital');
     {status === 'open' && <div class="checker__result">
       <p>Para participar, todas as respostas precisam ser "sim".</p>
       <a class="btn btn--primary" href={o.registration.url} target="_blank" rel="noopener">
-        Abrir o formulário oficial
+        {officialLabel}
       </a>
     </div>}
   </noscript>
