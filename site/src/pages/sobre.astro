@@ -15,6 +15,10 @@ const reportUrl = reportErrorUrl('Correção', new URL(Astro.url.pathname, Astro
       pessoal e independente: não tem ligação com a prefeitura, a Câmara, partidos políticos ou os organizadores das
       oportunidades, e não apoia candidatos.
     </p>
+    <ul class="about__links" aria-label="Gabriela Maia nas redes">
+      <li><a href="https://www.linkedin.com/in/gabriela-dos-reis-monteiro-linhares-maia/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/maia.jar/" target="_blank" rel="noopener">Instagram @maia.jar</a></li>
+    </ul>
 
     <section aria-labelledby="por-que">
       <h2 id="por-que">Por que ele existe</h2>
@@ -68,6 +72,20 @@ const reportUrl = reportErrorUrl('Correção', new URL(Astro.url.pathname, Astro
   .about__lead {
     font-size: var(--text-md);
     max-width: 56ch;
+  }
+  .about__links {
+    list-style: none;
+    padding: 0;
+    margin: calc(-1 * var(--s-4)) 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-6);
+    font-weight: 700;
+  }
+  .about__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
   section {
     display: grid;
