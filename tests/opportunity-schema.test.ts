@@ -40,6 +40,7 @@ test('requires closesNote when there is no closing date', () => {
 
 test('requires a note for sources without url', () => {
   const d = clone();
+  delete d.sources[2].url;
   delete d.sources[2].note;
   assert.ok(fails(d));
 });
