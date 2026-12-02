@@ -44,7 +44,7 @@
   --color-primary: #12457a;      /* blue: sky and municipal flag */
   --color-on-primary: #ffffff;
   --color-accent: #12457a;
-  --color-ochre: #b7841b;        /* Cathedral trim; text-safe shade on white */
+  --color-ochre: #835a00;        /* Cathedral trim, darkened to pass AA as text on white */
   --color-warning-bg: #fbecc6;
   --color-warning-ink: #5a3b00;
   --color-success-bg: #dcefe2;
