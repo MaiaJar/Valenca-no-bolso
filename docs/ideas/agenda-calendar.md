@@ -23,3 +23,7 @@ A monthly calendar of Valença, inspired by the town calendar in Stardew Valley:
 - One category list shared by opportunities and agenda, each with a color and a symbol, used by the calendar and its legend.
 - Colors must pass contrast checks and never be the only signal (legend + symbol + text in the details).
 - Static generation: one page per month built from the data; interaction (open a day) in a small script.
+
+## Sources to watch
+- Prefeitura de Valença on Instagram (https://www.instagram.com/pmvalencarj/): publishes news and calendars (for example, meeting schedules).
+  Instagram has no open API for this and automated scraping breaks its terms and breaks often, so posts from there enter by **manual curation**, always with the post link as source. Automated collection stays with the Boletim Oficial and the Prefeitura website.
