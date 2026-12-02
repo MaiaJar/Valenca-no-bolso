@@ -1,103 +1,293 @@
 ---
+/**
+ * "Quem faz": who makes the site (with photo and one-tap links to her
+ * profiles), then why the site exists, where data comes from, how to report
+ * an error and who pays. Layout after the maintainer's references (an
+ * "about me" card): dark band with the portrait in an arch, the shape of the
+ * windows of Valença's old houses, then the site facts on a rounded panel.
+ */
+import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
 import { REPO_URL, reportErrorUrl } from '../config';
 import { href } from '../lib/format';
+import portrait from '../assets/gabriela-maia.jpg';
+
 const reportUrl = reportErrorUrl('Correção', new URL(Astro.url.pathname, Astro.site).href);
+const profiles = [
+  { icon: 'instagram', network: 'Instagram', handle: '@maia.jar', url: 'https://www.instagram.com/maia.jar/' },
+  {
+    icon: 'linkedin',
+    network: 'LinkedIn',
+    handle: 'Gabriela Maia',
+    url: 'https://www.linkedin.com/in/gabriela-dos-reis-monteiro-linhares-maia/',
+  },
+  { icon: 'github', network: 'GitHub', handle: 'MaiaJar', url: 'https://github.com/MaiaJar' },
+] as const;
 ---
 <BaseLayout
   title="Quem faz"
   description="Quem faz o Valença no Bolso, por que o site existe, de onde vêm as informações e como avisar de um erro."
 >
-  <article class="container about">
-    <h1>Quem faz o Valença no Bolso</h1>
-    <p class="about__lead">
-      O site é feito por <strong>Gabriela Maia</strong>, moradora de Valença e analista de banco de dados. É um projeto
-      pessoal e independente: não tem ligação com a prefeitura, a Câmara, partidos políticos ou os organizadores das
-      oportunidades, e não apoia candidatos.
-    </p>
-    <ul class="about__links" aria-label="Gabriela Maia nas redes">
-      <li><a href="https://www.linkedin.com/in/gabriela-dos-reis-monteiro-linhares-maia/" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://www.instagram.com/maia.jar/" target="_blank" rel="noopener">Instagram @maia.jar</a></li>
-    </ul>
+  <section class="me" aria-labelledby="quem-faz">
+    <div class="container container--wide me__grid">
+      <div class="me__text">
+        <h1 id="quem-faz" class="me__tab">Quem faz</h1>
+        <p class="me__hello">Oi! Eu sou a <strong>Gabriela Maia</strong>.</p>
+        <p class="me__bio">
+          Moro em Valença e trabalho como analista de banco de dados. Fiz o Valença no Bolso porque cansei de ver
+          oportunidade boa da cidade perdida em PDF, edital e post. Aqui eu junto tudo e explico o que importa.
+        </p>
+        <p class="me__bio">
+          É um projeto pessoal e independente: não tem ligação com a prefeitura, a Câmara, partidos políticos ou os
+          organizadores das oportunidades, e não apoia candidatos.
+        </p>
+      </div>
 
-    <section aria-labelledby="por-que">
-      <h2 id="por-que">Por que ele existe</h2>
-      <p>
-        As informações públicas da cidade ficam espalhadas em PDFs, editais e posts, muitas vezes com linguagem difícil e
-        datas que se contradizem. O Valença no Bolso junta essas informações num lugar só e explica o que importa: quem
-        pode participar, como se inscrever, quais são os prazos e o que ainda não foi divulgado.
-      </p>
-    </section>
+      <figure class="me__photo">
+        <Picture
+          src={portrait}
+          formats={['avif', 'webp']}
+          widths={[320, 480, 640]}
+          sizes="(min-width: 46rem) 20rem, 70vw"
+          alt="Gabriela Maia, de cabelo cacheado escuro, sorrindo à noite numa festa com luzes ao fundo."
+          loading="eager"
+        />
+      </figure>
 
-    <section aria-labelledby="de-onde">
-      <h2 id="de-onde">De onde vêm as informações</h2>
-      <ul>
-        <li>Só de fontes públicas e oficiais: editais, o Boletim Oficial do município e os sites de quem organiza.</li>
-        <li>Cada página mostra o link da fonte e a data em que tudo foi conferido.</li>
-        <li>Quando as fontes oficiais dizem coisas diferentes, o site mostra as duas versões e diz qual vale.</li>
-        <li>O guia não substitui o edital. Antes de decidir, confira sempre a fonte oficial.</li>
-      </ul>
-    </section>
+      <div class="me__contact">
+        <h2 id="contato">Fale comigo</h2>
+        <ul class="me__links" aria-labelledby="contato">
+          {
+            profiles.map((p) => (
+              <li>
+                <a href={p.url} target="_blank" rel="noopener me">
+                  <Icon name={p.icon} size={26} />
+                  <span>
+                    <strong>{p.network}</strong>
+                    <span>{p.handle}</span>
+                  </span>
+                  <Icon name="external" size={18} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <section aria-labelledby="erro">
-      <h2 id="erro">Encontrou um erro ou algo mudou?</h2>
-      <p>
-        Avise pelo <a href={reportUrl} target="_blank" rel="noopener">formulário de correção</a>. Ele fica no GitHub, onde
-        o código do site é público, e pede uma conta gratuita. Não escreva dados pessoais, porque a mensagem fica visível.
-      </p>
-    </section>
+  <div class="container container--wide">
+    <div class="facts">
+      <section aria-labelledby="por-que">
+        <h2 id="por-que">Por que o site existe</h2>
+        <p>
+          As informações públicas da cidade ficam espalhadas em PDFs, editais e posts, muitas vezes com linguagem difícil
+          e datas que se contradizem. O Valença no Bolso junta essas informações num lugar só e explica quem pode
+          participar, como se inscrever, quais são os prazos e o que ainda não foi divulgado.
+        </p>
+      </section>
 
-    <section aria-labelledby="custo">
-      <h2 id="custo">Quem paga</h2>
-      <p>
-        Ninguém. O site não tem anúncios nem patrocínio e funciona com ferramentas gratuitas. Também não usa cookies nem
-        coleta dados de quem visita (<a href={href('/privacidade/')}>veja como tratamos a privacidade</a>). Todo o código está
-        aberto em <a href={REPO_URL}>{REPO_URL.replace('https://', '')}</a>.
-      </p>
-    </section>
-  </article>
+      <section aria-labelledby="de-onde">
+        <h2 id="de-onde">De onde vêm as informações</h2>
+        <ul>
+          <li>Só de fontes públicas e oficiais: editais, o Boletim Oficial do município e os sites de quem organiza.</li>
+          <li>Cada página mostra o link da fonte e a data em que tudo foi conferido.</li>
+          <li>Quando as fontes oficiais dizem coisas diferentes, o site mostra as duas versões e diz qual vale.</li>
+          <li>O guia não substitui o edital. Antes de decidir, confira sempre a fonte oficial.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="erro">
+        <h2 id="erro">Encontrou um erro ou algo mudou?</h2>
+        <p>
+          Avise pelo <a href={reportUrl} target="_blank" rel="noopener">formulário de correção</a>. Ele fica no GitHub,
+          onde o código do site é público, e pede uma conta gratuita. Não escreva dados pessoais, porque a mensagem fica
+          visível. Se preferir, me chame no Instagram.
+        </p>
+      </section>
+
+      <section aria-labelledby="custo">
+        <h2 id="custo">Quem paga</h2>
+        <p>
+          Ninguém. O site não tem anúncios nem patrocínio e funciona com ferramentas gratuitas. Também não usa cookies nem
+          coleta dados de quem visita (<a href={href('/privacidade/')}>veja como tratamos a privacidade</a>). Todo o
+          código está aberto em <a href={REPO_URL}>{REPO_URL.replace('https://', '')}</a>.
+        </p>
+      </section>
+    </div>
+  </div>
 </BaseLayout>
 
 <style>
-  .about {
+  /* Dark band, like the photo bands of the home page. */
+  .me {
+    background: var(--pass-bg);
+    color: var(--pass-ink);
     padding-block: var(--s-12) var(--s-16);
+  }
+  .me__grid {
+    display: grid;
+    gap: var(--s-8);
+    grid-template-areas: 'text' 'photo' 'contact';
+  }
+  .me__text {
+    grid-area: text;
+    display: grid;
+    gap: var(--s-4);
+    align-content: start;
+  }
+  .me__photo {
+    grid-area: photo;
+    margin: 0;
+    justify-self: center;
+    width: min(18rem, 78vw);
+    position: relative;
+  }
+  .me__contact {
+    grid-area: contact;
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  /* The title sits on a block that runs off the left edge, like a tab. */
+  .me__tab {
+    justify-self: start;
+    font-size: var(--text-3xl);
+    line-height: 1;
+    background: var(--pass-highlight);
+    color: var(--pass-on-highlight);
+    padding: var(--s-3) var(--s-6) var(--s-3) var(--s-4);
+    margin-left: calc(-1 * var(--s-4));
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  }
+  .me__hello {
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .me__hello strong {
+    color: var(--pass-highlight);
+  }
+  .me__bio {
+    color: var(--pass-ink-soft);
+    max-width: 52ch;
+  }
+
+  /* Arch: the top of the window frames of Valença's old houses. */
+  .me__photo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+  }
+  .me__photo::after {
+    content: '';
+    position: absolute;
+    inset: var(--s-3) calc(-1 * var(--s-3)) calc(-1 * var(--s-3)) var(--s-3);
+    border: 2px solid var(--pass-highlight);
+    border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+    z-index: -1;
+  }
+  .me__photo {
+    isolation: isolate;
+  }
+
+  .me__contact h2 {
+    font-size: var(--text-lg);
+    color: var(--pass-ink);
+  }
+  .me__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-3);
+  }
+  .me__links a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--s-4);
+    min-height: 64px;
+    padding: var(--s-3) var(--s-4);
+    border: 1px solid var(--pass-border);
+    border-radius: var(--radius-md);
+    color: var(--pass-ink);
+    text-decoration: none;
+    background: color-mix(in srgb, var(--pass-ink) 4%, transparent);
+  }
+  .me__links a:hover {
+    border-color: var(--pass-highlight);
+  }
+  .me__links a:focus-visible {
+    outline: 3px solid var(--pass-highlight);
+    outline-offset: 2px;
+  }
+  .me__links a > span {
+    display: grid;
+  }
+  .me__links a > span span {
+    color: var(--pass-ink-soft);
+    font-size: var(--text-sm);
+  }
+  .me__links a > :global(svg:last-child) {
+    color: var(--pass-ink-soft);
+  }
+
+  @media (min-width: 46rem) {
+    .me__grid {
+      grid-template-columns: 1fr 20rem;
+      grid-template-areas:
+        'text photo'
+        'contact photo';
+      column-gap: var(--s-16);
+      align-items: start;
+    }
+    .me__photo {
+      width: 100%;
+      justify-self: end;
+    }
+    .me__tab {
+      margin-left: calc(-1 * var(--s-8));
+      padding-left: var(--s-8);
+    }
+    .me__links {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* The site facts on a rounded panel that overlaps the dark band. */
+  .facts {
+    margin-top: calc(-1 * var(--s-8));
+    margin-bottom: var(--s-16);
+    position: relative;
+    background: var(--color-surface);
+    border-radius: var(--radius-lg) 2.5rem var(--radius-lg) 2.5rem;
+    padding: var(--s-8) var(--s-6);
     display: grid;
     gap: var(--s-8);
   }
-  h1 {
-    font-size: var(--text-3xl);
-    line-height: 1.02;
-    max-width: 16ch;
+  @media (min-width: 46rem) {
+    .facts {
+      grid-template-columns: 1fr 1fr;
+      padding: var(--s-12);
+      column-gap: var(--s-12);
+    }
   }
-  .about__lead {
-    font-size: var(--text-md);
-    max-width: 56ch;
-  }
-  .about__links {
-    list-style: none;
-    padding: 0;
-    margin: calc(-1 * var(--s-4)) 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2) var(--s-6);
-    font-weight: 700;
-  }
-  .about__links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-  section {
+  .facts section {
     display: grid;
     gap: var(--s-3);
-    max-width: var(--measure);
+    align-content: start;
   }
-  h2 {
+  .facts h2 {
     font-size: var(--text-lg);
     padding-top: var(--s-3);
     border-top: 3px solid var(--color-ink);
   }
-  ul {
+  .facts ul {
     margin: 0;
     padding-left: var(--s-6);
     display: grid;

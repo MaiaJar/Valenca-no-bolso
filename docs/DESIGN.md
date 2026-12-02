@@ -9,7 +9,7 @@ Civic guide for people who live in Valença (young people, parents, public exam 
 - **Real photos of the city lead.** Home opens on a photo of Valença; opportunities can have a photo. Every photo has author and license (`data/photos.json`, ADR 0010). No photo, no fake: a solid dark band or a typographic cover in the theme colors.
 - **Type:** Schibsted Grotesk (drawn for a news group) for titles and text. Contrast by size and weight (800 titles, 400 text). Scale 1.25 from 16px.
 - **Color:** near-white and near-black surfaces; one blue for actions and links (sky and municipal flag, `#12457a`); ochre from the Cathedral trim (`#f2c14e`) only on dark, for status and numbers. Dark mode is its own palette.
-- **Shape:** radius 4px (controls), 6px (cards), 12px (photos). No pills.
+- **Shape:** radius 4px (controls), 6px (cards), 12px (photos). No pills. One exception, on "Quem faz" (2026-12-02, from the maintainer's references): the portrait sits in an arch, the shape of the window tops of Valença's old houses, and the site facts sit on a panel with two larger corners.
 - **Home is laid out like a local paper:** opportunities grouped by what the reader can do (Inscrições abertas, Abrem em breve, Em andamento, Encerradas). The first open one is the lead (big image + facts); the rest are compact rows with a thumbnail. Without a photo, the image slot shows the opportunity's real numbers in its theme colors.
 - **Next dates** are set like a printed calendar page (big day, short month), the seed of the city calendar.
 - **Status** is said by the group heading or as text, never by a colored chip or color alone.
