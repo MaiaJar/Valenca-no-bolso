@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { REPO_URL, reportErrorUrl } from '../config';
+import { href } from '../lib/format';
+const reportUrl = reportErrorUrl('Correção', new URL(Astro.url.pathname, Astro.site).href);
+---
+<BaseLayout
+  title="Quem faz"
+  description="Quem faz o Valença no Bolso, por que o site existe, de onde vêm as informações e como avisar de um erro."
+>
+  <article class="container about">
+    <h1>Quem faz o Valença no Bolso</h1>
+    <p class="about__lead">
+      O site é feito por <strong>Gabriela Maia</strong>, moradora de Valença e analista de banco de dados. É um projeto
+      pessoal e independente: não tem ligação com a prefeitura, a Câmara, partidos políticos ou os organizadores das
+      oportunidades, e não apoia candidatos.
+    </p>
+
+    <section aria-labelledby="por-que">
+      <h2 id="por-que">Por que ele existe</h2>
+      <p>
+        As informações públicas da cidade ficam espalhadas em PDFs, editais e posts, muitas vezes com linguagem difícil e
+        datas que se contradizem. O Valença no Bolso junta essas informações num lugar só e explica o que importa: quem
+        pode participar, como se inscrever, quais são os prazos e o que ainda não foi divulgado.
+      </p>
+    </section>
+
+    <section aria-labelledby="de-onde">
+      <h2 id="de-onde">De onde vêm as informações</h2>
+      <ul>
+        <li>Só de fontes públicas e oficiais: editais, o Boletim Oficial do município e os sites de quem organiza.</li>
+        <li>Cada página mostra o link da fonte e a data em que tudo foi conferido.</li>
+        <li>Quando as fontes oficiais dizem coisas diferentes, o site mostra as duas versões e diz qual vale.</li>
+        <li>O guia não substitui o edital. Antes de decidir, confira sempre a fonte oficial.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="erro">
+      <h2 id="erro">Encontrou um erro ou algo mudou?</h2>
+      <p>
+        Avise pelo <a href={reportUrl} target="_blank" rel="noopener">formulário de correção</a>. Ele fica no GitHub, onde
+        o código do site é público, e pede uma conta gratuita. Não escreva dados pessoais, porque a mensagem fica visível.
+      </p>
+    </section>
+
+    <section aria-labelledby="custo">
+      <h2 id="custo">Quem paga</h2>
+      <p>
+        Ninguém. O site não tem anúncios nem patrocínio e funciona com ferramentas gratuitas. Também não usa cookies nem
+        coleta dados de quem visita (<a href={href('/privacidade/')}>veja como tratamos a privacidade</a>). Todo o código está
+        aberto em <a href={REPO_URL}>{REPO_URL.replace('https://', '')}</a>.
+      </p>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .about {
+    padding-block: var(--s-12) var(--s-16);
+    display: grid;
+    gap: var(--s-8);
+  }
+  h1 {
+    font-size: var(--text-3xl);
+    line-height: 1.02;
+    max-width: 16ch;
+  }
+  .about__lead {
+    font-size: var(--text-md);
+    max-width: 56ch;
+  }
+  section {
+    display: grid;
+    gap: var(--s-3);
+    max-width: var(--measure);
+  }
+  h2 {
+    font-size: var(--text-lg);
+    padding-top: var(--s-3);
+    border-top: 3px solid var(--color-ink);
+  }
+  ul {
+    margin: 0;
+    padding-left: var(--s-6);
+    display: grid;
+    gap: var(--s-2);
+  }
+</style>
