@@ -1,24 +1,121 @@
 ---
+/**
+ * Not found. Links shared on Facebook and WhatsApp sometimes arrive cut or
+ * with a letter changed, so this page lists the current guides and, with
+ * JavaScript, puts the one that best matches the broken address on top.
+ * The matching runs in the browser; nothing is sent anywhere.
+ */
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { href } from '../lib/format';
+import { href, statusLabel } from '../lib/format';
+import { effectiveStatus } from '../lib/status';
+import { todayInValenca } from '../lib/dates';
+
+const today = todayInValenca();
+const order = { open: 0, upcoming: 1, closed: 2, draft: 3 } as const;
+const guides = (await getCollection('opportunities', ({ data }) => data.status !== 'draft'))
+  .map(({ data }) => ({
+    slug: data.slug,
+    title: data.title,
+    short: data.shortLinks,
+    status: effectiveStatus(data, today),
+    url: href(`/oportunidades/${data.slug}/`),
+  }))
+  .sort((a, b) => order[a.status] - order[b.status]);
+const index = guides.map(({ slug, short, url, title }) => ({ slug, short, url, title }));
 ---
 <BaseLayout title="Página não encontrada" description="Esta página não existe ou mudou de endereço.">
   <div class="container nf">
     <h1>Esta página não existe ou mudou de endereço</h1>
-    <p>Pode ser que a oportunidade tenha sido encerrada e removida.</p>
-    <a class="btn btn--primary" href={href('/oportunidades/')}>Ver oportunidades</a>
+    <p>Às vezes o link chega cortado ou com alguma letra trocada.</p>
+
+    <p class="nf__guess" data-guess hidden>
+      Você quis dizer <a data-guess-link href=""></a>?
+    </p>
+
+    <section aria-labelledby="guias">
+      <h2 id="guias">Guias no ar</h2>
+      <ul class="nf__list">
+        {
+          guides.map((g) => (
+            <li>
+              <a href={g.url}>{g.title}</a>
+              <span>{statusLabel[g.status]}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <a class="btn btn--primary" href={href('/oportunidades/')}>Ver todas as oportunidades</a>
   </div>
+  <script is:inline type="application/json" id="guides-index" set:html={JSON.stringify(index)} />
+  <script is:inline define:vars={{ base: import.meta.env.BASE_URL }}>
+    (() => {
+      const guides = JSON.parse(document.getElementById('guides-index').textContent);
+      const common = new Set(['oportunidades', 'valenca', 'no', 'bolso', 'de', 'da', 'do', 'e']);
+      const tokens = (s) =>
+        s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+          .split(/[^a-z0-9]+/).filter((t) => t && !common.has(t));
+      let path = decodeURIComponent(location.pathname).toLowerCase();
+      if (path.startsWith(base.toLowerCase())) path = path.slice(base.length);
+      const asked = tokens(path);
+      if (!asked.length) return;
+      const score = (g) => {
+        const words = new Set(tokens([g.slug, ...g.short].join(' ')));
+        let points = 0;
+        for (const t of asked) {
+          if (words.has(t)) points += 2;
+          else if (t.length >= 4 && [...words].some((w) => w.startsWith(t) || t.startsWith(w))) points += 1;
+        }
+        return points;
+      };
+      const best = guides.map((g) => [score(g), g]).sort((a, b) => b[0] - a[0])[0];
+      if (!best || best[0] === 0) return;
+      const box = document.querySelector('[data-guess]');
+      const link = box.querySelector('[data-guess-link]');
+      link.href = best[1].url;
+      link.textContent = best[1].title;
+      box.hidden = false;
+    })();
+  </script>
 </BaseLayout>
 
 <style>
   .nf {
     padding-block: var(--s-16);
     display: grid;
-    gap: var(--s-4);
+    gap: var(--s-6);
     justify-items: start;
   }
   h1 {
     font-size: var(--text-2xl);
     font-weight: 600;
+  }
+  h2 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--s-3);
+  }
+  .nf__guess {
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+  .nf__list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-3);
+  }
+  .nf__list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-3);
+    align-items: baseline;
+  }
+  .nf__list span {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  section {
+    width: 100%;
   }
 </style>

@@ -8,6 +8,9 @@
   "status": "open",
   "cost": "free",
   "theme": "gamer",
+  "shortLinks": [
+    "gamecraft"
+  ],
   "highlights": [
     {
       "value": "170",

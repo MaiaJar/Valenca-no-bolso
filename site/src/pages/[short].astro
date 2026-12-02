@@ -1,0 +1,40 @@
+---
+/**
+ * Short links: /gamecraft/ -> /oportunidades/gamecraft-valenca-2026/.
+ * GitHub Pages has no server redirects, so each short link is a tiny page
+ * with a meta refresh. It carries the guide's title, summary and preview
+ * image, so the link card in WhatsApp looks the same as the full address.
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { href } from '../lib/format';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('opportunities', ({ data }) => data.status !== 'draft');
+  return entries.flatMap(({ data }) =>
+    data.shortLinks.map((short) => ({ params: { short }, props: { opportunity: data } })),
+  );
+}
+
+const { opportunity: o } = Astro.props;
+const target = href(`/oportunidades/${o.slug}/`);
+const title = o.question ? `${o.title}: ${o.question}` : o.title;
+---
+<BaseLayout
+  title={title}
+  description={o.summary}
+  theme={o.theme}
+  image={`${import.meta.env.BASE_URL}og/${o.slug}.png`}
+  redirectTo={target}
+>
+  <div class="container short">
+    <p>Abrindo o guia <a href={target}>{title}</a>.</p>
+  </div>
+  <script is:inline define:vars={{ target }}>location.replace(target);</script>
+</BaseLayout>
+
+<style>
+  .short {
+    padding-block: var(--s-16);
+  }
+</style>

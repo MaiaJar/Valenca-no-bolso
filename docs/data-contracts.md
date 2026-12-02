@@ -11,6 +11,7 @@ Rules enforced in CI, beyond types:
 - a source without `url` must have a `note`;
 - `timeline` is in chronological order, undated steps last, and an undated step needs `dateNote`;
 - `verifiedAt` is not in the future; without `closesAt`, `closesNote` is required;
+- `shortLinks` (e.g. `["gamecraft"]` -> `/gamecraft/`) are unique across guides and never clash with a page of the site;
 - `status: "draft"` is never published. The page shows the effective status computed from the dates (`site/src/lib/status.ts`).
 
 ## Adding a new opportunity
@@ -25,3 +26,4 @@ Rules enforced in CI, beyond types:
 |---|---|---|
 | 1 | 2026-12-02 | First version (pre-release adjustment the same day: `highlights[].sourceId` became `sourceIds[]`) |
 | 1 | 2026-12-02 | Additive: `timeline[]` (stages with `start`, optional `end`, `dateNote` when undated, in chronological order), `eligibility` optional, organizer role `exam_board` |
+| 1 | 2026-12-02 | Additive: `shortLinks[]` (short addresses that redirect to the guide); `registration.channel: "in_person"` changes the checker's wording |

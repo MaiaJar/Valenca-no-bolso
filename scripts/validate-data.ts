@@ -3,6 +3,7 @@
  * File-level rules (not expressible inside one record) are checked here:
  *  - file name must equal `<slug>.json`
  *  - slugs must be unique
+ *  - shortLinks must be unique and must not clash with a page of the site
  * Exit code 1 on any problem, so CI blocks the merge.
  */
 import { readdir, readFile } from 'node:fs/promises';
@@ -14,6 +15,13 @@ import { PhotosSchema } from '../site/src/schemas/photo.ts';
 const DIR = new URL('../data/opportunities/', import.meta.url).pathname;
 const PHOTOS = new URL('../data/photos.json', import.meta.url).pathname;
 const PHOTO_DIR = new URL('../site/src/assets/photos/', import.meta.url).pathname;
+const PAGES_DIR = new URL('../site/src/pages/', import.meta.url).pathname;
+
+/** First path segments already taken by pages of the site (oportunidades, sobre, og...). */
+async function reservedSegments(): Promise<Set<string>> {
+  const names = (await readdir(PAGES_DIR)).filter((n) => !n.startsWith('['));
+  return new Set([...names.map((n) => n.replace(/\.[a-z]+$/, '')), '_astro', 'favicon']);
+}
 
 /** Photos: contract (author + license) and the image file must exist. */
 export async function validatePhotos(): Promise<{ errors: string[]; ids: Set<string> }> {
@@ -33,6 +41,8 @@ export async function validateOpportunities(dir = DIR): Promise<string[]> {
   const { errors, ids: photoIds } = await validatePhotos();
   const files = (await readdir(dir)).filter((f) => f.endsWith('.json'));
   const slugs = new Set<string>();
+  const shortLinks = new Map<string, string>();
+  const reserved = await reservedSegments();
 
   for (const file of files) {
     let raw: unknown;
@@ -56,6 +66,12 @@ export async function validateOpportunities(dir = DIR): Promise<string[]> {
       errors.push(`${file}: photo "${result.data.photo}" is not in data/photos.json`);
     }
     slugs.add(slug);
+    for (const short of result.data.shortLinks) {
+      if (reserved.has(short)) errors.push(`${file}: short link "${short}" clashes with a page of the site`);
+      const owner = shortLinks.get(short);
+      if (owner) errors.push(`${file}: short link "${short}" is already used by ${owner}`);
+      shortLinks.set(short, file);
+    }
   }
   return errors;
 }

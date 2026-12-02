@@ -8,6 +8,9 @@
   "status": "closed",
   "cost": "paid",
   "theme": "base",
+  "shortLinks": [
+    "concurso"
+  ],
   "highlights": [
     {
       "value": "100",

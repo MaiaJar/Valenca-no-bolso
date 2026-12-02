@@ -77,6 +77,12 @@ export const OpportunitySchema = z
     status: z.enum(opportunityStatuses),
     cost: z.enum(['free', 'paid']),
     theme: z.enum(themes).default('base'),
+    /**
+     * Short addresses that redirect to the guide, e.g. ["gamecraft"] -> /gamecraft/.
+     * Easy to type and to say out loud. Must be unique across all guides and
+     * must not clash with a page of the site (checked in scripts/validate-data.ts).
+     */
+    shortLinks: z.array(slug).default([]),
     /** Photo id from data/photos.json. Optional: pages work without a photo. */
     photo: z.string().regex(/^[a-z0-9-]+$/).optional(),
 
