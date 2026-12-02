@@ -47,3 +47,19 @@ export function upcomingDates(list: Opportunity[], today: string, limit = 6): Up
   }
   return out.sort((a, b) => a.start.localeCompare(b.start)).slice(0, limit);
 }
+
+export type Group = { id: string; title: string; items: { o: Opportunity; d: Digest }[] };
+
+/** Groups by what the reader can do: apply now, wait, follow an ongoing process, or nothing. */
+export function groupOpportunities(list: Opportunity[], today: string): Group[] {
+  const items = list
+    .map((o) => ({ o, d: digest(o, today) }))
+    .sort((a, b) => b.o.verifiedAt.localeCompare(a.o.verifiedAt));
+  const inProgress = (x: { d: Digest }) => x.d.status === 'closed' && x.d.headline !== 'Inscrições encerradas';
+  return [
+    { id: 'abertas', title: 'Inscrições abertas', items: items.filter((x) => x.d.status === 'open') },
+    { id: 'em-breve', title: 'Abrem em breve', items: items.filter((x) => x.d.status === 'upcoming') },
+    { id: 'em-andamento', title: 'Em andamento', items: items.filter(inProgress) },
+    { id: 'encerradas', title: 'Encerradas', items: items.filter((x) => x.d.status === 'closed' && !inProgress(x)) },
+  ].filter((g) => g.items.length > 0);
+}

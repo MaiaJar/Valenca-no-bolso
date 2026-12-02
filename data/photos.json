@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "valenca-vista-geral",
+    "file": "valenca-vista-geral.jpg",
+    "alt": "Vista do alto de Valença, com casas e prédios entre morros verdes",
+    "place": "Valença",
+    "credit": "autor não identificado",
+    "license": "unverified",
+    "focus": "50% 55%"
+  },
+  {
+    "id": "praca-coreto",
+    "file": "praca-coreto.jpg",
+    "alt": "Coreto de ferro trabalhado numa praça arborizada do centro de Valença",
+    "place": "Centro de Valença",
+    "credit": "autor não identificado",
+    "license": "unverified",
+    "focus": "60% 50%"
+  }
+]

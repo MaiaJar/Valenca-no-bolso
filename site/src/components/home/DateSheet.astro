@@ -1,0 +1,86 @@
+---
+/**
+ * Next dates, set like a printed calendar page: big day, short month.
+ * The opportunity name is shown once per run of consecutive dates.
+ */
+import type { UpcomingDate } from '../../lib/digest';
+import { href } from '../../lib/format';
+interface Props { dates: UpcomingDate[] }
+const { dates } = Astro.props;
+const months = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const rows = dates.map((x, i) => {
+  const [, m, d] = x.start.split('-');
+  const endDay = x.end ? x.end.split('-')[2] : undefined;
+  return {
+    ...x,
+    day: endDay && endDay !== d ? `${d}–${endDay}` : d,
+    month: months[Number(m) - 1],
+    showName: i === 0 || dates[i - 1].slug !== x.slug,
+  };
+});
+---
+<ol class="sheet">
+  {
+    rows.map((r) => (
+      <li>
+        <time datetime={r.start}>
+          <span class:list={['sheet__day', { 'sheet__day--range': r.day.length > 2 }]}>{r.day}</span>
+          <span class="sheet__month">{r.month}</span>
+        </time>
+        <div>
+          <p class="sheet__title">{r.title}</p>
+          {r.showName && <a href={href(`/oportunidades/${r.slug}/`)}>{r.opportunity}</a>}
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .sheet {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+    gap: var(--s-4);
+    padding-block: var(--s-3);
+    border-top: 1px solid var(--color-border);
+  }
+  time {
+    display: grid;
+    align-content: start;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .sheet__day {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.75rem;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .sheet__day--range {
+    font-size: 1.375rem;
+  }
+  .sheet__month {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-top: 2px;
+  }
+  .sheet__title {
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .sheet a {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+</style>

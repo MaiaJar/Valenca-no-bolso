@@ -10,12 +10,14 @@ Civic guide for people who live in Valença (young people, parents, public exam 
 - **Type:** Schibsted Grotesk (drawn for a news group) for titles and text. Contrast by size and weight (800 titles, 400 text). Scale 1.25 from 16px.
 - **Color:** near-white and near-black surfaces; one blue for actions and links (sky and municipal flag, `#12457a`); ochre from the Cathedral trim (`#f2c14e`) only on dark, for status and numbers. Dark mode is its own palette.
 - **Shape:** radius 4px (controls), 6px (cards), 12px (photos). No pills.
-- **Status** is a stamp with text ("Inscrições abertas"), never color alone.
+- **Home is laid out like a local paper:** opportunities grouped by what the reader can do (Inscrições abertas, Abrem em breve, Em andamento, Encerradas). The first open one is the lead (big image + facts); the rest are compact rows with a thumbnail. Without a photo, the image slot shows the opportunity's real numbers in its theme colors.
+- **Next dates** are set like a printed calendar page (big day, short month), the seed of the city calendar.
+- **Status** is said by the group heading or as text, never by a colored chip or color alone.
 - **Motion:** state changes only (hover underline, focus). No entrance animations.
 - **Themes per opportunity** override tokens only (ADR 0009). `gamer` (violet + lime) is used by GameCraft.
 
 ## Avoid (from the ui-humanizer audit, 2026-12-02)
-Display serif on cream (the previous "Vale do Café" identity was dropped for this reason), label above every heading, last words of a title in another color, number rows without source, glass cards, pill buttons, decorative gradients. The only gradient allowed is the dark scrim at the bottom of photos, for text legibility.
+Identical card grids with badge chips (replaced by lead + rows on 2026-12-02), display serif on cream (the previous "Vale do Café" identity was dropped for this reason), label above every heading, last words of a title in another color, number rows without source, glass cards, pill buttons, decorative gradients. The only gradient allowed is the dark scrim over photos (stronger at the bottom), for text legibility.
 
 ## Photos wanted
 At least 1600px wide, horizontal, daylight, no identifiable faces without consent: a wide view of the city (home), Praça XV and the Cathedral, the GameCraft building (Rua Benjamin Guimarães, 104), a municipal school.

@@ -18,5 +18,5 @@ export function getPhoto(id: string | undefined): ResolvedPhoto | undefined {
   if (!meta) return undefined;
   const image = files[`../assets/photos/${meta.file}`]?.default;
   if (!image) return undefined;
-  return { ...meta, image, creditLine: `Foto: ${meta.credit} (${licenseLabel[meta.license]})` };
+  return { ...meta, image, creditLine: meta.license === 'unverified' ? `Foto: ${meta.credit}` : `Foto: ${meta.credit} (${licenseLabel[meta.license]})` };
 }

@@ -5,7 +5,12 @@
  */
 import { z } from 'zod';
 
-export const photoLicenses = ['own', 'permission', 'cc0', 'cc-by', 'cc-by-sa', 'public-domain'] as const;
+/**
+ * 'unverified': author unknown (e.g. found reposted on Pinterest). Allowed only as a
+ * temporary choice of the maintainer; the credit says so and the photo should be
+ * replaced by an own or licensed one (see ADR 0010).
+ */
+export const photoLicenses = ['own', 'permission', 'cc0', 'cc-by', 'cc-by-sa', 'public-domain', 'unverified'] as const;
 
 export const licenseLabel: Record<(typeof photoLicenses)[number], string> = {
   own: 'foto do projeto',
@@ -14,6 +19,7 @@ export const licenseLabel: Record<(typeof photoLicenses)[number], string> = {
   'cc-by': 'CC BY',
   'cc-by-sa': 'CC BY-SA',
   'public-domain': 'domínio público',
+  unverified: 'autor não identificado',
 };
 
 export const PhotoSchema = z
@@ -30,7 +36,7 @@ export const PhotoSchema = z
     /** CSS object-position when the photo is cropped (e.g. "50% 30%"). */
     focus: z.string().regex(/^\d{1,3}% \d{1,3}%$/).default('50% 50%'),
   })
-  .refine((p) => p.license === 'own' || p.sourceUrl, {
+  .refine((p) => p.license === 'own' || p.license === 'unverified' || p.sourceUrl, {
     message: 'photos that are not the project’s own need sourceUrl (where the license or permission can be checked)',
   });
 

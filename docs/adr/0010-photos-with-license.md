@@ -13,3 +13,6 @@ Real photos of Valença are what makes the site look like Valença and not like 
 
 ## Consequences
 The site can launch without photos (solid bands and typographic covers) and gain them as permissions arrive.
+
+## Amendment (2026-12-02)
+The maintainer chose to launch with two photos found reposted on Pinterest, author unknown, until she replaces them with her own. They use `license: "unverified"`, the page credit says "autor não identificado", and they are listed here as pending replacement: `valenca-vista-geral`, `praca-coreto`. Watermarked photos stay out.

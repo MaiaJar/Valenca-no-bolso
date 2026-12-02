@@ -1,0 +1,127 @@
+---
+/**
+ * The most important open opportunity, laid out like a newspaper lead:
+ * big image on one side, the facts on the other. Without a photo, the image
+ * slot shows the opportunity's own numbers in its theme colors (real data, not decoration).
+ */
+import type { Opportunity } from '../../schemas/opportunity';
+import type { Digest } from '../../lib/digest';
+import { getPhoto } from '../../lib/photos';
+import { href } from '../../lib/format';
+import PhotoFigure from '../common/PhotoFigure.astro';
+interface Props { opportunity: Opportunity; digest: Digest }
+const { opportunity: o, digest: d } = Astro.props;
+const photo = getPhoto(o.photo);
+const url = href(`/oportunidades/${o.slug}/`);
+---
+<article class="lead">
+  <div class="lead__media" data-theme={o.theme}>
+    {
+      photo ? (
+        <PhotoFigure photo={photo} sizes="(min-width: 60rem) 32rem, 100vw" widths={[480, 800, 1100]} eager credit="overlay" />
+      ) : (
+        <dl class="lead__facts">
+          {o.highlights.slice(0, 3).map((h) => (
+            <div>
+              <dt>{h.label}</dt>
+              <dd>{h.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+  </div>
+  <div class="lead__text">
+    <p class="lead__dateline">{d.headline}</p>
+    <h3><a href={url}>{o.question ? `${o.title}: ${o.question}` : o.title}</a></h3>
+    <p class="lead__summary">{o.summary}</p>
+  </div>
+</article>
+
+<style>
+  .lead {
+    position: relative;
+    display: grid;
+    gap: var(--s-4) var(--s-8);
+  }
+  @media (min-width: 48rem) {
+    .lead {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+    }
+  }
+  .lead__media {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: var(--pass-bg);
+  }
+  .lead__media :global(.photo) {
+    height: 100%;
+  }
+  .lead__facts {
+    height: 100%;
+    margin: 0;
+    padding: var(--s-6);
+    display: grid;
+    align-content: end;
+    gap: var(--s-3);
+  }
+  .lead__facts div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .lead__facts dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+    line-height: 1;
+    color: var(--pass-highlight);
+  }
+  .lead__facts div:not(:first-child) dd {
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  }
+  .lead__facts dt {
+    font-size: var(--text-sm);
+    color: var(--pass-ink-soft);
+  }
+  .lead__text {
+    display: grid;
+    gap: var(--s-3);
+  }
+  /* The group heading already says the status; the dateline says the deadline. */
+  .lead__dateline {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-success-ink);
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+  h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .lead:hover h3 a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
+  }
+  .lead :global(figcaption) {
+    z-index: 1;
+  }
+  .lead__summary {
+    color: var(--color-ink-soft);
+    max-width: 48ch;
+  }
+</style>

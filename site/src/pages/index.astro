@@ -1,27 +1,25 @@
 ---
 /**
- * Home: a real photo of the city, then what is open now and the next dates.
- * No slogan screen: the content is the first thing below the photo.
+ * Home: a real photo of the city, then the opportunities grouped by what the
+ * reader can do now (apply, follow, see what closed) and the next dates.
+ * The first open opportunity is the lead; the rest are compact rows.
  */
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import OpportunityCard from '../components/opportunity/OpportunityCard.astro';
 import PhotoFigure from '../components/common/PhotoFigure.astro';
-import { digest, upcomingDates } from '../lib/digest';
+import LeadStory from '../components/home/LeadStory.astro';
+import NoteRow from '../components/home/NoteRow.astro';
+import DateSheet from '../components/home/DateSheet.astro';
+import { groupOpportunities, upcomingDates } from '../lib/digest';
 import { todayInValenca } from '../lib/dates';
-import { formatPeriod, href } from '../lib/format';
 import { getPhoto } from '../lib/photos';
 import { HOME_PHOTO } from '../config';
 
 const today = todayInValenca();
 const all = (await getCollection('opportunities', ({ data }) => data.status !== 'draft')).map((e) => e.data);
-const order = { open: 0, upcoming: 1, closed: 2, draft: 3 };
-const cards = all
-  .map((o) => ({ o, d: digest(o, today) }))
-  .sort((a, b) => order[a.d.status] - order[b.d.status] || b.o.verifiedAt.localeCompare(a.o.verifiedAt));
-const dates = upcomingDates(all, today, 5);
+const groups = groupOpportunities(all, today);
+const dates = upcomingDates(all, today, 6);
 const hero = getPhoto(HOME_PHOTO);
-const [, month] = today.split('-');
 ---
 <BaseLayout
   title="O que está aberto em Valença"
@@ -36,28 +34,35 @@ const [, month] = today.split('-');
   </section>
 
   <div class="container--wide home">
-    <section class="home__list" aria-labelledby="oportunidades">
-      <h2 id="oportunidades">Oportunidades</h2>
-      <div class="home__cards">
-        {cards.map(({ o, d }) => <OpportunityCard opportunity={o} digest={d} />)}
-      </div>
-    </section>
+    <div class="home__main">
+      {
+        groups.map((g, gi) => (
+          <section class="home__group" aria-labelledby={g.id}>
+            <h2 id={g.id}>{g.title}</h2>
+            {gi === 0 && g.id === 'abertas' ? (
+              <>
+                <LeadStory opportunity={g.items[0].o} digest={g.items[0].d} />
+                {g.items.length > 1 && (
+                  <ul class="home__notes">
+                    {g.items.slice(1).map(({ o, d }) => <NoteRow opportunity={o} digest={d} />)}
+                  </ul>
+                )}
+              </>
+            ) : (
+              <ul class="home__notes">
+                {g.items.map(({ o, d }) => <NoteRow opportunity={o} digest={d} />)}
+              </ul>
+            )}
+          </section>
+        ))
+      }
+    </div>
 
     {
       dates.length > 0 && (
         <aside class="home__dates" aria-labelledby="proximas-datas">
           <h2 id="proximas-datas">Próximas datas</h2>
-          <ol>
-            {dates.map((x) => (
-              <li>
-                <time datetime={x.start}>{formatPeriod(x.start, x.end).replace(`/${today.slice(0, 4)}`, '')}</time>
-                <div>
-                  <p class="home__date-title">{x.title}</p>
-                  <a href={href(`/oportunidades/${x.slug}/`)}>{x.opportunity}</a>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <DateSheet dates={dates} />
         </aside>
       )
     }
@@ -78,12 +83,14 @@ const [, month] = today.split('-');
     position: absolute;
     inset: 0;
   }
-  /* Darkens only the bottom of the photo so the title stays readable on any image. */
+  /* Scrim: darkens the whole photo a little and the bottom a lot, so white text stays readable on any image. */
   .hero::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgb(10 12 15 / 0.85) 0%, rgb(10 12 15 / 0.35) 45%, rgb(10 12 15 / 0) 75%);
+    background:
+      linear-gradient(to top, rgb(10 12 15 / 0.9) 0%, rgb(10 12 15 / 0.55) 40%, rgb(10 12 15 / 0.15) 80%),
+      rgb(10 12 15 / 0.25);
     pointer-events: none;
   }
   .hero__text {
@@ -121,43 +128,28 @@ const [, month] = today.split('-');
     }
   }
   .home h2 {
-    font-size: var(--text-xl);
+    font-size: var(--text-lg);
     margin-bottom: var(--s-6);
-  }
-  .home__cards {
-    display: grid;
-    gap: var(--s-8) var(--s-6);
-  }
-  @media (min-width: 40rem) {
-    .home__cards {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  .home__dates ol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 2px solid var(--color-ink);
-  }
-  .home__dates li {
-    display: grid;
-    grid-template-columns: 6.5rem 1fr;
-    gap: var(--s-3);
-    padding-block: var(--s-3);
-    border-bottom: 1px solid var(--color-border);
-  }
-  .home__dates time {
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
     letter-spacing: -0.01em;
   }
-  .home__date-title {
-    font-weight: 600;
-    line-height: 1.3;
+  .home__main {
+    display: grid;
+    gap: var(--s-12);
   }
-  .home__dates a {
-    font-size: var(--text-sm);
-    color: var(--color-ink-soft);
+  .home__group h2 {
+    padding-top: var(--s-3);
+    border-top: 3px solid var(--color-ink);
+  }
+  .home__notes {
+    list-style: none;
+    margin: var(--s-6) 0 0;
+    padding: 0;
+  }
+  .home__group > .home__notes:first-of-type {
+    margin-top: 0;
+  }
+  .home__dates h2 {
+    padding-top: var(--s-3);
+    border-top: 3px solid var(--color-ink);
   }
 </style>

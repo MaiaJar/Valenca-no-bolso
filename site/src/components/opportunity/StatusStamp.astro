@@ -1,41 +1,35 @@
 ---
-/** Status as a stamp, like on a notice board. Always text, never color alone. */
+/**
+ * Status written as a short dateline ("Inscrições abertas"), colored text only.
+ * The words carry the meaning; color is a second cue, never the only one.
+ */
 import type { Status } from '../../lib/status';
 import { statusLabel } from '../../lib/format';
 interface Props { status: Status; onDark?: boolean }
 const { status, onDark = false } = Astro.props;
 ---
-<span class:list={['stamp', `stamp--${status}`, { 'stamp--on-dark': onDark }]}>{statusLabel[status]}</span>
+<span class:list={['status', `status--${status}`, { 'status--on-dark': onDark }]}>{statusLabel[status]}</span>
 
 <style>
-  .stamp {
-    display: inline-block;
-    padding: 2px 8px;
-    border: 1.5px solid currentColor;
-    border-radius: var(--radius-sm);
-    font-size: 0.75rem;
+  .status {
+    font-size: var(--text-sm);
     font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    line-height: 1.5;
-    white-space: nowrap;
+    letter-spacing: 0.01em;
   }
-  .stamp--open {
+  .status--open {
     color: var(--color-success-ink);
-    background: var(--color-success-bg);
   }
-  .stamp--upcoming {
+  .status--upcoming {
     color: var(--color-primary);
   }
-  .stamp--closed,
-  .stamp--draft {
+  .status--closed,
+  .status--draft {
     color: var(--color-ink-soft);
   }
-  .stamp--on-dark {
-    background: transparent;
+  .status--on-dark {
     color: var(--pass-highlight, #fff);
   }
-  .stamp--on-dark.stamp--closed {
+  .status--on-dark.status--closed {
     color: var(--pass-ink-soft, #ddd);
   }
 </style>
