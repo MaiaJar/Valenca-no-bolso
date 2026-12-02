@@ -17,5 +17,6 @@ The state of the watcher is the issues themselves: no state file, no commits fro
 - The site does not depend on the weekly review: if it stops, the daily issues keep arriving and the maintainer can do the review by hand.
 - The watcher only knows that a link appeared, not what it means. Expect noise from the news page; the highlight is a hint, not a filter.
 - Official sites change layout. A source with zero links is reported in the issue and as a workflow warning; the job fails only if every source fails, so GitHub e-mails the maintainer.
+- The exam board's page (Quadrix) answers 403 to automated readers. The watcher does not try to get around it; the weekly review checks that page.
 - The Prefeitura portal builds the news list in the browser (Next.js), hence Playwright for that one source. The watcher uses only public pages, with a User-Agent that names the project, once a day.
 - Scheduled workflows stop after 60 days without repository activity (see deploy.yml). The weekly pull requests count as activity.

@@ -88,15 +88,15 @@ class ReportTest(unittest.TestCase):
         self.assertEqual(watch.seen_urls([body]), set(self.news.items))
 
     def test_brackets_in_titles_do_not_break_links(self):
-        result = watch.SourceResult(SOURCES["quadrix-concurso-2026"], items={
-            "https://anexos-r2.selecao.net.br/uploads/861/concursos/3073/anexos/a.pdf": "Edital [retificado]",
+        result = watch.SourceResult(SOURCES["prefeitura-concurso-2026"], items={
+            "https://gestor.valenca.rj.gov.br/uploads/files/valenca/a.pdf": "Edital [retificado]",
         })
         _, body = watch.build_issue("02/12/2026", [result], set())
         self.assertEqual(watch.seen_urls([body]), set(result.items))
         self.assertIn("Pode afetar o guia `concurso-professores-valenca-2026`", body)
 
     def test_errors_are_listed(self):
-        broken = watch.SourceResult(SOURCES["quadrix-concurso-2026"], error="erro de acesso: 403")
+        broken = watch.SourceResult(SOURCES["prefeitura-concursos"], error="erro de acesso: 403")
         _, body = watch.build_issue("02/12/2026", [self.news, broken], set())
         self.assertIn("Fontes que não consegui ler", body)
         self.assertIn("403", body)
