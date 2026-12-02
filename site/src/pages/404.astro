@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { href } from '../lib/format';
+---
+<BaseLayout title="Página não encontrada" description="Esta página não existe ou mudou de endereço.">
+  <div class="container nf">
+    <h1>Esta página não existe ou mudou de endereço</h1>
+    <p>Pode ser que a oportunidade tenha sido encerrada e removida.</p>
+    <a class="btn btn--primary" href={href('/oportunidades/')}>Ver oportunidades</a>
+  </div>
+</BaseLayout>
+
+<style>
+  .nf {
+    padding-block: var(--s-16);
+    display: grid;
+    gap: var(--s-4);
+    justify-items: start;
+  }
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: 600;
+  }
+</style>

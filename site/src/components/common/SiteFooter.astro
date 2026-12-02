@@ -1,0 +1,43 @@
+---
+/** Site-wide footer. Always in the base identity, on every page. */
+import { GOATCOUNTER_CODE } from '../../config';
+import { href } from '../../lib/format';
+---
+<footer class="site-footer" data-theme="base">
+  <div class="container site-footer__inner">
+    <p class="site-footer__brand">Valença no Bolso</p>
+    <p>
+      Projeto independente feito em Valença (RJ). Não tem ligação com a prefeitura nem com os
+      organizadores das oportunidades. Confira sempre a fonte oficial antes de decidir.
+    </p>
+    <p>
+      Este site não usa cookies e não coleta dados pessoais.
+      {GOATCOUNTER_CODE && ' Contamos visitas de forma anônima.'}{' '}
+      <a href={href('/privacidade/')}>Como tratamos a privacidade</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-bg);
+    color: var(--color-ink-soft);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+  }
+  .site-footer__inner {
+    display: grid;
+    gap: var(--s-2);
+    padding-block: var(--s-8);
+    max-width: var(--measure);
+  }
+  .site-footer a {
+    color: var(--color-ink);
+  }
+  .site-footer__brand {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-base);
+    color: var(--color-ink);
+  }
+</style>

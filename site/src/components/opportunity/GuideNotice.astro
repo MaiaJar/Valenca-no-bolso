@@ -1,0 +1,92 @@
+---
+/** Required closing block of every opportunity guide: independence, privacy, sources. */
+import type { Opportunity } from '../../schemas/opportunity';
+import { formatDate, href } from '../../lib/format';
+import { reportErrorUrl } from '../../config';
+import Icon from '../common/Icon.astro';
+interface Props { opportunity: Opportunity; pageTitle: string }
+const { opportunity, pageTitle } = Astro.props;
+const { sources, verifiedAt } = opportunity;
+const reportUrl = reportErrorUrl(pageTitle, new URL(Astro.url.pathname, Astro.site).href);
+const edital = sources.find((s) => s.kind === 'edital');
+---
+<section class="section notice" aria-labelledby="sobre-este-guia">
+  <h2 id="sobre-este-guia">Sobre este guia</h2>
+  <p>
+    Este é um guia <strong>independente e não oficial</strong>, feito pelo Valença no Bolso para explicar
+    a oportunidade de um jeito simples. Ele não substitui o edital. As respostas do verificador ficam só
+    no seu aparelho e não são enviadas a ninguém (<a href={href('/privacidade/')}>privacidade</a>).
+  </p>
+  <p>
+    Informações conferidas em <time datetime={verifiedAt}>{formatDate(verifiedAt)}</time> nas fontes abaixo.
+  </p>
+  <ul class="notice__sources">
+    {
+      sources.map((s) => (
+        <li>
+          {s.url ? (
+            <a href={s.url} target="_blank" rel="noopener">
+              {s.title} ({s.publisher}) <Icon name="external" size={14} />
+            </a>
+          ) : (
+            <span>
+              {s.title} ({s.publisher}). {s.note}
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+  <div class="notice__actions">
+    {
+      edital?.url && (
+        <a class="btn btn--ghost" href={edital.url} target="_blank" rel="noopener">
+          Ler o edital oficial <Icon name="external" size={18} />
+        </a>
+      )
+    }
+    <a class="notice__report" href={reportUrl} target="_blank" rel="noopener">
+      Encontrou um erro ou algo mudou? Avise aqui
+    </a>
+  </div>
+</section>
+
+<style>
+  .notice {
+    display: grid;
+    gap: var(--s-3);
+    justify-items: start;
+    color: var(--color-ink-soft);
+  }
+  .notice > * {
+    max-width: var(--measure);
+  }
+  .notice h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--s-1);
+  }
+  .notice strong {
+    color: var(--color-ink);
+  }
+  .notice__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3) var(--s-6);
+    margin-top: var(--s-2);
+  }
+  .notice__report {
+    color: var(--color-ink);
+  }
+  .notice__sources {
+    margin: 0;
+    padding-left: var(--s-6);
+    display: grid;
+    gap: var(--s-1);
+  }
+  .notice__sources a :global(svg) {
+    display: inline;
+    vertical-align: -2px;
+    margin-left: 2px;
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+import type { Opportunity } from '../../schemas/opportunity';
+interface Props { opportunity: Opportunity }
+const { steps } = Astro.props.opportunity;
+---
+<section class="section" aria-labelledby="passo-a-passo">
+  <h2 id="passo-a-passo">Passo a passo da inscrição</h2>
+  <ol class="steps">
+    {
+      steps.map((s, i) => (
+        <li>
+          <span class="steps__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3>{s.title}</h3>
+            <p>{s.description}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .steps {
+    list-style: none;
+    margin: var(--s-6) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-6);
+    max-width: var(--measure);
+  }
+  li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: var(--s-3);
+  }
+  .steps__n {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-lg);
+    line-height: 1.2;
+    color: var(--color-ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  h3 {
+    font-family: var(--font-text);
+    font-size: var(--text-md);
+    line-height: 1.3;
+  }
+  p {
+    margin-top: var(--s-1);
+    color: var(--color-ink-soft);
+  }
+</style>

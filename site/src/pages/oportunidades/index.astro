@@ -1,0 +1,79 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, href, statusLabel } from '../../lib/format';
+import { effectiveStatus } from '../../lib/status';
+import { todayInValenca } from '../../lib/dates';
+
+const today = todayInValenca();
+const order = { open: 0, upcoming: 1, closed: 2, draft: 3 };
+
+const items = (await getCollection('opportunities', ({ data }) => data.status !== 'draft'))
+  .map((e) => ({ ...e.data, status: effectiveStatus(e.data, today) }))
+  // Open first, then upcoming, then closed; most recently checked first inside each group.
+  .sort((a, b) => order[a.status] - order[b.status] || b.verifiedAt.localeCompare(a.verifiedAt));
+---
+<BaseLayout
+  title="Oportunidades em Valença"
+  description="Cursos gratuitos, concursos, editais e programas para quem mora em Valença (RJ), explicados de um jeito simples."
+>
+  <div class="container list">
+    <h1>Oportunidades em Valença</h1>
+    <p class="list__intro">
+      Cursos gratuitos, concursos, editais e programas explicados em linguagem simples, com o link da fonte
+      oficial em cada página.
+    </p>
+    <ul class="list__items">
+      {
+        items.map((o) => (
+          <li>
+            <a href={href(`/oportunidades/${o.slug}/`)}>
+              <h2>{o.title}</h2>
+            </a>
+            <p>{o.summary}</p>
+            <p class="list__meta">
+              {statusLabel[o.status]}
+              {o.cost === 'free' && ' · gratuito'} · conferido em {formatDate(o.verifiedAt)}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .list {
+    padding-block: var(--s-12);
+  }
+  h1 {
+    font-size: var(--text-3xl);
+    font-weight: 600;
+  }
+  .list__intro {
+    margin-top: var(--s-4);
+    max-width: var(--measure);
+    color: var(--color-ink-soft);
+    font-size: var(--text-md);
+  }
+  .list__items {
+    list-style: none;
+    padding: 0;
+    margin: var(--s-8) 0 0;
+  }
+  .list__items li {
+    padding-block: var(--s-6);
+    border-top: 1px solid var(--color-border);
+    display: grid;
+    gap: var(--s-2);
+    max-width: var(--measure);
+  }
+  .list__items h2 {
+    font-size: var(--text-xl);
+    font-weight: 600;
+  }
+  .list__meta {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+</style>

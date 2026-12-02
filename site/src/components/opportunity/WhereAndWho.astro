@@ -1,0 +1,115 @@
+---
+/** Location (with a map link, no embed) and who runs the opportunity. */
+import type { Opportunity } from '../../schemas/opportunity';
+import Icon from '../common/Icon.astro';
+import { mapUrl, organizerRole } from '../../lib/format';
+interface Props { opportunity: Opportunity }
+const { location, organizers, contact } = Astro.props.opportunity;
+---
+<section class="section where-who">
+  {
+    location && (
+      <div>
+        <h2 id="local">Onde fica</h2>
+        <address class="where-who__address">
+          {location.name && <strong>{location.name}<br /></strong>}
+          {location.address}
+          <br />
+          {location.city} ({location.state})
+        </address>
+        <a
+          class="btn btn--ghost"
+          href={mapUrl(location.address, location.city, location.state)}
+          target="_blank"
+          rel="noopener"
+        >
+          <Icon name="pin" /> Abrir no mapa
+        </a>
+      </div>
+    )
+  }
+
+  <div>
+    <h2 id="quem-realiza">Quem realiza</h2>
+    <dl class="where-who__orgs">
+      {
+        organizers.map((g) => (
+          <div>
+            <dt>{organizerRole[g.role]}</dt>
+            <dd>
+              {g.url ? (
+                <a href={g.url} target="_blank" rel="noopener">{g.name}</a>
+              ) : (
+                <strong>{g.name}</strong>
+              )}
+              {g.description && <span>{g.description}</span>}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+    {
+      contact && (
+        <p class="where-who__contact">
+          {contact.email && (
+            <a href={`mailto:${contact.email}`}>
+              <Icon name="mail" size={18} /> {contact.email}
+            </a>
+          )}
+          {contact.url && (
+            <a href={contact.url} target="_blank" rel="noopener">
+              Perfil oficial do projeto <Icon name="external" size={16} />
+            </a>
+          )}
+        </p>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .where-who {
+    display: grid;
+    gap: var(--s-12);
+  }
+  @media (min-width: 44rem) {
+    .where-who {
+      grid-template-columns: 5fr 7fr;
+      gap: var(--s-8);
+    }
+  }
+  .where-who__address {
+    font-style: normal;
+    margin: var(--s-4) 0;
+    font-size: var(--text-md);
+    line-height: 1.5;
+  }
+  .where-who__orgs {
+    margin: var(--s-4) 0 0;
+    display: grid;
+    gap: var(--s-4);
+  }
+  dt {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  dd {
+    margin: 0;
+    display: grid;
+  }
+  dd span {
+    color: var(--color-ink-soft);
+  }
+  .where-who__contact {
+    margin-top: var(--s-6);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-6);
+  }
+  .where-who__contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 44px;
+  }
+</style>

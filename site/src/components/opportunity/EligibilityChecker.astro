@@ -1,0 +1,248 @@
+---
+/**
+ * "Posso me inscrever?" checker.
+ * Each question is a native radio group (Sim / Não), so it works with
+ * keyboard and screen readers without extra ARIA. The result is computed
+ * in the browser and announced through a live region. Nothing is sent or stored.
+ * Without JavaScript, a <noscript> block shows the requirements and the official link.
+ */
+import type { Opportunity } from '../../schemas/opportunity';
+import Icon from '../common/Icon.astro';
+import { formatDate } from '../../lib/format';
+import type { Status } from '../../lib/status';
+interface Props { opportunity: Opportunity; status: Status }
+const { opportunity: o, status } = Astro.props;
+const { questions, intro } = o.eligibility;
+const edital = o.sources.find((s) => s.kind === 'edital');
+---
+<section class="section checker" aria-labelledby="verificador">
+  <h2 id="verificador">Confira em três respostas</h2>
+  {intro && <p class="section__intro">{intro}</p>}
+
+  <form class="checker__form" data-checker data-total={questions.length} novalidate>
+    {
+      questions.map((q, i) => (
+        <fieldset class="checker__q" data-pass-if={String(q.passIf)} data-fail={q.failMessage}>
+          <legend>
+            <span class="checker__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            {q.question}
+          </legend>
+          <div class="checker__options">
+            <label>
+              <input type="radio" name={q.id} value="true" />
+              <span>Sim</span>
+            </label>
+            <label>
+              <input type="radio" name={q.id} value="false" />
+              <span>Não</span>
+            </label>
+          </div>
+        </fieldset>
+      ))
+    }
+  </form>
+
+  <div class="checker__result" data-result data-state="pending" role="status" aria-live="polite">
+    <p data-pending>
+      <span data-progress>0 de {questions.length} respondidas.</span> O resultado aparece aqui.
+    </p>
+
+    <div data-ok hidden>
+      <p class="checker__headline">
+        <Icon name="check" size={22} /> Pelos requisitos do edital, você pode se inscrever.
+      </p>
+      {status === 'open' && (
+        <>
+          <p>A inscrição {o.cost === 'free' && 'é gratuita e '}só vale pelo formulário oficial. Ela não garante vaga.</p>
+          <a class="btn btn--primary" href={o.registration.url} target="_blank" rel="noopener">
+            Abrir o formulário oficial <Icon name="external" size={18} />
+          </a>
+        </>
+      )}
+      {status === 'upcoming' && (
+        <p>
+          As inscrições ainda não abriram
+          {o.registration.opensAt && <> e começam em {formatDate(o.registration.opensAt)}</>}.
+        </p>
+      )}
+      {status === 'closed' && <p>Mas as inscrições estão encerradas.</p>}
+    </div>
+
+    <div data-no hidden>
+      <p class="checker__headline">
+        <Icon name="x" size={22} /> Pelo edital, você não se encaixa nos requisitos.
+      </p>
+      <ul data-reasons></ul>
+      {
+        edital?.url && (
+          <p>
+            Acha que é engano? Leia o <a href={edital.url} target="_blank" rel="noopener">edital completo</a>
+            {o.contact?.email && <> ou escreva para <a href={`mailto:${o.contact.email}`}>{o.contact.email}</a></>}.
+          </p>
+        )
+      }
+    </div>
+  </div>
+
+  <noscript>
+    {status === 'open' && <div class="checker__result">
+      <p>Para participar, todas as respostas precisam ser "sim".</p>
+      <a class="btn btn--primary" href={o.registration.url} target="_blank" rel="noopener">
+        Abrir o formulário oficial
+      </a>
+    </div>}
+  </noscript>
+</section>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-checker]')) {
+    const result = form.parentElement!.querySelector<HTMLElement>('[data-result]')!;
+    const pending = result.querySelector<HTMLElement>('[data-pending]')!;
+    const progress = result.querySelector<HTMLElement>('[data-progress]')!;
+    const ok = result.querySelector<HTMLElement>('[data-ok]')!;
+    const no = result.querySelector<HTMLElement>('[data-no]')!;
+    const reasons = result.querySelector<HTMLUListElement>('[data-reasons]')!;
+    const total = Number(form.dataset.total);
+
+    form.addEventListener('change', () => {
+      const fieldsets = [...form.querySelectorAll<HTMLFieldSetElement>('fieldset')];
+      const answered = fieldsets.filter((f) => f.querySelector('input:checked'));
+      const failed = answered.filter(
+        (f) => f.querySelector<HTMLInputElement>('input:checked')!.value !== f.dataset.passIf,
+      );
+
+      let state = 'pending';
+      if (failed.length > 0) state = 'no';
+      else if (answered.length === total) state = 'ok';
+
+      result.dataset.state = state;
+      pending.hidden = state !== 'pending';
+      ok.hidden = state !== 'ok';
+      no.hidden = state !== 'no';
+      progress.textContent = `${answered.length} de ${total} respondidas.`;
+      reasons.replaceChildren(
+        ...failed.map((f) => Object.assign(document.createElement('li'), { textContent: f.dataset.fail })),
+      );
+    });
+  }
+</script>
+
+<style>
+  .checker__form {
+    margin-top: var(--s-6);
+    display: grid;
+    gap: var(--s-3);
+  }
+  .checker__q {
+    margin: 0;
+    padding: var(--s-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    display: grid;
+    gap: var(--s-3);
+  }
+  legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+    font-weight: 700;
+    font-size: var(--text-md);
+    display: flex;
+    gap: var(--s-3);
+    align-items: baseline;
+  }
+  .checker__n {
+    font-family: var(--font-display);
+    color: var(--color-ink-soft);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  .checker__options {
+    clear: both;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-2);
+    max-width: 20rem;
+  }
+  .checker__options label {
+    position: relative;
+  }
+  .checker__options input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .checker__options span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    color: var(--color-ink);
+    background: var(--color-bg);
+  }
+  .checker__options input:hover + span {
+    border-color: var(--color-ink-soft);
+  }
+  .checker__options input:checked + span {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  .checker__options input:focus-visible + span {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .checker__result {
+    margin-top: var(--s-4);
+    padding: var(--s-4) var(--s-6);
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--color-border);
+    color: var(--color-ink-soft);
+    display: grid;
+    gap: var(--s-3);
+  }
+  .checker__result > div {
+    display: grid;
+    gap: var(--s-3);
+    justify-items: start;
+  }
+  .checker__result [hidden] {
+    display: none;
+  }
+  .checker__result[data-state='ok'] {
+    border: 0;
+    background: var(--color-success-bg);
+    color: var(--color-success-ink);
+  }
+  .checker__result[data-state='no'] {
+    border: 0;
+    background: var(--color-danger-bg);
+    color: var(--color-danger-ink);
+  }
+  .checker__result a:not(.btn) {
+    color: inherit;
+  }
+  .checker__headline {
+    display: flex;
+    gap: var(--s-2);
+    align-items: flex-start;
+    font-weight: 700;
+    font-size: var(--text-md);
+  }
+  .checker__headline :global(svg) {
+    margin-top: 2px;
+  }
+  [data-reasons] {
+    margin: 0;
+    padding-left: var(--s-6);
+    display: grid;
+    gap: var(--s-2);
+  }
+</style>

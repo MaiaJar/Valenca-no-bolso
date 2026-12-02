@@ -1,0 +1,84 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/nunito-sans';
+import '@fontsource/chakra-petch/600.css';
+import '@fontsource/chakra-petch/700.css';
+import '../styles/tokens.css';
+import '../styles/themes/gamer.css';
+import '../styles/global.css';
+import SiteHeader from '../components/common/SiteHeader.astro';
+import SiteFooter from '../components/common/SiteFooter.astro';
+
+import { GOATCOUNTER_CODE, SITE_NAME } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+  theme?: 'base' | 'gamer';
+  /** Site-relative path of the link preview image (1200x630). */
+  image?: string;
+}
+const { title, description, theme = 'base', image } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const pageTitle = `${title} | ${SITE_NAME}`;
+const imageUrl = image ? new URL(image, Astro.site).href : undefined;
+// Visit counter without cookies (ADR 0007). Only enabled when the code is configured.
+const goatcounter = GOATCOUNTER_CODE;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Valença no Bolso" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    {imageUrl && <meta property="og:image:width" content="1200" />}
+    {imageUrl && <meta property="og:image:height" content="630" />}
+    {imageUrl && <meta property="og:image:alt" content={title} />}
+    <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    {
+      goatcounter && (
+        <script
+          is:inline
+          data-goatcounter={`https://${goatcounter}.goatcounter.com/count`}
+          async
+          src="https://gc.zgo.at/count.js"
+        />
+      )
+    }
+  </head>
+  <body data-theme={theme}>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <SiteHeader />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: var(--s-4);
+    top: -100px;
+    z-index: 10;
+    padding: var(--s-2) var(--s-4);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border-radius: var(--radius-md);
+  }
+  .skip-link:focus {
+    top: var(--s-2);
+  }
+</style>

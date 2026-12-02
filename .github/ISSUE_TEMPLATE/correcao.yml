@@ -1,0 +1,27 @@
+name: Correção de informação
+description: Encontrou algo errado ou desatualizado em uma página do Valença no Bolso?
+title: "[Correção] "
+labels: ["correção"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigada por avisar! Não escreva dados pessoais (CPF, telefone, endereço): esta conversa é pública.
+  - type: input
+    id: page
+    attributes:
+      label: Página
+      description: Endereço da página com o problema.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: O que está errado ou mudou?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Fonte oficial
+      description: Link do edital, post ou documento que mostra a informação correta, se tiver.

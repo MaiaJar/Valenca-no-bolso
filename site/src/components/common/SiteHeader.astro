@@ -1,0 +1,40 @@
+---
+import { href } from '../../lib/format';
+const current = Astro.url.pathname.startsWith(href('/oportunidades/'));
+---
+<header class="site-header" data-theme="base">
+  <div class="container site-header__inner">
+    <a class="site-header__brand" href={href('/')}>Valença no Bolso</a>
+    <nav aria-label="Principal">
+      <a href={href('/oportunidades/')} aria-current={current ? 'page' : undefined}>Oportunidades</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    min-height: 3.5rem;
+  }
+  .site-header__brand {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-lg);
+    color: var(--color-ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  nav a {
+    color: var(--color-ink);
+    font-weight: 700;
+    font-size: var(--text-sm);
+  }
+</style>

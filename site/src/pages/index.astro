@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { href } from '../lib/format';
+---
+<BaseLayout
+  title="Valença na palma da mão"
+  description="Informações públicas de Valença (RJ) explicadas de um jeito simples: oportunidades, Boletim Oficial, leis e gastos."
+>
+  <div class="container home">
+    <h1>Informações públicas de Valença, explicadas de um jeito simples</h1>
+    <p class="home__intro">
+      Cursos gratuitos, concursos e editais da cidade num lugar só, com o que você precisa saber para participar e
+      o link da fonte oficial.
+    </p>
+    <a class="btn btn--primary" href={href('/oportunidades/')}>Ver oportunidades abertas</a>
+  </div>
+</BaseLayout>
+
+<style>
+  .home {
+    padding-block: var(--s-16);
+    display: grid;
+    gap: var(--s-6);
+    justify-items: start;
+  }
+  h1 {
+    font-size: var(--text-3xl);
+    font-weight: 600;
+    max-width: 18ch;
+  }
+  .home__intro {
+    font-size: var(--text-md);
+    max-width: var(--measure);
+    color: var(--color-ink-soft);
+  }
+</style>

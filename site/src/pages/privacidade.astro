@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { GOATCOUNTER_CODE, REPO_URL } from '../config';
+---
+<BaseLayout
+  title="Privacidade"
+  description="Como o Valença no Bolso trata a privacidade de quem visita o site: sem cookies e sem coleta de dados pessoais."
+>
+  <article class="container prose">
+    <h1>Privacidade</h1>
+    <p>
+      O Valença no Bolso foi feito para ser usado sem entregar nada seu. Não pedimos cadastro, não usamos cookies e
+      não coletamos dados pessoais.
+    </p>
+
+    <h2>O que acontece quando você usa o site</h2>
+    <ul>
+      <li>
+        As respostas do verificador "posso me inscrever?" ficam só no seu aparelho. Nada é enviado nem guardado.
+      </li>
+      <li>As fontes de letra vêm do próprio site, sem passar pelo Google.</li>
+      <li>
+        O botão de mapa abre o Google Maps numa nova página. Enquanto você está aqui, nenhum mapa de terceiros é
+        carregado.
+      </li>
+      <li>
+        Os botões para formulários e editais levam aos sites oficiais. A partir daí valem as regras de privacidade de
+        quem organiza a oportunidade.
+      </li>
+    </ul>
+
+    {
+      GOATCOUNTER_CODE && (
+        <>
+          <h2>Contador de visitas</h2>
+          <p>
+            Para saber quantas pessoas o site ajuda, usamos o <a href="https://www.goatcounter.com/">GoatCounter</a>,
+            um contador sem cookies. Segundo o próprio serviço, ele guarda só totais (quantas visitas cada página teve,
+            de quais navegadores e de quais sites as pessoas vieram) e não guarda o endereço IP. Não dá para
+            identificar ninguém por esses números.
+          </p>
+        </>
+      )
+    }
+
+    <h2>Código aberto</h2>
+    <p>
+      Todo o código do site é público e pode ser conferido em <a href={REPO_URL}>{REPO_URL.replace('https://', '')}</a>.
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose {
+    padding-block: var(--s-12);
+    max-width: min(100% - 2 * var(--s-4), var(--measure));
+    display: grid;
+    gap: var(--s-4);
+  }
+  h1 {
+    font-size: var(--text-3xl);
+    font-weight: 600;
+  }
+  h2 {
+    margin-top: var(--s-6);
+    font-size: var(--text-xl);
+    font-weight: 600;
+  }
+  ul {
+    margin: 0;
+    padding-left: var(--s-6);
+    display: grid;
+    gap: var(--s-2);
+  }
+</style>

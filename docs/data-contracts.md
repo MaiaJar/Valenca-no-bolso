@@ -1,0 +1,25 @@
+# Data contracts
+
+## Opportunity (`data/opportunities/<slug>.json`)
+
+Source of truth: [`site/src/schemas/opportunity.ts`](../site/src/schemas/opportunity.ts). Generated JSON Schema: [`schemas/opportunity.schema.json`](../schemas/opportunity.schema.json). Example: [`gamecraft-valenca-2026.json`](../data/opportunities/gamecraft-valenca-2026.json).
+
+Rules enforced in CI, beyond types:
+- the file name is `<slug>.json`, slug in kebab-case (`name-year`);
+- every `sourceId` used in highlights, eligibility, registration, steps, organizers and discrepancies exists in `sources`;
+- links are `https`;
+- a source without `url` must have a `note`;
+- `verifiedAt` is not in the future; without `closesAt`, `closesNote` is required;
+- `status: "draft"` is never published. The page shows the effective status computed from the dates (`site/src/lib/status.ts`).
+
+## Adding a new opportunity
+1. Copy the GameCraft file, rename it to the new slug and fill it from the official sources.
+2. Every fact gets a `sourceId`. Contradictions between sources go to `discrepancies`, missing information to `unknowns`.
+3. `npm run validate` locally, then open a pull request. The page is generated automatically.
+
+## Versioning
+`schemaVersion` changes only on breaking changes. Record each change here.
+
+| Version | Date | Change |
+|---|---|---|
+| 1 | 2026-12-02 | First version (pre-release adjustment the same day: `highlights[].sourceId` became `sourceIds[]`) |

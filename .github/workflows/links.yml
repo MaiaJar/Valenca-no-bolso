@@ -1,0 +1,17 @@
+# Weekly check of every link in the data (official sources move or disappear).
+# Opens nothing by itself: a failed run shows up in the Actions tab and by e-mail.
+name: Links
+on:
+  schedule:
+    - cron: '17 11 * * 1' # Mondays, 08:17 in Brasília
+  workflow_dispatch:
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --max-retries 2 --accept 200,429,999 'data/**/*.json'
+          fail: true

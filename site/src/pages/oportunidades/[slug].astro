@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OpportunityPass from '../../components/opportunity/OpportunityPass.astro';
+import EligibilityChecker from '../../components/opportunity/EligibilityChecker.astro';
+import Steps from '../../components/opportunity/Steps.astro';
+import Discrepancies from '../../components/opportunity/Discrepancies.astro';
+import WhereAndWho from '../../components/opportunity/WhereAndWho.astro';
+import GuideNotice from '../../components/opportunity/GuideNotice.astro';
+import CopyLinkButton from '../../components/common/CopyLinkButton.astro';
+import StaleNotice from '../../components/common/StaleNotice.astro';
+import { effectiveStatus } from '../../lib/status';
+import { todayInValenca } from '../../lib/dates';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('opportunities', ({ data }) => data.status !== 'draft');
+  return entries.map((entry) => ({ params: { slug: entry.data.slug }, props: { opportunity: entry.data } }));
+}
+
+const { opportunity } = Astro.props;
+const status = effectiveStatus(opportunity, todayInValenca());
+const pageTitle = opportunity.question ? `${opportunity.title}: ${opportunity.question}` : opportunity.title;
+---
+<BaseLayout
+  title={pageTitle}
+  description={opportunity.summary}
+  theme={opportunity.theme}
+  image={`${import.meta.env.BASE_URL}og/${opportunity.slug}.png`}
+>
+  <div class="container page">
+    <OpportunityPass opportunity={opportunity} />
+    <div class="page__tools">
+      <StaleNotice verifiedAt={opportunity.verifiedAt} />
+      <CopyLinkButton />
+    </div>
+    <EligibilityChecker opportunity={opportunity} status={status} />
+    <Steps opportunity={opportunity} />
+    <Discrepancies opportunity={opportunity} />
+    <WhereAndWho opportunity={opportunity} />
+    <GuideNotice opportunity={opportunity} pageTitle={pageTitle} />
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-top: var(--s-4);
+    padding-bottom: var(--s-8);
+  }
+  .page__tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--s-3);
+    margin-top: var(--s-4);
+  }
+  @media (min-width: 44rem) {
+    .page {
+      padding-top: var(--s-8);
+    }
+  }
+</style>

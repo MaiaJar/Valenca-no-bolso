@@ -1,0 +1,44 @@
+---
+/**
+ * Copies the current page URL. Uses the Clipboard API and falls back to
+ * selecting a hidden input. Feedback is announced to screen readers.
+ */
+import Icon from './Icon.astro';
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<div class:list={['copy-link', className]}>
+  <button type="button" class="btn btn--ghost copy-link__btn" data-copy-link>
+    <Icon name="copy" />
+    <span data-label>Copiar link</span>
+  </button>
+  <span class="visually-hidden" role="status" data-status></span>
+</div>
+
+<script>
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy-link]')) {
+    const label = btn.querySelector('[data-label]')!;
+    const status = btn.parentElement!.querySelector('[data-status]')!;
+    btn.addEventListener('click', async () => {
+      const url = location.href.split('#')[0];
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(url);
+        ok = true;
+      } catch {
+        const input = Object.assign(document.createElement('input'), { value: url });
+        document.body.append(input);
+        input.select();
+        ok = document.execCommand('copy');
+        input.remove();
+      }
+      const message = ok ? 'Link copiado' : 'Não deu para copiar. Copie da barra de endereço.';
+      label.textContent = message;
+      status.textContent = message;
+      setTimeout(() => {
+        label.textContent = 'Copiar link';
+        status.textContent = '';
+      }, 2500);
+    });
+  }
+</script>

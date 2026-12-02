@@ -1,0 +1,147 @@
+---
+/**
+ * Top of an opportunity page: the "pass". Title, summary, status line and
+ * the highlight numbers, styled by the theme's --pass-* tokens
+ * (falls back to the base primary color when a theme has no pass tokens).
+ */
+import type { Opportunity } from '../../schemas/opportunity';
+import { formatDate, href, statusLabel } from '../../lib/format';
+import { effectiveStatus } from '../../lib/status';
+import { todayInValenca } from '../../lib/dates';
+interface Props { opportunity: Opportunity }
+const { opportunity: o } = Astro.props;
+const status = effectiveStatus(o, todayInValenca());
+const deadline = status !== 'open'
+  ? undefined
+  : o.registration.closesAt
+  ? `até ${formatDate(o.registration.closesAt)}`
+  : o.registration.closesNote?.replace(/\.$/, '').replace(/^./, (c) => c.toLowerCase());
+---
+<section class="pass" aria-labelledby="titulo">
+  <div class="pass__top">
+    <p class="pass__crumb"><a href={href('/oportunidades/')}>Oportunidades</a></p>
+    <h1 id="titulo">{o.title}{o.question && <>: {o.question}</>}</h1>
+    <p class="pass__summary">{o.summary}</p>
+    <ul class="pass__meta">
+      <li><strong>{statusLabel[status]}</strong>{deadline && <> {deadline}</>}</li>
+      {o.cost === 'free' && <li>Gratuito</li>}
+      <li>Conferido em <time datetime={o.verifiedAt}>{formatDate(o.verifiedAt)}</time></li>
+    </ul>
+  </div>
+  {
+    o.highlights.length > 0 && (
+      <dl class="pass__stats">
+        {o.highlights.map((h) => (
+          <div class="pass__stat">
+            <dt>{h.label}</dt>
+            <dd>{h.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+</section>
+
+<style>
+  .pass {
+    --_bg: var(--pass-bg, var(--color-primary));
+    --_ink: var(--pass-ink, var(--color-on-primary));
+    --_soft: var(--pass-ink-soft, var(--color-on-primary));
+    --_hl: var(--pass-highlight, var(--color-on-primary));
+    --_border: var(--pass-border, var(--color-on-primary));
+    background: var(--_bg);
+    color: var(--_ink);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .pass__top {
+    padding: var(--s-6) var(--s-6) var(--s-8);
+  }
+  .pass__crumb {
+    font-size: var(--text-sm);
+    margin-bottom: var(--s-4);
+  }
+  .pass__crumb a {
+    color: var(--_soft);
+  }
+  h1 {
+    color: var(--_ink);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+  .pass__summary {
+    margin-top: var(--s-4);
+    font-size: var(--text-md);
+    max-width: 52ch;
+    color: var(--_ink);
+  }
+  .pass__meta {
+    list-style: none;
+    margin: var(--s-6) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-6);
+    font-size: var(--text-sm);
+    color: var(--_soft);
+  }
+  .pass__meta strong {
+    color: var(--_hl);
+  }
+  /* Perforation line: the pass is a ticket split in two parts. */
+  .pass__stats {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 2px dashed var(--_border);
+  }
+  .pass__stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--s-1);
+    padding: var(--s-4) var(--s-6);
+  }
+  .pass__stat:nth-child(odd) {
+    border-right: 1px solid var(--_border);
+  }
+  .pass__stat:nth-child(n + 3) {
+    border-top: 1px solid var(--_border);
+  }
+  dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-xl);
+    line-height: 1.1;
+    color: var(--_hl);
+    font-variant-numeric: tabular-nums;
+  }
+  dt {
+    font-size: var(--text-sm);
+    color: var(--_soft);
+  }
+  @media (min-width: 44rem) {
+    .pass__top {
+      padding: var(--s-8) var(--s-8) var(--s-12);
+    }
+    .pass__stats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .pass__stat {
+      padding: var(--s-6) var(--s-8);
+    }
+    .pass__stat:nth-child(n) {
+      border-top: 0;
+      border-right: 1px solid var(--_border);
+    }
+    .pass__stat:last-child {
+      border-right: 0;
+    }
+    .pass__stat:first-child dd {
+      font-size: var(--text-2xl);
+    }
+  }
+</style>

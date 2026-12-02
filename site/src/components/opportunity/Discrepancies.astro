@@ -1,0 +1,127 @@
+---
+/**
+ * "Atenção: pontos que não batem": contradictions between official sources,
+ * plus what was not published yet. Warning is always icon + text, never color only.
+ */
+import type { Opportunity } from '../../schemas/opportunity';
+import Icon from '../common/Icon.astro';
+interface Props { opportunity: Opportunity }
+const { discrepancies, unknowns, sources } = Astro.props.opportunity;
+const sourceName = (id: string) => {
+  const s = sources.find((x) => x.id === id)!;
+  if (s.kind === 'edital') return 'edital';
+  if (s.kind === 'post') return `post da ${s.publisher}`;
+  return s.title.charAt(0).toLowerCase() + s.title.slice(1);
+};
+---
+{
+  (discrepancies.length > 0 || unknowns.length > 0) && (
+    <section class="section attention" aria-labelledby="atencao">
+      <h2 id="atencao">
+        <Icon name="alert" size={26} />
+        Atenção: pontos que não batem
+      </h2>
+      <p class="section__intro">
+        As fontes oficiais se contradizem em alguns pontos. Abaixo está o que cada uma diz e o que fazer.
+      </p>
+
+      <dl class="attention__list">
+        {discrepancies.map((d) => (
+          <div class="attention__item">
+            <dt>{d.topic}</dt>
+            <dd>
+              <p>{d.description}</p>
+              <p class="attention__guide"><strong>O que fazer:</strong> {d.guidance}</p>
+              <p class="attention__src">Fonte: {d.sourceIds.map(sourceName).join(' e ')}</p>
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      {unknowns.length > 0 && (
+        <div class="attention__unknowns">
+          <h3>
+            <Icon name="question" size={20} /> Ainda não publicado
+          </h3>
+          <ul>
+            {unknowns.map((u) => (
+              <li>{u}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  )
+}
+
+<style>
+  h2 {
+    display: flex;
+    gap: var(--s-3);
+    align-items: center;
+  }
+  h2 :global(svg) {
+    color: var(--color-warning-ink);
+    background: var(--color-warning-bg);
+    border-radius: var(--radius-sm);
+    padding: 4px;
+    width: 34px;
+    height: 34px;
+    flex: none;
+  }
+  .attention__list {
+    margin: var(--s-6) 0 0;
+    display: grid;
+    gap: 0;
+  }
+  .attention__item {
+    display: grid;
+    gap: var(--s-2);
+    padding-block: var(--s-4);
+    border-top: 1px solid var(--color-border);
+  }
+  .attention__item:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  dt {
+    font-weight: 800;
+    font-size: var(--text-md);
+  }
+  dd {
+    margin: 0;
+    display: grid;
+    gap: var(--s-2);
+    max-width: var(--measure);
+  }
+  .attention__guide {
+    background: var(--color-warning-bg);
+    color: var(--color-warning-ink);
+    padding: var(--s-2) var(--s-3);
+    border-radius: var(--radius-sm);
+    justify-self: start;
+  }
+  .attention__src {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .attention__unknowns {
+    margin-top: var(--s-8);
+    padding: var(--s-4) var(--s-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+  .attention__unknowns h3 {
+    font-family: var(--font-text);
+    font-size: var(--text-base);
+    display: flex;
+    gap: var(--s-2);
+    align-items: center;
+  }
+  .attention__unknowns ul {
+    margin: var(--s-3) 0 0;
+    padding-left: var(--s-6);
+    color: var(--color-ink-soft);
+  }
+</style>

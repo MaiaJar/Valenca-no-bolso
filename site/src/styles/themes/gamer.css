@@ -1,0 +1,46 @@
+/*
+ * Theme "gamer" (player pass): deep violet + lime.
+ * Used by opportunities with "theme": "gamer" (first one: GameCraft Valença).
+ * Lime is only used on violet surfaces or as a fill with dark text,
+ * never as text on light backgrounds (contrast would fail).
+ */
+[data-theme='gamer'] {
+  --font-display: 'Chakra Petch', system-ui, sans-serif;
+
+  --color-bg: #f7f5ff;
+  --color-surface: #ffffff;
+  --color-ink: #1a1033;
+  --color-ink-soft: #4a3f70;
+  --color-border: #ddd6f3;
+  --color-primary: #2d1b69;
+  --color-on-primary: #ffffff;
+  --color-accent: #2d1b69;
+  --color-focus: #5b3fd0;
+
+  /* The "pass": the violet card at the top of the page */
+  --pass-bg: #1a1033;
+  --pass-surface: #2a1b52;
+  --pass-border: #4a3690;
+  --pass-ink: #ffffff;
+  --pass-ink-soft: #d6cef5;
+  --pass-highlight: #b8f24a;     /* lime */
+  --pass-on-highlight: #1a1033;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme='gamer'] {
+    --color-bg: #120a26;
+    --color-surface: #1d1340;
+    --color-ink: #ede8ff;
+    --color-ink-soft: #c4bae9;
+    --color-border: #3a2a73;
+    --color-primary: #b8f24a;
+    --color-on-primary: #1a1033;
+    --color-accent: #b8f24a;
+    --color-focus: #b8f24a;
+
+    --pass-bg: #22164a;
+    --pass-surface: #2f2063;
+    --pass-border: #5440a3;
+  }
+}

@@ -1,0 +1,42 @@
+---
+/**
+ * Warns visitors when the information was checked more than `maxDays` ago.
+ * Runs in the browser (not at build time) so it stays correct even if the
+ * site is not rebuilt.
+ */
+import Icon from './Icon.astro';
+import { formatDate } from '../../lib/format';
+interface Props { verifiedAt: string; maxDays?: number }
+const { verifiedAt, maxDays = 30 } = Astro.props;
+---
+<p class="stale" data-stale data-verified={verifiedAt} data-max-days={maxDays} hidden>
+  <Icon name="alert" />
+  <span>
+    Estas informações foram conferidas em {formatDate(verifiedAt)} e podem estar desatualizadas.
+    Confira a fonte oficial.
+  </span>
+</p>
+
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>('[data-stale]')) {
+    const verified = new Date(`${el.dataset.verified}T00:00:00`);
+    const days = (Date.now() - verified.getTime()) / 86_400_000;
+    if (days > Number(el.dataset.maxDays)) el.hidden = false;
+  }
+</script>
+
+<style>
+  .stale {
+    display: flex;
+    gap: var(--s-2);
+    align-items: flex-start;
+    padding: var(--s-3) var(--s-4);
+    border-radius: var(--radius-md);
+    background: var(--color-warning-bg);
+    color: var(--color-warning-ink);
+    font-size: var(--text-sm);
+  }
+  .stale[hidden] {
+    display: none;
+  }
+</style>

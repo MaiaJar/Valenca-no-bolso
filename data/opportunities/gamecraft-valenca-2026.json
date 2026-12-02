@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "slug": "gamecraft-valenca-2026",
+  "title": "GameCraft Valença",
+  "question": "posso me inscrever?",
+  "summary": "Escola gratuita de Counter-Strike 2 e inglês para quem mora em Valença, apresentada como a primeira escola gamer pública do Brasil.",
+  "kind": "course",
+  "status": "open",
+  "cost": "free",
+  "theme": "gamer",
+  "highlights": [
+    {
+      "value": "170",
+      "label": "vagas gratuitas",
+      "sourceIds": [
+        "post-prefeitura"
+      ]
+    },
+    {
+      "value": "12",
+      "label": "turmas",
+      "sourceIds": [
+        "post-prefeitura"
+      ]
+    },
+    {
+      "value": "CS2 + inglês",
+      "label": "o inglês é obrigatório para todos",
+      "sourceIds": [
+        "post-prefeitura",
+        "edital"
+      ]
+    },
+    {
+      "value": "Manhã ou tarde",
+      "label": "turnos disponíveis",
+      "sourceIds": [
+        "edital"
+      ]
+    }
+  ],
+  "eligibility": {
+    "intro": "As perguntas são os requisitos do edital da FERJEE. Suas respostas não saem do seu aparelho.",
+    "questions": [
+      {
+        "id": "age",
+        "question": "Você tem 13 anos ou mais?",
+        "passIf": true,
+        "failMessage": "O edital exige 13 anos ou mais. O post da prefeitura fala em 12, mas quem define a regra é o edital.",
+        "sourceId": "edital"
+      },
+      {
+        "id": "residence",
+        "question": "Você mora em Valença?",
+        "passIf": true,
+        "failMessage": "As vagas são só para quem mora em Valença (RJ). O edital usa a expressão residente e domiciliado exclusivamente no município.",
+        "sourceId": "edital"
+      },
+      {
+        "id": "education",
+        "question": "Você estuda ou já terminou o ensino básico?",
+        "passIf": true,
+        "failMessage": "O edital pede matrícula em alguma instituição de ensino (escola pública ou privada, curso técnico, de aprendizagem ou entidade de educação para jovens) ou o ensino básico já concluído.",
+        "sourceId": "edital"
+      }
+    ]
+  },
+  "registration": {
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLSdaYXF7cgknv3pYWHNogtaIyJ8NuiQMCbnKwFlwkJyNnpZAZQ/viewform",
+    "channel": "online",
+    "opensAt": null,
+    "closesAt": null,
+    "closesNote": "Até todas as vagas serem preenchidas.",
+    "sourceId": "edital"
+  },
+  "steps": [
+    {
+      "title": "Confira se você pode participar",
+      "description": "Use o verificador desta página ou leia o edital. Quem se inscreve sem cumprir os requisitos é eliminado.",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Separe as informações",
+      "description": "Nome, idade, endereço, até 3 números de WhatsApp, um e-mail seu, tamanho do uniforme (P, M, G ou GG) e o turno que você prefere (manhã ou tarde). Quem é menor de idade informa o telefone do responsável.",
+      "sourceId": "formulario"
+    },
+    {
+      "title": "Preencha o formulário online",
+      "description": "A inscrição é gratuita e só vale pelo formulário. Todos os campos são obrigatórios e é preciso aceitar as regras. Se você se inscrever duas vezes, vale a inscrição mais recente.",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Guarde o e-mail de confirmação",
+      "description": "A confirmação chega por e-mail logo após o envio. Confira seus dados e o curso escolhido.",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Espere o contato pelo WhatsApp",
+      "description": "Inscrição não garante vaga. O edital fala em sorteio e também em ordem de inscrição, por isso não dá para saber qual regra vale (veja os pontos que não batem). O retorno deve vir em até 7 dias corridos. Se não vier, escreva para social@ferjee.com.",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Faça a matrícula",
+      "description": "Na admissão, leve a documentação pedida e tenha um WhatsApp ativo (do responsável, se for menor de idade). As turmas são definidas nessa etapa.",
+      "sourceId": "edital"
+    }
+  ],
+  "location": {
+    "address": "Rua Benjamin Guimarães, 104, Esplanada do Cruzeiro",
+    "city": "Valença",
+    "state": "RJ"
+  },
+  "organizers": [
+    {
+      "name": "FERJEE",
+      "role": "organizer",
+      "description": "Federação do Estado do Rio de Janeiro de Esportes Eletrônicos. Responsável pelo edital e pela seleção.",
+      "url": "https://www.instagram.com/ferjeeoficial/",
+      "sourceId": "edital"
+    },
+    {
+      "name": "Light",
+      "role": "sponsor",
+      "description": "Pela Lei de Incentivo ao Esporte.",
+      "sourceId": "post-prefeitura"
+    },
+    {
+      "name": "Prefeitura de Valença",
+      "role": "institutional",
+      "sourceId": "post-prefeitura"
+    }
+  ],
+  "contact": {
+    "email": "social@ferjee.com",
+    "url": "https://www.instagram.com/projetogamecraft"
+  },
+  "discrepancies": [
+    {
+      "topic": "Idade mínima",
+      "description": "O post da prefeitura diz a partir de 12 anos. O edital diz 13 anos ou mais.",
+      "guidance": "Vale o edital: 13 anos ou mais.",
+      "sourceIds": [
+        "post-prefeitura",
+        "edital"
+      ]
+    },
+    {
+      "topic": "Início das inscrições",
+      "description": "O edital cita 01/10/2026 no item 3.3 e 05/10/2026 no cronograma do item 5.1.",
+      "guidance": "Pelo edital, as inscrições ficam abertas até todas as vagas serem preenchidas.",
+      "sourceIds": [
+        "edital"
+      ]
+    },
+    {
+      "topic": "Como as vagas são distribuídas",
+      "description": "O item 2.1 diz que as vagas são distribuídas por ordem de inscrição. O item 6.1 diz que a seleção é por sorteio, e o item 7.1 fala em publicar a lista de sorteados.",
+      "guidance": "Não dá para saber qual regra vale. Se você cumpre os requisitos, inscreva-se logo e acompanhe os perfis oficiais.",
+      "sourceIds": [
+        "edital"
+      ]
+    },
+    {
+      "topic": "Inscrição presencial",
+      "description": "O começo do edital menciona inscrição presencial na unidade do projeto, mas os itens 3.3 e 3.6 dizem que só vale a inscrição pela internet.",
+      "guidance": "Faça pelo formulário online. Sem acesso à internet, confirme com a FERJEE pelo e-mail social@ferjee.com antes de ir até a unidade.",
+      "sourceIds": [
+        "edital"
+      ]
+    }
+  ],
+  "unknowns": [
+    "Lista completa de documentos para a matrícula",
+    "Datas das aulas",
+    "Carga horária",
+    "Regras de frequência"
+  ],
+  "sources": [
+    {
+      "id": "edital",
+      "title": "Edital de inscrição do GameCraft Valença",
+      "publisher": "FERJEE",
+      "kind": "edital",
+      "url": "https://docs.google.com/document/d/16IJEYNZ30bRwqmmvPjJHOZ6Ovw2H7VP4zxokhO81IVA/edit"
+    },
+    {
+      "id": "formulario",
+      "title": "Formulário oficial de inscrição",
+      "publisher": "FERJEE",
+      "kind": "site",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSdaYXF7cgknv3pYWHNogtaIyJ8NuiQMCbnKwFlwkJyNnpZAZQ/viewform"
+    },
+    {
+      "id": "post-prefeitura",
+      "title": "Post de divulgação do GameCraft",
+      "publisher": "Prefeitura de Valença",
+      "kind": "post",
+      "note": "Publicado no perfil oficial da Prefeitura de Valença no Facebook."
+    }
+  ],
+  "verifiedAt": "2026-12-02",
+  "origin": {
+    "kind": "manual"
+  }
+}

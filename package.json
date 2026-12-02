@@ -1,0 +1,39 @@
+{
+  "name": "valenca-no-bolso",
+  "private": true,
+  "type": "module",
+  "description": "Independent civic tech guide for Valença (RJ): opportunities, official gazette, laws and public spending explained.",
+  "engines": {
+    "node": ">=22.23"
+  },
+  "scripts": {
+    "dev": "astro dev --root site",
+    "build": "npm run validate && astro build --root site",
+    "preview": "astro preview --root site",
+    "check": "astro check --root site",
+    "validate": "tsx scripts/validate-data.ts",
+    "schema:generate": "tsx scripts/generate-json-schema.ts",
+    "schema:check": "tsx scripts/generate-json-schema.ts --check",
+    "test": "tsx --test tests/*.test.ts",
+    "a11y": "tsx scripts/check-a11y.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/nunito-sans": "^5.3.0",
+    "@fontsource/chakra-petch": "^5.3.0",
+    "@fontsource/fraunces": "^5.3.0",
+    "@fontsource/nunito-sans": "^5.3.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "astro": "^7.4.14",
+    "satori": "^0.64.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.7",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.65.2",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3"
+  }
+}
