@@ -1,0 +1,76 @@
+---
+/**
+ * Top of an opportunity page, set like the opening of a newspaper story:
+ * title on the page, a dateline with status and deadline, the summary and
+ * the share actions. The photo (if any) and the facts band come right after.
+ */
+import type { Opportunity } from '../../schemas/opportunity';
+import type { Status } from '../../lib/status';
+import { formatDate, href, statusLabel } from '../../lib/format';
+import ShareActions from '../common/ShareActions.astro';
+interface Props { opportunity: Opportunity; status: Status; pageTitle: string }
+const { opportunity: o, status, pageTitle } = Astro.props;
+const deadline =
+  status !== 'open'
+    ? undefined
+    : o.registration.closesAt
+      ? `até ${formatDate(o.registration.closesAt)}`
+      : o.registration.closesNote?.replace(/\.$/, '').replace(/^./, (c) => c.toLowerCase());
+---
+<header class="op-head">
+  <p class="op-head__crumb"><a href={href('/oportunidades/')}>Oportunidades</a></p>
+  <h1 id="titulo">{o.title}{o.question && <>: {o.question}</>}</h1>
+  <p class="op-head__dateline">
+    <strong class:list={['op-head__status', `op-head__status--${status}`]}>{statusLabel[status]}</strong>
+    {deadline && <span>{deadline}</span>}
+    {o.cost === 'free' && <span>gratuito</span>}
+    <span>conferido em <time datetime={o.verifiedAt}>{formatDate(o.verifiedAt)}</time></span>
+  </p>
+  <p class="op-head__summary">{o.summary}</p>
+  <ShareActions title={pageTitle} />
+</header>
+
+<style>
+  .op-head {
+    display: grid;
+    gap: var(--s-4);
+    padding-top: var(--s-8);
+  }
+  .op-head__crumb {
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+  .op-head__crumb a {
+    color: var(--color-ink-soft);
+  }
+  h1 {
+    font-size: var(--text-3xl);
+    line-height: 1.02;
+    max-width: 18ch;
+  }
+  .op-head__dateline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) 0;
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .op-head__dateline > * + *::before {
+    content: '·';
+    margin-inline: var(--s-2);
+    color: var(--color-ink-soft);
+  }
+  .op-head__status--open {
+    color: var(--color-success-ink);
+  }
+  .op-head__status--upcoming {
+    color: var(--color-primary);
+  }
+  .op-head__status--closed {
+    color: var(--color-ink);
+  }
+  .op-head__summary {
+    font-size: var(--text-md);
+    max-width: 52ch;
+  }
+</style>

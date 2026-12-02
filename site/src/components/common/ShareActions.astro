@@ -1,0 +1,28 @@
+---
+/**
+ * Share the page: copy the link, or open WhatsApp with a ready message.
+ * The WhatsApp link is a plain wa.me URL built at build time: no script, no tracking.
+ */
+import CopyLinkButton from './CopyLinkButton.astro';
+interface Props { title: string }
+const { title } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const whatsapp = `https://wa.me/?text=${encodeURIComponent(`${title}\n${url}`)}`;
+---
+<div class="share">
+  <a class="btn btn--primary" href={whatsapp} target="_blank" rel="noopener">Enviar no WhatsApp</a>
+  <CopyLinkButton />
+</div>
+
+<style>
+  .share {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-3);
+    align-items: center;
+    margin-top: var(--s-2);
+  }
+  .share :global(.copy-link) {
+    display: contents;
+  }
+</style>

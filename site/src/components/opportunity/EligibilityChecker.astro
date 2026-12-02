@@ -21,10 +21,9 @@ const edital = o.sources.find((s) => s.kind === 'edital');
 
   <form class="checker__form" data-checker data-total={questions.length} novalidate>
     {
-      questions.map((q, i) => (
+      questions.map((q) => (
         <fieldset class="checker__q" data-pass-if={String(q.passIf)} data-fail={q.failMessage}>
           <legend>
-            <span class="checker__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             {q.question}
           </legend>
           <div class="checker__options">
@@ -129,16 +128,15 @@ const edital = o.sources.find((s) => s.kind === 'edital');
 
 <style>
   .checker__form {
-    margin-top: var(--s-6);
+    margin-top: var(--s-2);
     display: grid;
-    gap: var(--s-3);
+    gap: 0;
   }
   .checker__q {
     margin: 0;
-    padding: var(--s-4);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
+    padding: var(--s-4) 0;
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
     display: grid;
     gap: var(--s-3);
   }

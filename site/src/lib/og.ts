@@ -31,27 +31,29 @@ export async function renderOgImage(o: Opportunity, statusText: string): Promise
   const title = o.question ? `${o.title}: ${o.question}` : o.title;
   const stats = o.highlights.slice(0, 2);
 
+  // Everything sits in a centered 600px column: WhatsApp on desktop crops the
+  // image to a center square, so the title must survive that crop.
   const tree = h(
     'div',
     {
-      width: 1200, height: 630, boxSizing: 'border-box', padding: 64,
+      width: 1200, height: 630, boxSizing: 'border-box', padding: '48px 300px',
       background: p.bg, color: p.ink, flexDirection: 'column', justifyContent: 'space-between',
-      fontFamily: 'Schibsted Grotesk',
+      alignItems: 'center', textAlign: 'center', fontFamily: 'Schibsted Grotesk',
     },
+    h('div', { fontSize: 26, color: p.soft, fontFamily: 'Schibsted Grotesk', fontWeight: 800 }, 'Valença no Bolso'),
     h(
       'div',
-      { flexDirection: 'column' },
-      h('div', { fontSize: 28, color: p.soft, fontFamily: 'Schibsted Grotesk', fontWeight: 800 }, 'Valença no Bolso'),
-      h('div', { fontSize: title.length > 40 ? 68 : 80, fontWeight: 700, fontFamily: displayFamily, lineHeight: 1.05, marginTop: 28, maxWidth: 1000 }, title),
-      h('div', { fontSize: 30, color: p.hl, fontWeight: 700, marginTop: 24 }, statusText),
+      { flexDirection: 'column', alignItems: 'center' },
+      h('div', { fontSize: title.length > 40 ? 50 : 60, fontWeight: 700, fontFamily: displayFamily, lineHeight: 1.05, justifyContent: 'center', textAlign: 'center' }, title),
+      h('div', { fontSize: 26, color: p.hl, fontWeight: 700, marginTop: 20 }, statusText),
     ),
     h(
       'div',
-      { borderTop: `3px dashed ${p.line}`, paddingTop: 24, gap: 72 },
+      { borderTop: `3px dashed ${p.line}`, paddingTop: 18, gap: 56, justifyContent: 'center', width: '100%' },
       ...stats.map((s) =>
-        h('div', { flexDirection: 'column' },
-          h('div', { fontSize: 56, fontWeight: 700, color: p.hl, fontFamily: displayFamily, lineHeight: 1.1 }, s.value),
-          h('div', { fontSize: 26, color: p.soft }, s.label),
+        h('div', { flexDirection: 'column', alignItems: 'center' },
+          h('div', { fontSize: 44, fontWeight: 700, color: p.hl, fontFamily: displayFamily, lineHeight: 1.1 }, s.value),
+          h('div', { fontSize: 20, color: p.soft }, s.label),
         ),
       ),
     ),

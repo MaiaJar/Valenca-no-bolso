@@ -1,14 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import OpportunityPass from '../../components/opportunity/OpportunityPass.astro';
+import OpportunityHeader from '../../components/opportunity/OpportunityHeader.astro';
+import FactsBand from '../../components/opportunity/FactsBand.astro';
+import PhotoFigure from '../../components/common/PhotoFigure.astro';
+import { getPhoto } from '../../lib/photos';
 import EligibilityChecker from '../../components/opportunity/EligibilityChecker.astro';
 import Steps from '../../components/opportunity/Steps.astro';
 import Discrepancies from '../../components/opportunity/Discrepancies.astro';
 import Timeline from '../../components/opportunity/Timeline.astro';
 import WhereAndWho from '../../components/opportunity/WhereAndWho.astro';
 import GuideNotice from '../../components/opportunity/GuideNotice.astro';
-import CopyLinkButton from '../../components/common/CopyLinkButton.astro';
 import StaleNotice from '../../components/common/StaleNotice.astro';
 import { effectiveStatus } from '../../lib/status';
 import { todayInValenca } from '../../lib/dates';
@@ -20,6 +22,7 @@ export async function getStaticPaths() {
 
 const { opportunity } = Astro.props;
 const status = effectiveStatus(opportunity, todayInValenca());
+const photo = getPhoto(opportunity.photo);
 const pageTitle = opportunity.question ? `${opportunity.title}: ${opportunity.question}` : opportunity.title;
 ---
 <BaseLayout
@@ -28,12 +31,19 @@ const pageTitle = opportunity.question ? `${opportunity.title}: ${opportunity.qu
   theme={opportunity.theme}
   image={`${import.meta.env.BASE_URL}og/${opportunity.slug}.png`}
 >
+  <div class="container">
+    <OpportunityHeader opportunity={opportunity} status={status} pageTitle={pageTitle} />
+    <StaleNotice verifiedAt={opportunity.verifiedAt} />
+  </div>
+  {
+    photo && (
+      <div class="container page__photo">
+        <PhotoFigure photo={photo} sizes="(min-width: 46rem) 46rem, 100vw" widths={[480, 800, 1200, 1500]} eager />
+      </div>
+    )
+  }
+  <FactsBand opportunity={opportunity} />
   <div class="container page">
-    <OpportunityPass opportunity={opportunity} />
-    <div class="page__tools">
-      <StaleNotice verifiedAt={opportunity.verifiedAt} />
-      <CopyLinkButton />
-    </div>
     <Timeline opportunity={opportunity} />
     {opportunity.eligibility && <EligibilityChecker opportunity={opportunity} status={status} />}
     <Steps opportunity={opportunity} />
@@ -45,20 +55,13 @@ const pageTitle = opportunity.question ? `${opportunity.title}: ${opportunity.qu
 
 <style>
   .page {
-    padding-top: var(--s-4);
     padding-bottom: var(--s-8);
   }
-  .page__tools {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    align-items: center;
-    gap: var(--s-3);
-    margin-top: var(--s-4);
+  .page__photo {
+    margin-top: var(--s-8);
   }
-  @media (min-width: 44rem) {
-    .page {
-      padding-top: var(--s-8);
-    }
+  .page__photo :global(img) {
+    border-radius: var(--radius-lg);
+    aspect-ratio: 16 / 9;
   }
 </style>
