@@ -182,6 +182,8 @@ const profiles = [
     aspect-ratio: 4 / 5;
     object-fit: cover;
     border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+    /* The photo is a night shot: a light ring keeps the arch readable on the dark band. */
+    box-shadow: 0 0 0 1px var(--pass-border);
   }
   .me__photo::after {
     content: '';
