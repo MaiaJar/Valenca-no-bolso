@@ -1,0 +1,189 @@
+---
+/**
+ * Stages with dates. The current (or next) step is highlighted, finished
+ * steps are folded into a native <details> so the page opens on what matters now.
+ * States are computed at build time in Valença's timezone (site rebuilt daily).
+ */
+import type { Opportunity } from '../../schemas/opportunity';
+import { timelineStates, type StepState } from '../../lib/timeline';
+import { todayInValenca } from '../../lib/dates';
+import { formatPeriod } from '../../lib/format';
+import Icon from '../common/Icon.astro';
+interface Props { opportunity: Opportunity }
+const { timeline } = Astro.props.opportunity;
+const states = timelineStates(timeline, todayInValenca());
+const items = timeline.map((step, i) => ({ step, state: states[i] }));
+const done = items.filter((x) => x.state === 'done');
+const rest = items.filter((x) => x.state !== 'done');
+const label: Record<StepState, string> = {
+  done: 'Concluída',
+  now: 'Acontecendo agora',
+  next: 'Próxima etapa',
+  upcoming: '',
+  undated: '',
+};
+---
+{
+  timeline.length > 0 && (
+    <section class="section timeline" aria-labelledby="etapas">
+      <h2 id="etapas">Etapas e datas</h2>
+      <p class="section__intro">
+        Datas do cronograma oficial. A banca e a prefeitura podem mudar datas por comunicado.
+      </p>
+
+      {done.length > 0 && (
+        <details class="timeline__done">
+          <summary>
+            Ver {done.length === 1 ? 'a etapa concluída' : `as ${done.length} etapas concluídas`}
+          </summary>
+          <ol class="timeline__list">
+            {done.map(({ step }) => (
+              <li class="timeline__item" data-state="done">
+                <span class="timeline__date">{formatPeriod(step.start!, step.end)}</span>
+                <div>
+                  <h3>
+                    <Icon name="check" size={16} label="Concluída" /> {step.title}
+                  </h3>
+                  {step.description && <p>{step.description}</p>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
+
+      <ol class="timeline__list">
+        {rest.map(({ step, state }) => (
+          <li class="timeline__item" data-state={state} aria-current={state === 'now' ? 'step' : undefined}>
+            <span class="timeline__date">
+              {step.start ? formatPeriod(step.start, step.end) : step.dateNote}
+            </span>
+            <div>
+              {label[state] && <p class="timeline__badge">{label[state]}</p>}
+              <h3>{step.title}</h3>
+              {step.description && <p>{step.description}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+<style>
+  .timeline__list {
+    list-style: none;
+    margin: var(--s-6) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    max-width: var(--measure);
+  }
+  .timeline__item {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: var(--s-4);
+    padding-block: var(--s-3);
+    border-top: 1px solid var(--color-border);
+  }
+  .timeline__item:first-child {
+    border-top: 0;
+  }
+  .timeline__date {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: var(--color-ink-soft);
+    font-size: var(--text-sm);
+    padding-top: 2px;
+  }
+  h3 {
+    font-family: var(--font-text);
+    font-size: var(--text-base);
+    line-height: 1.35;
+  }
+  .timeline__item p {
+    color: var(--color-ink-soft);
+    font-size: var(--text-sm);
+    margin-top: var(--s-1);
+  }
+  .timeline__item[data-state='now'],
+  .timeline__item[data-state='next'] {
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    outline: 2px solid var(--color-primary);
+    padding: var(--s-4);
+    margin-block: var(--s-2);
+  }
+  .timeline__item[data-state='now'] + .timeline__item,
+  .timeline__item[data-state='next'] + .timeline__item {
+    border-top: 0;
+  }
+  .timeline__item[data-state='now'] .timeline__date,
+  .timeline__item[data-state='next'] .timeline__date,
+  .timeline__item[data-state='now'] h3,
+  .timeline__item[data-state='next'] h3 {
+    color: var(--color-ink);
+  }
+  .timeline__item[data-state='now'] h3,
+  .timeline__item[data-state='next'] h3 {
+    font-size: var(--text-md);
+  }
+  .timeline__item[data-state='undated'] .timeline__date {
+    font-weight: 400;
+    font-style: italic;
+  }
+  p.timeline__badge {
+    margin: 0 0 var(--s-1);
+    font-size: var(--text-sm);
+    font-weight: 800;
+    color: var(--color-primary);
+  }
+  .timeline__item[data-state='done'] h3 {
+    color: var(--color-ink-soft);
+    font-weight: 600;
+  }
+  .timeline__item[data-state='done'] h3 :global(svg) {
+    color: var(--color-primary);
+    vertical-align: -2px;
+  }
+  .timeline__done {
+    margin-top: var(--s-6);
+    max-width: var(--measure);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--s-2) var(--s-4);
+  }
+  .timeline__done summary {
+    cursor: pointer;
+    font-weight: 700;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    list-style: none;
+  }
+  .timeline__done summary::-webkit-details-marker {
+    display: none;
+  }
+  .timeline__done summary::before {
+    content: '';
+    width: 0.5em;
+    height: 0.5em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+  }
+  .timeline__done[open] summary::before {
+    transform: rotate(45deg);
+  }
+  .timeline__done .timeline__list {
+    margin-top: 0;
+  }
+  @media (max-width: 30rem) {
+    .timeline__item {
+      grid-template-columns: 1fr;
+      gap: var(--s-1);
+    }
+  }
+</style>

@@ -47,6 +47,20 @@ export const EligibilityQuestionSchema = z.object({
   sourceId,
 });
 
+export const TimelineStepSchema = z
+  .object({
+    title: text,
+    description: text.optional(),
+    /** First day of the step. null = date not published yet (needs dateNote). */
+    start: isoDate.nullable(),
+    /** Last day, for periods (e.g. 16 to 18/12). Omit for single-day steps. */
+    end: isoDate.optional(),
+    dateNote: text.optional(),
+    sourceId,
+  })
+  .refine((t) => t.start || t.dateNote, { message: 'a step without date needs a dateNote' })
+  .refine((t) => !t.end || (t.start !== null && t.end >= t.start), { message: 'end must be on or after start' });
+
 export const OpportunitySchema = z
   .object({
     schemaVersion: z.literal(SCHEMA_VERSION),
@@ -69,10 +83,16 @@ export const OpportunitySchema = z
       .max(6)
       .default([]),
 
-    eligibility: z.object({
-      intro: text.optional(),
-      questions: z.array(EligibilityQuestionSchema).min(1),
-    }),
+    /** Drives the "posso me inscrever?" checker. Omit when it makes no sense (e.g. registration closed). */
+    eligibility: z
+      .object({
+        intro: text.optional(),
+        questions: z.array(EligibilityQuestionSchema).min(1),
+      })
+      .optional(),
+
+    /** Stages with dates (exam calendar, results, appeals). Shown as a timeline; also feeds the future city calendar. */
+    timeline: z.array(TimelineStepSchema).default([]),
 
     registration: z.object({
       url: httpsUrl,
@@ -93,7 +113,7 @@ export const OpportunitySchema = z
       .array(
         z.object({
           name: text,
-          role: z.enum(['organizer', 'sponsor', 'support', 'institutional']),
+          role: z.enum(['organizer', 'exam_board', 'sponsor', 'support', 'institutional']),
           description: text.optional(),
           url: httpsUrl.optional(),
           sourceId,
@@ -130,7 +150,8 @@ export const OpportunitySchema = z
       ...o.highlights.flatMap((h, i) =>
         h.sourceIds.map((id) => [id, ['highlights', i]] as [string, (string | number)[]]),
       ),
-      ...o.eligibility.questions.map((q, i) => [q.sourceId, ['eligibility', 'questions', i]] as [string, (string | number)[]]),
+      ...(o.eligibility?.questions ?? []).map((q, i) => [q.sourceId, ['eligibility', 'questions', i]] as [string, (string | number)[]]),
+      ...o.timeline.map((t, i) => [t.sourceId, ['timeline', i]] as [string, (string | number)[]]),
       [o.registration.sourceId, ['registration']],
       ...o.steps.map((s, i) => [s.sourceId, ['steps', i]] as [string, (string | number)[]]),
       ...o.organizers.map((g, i) => [g.sourceId, ['organizers', i]] as [string, (string | number)[]]),
@@ -147,6 +168,19 @@ export const OpportunitySchema = z
     if (o.verifiedAt > today) {
       ctx.addIssue({ code: 'custom', path: ['verifiedAt'], message: 'verifiedAt is in the future' });
     }
+    // Timeline must be in chronological order; undated steps go last.
+    let last = '';
+    let undatedSeen = false;
+    o.timeline.forEach((t, i) => {
+      if (t.start === null) {
+        undatedSeen = true;
+        return;
+      }
+      if (undatedSeen || t.start < last) {
+        ctx.addIssue({ code: 'custom', path: ['timeline', i], message: 'timeline out of order (undated steps go last)' });
+      }
+      last = t.start;
+    });
     const { opensAt, closesAt } = o.registration;
     if (opensAt && closesAt && closesAt < opensAt) {
       ctx.addIssue({ code: 'custom', path: ['registration', 'closesAt'], message: 'closesAt before opensAt' });

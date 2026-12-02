@@ -17,14 +17,21 @@ const sourceName = (id: string) => {
 {
   (discrepancies.length > 0 || unknowns.length > 0) && (
     <section class="section attention" aria-labelledby="atencao">
-      <h2 id="atencao">
-        <Icon name="alert" size={26} />
-        Atenção: pontos que não batem
-      </h2>
-      <p class="section__intro">
-        As fontes oficiais se contradizem em alguns pontos. Abaixo está o que cada uma diz e o que fazer.
-      </p>
+      {discrepancies.length > 0 ? (
+        <>
+          <h2 id="atencao">
+            <Icon name="alert" size={26} />
+            Atenção: pontos que não batem
+          </h2>
+          <p class="section__intro">
+            As fontes oficiais se contradizem em alguns pontos. Abaixo está o que cada uma diz e o que fazer.
+          </p>
+        </>
+      ) : (
+        <h2 id="atencao" class="visually-hidden">Informações ainda não divulgadas</h2>
+      )}
 
+      {discrepancies.length > 0 && (
       <dl class="attention__list">
         {discrepancies.map((d) => (
           <div class="attention__item">
@@ -37,9 +44,10 @@ const sourceName = (id: string) => {
           </div>
         ))}
       </dl>
+      )}
 
       {unknowns.length > 0 && (
-        <div class="attention__unknowns">
+        <div class:list={['attention__unknowns', { 'attention__unknowns--alone': discrepancies.length === 0 }]}>
           <h3>
             <Icon name="question" size={20} /> Ainda não publicado
           </h3>
@@ -111,6 +119,9 @@ const sourceName = (id: string) => {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     background: var(--color-surface);
+  }
+  .attention__unknowns--alone {
+    margin-top: 0;
   }
   .attention__unknowns h3 {
     font-family: var(--font-text);

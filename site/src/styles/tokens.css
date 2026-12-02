@@ -48,6 +48,13 @@
   --color-danger-bg: #f8dedb;
   --color-danger-ink: #7a1f19;
   --color-focus: #2e5e3e;
+
+  /* The "pass" card at the top of opportunity pages */
+  --pass-bg: #2b1a12;
+  --pass-border: #5a4030;
+  --pass-ink: #fff8ee;
+  --pass-ink-soft: #dccbb7;
+  --pass-highlight: #e3b85e;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -69,5 +76,8 @@
     --color-danger-bg: #3e1713;
     --color-danger-ink: #f5b3ab;
     --color-focus: #8cc49b;
+
+    --pass-bg: #2f2016;
+    --pass-border: #5a4030;
   }
 }

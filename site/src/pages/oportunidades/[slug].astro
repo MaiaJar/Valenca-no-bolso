@@ -5,6 +5,7 @@ import OpportunityPass from '../../components/opportunity/OpportunityPass.astro'
 import EligibilityChecker from '../../components/opportunity/EligibilityChecker.astro';
 import Steps from '../../components/opportunity/Steps.astro';
 import Discrepancies from '../../components/opportunity/Discrepancies.astro';
+import Timeline from '../../components/opportunity/Timeline.astro';
 import WhereAndWho from '../../components/opportunity/WhereAndWho.astro';
 import GuideNotice from '../../components/opportunity/GuideNotice.astro';
 import CopyLinkButton from '../../components/common/CopyLinkButton.astro';
@@ -33,7 +34,8 @@ const pageTitle = opportunity.question ? `${opportunity.title}: ${opportunity.qu
       <StaleNotice verifiedAt={opportunity.verifiedAt} />
       <CopyLinkButton />
     </div>
-    <EligibilityChecker opportunity={opportunity} status={status} />
+    <Timeline opportunity={opportunity} />
+    {opportunity.eligibility && <EligibilityChecker opportunity={opportunity} status={status} />}
     <Steps opportunity={opportunity} />
     <Discrepancies opportunity={opportunity} />
     <WhereAndWho opportunity={opportunity} />

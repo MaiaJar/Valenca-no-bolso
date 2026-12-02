@@ -12,7 +12,7 @@ import { formatDate } from '../../lib/format';
 import type { Status } from '../../lib/status';
 interface Props { opportunity: Opportunity; status: Status }
 const { opportunity: o, status } = Astro.props;
-const { questions, intro } = o.eligibility;
+const { questions, intro } = o.eligibility!;
 const edital = o.sources.find((s) => s.kind === 'edital');
 ---
 <section class="section checker" aria-labelledby="verificador">

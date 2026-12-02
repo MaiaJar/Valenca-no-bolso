@@ -18,6 +18,7 @@ export function href(path: string): string {
 
 export const organizerRole: Record<string, string> = {
   organizer: 'Realização',
+  exam_board: 'Banca organizadora',
   sponsor: 'Patrocínio',
   support: 'Apoio',
   institutional: 'Articulação institucional',
@@ -29,3 +30,13 @@ export const statusLabel: Record<string, string> = {
   closed: 'Inscrições encerradas',
   draft: 'Rascunho',
 };
+
+/** "22/11/2026", "16 a 18/12/2026", "01/09 a 05/10/2026" or "28/12/2026 a 02/01/2027". */
+export function formatPeriod(start: string, end?: string): string {
+  if (!end || end === start) return formatDate(start);
+  const [sy, sm, sd] = start.split('-');
+  const [ey, em, ed] = end.split('-');
+  if (sy !== ey) return `${formatDate(start)} a ${formatDate(end)}`;
+  if (sm !== em) return `${sd}/${sm} a ${ed}/${em}/${ey}`;
+  return `${sd} a ${ed}/${em}/${ey}`;
+}

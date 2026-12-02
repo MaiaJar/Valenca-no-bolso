@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "slug": "concurso-professores-valenca-2026",
+  "title": "Concurso de professores de Valença 2026",
+  "question": "o que vem agora?",
+  "summary": "Concurso da Prefeitura para Professor III e Professor IV da rede municipal. As inscrições acabaram e a prova foi em 22/11. Veja as próximas etapas e as datas.",
+  "kind": "public_exam",
+  "status": "closed",
+  "cost": "paid",
+  "theme": "base",
+  "highlights": [
+    {
+      "value": "100",
+      "label": "vagas, mais cadastro de reserva",
+      "sourceIds": [
+        "edital"
+      ]
+    },
+    {
+      "value": "70",
+      "label": "para Professor III",
+      "sourceIds": [
+        "edital"
+      ]
+    },
+    {
+      "value": "30",
+      "label": "para Professor IV, em 9 áreas",
+      "sourceIds": [
+        "edital"
+      ]
+    },
+    {
+      "value": "16 a 18/12",
+      "label": "envio dos títulos",
+      "sourceIds": [
+        "edital"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "title": "Inscrições",
+      "start": "2026-09-01",
+      "end": "2026-10-05",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Prova objetiva",
+      "description": "Professor III de manhã e Professor IV à tarde.",
+      "start": "2026-11-22",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Gabarito preliminar",
+      "start": "2026-11-23",
+      "sourceId": "pagina-oficial"
+    },
+    {
+      "title": "Recurso contra o gabarito preliminar",
+      "description": "Das 10h do primeiro dia às 18h do último, na página de acompanhamento.",
+      "start": "2026-11-24",
+      "end": "2026-11-25",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Gabarito definitivo e resultado preliminar da prova objetiva",
+      "start": "2026-12-09",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Imagem da folha de respostas",
+      "start": "2026-12-10",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Recurso contra o resultado preliminar",
+      "description": "Das 10h do primeiro dia às 18h do último, na página de acompanhamento.",
+      "start": "2026-12-10",
+      "end": "2026-12-11",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Resultado definitivo da prova objetiva",
+      "start": "2026-12-14",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Convocação para envio dos títulos",
+      "start": "2026-12-15",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Envio dos títulos",
+      "description": "Só por upload na página de acompanhamento, das 10h do primeiro dia às 18h do último. Fora do prazo, o documento é recusado.",
+      "start": "2026-12-16",
+      "end": "2026-12-18",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Resultado preliminar dos títulos",
+      "start": "2027-01-04",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Recurso contra o resultado dos títulos",
+      "description": "Das 10h do primeiro dia às 18h do último.",
+      "start": "2027-01-05",
+      "end": "2027-01-06",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Resultado definitivo dos títulos",
+      "start": "2027-01-08",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Convocação para a heteroidentificação",
+      "description": "Etapa para quem concorre às vagas reservadas a pessoas pretas e pardas.",
+      "start": null,
+      "dateNote": "Data ainda não informada",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Resultado final e homologação",
+      "description": "A homologação publicada no Boletim Oficial do município é o único meio oficial de comprovar aprovação.",
+      "start": null,
+      "dateNote": "Data ainda não informada",
+      "sourceId": "edital"
+    }
+  ],
+  "registration": {
+    "url": "https://quadrix.org.br/informacoes/3073/",
+    "channel": "online",
+    "opensAt": "2026-09-01",
+    "closesAt": "2026-10-05",
+    "sourceId": "edital"
+  },
+  "steps": [
+    {
+      "title": "Acompanhe a página oficial do concurso",
+      "description": "Gabaritos, resultados e comunicados saem na página do concurso no site do Instituto Quadrix. As datas podem mudar por comunicado da banca ou da prefeitura.",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Use a página de acompanhamento para recursos",
+      "description": "Recursos contra gabarito e resultados são feitos só pela página de acompanhamento do sistema de inscrição, dentro do horário de cada período.",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Separe os títulos com antecedência",
+      "description": "Quem for aprovado na prova objetiva envia por upload os comprovantes de títulos (doutorado, mestrado, especialização, outra graduação) e a faixa de nota na Prova Nacional Docente (PND) 2025. A avaliação de títulos vale até 8 pontos e só conta para a classificação.",
+      "sourceId": "edital"
+    },
+    {
+      "title": "Confira o Boletim Oficial",
+      "description": "O resultado final é homologado no Boletim Oficial da Prefeitura de Valença. O concurso vale por 2 anos a partir da homologação, prorrogável uma vez por igual período.",
+      "sourceId": "edital"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "Prefeitura de Valença",
+      "role": "organizer",
+      "description": "Secretaria Municipal de Educação.",
+      "sourceId": "edital"
+    },
+    {
+      "name": "Instituto Quadrix",
+      "role": "exam_board",
+      "description": "Responsável pelas inscrições, provas, recursos e resultados.",
+      "url": "https://quadrix.org.br/informacoes/3073/",
+      "sourceId": "edital"
+    }
+  ],
+  "contact": {
+    "url": "https://quadrix.org.br/informacoes/3073/"
+  },
+  "sources": [
+    {
+      "id": "edital",
+      "title": "Edital nº 001/2026, cronograma no Anexo I",
+      "publisher": "Prefeitura de Valença e Instituto Quadrix",
+      "kind": "edital",
+      "url": "https://quadrix.org.br/informacoes/3073/"
+    },
+    {
+      "id": "pagina-oficial",
+      "title": "Página oficial do concurso",
+      "publisher": "Instituto Quadrix",
+      "kind": "site",
+      "url": "https://quadrix.org.br/informacoes/3073/"
+    }
+  ],
+  "verifiedAt": "2026-12-02",
+  "origin": {
+    "kind": "manual"
+  }
+}

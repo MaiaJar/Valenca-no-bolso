@@ -6,7 +6,7 @@ Independent civic tech project that explains public information from Valença (R
 
 ## Status
 - [x] Phase 0: foundation (Astro, data contract, CI, deploy, ADRs)
-- [ ] Phase 1: Oportunidades v1. First guide done: [GameCraft Valença](data/opportunities/gamecraft-valenca-2026.json)
+- [ ] Phase 1: Oportunidades v1. Done: [GameCraft Valença](data/opportunities/gamecraft-valenca-2026.json) guide and [teachers' public exam](data/opportunities/concurso-professores-valenca-2026.json) timeline
 - [ ] Phase 2: more opportunities, search
 - [ ] Later: city calendar with colored period bars ([idea](docs/ideas/agenda-calendar.md))
 - [ ] Phase 3: Boletim Oficial explained (collection, extraction, AI summaries reviewed by a human)
