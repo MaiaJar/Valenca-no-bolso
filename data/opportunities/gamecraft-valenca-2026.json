@@ -32,9 +32,10 @@
       ]
     },
     {
-      "value": "Manhã ou tarde",
-      "label": "turnos disponíveis",
+      "value": "Ter, qua e qui",
+      "label": "4 horas por semana, de manhã ou à tarde",
       "sourceIds": [
+        "noticia-prefeitura",
         "edital"
       ]
     }
@@ -137,10 +138,11 @@
   "discrepancies": [
     {
       "topic": "Idade mínima",
-      "description": "O post da prefeitura diz a partir de 12 anos. O edital diz 13 anos ou mais.",
+      "description": "O post da prefeitura e a notícia no site da prefeitura dizem a partir de 12 anos. O edital diz 13 anos ou mais.",
       "guidance": "Vale o edital: 13 anos ou mais.",
       "sourceIds": [
         "post-prefeitura",
+        "noticia-prefeitura",
         "edital"
       ]
     },
@@ -154,10 +156,11 @@
     },
     {
       "topic": "Como as vagas são distribuídas",
-      "description": "O item 2.1 diz que as vagas são distribuídas por ordem de inscrição. O item 6.1 diz que a seleção é por sorteio, e o item 7.1 fala em publicar a lista de sorteados.",
+      "description": "O item 2.1 do edital diz que as vagas são distribuídas por ordem de inscrição. O item 6.1 diz que a seleção é por sorteio, e o item 7.1 fala em publicar a lista de sorteados. A notícia da prefeitura fala em sorteio eletrônico ou público, separado por horário.",
       "guidance": "Não dá para saber qual regra vale. Se você cumpre os requisitos, inscreva-se logo e acompanhe os perfis oficiais.",
       "sourceIds": [
-        "edital"
+        "edital",
+        "noticia-prefeitura"
       ]
     },
     {
@@ -171,8 +174,7 @@
   ],
   "unknowns": [
     "Lista completa de documentos para a matrícula",
-    "Datas das aulas",
-    "Carga horária",
+    "Data de início das aulas",
     "Regras de frequência"
   ],
   "sources": [
@@ -196,6 +198,13 @@
       "publisher": "Prefeitura de Valença",
       "kind": "post",
       "url": "https://www.facebook.com/100080475670130/posts/1195947746431070/"
+    },
+    {
+      "id": "noticia-prefeitura",
+      "title": "Notícia: Valença inaugura unidade de projeto educacional gratuito voltado a games (01/12/2026)",
+      "publisher": "Prefeitura de Valença",
+      "kind": "site",
+      "url": "https://valenca.rj.gov.br/todas-as-noticias/23824efe-d166-42a9-80d6-0beb4194e85d"
     }
   ],
   "verifiedAt": "2026-12-02",
