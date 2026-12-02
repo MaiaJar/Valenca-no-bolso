@@ -8,8 +8,11 @@ import type { Opportunity } from '../../schemas/opportunity';
 import { formatDate, href, statusLabel } from '../../lib/format';
 import { effectiveStatus } from '../../lib/status';
 import { todayInValenca } from '../../lib/dates';
+import { getPhoto } from '../../lib/photos';
+import PhotoFigure from '../common/PhotoFigure.astro';
 interface Props { opportunity: Opportunity }
 const { opportunity: o } = Astro.props;
+const photo = getPhoto(o.photo);
 const status = effectiveStatus(o, todayInValenca());
 const deadline = status !== 'open'
   ? undefined
@@ -18,6 +21,7 @@ const deadline = status !== 'open'
   : o.registration.closesNote?.replace(/\.$/, '').replace(/^./, (c) => c.toLowerCase());
 ---
 <section class="pass" aria-labelledby="titulo">
+  {photo && <PhotoFigure photo={photo} sizes="(min-width: 46rem) 46rem, 100vw" widths={[480, 800, 1200, 1500]} eager credit="overlay" class="pass__photo" />}
   <div class="pass__top">
     <p class="pass__crumb"><a href={href('/oportunidades/')}>Oportunidades</a></p>
     <h1 id="titulo">{o.title}{o.question && <>: {o.question}</>}</h1>
@@ -34,7 +38,7 @@ const deadline = status !== 'open'
         {o.highlights.map((h) => (
           <div class="pass__stat">
             <dt>{h.label}</dt>
-            <dd>{h.value}</dd>
+            <dd class:list={{ 'dd--long': h.value.length > 6 }}>{h.value}</dd>
           </div>
         ))}
       </dl>
@@ -54,6 +58,9 @@ const deadline = status !== 'open'
     border-radius: var(--radius-lg);
     overflow: hidden;
   }
+  .pass :global(.pass__photo) {
+    aspect-ratio: 16 / 7;
+  }
   .pass__top {
     padding: var(--s-6) var(--s-6) var(--s-8);
   }
@@ -67,9 +74,7 @@ const deadline = status !== 'open'
   h1 {
     color: var(--_ink);
     font-size: var(--text-3xl);
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -0.015em;
+    line-height: 1.02;
   }
   .pass__summary {
     margin-top: var(--s-4);
@@ -119,6 +124,9 @@ const deadline = status !== 'open'
     color: var(--_hl);
     font-variant-numeric: tabular-nums;
   }
+  dd.dd--long {
+    font-size: var(--text-lg);
+  }
   dt {
     font-size: var(--text-sm);
     color: var(--_soft);
@@ -140,7 +148,7 @@ const deadline = status !== 'open'
     .pass__stat:last-child {
       border-right: 0;
     }
-    .pass__stat:first-child dd {
+    .pass__stat:first-child dd:not(.dd--long) {
       font-size: var(--text-2xl);
     }
   }

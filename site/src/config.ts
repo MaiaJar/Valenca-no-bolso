@@ -16,3 +16,6 @@ export function reportErrorUrl(pageTitle: string, pageUrl: string): string {
   });
   return `${REPO_URL}/issues/new?${params}`;
 }
+
+/** Photo id (data/photos.json) shown at the top of the home page. Without it, a solid dark band is shown. */
+export const HOME_PHOTO = 'valenca-vista-geral';

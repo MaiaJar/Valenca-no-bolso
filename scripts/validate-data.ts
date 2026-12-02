@@ -7,12 +7,30 @@
  */
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { existsSync } from 'node:fs';
 import { OpportunitySchema } from '../site/src/schemas/opportunity.ts';
+import { PhotosSchema } from '../site/src/schemas/photo.ts';
 
 const DIR = new URL('../data/opportunities/', import.meta.url).pathname;
+const PHOTOS = new URL('../data/photos.json', import.meta.url).pathname;
+const PHOTO_DIR = new URL('../site/src/assets/photos/', import.meta.url).pathname;
+
+/** Photos: contract (author + license) and the image file must exist. */
+export async function validatePhotos(): Promise<{ errors: string[]; ids: Set<string> }> {
+  const errors: string[] = [];
+  const result = PhotosSchema.safeParse(JSON.parse(await readFile(PHOTOS, 'utf8')));
+  if (!result.success) {
+    for (const issue of result.error.issues) errors.push(`photos.json: ${issue.path.join('.')}: ${issue.message}`);
+    return { errors, ids: new Set() };
+  }
+  for (const p of result.data) {
+    if (!existsSync(join(PHOTO_DIR, p.file))) errors.push(`photos.json: "${p.id}" points to a missing file ${p.file}`);
+  }
+  return { errors, ids: new Set(result.data.map((p) => p.id)) };
+}
 
 export async function validateOpportunities(dir = DIR): Promise<string[]> {
-  const errors: string[] = [];
+  const { errors, ids: photoIds } = await validatePhotos();
   const files = (await readdir(dir)).filter((f) => f.endsWith('.json'));
   const slugs = new Set<string>();
 
@@ -34,6 +52,9 @@ export async function validateOpportunities(dir = DIR): Promise<string[]> {
     const { slug } = result.data;
     if (`${slug}.json` !== file) errors.push(`${file}: slug "${slug}" must match the file name`);
     if (slugs.has(slug)) errors.push(`${file}: duplicated slug "${slug}"`);
+    if (result.data.photo && !photoIds.has(result.data.photo)) {
+      errors.push(`${file}: photo "${result.data.photo}" is not in data/photos.json`);
+    }
     slugs.add(slug);
   }
   return errors;
@@ -42,8 +63,8 @@ export async function validateOpportunities(dir = DIR): Promise<string[]> {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const errors = await validateOpportunities();
   if (errors.length) {
-    console.error(`✗ ${errors.length} problem(s) in data/opportunities:\n  ` + errors.join('\n  '));
+    console.error(`✗ ${errors.length} problem(s) in data/:\n  ` + errors.join('\n  '));
     process.exit(1);
   }
-  console.log('✓ data/opportunities is valid');
+  console.log('✓ data/ is valid (opportunities and photos)');
 }

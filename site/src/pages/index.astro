@@ -1,36 +1,163 @@
 ---
+/**
+ * Home: a real photo of the city, then what is open now and the next dates.
+ * No slogan screen: the content is the first thing below the photo.
+ */
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { href } from '../lib/format';
+import OpportunityCard from '../components/opportunity/OpportunityCard.astro';
+import PhotoFigure from '../components/common/PhotoFigure.astro';
+import { digest, upcomingDates } from '../lib/digest';
+import { todayInValenca } from '../lib/dates';
+import { formatPeriod, href } from '../lib/format';
+import { getPhoto } from '../lib/photos';
+import { HOME_PHOTO } from '../config';
+
+const today = todayInValenca();
+const all = (await getCollection('opportunities', ({ data }) => data.status !== 'draft')).map((e) => e.data);
+const order = { open: 0, upcoming: 1, closed: 2, draft: 3 };
+const cards = all
+  .map((o) => ({ o, d: digest(o, today) }))
+  .sort((a, b) => order[a.d.status] - order[b.d.status] || b.o.verifiedAt.localeCompare(a.o.verifiedAt));
+const dates = upcomingDates(all, today, 5);
+const hero = getPhoto(HOME_PHOTO);
+const [, month] = today.split('-');
 ---
 <BaseLayout
-  title="Valença na palma da mão"
-  description="Informações públicas de Valença (RJ) explicadas de um jeito simples: oportunidades, Boletim Oficial, leis e gastos."
+  title="O que está aberto em Valença"
+  description="Cursos gratuitos, concursos e editais de Valença (RJ) explicados de um jeito simples, com prazos e o link da fonte oficial."
 >
-  <div class="container home">
-    <h1>Informações públicas de Valença, explicadas de um jeito simples</h1>
-    <p class="home__intro">
-      Cursos gratuitos, concursos e editais da cidade num lugar só, com o que você precisa saber para participar e
-      o link da fonte oficial.
-    </p>
-    <a class="btn btn--primary" href={href('/oportunidades/')}>Ver oportunidades abertas</a>
+  <section class="hero" aria-labelledby="titulo">
+    {hero && <PhotoFigure photo={hero} sizes="100vw" eager credit="overlay" class="hero__photo" />}
+    <div class="hero__text container--wide">
+      <h1 id="titulo">O que está aberto em Valença</h1>
+      <p>Cursos, concursos e editais da cidade explicados em linguagem simples, com prazo e link da fonte oficial.</p>
+    </div>
+  </section>
+
+  <div class="container--wide home">
+    <section class="home__list" aria-labelledby="oportunidades">
+      <h2 id="oportunidades">Oportunidades</h2>
+      <div class="home__cards">
+        {cards.map(({ o, d }) => <OpportunityCard opportunity={o} digest={d} />)}
+      </div>
+    </section>
+
+    {
+      dates.length > 0 && (
+        <aside class="home__dates" aria-labelledby="proximas-datas">
+          <h2 id="proximas-datas">Próximas datas</h2>
+          <ol>
+            {dates.map((x) => (
+              <li>
+                <time datetime={x.start}>{formatPeriod(x.start, x.end).replace(`/${today.slice(0, 4)}`, '')}</time>
+                <div>
+                  <p class="home__date-title">{x.title}</p>
+                  <a href={href(`/oportunidades/${x.slug}/`)}>{x.opportunity}</a>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      )
+    }
   </div>
 </BaseLayout>
 
 <style>
-  .home {
-    padding-block: var(--s-16);
+  .hero {
+    position: relative;
+    min-height: clamp(22rem, 62vh, 40rem);
     display: grid;
-    gap: var(--s-6);
-    justify-items: start;
+    align-items: end;
+    background: var(--pass-bg);
+    color: #fff;
+    overflow: hidden;
   }
-  h1 {
+  .hero :global(.hero__photo) {
+    position: absolute;
+    inset: 0;
+  }
+  /* Darkens only the bottom of the photo so the title stays readable on any image. */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(10 12 15 / 0.85) 0%, rgb(10 12 15 / 0.35) 45%, rgb(10 12 15 / 0) 75%);
+    pointer-events: none;
+  }
+  .hero__text {
+    position: relative;
+    z-index: 1;
+    padding-block: var(--s-12) var(--s-12);
+    display: grid;
+    gap: var(--s-3);
+  }
+  .hero h1 {
+    color: #fff;
     font-size: var(--text-3xl);
-    font-weight: 600;
-    max-width: 18ch;
+    line-height: 1;
+    max-width: 14ch;
   }
-  .home__intro {
+  .hero p {
+    max-width: 46ch;
     font-size: var(--text-md);
-    max-width: var(--measure);
+    color: rgb(255 255 255 / 0.92);
+  }
+  /* Credit sits above the darkening layer. */
+  .hero :global(figcaption) {
+    z-index: 2;
+  }
+
+  .home {
+    display: grid;
+    gap: var(--s-12);
+    padding-block: var(--s-12) var(--s-16);
+  }
+  @media (min-width: 60rem) {
+    .home {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--s-12);
+    }
+  }
+  .home h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--s-6);
+  }
+  .home__cards {
+    display: grid;
+    gap: var(--s-8) var(--s-6);
+  }
+  @media (min-width: 40rem) {
+    .home__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .home__dates ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--color-ink);
+  }
+  .home__dates li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: var(--s-3);
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .home__dates time {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .home__date-title {
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .home__dates a {
+    font-size: var(--text-sm);
     color: var(--color-ink-soft);
   }
 </style>

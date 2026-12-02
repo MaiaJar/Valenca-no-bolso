@@ -14,7 +14,7 @@ const require = createRequire(import.meta.url);
 const font = (pkg: string) => readFile(require.resolve(pkg));
 
 const palettes = {
-  base: { bg: '#2b1a12', panel: '#3a2619', ink: '#f6efe4', soft: '#d9c7b2', hl: '#d9a441', line: '#5a4030' },
+  base: { bg: '#14171c', panel: '#191c21', ink: '#ffffff', soft: '#c9cfd6', hl: '#f2c14e', line: '#3a414b' },
   gamer: { bg: '#1a1033', panel: '#2a1b52', ink: '#ffffff', soft: '#d6cef5', hl: '#b8f24a', line: '#4a3690' },
 } as const;
 
@@ -27,7 +27,7 @@ const h = (type: string, style: Record<string, unknown>, ...children: Array<Node
 
 export async function renderOgImage(o: Opportunity, statusText: string): Promise<Buffer> {
   const p = palettes[o.theme];
-  const displayFamily = o.theme === 'gamer' ? 'Chakra Petch' : 'Fraunces';
+  const displayFamily = o.theme === 'gamer' ? 'Chakra Petch' : 'Schibsted Grotesk';
   const title = o.question ? `${o.title}: ${o.question}` : o.title;
   const stats = o.highlights.slice(0, 2);
 
@@ -36,12 +36,12 @@ export async function renderOgImage(o: Opportunity, statusText: string): Promise
     {
       width: 1200, height: 630, boxSizing: 'border-box', padding: 64,
       background: p.bg, color: p.ink, flexDirection: 'column', justifyContent: 'space-between',
-      fontFamily: 'Nunito Sans',
+      fontFamily: 'Schibsted Grotesk',
     },
     h(
       'div',
       { flexDirection: 'column' },
-      h('div', { fontSize: 28, color: p.soft, fontFamily: 'Fraunces', fontWeight: 600 }, 'Valença no Bolso'),
+      h('div', { fontSize: 28, color: p.soft, fontFamily: 'Schibsted Grotesk', fontWeight: 800 }, 'Valença no Bolso'),
       h('div', { fontSize: title.length > 40 ? 68 : 80, fontWeight: 700, fontFamily: displayFamily, lineHeight: 1.05, marginTop: 28, maxWidth: 1000 }, title),
       h('div', { fontSize: 30, color: p.hl, fontWeight: 700, marginTop: 24 }, statusText),
     ),
@@ -61,9 +61,9 @@ export async function renderOgImage(o: Opportunity, statusText: string): Promise
     width: 1200,
     height: 630,
     fonts: [
-      { name: 'Nunito Sans', data: await font('@fontsource/nunito-sans/files/nunito-sans-latin-400-normal.woff'), weight: 400 },
-      { name: 'Nunito Sans', data: await font('@fontsource/nunito-sans/files/nunito-sans-latin-700-normal.woff'), weight: 700 },
-      { name: 'Fraunces', data: await font('@fontsource/fraunces/files/fraunces-latin-600-normal.woff'), weight: 600 },
+      { name: 'Schibsted Grotesk', data: await font('@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-400-normal.woff'), weight: 400 },
+      { name: 'Schibsted Grotesk', data: await font('@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-800-normal.woff'), weight: 800 },
+      { name: 'Schibsted Grotesk', data: await font('@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-700-normal.woff'), weight: 700 },
       { name: 'Chakra Petch', data: await font('@fontsource/chakra-petch/files/chakra-petch-latin-700-normal.woff'), weight: 700 },
     ],
   });

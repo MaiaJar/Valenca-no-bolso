@@ -4,7 +4,7 @@ import { GOATCOUNTER_CODE } from '../../config';
 import { href } from '../../lib/format';
 ---
 <footer class="site-footer" data-theme="base">
-  <div class="container site-footer__inner">
+  <div class="container--wide site-footer__inner">
     <p class="site-footer__brand">Valença no Bolso</p>
     <p>
       Projeto independente feito em Valença (RJ). Não tem ligação com a prefeitura nem com os
@@ -29,6 +29,8 @@ import { href } from '../../lib/format';
     display: grid;
     gap: var(--s-2);
     padding-block: var(--s-8);
+  }
+  .site-footer__inner > * {
     max-width: var(--measure);
   }
   .site-footer a {
@@ -36,7 +38,8 @@ import { href } from '../../lib/format';
   }
   .site-footer__brand {
     font-family: var(--font-display);
-    font-weight: 600;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     font-size: var(--text-base);
     color: var(--color-ink);
   }

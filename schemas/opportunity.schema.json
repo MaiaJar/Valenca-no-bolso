@@ -60,6 +60,10 @@
         "gamer"
       ]
     },
+    "photo": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
     "highlights": {
       "default": [],
       "maxItems": 6,

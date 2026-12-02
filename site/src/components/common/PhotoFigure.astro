@@ -1,0 +1,77 @@
+---
+/**
+ * A real photo with its credit. Astro resizes it at build time into several
+ * widths and modern formats, so phones download a small file.
+ */
+import { Picture } from 'astro:assets';
+import type { ResolvedPhoto } from '../../lib/photos';
+interface Props {
+  photo: ResolvedPhoto;
+  sizes: string;
+  widths?: number[];
+  eager?: boolean;
+  class?: string;
+  /** Credit shown under the image (default) or overlaid in a corner. */
+  credit?: 'below' | 'overlay' | 'none';
+}
+const { photo, sizes, widths = [480, 800, 1200, 1600, 2000], eager = false, class: className, credit = 'below' } = Astro.props;
+const usable = widths.filter((w) => w <= photo.image.width);
+if (usable.length === 0) usable.push(photo.image.width);
+---
+<figure class:list={['photo', `photo--credit-${credit}`, className]}>
+  <Picture
+    src={photo.image}
+    alt={photo.alt}
+    widths={usable}
+    sizes={sizes}
+    formats={['avif', 'webp']}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    style={`object-position: ${photo.focus}`}
+  />
+  {
+    credit !== 'none' && (
+      <figcaption>
+        {photo.sourceUrl ? (
+          <a href={photo.sourceUrl} target="_blank" rel="noopener">{photo.creditLine}</a>
+        ) : (
+          photo.creditLine
+        )}
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .photo {
+    margin: 0;
+    position: relative;
+  }
+  .photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .photo :global(picture) {
+    display: contents;
+  }
+  figcaption {
+    font-size: 0.75rem;
+    color: var(--color-ink-soft);
+    margin-top: var(--s-1);
+  }
+  figcaption a {
+    color: inherit;
+  }
+  .photo--credit-overlay figcaption {
+    position: absolute;
+    right: var(--s-2);
+    bottom: var(--s-2);
+    margin: 0;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    background: rgb(0 0 0 / 0.55);
+    color: #fff;
+  }
+</style>

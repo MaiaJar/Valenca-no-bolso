@@ -1,17 +1,19 @@
 /*
- * Design tokens, base theme "Vale do Café".
- * Valença is known as the Princesa do Café: roasted coffee, coffee leaf,
- * coffee cherry and cream. Components must use these variables, never raw hex.
- * Themes (themes/*.css) override the color and font tokens inside [data-theme].
+ * Design tokens, base theme "Valença em foto" (see docs/DESIGN.md).
+ * The page is carried by real photos of the city; the interface stays quiet:
+ * near-white surfaces, near-black ink, one blue for actions (the sky and the
+ * municipal flag), one ochre for status on dark (the trim of the Cathedral).
+ * Components must use these variables, never raw hex.
+ * Themes (themes/*.css) override color and font tokens inside [data-theme].
  */
 /* [data-theme='base'] lets header/footer keep the base identity inside themed pages. */
 :root,
 [data-theme='base'] {
   color-scheme: light dark;
 
-  /* Type */
-  --font-display: 'Fraunces Variable', Georgia, serif;
-  --font-text: 'Nunito Sans Variable', system-ui, sans-serif;
+  /* Type: one family, contrast by size and weight. Schibsted Grotesk was drawn for a news group. */
+  --font-display: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --font-text: 'Schibsted Grotesk Variable', system-ui, sans-serif;
   /* Scale: base 16px, ratio 1.25 */
   --text-sm: 0.8125rem;   /* 13 */
   --text-base: 1rem;      /* 16 */
@@ -19,65 +21,68 @@
   --text-lg: 1.25rem;     /* 20 */
   --text-xl: 1.5625rem;   /* 25 */
   --text-2xl: clamp(1.5625rem, 1.2rem + 1.6vw, 1.9375rem);  /* 25 → 31 */
-  --text-3xl: clamp(1.9375rem, 1.3rem + 3vw, 3.0625rem);    /* 31 → 49 */
+  --text-3xl: clamp(2rem, 1.3rem + 3.2vw, 3.8125rem);       /* 32 → 61 */
 
   /* Space: 4px base */
   --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-6: 1.5rem;
   --s-8: 2rem; --s-12: 3rem; --s-16: 4rem; --s-24: 6rem;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 18px;
+  /* Shape: small radius for controls, medium for photos and cards. No pills. */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
   --measure: 65ch;
   --page: 46rem;
+  --page-wide: 72rem;
 
   /* Color, light */
-  --color-bg: #f6efe4;
-  --color-surface: #fffaf2;
-  --color-ink: #2b1a12;
-  --color-ink-soft: #5c4636;
-  --color-border: #e2d3bf;
-  --color-primary: #2e5e3e;      /* coffee leaf */
+  --color-bg: #ffffff;
+  --color-surface: #f3f4f6;
+  --color-ink: #14171c;
+  --color-ink-soft: #4d5560;
+  --color-border: #dfe2e6;
+  --color-primary: #12457a;      /* blue: sky and municipal flag */
   --color-on-primary: #ffffff;
-  --color-accent: #a8322b;       /* coffee cherry */
-  --color-gold: #d9a441;
+  --color-accent: #12457a;
+  --color-ochre: #b7841b;        /* Cathedral trim; text-safe shade on white */
   --color-warning-bg: #fbecc6;
   --color-warning-ink: #5a3b00;
-  --color-success-bg: #dcefdf;
-  --color-success-ink: #1f4a2c;
+  --color-success-bg: #dcefe2;
+  --color-success-ink: #17432a;
   --color-danger-bg: #f8dedb;
   --color-danger-ink: #7a1f19;
-  --color-focus: #2e5e3e;
+  --color-focus: #12457a;
 
-  /* The "pass" card at the top of opportunity pages */
-  --pass-bg: #2b1a12;
-  --pass-border: #5a4030;
-  --pass-ink: #fff8ee;
-  --pass-ink-soft: #dccbb7;
-  --pass-highlight: #e3b85e;
+  /* The "pass" card at the top of opportunity pages, and dark photo bands */
+  --pass-bg: #14171c;
+  --pass-border: #3a414b;
+  --pass-ink: #ffffff;
+  --pass-ink-soft: #c9cfd6;
+  --pass-highlight: #f2c14e;     /* Cathedral ochre, bright, only on dark */
+  --pass-on-highlight: #14171c;
 }
 
 @media (prefers-color-scheme: dark) {
   :root,
   [data-theme='base'] {
-    --color-bg: #1e140e;           /* roasted coffee */
-    --color-surface: #2a1d15;
-    --color-ink: #f3e9dc;
-    --color-ink-soft: #cbb9a5;
-    --color-border: #4a382a;
-    --color-primary: #8cc49b;
-    --color-on-primary: #13261a;
-    --color-accent: #ec8a80;
-    --color-gold: #e3b85e;
+    --color-bg: #0f1114;
+    --color-surface: #191c21;
+    --color-ink: #eceef1;
+    --color-ink-soft: #b3bac3;
+    --color-border: #2c3139;
+    --color-primary: #8db8f0;
+    --color-on-primary: #0f1114;
+    --color-accent: #8db8f0;
+    --color-ochre: #f2c14e;
     --color-warning-bg: #3d2c08;
     --color-warning-ink: #f8d98c;
-    --color-success-bg: #18321f;
+    --color-success-bg: #15301f;
     --color-success-ink: #a9dcb5;
     --color-danger-bg: #3e1713;
     --color-danger-ink: #f5b3ab;
-    --color-focus: #8cc49b;
+    --color-focus: #8db8f0;
 
-    --pass-bg: #2f2016;
-    --pass-border: #5a4030;
+    --pass-bg: #191c21;
+    --pass-border: #353b44;
   }
 }

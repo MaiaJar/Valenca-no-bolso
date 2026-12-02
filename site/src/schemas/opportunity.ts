@@ -77,6 +77,8 @@ export const OpportunitySchema = z
     status: z.enum(opportunityStatuses),
     cost: z.enum(['free', 'paid']),
     theme: z.enum(themes).default('base'),
+    /** Photo id from data/photos.json. Optional: pages work without a photo. */
+    photo: z.string().regex(/^[a-z0-9-]+$/).optional(),
 
     highlights: z
       .array(z.object({ value: text, label: text, sourceIds: z.array(sourceId).min(1) }))
