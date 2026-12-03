@@ -44,10 +44,11 @@
     {
       "id": "2152-005",
       "page": 4,
-      "kind": "notice",
+      "kind": "procurement",
       "title": "ATA DE REGISTRO DE",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Aquisição de telhas para ser ofertado na forma de"
+      "subject": "Aquisição de telhas para ser ofertado na forma de",
+      "amountBRL": 21.42
     },
     {
       "id": "2152-006",

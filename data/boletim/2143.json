@@ -105,10 +105,11 @@
     {
       "id": "2143-012",
       "page": 5,
-      "kind": "notice",
+      "kind": "procurement",
       "title": "ATA DE REGISTRO DE DESPACHO",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Contratação de empresa especializada para fornecimento de medalhas e troféus destinados a premiação das atividades esportivas promovidas e apoiadas pela Secretaria Municipal de Assistência Esporte e Envelhecimento Saudável do Município de Valença, pelo período de 12 ( doze ) meses."
+      "subject": "Contratação de empresa especializada para fornecimento de medalhas e troféus destinados a premiação das atividades esportivas promovidas e apoiadas pela Secretaria Municipal de Assistência Esporte e Envelhecimento Saudável do Município de Valença, pelo período de 12 ( doze ) meses.",
+      "amountBRL": 3.9
     },
     {
       "id": "2143-013",

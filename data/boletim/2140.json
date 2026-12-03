@@ -198,10 +198,11 @@
     {
       "id": "2140-026",
       "page": 9,
-      "kind": "notice",
+      "kind": "procurement",
       "title": "ATA DE REGISTRO DE",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Aquisição de pão francês de 50g. para atendimento das necessidades alimentares da Casa da Criança e do"
+      "subject": "Aquisição de pão francês de 50g. para atendimento das necessidades alimentares da Casa da Criança e do",
+      "amountBRL": 24.0
     },
     {
       "id": "2140-027",

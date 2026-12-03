@@ -82,10 +82,11 @@
     {
       "id": "2162-009",
       "page": 6,
-      "kind": "notice",
+      "kind": "procurement",
       "title": "ATA DE REGISTRO DE",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Aquisição de gêneros alimentícios destinados à"
+      "subject": "Aquisição de gêneros alimentícios destinados à",
+      "amountBRL": 31.98
     },
     {
       "id": "2162-010",

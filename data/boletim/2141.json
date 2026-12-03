@@ -296,10 +296,11 @@
     {
       "id": "2141-035",
       "page": 11,
-      "kind": "notice",
+      "kind": "procurement",
       "title": "ATA DE REGISTRO DE",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Contratação de emissora de televisão para prestação de serviços de divulgação institucional, campanhas"
+      "subject": "Contratação de emissora de televisão para prestação de serviços de divulgação institucional, campanhas",
+      "amountBRL": 159999.0
     },
     {
       "id": "2141-036",
