@@ -237,3 +237,18 @@ def test_repeated_selection_heading_on_the_next_pages_is_one_act():
     ])
     assert [a.kind for a in found] == ["selection", "decree"]
     assert found[0].title == "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO"
+
+
+SCRAMBLED = [B("PROCESSO SELETIVO PARA SECRETARIA MUNICIPAL"), B("ENVELHECIMENTO SAUDÁVEL"), B("DE ASSISTÊNCIA, ESPORTE E")]
+ORDERED = [B("PROCESSO SELETIVO PARA SECRETARIA MUNICIPAL"), B("DE ASSISTÊNCIA, ESPORTE E"), B("ENVELHECIMENTO SAUDÁVEL")]
+GOOD = "PROCESSO SELETIVO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL"
+
+
+def test_scrambled_title_takes_the_order_of_its_twin():
+    found = acts.split([[*SCRAMBLED, N("x")], [N("y")], [*ORDERED, N("z")]])
+    assert [a.title for a in found] == [GOOD, GOOD]
+
+
+def test_scrambled_title_takes_the_order_of_its_repeat():
+    found = acts.split([[*SCRAMBLED, N("x")], [*ORDERED, N("y")]])
+    assert [a.title for a in found] == [GOOD]

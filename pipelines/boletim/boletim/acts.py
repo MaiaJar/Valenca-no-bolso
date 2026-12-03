@@ -79,6 +79,7 @@ class Act:
     body: list[Line] = field(default_factory=list)
 
     repeat: bool = False
+    repeat_lines: list[str] = field(default_factory=list)
 
     @property
     def raw_title(self) -> str:
@@ -139,6 +140,7 @@ def split(pages: list[list[Line]]) -> list[Act]:
                 # Long lists repeat the selection heading on every page.
                 if current and current.kind == "selection" and page_number - current.page <= 1 and text == current.title_lines[0]:
                     current.repeat = True
+                    current.repeat_lines = [text]
                     in_title = True
                     continue
                 current = Act(page_number, section, [text])
@@ -149,14 +151,42 @@ def split(pages: list[list[Line]]) -> list[Act]:
                 continue
             if in_title and getattr(current, "repeat", False):
                 if line.bold and text.isupper() and ":" not in text and not text.startswith(CONTINUATION_STOP):
-                    continue  # rest of the repeated heading
+                    current.repeat_lines.append(text)  # rest of the repeated heading
+                    continue
                 current.repeat = False
+                # The repeat may have the lines in a better order than the first copy.
+                if (
+                    sorted(" ".join(current.repeat_lines).split()) == sorted(current.raw_title.split())
+                    and CONNECTOR_END.search(current.raw_title)
+                    and not CONNECTOR_END.search(" ".join(current.repeat_lines))
+                ):
+                    current.title_lines = list(current.repeat_lines)
             if in_title and _is_title_continuation(line, current.title_lines):
                 current.title_lines.append(text)
                 continue
             in_title = False
             current.body.append(line)
+    fix_scrambled_titles(acts)
     return acts
+
+
+CONNECTOR_END = re.compile(r"\b(E|DE|DA|DO|DAS|DOS|PARA|POR|A|AO|EM|NA|NO)$")
+
+
+def fix_scrambled_titles(found: list[Act]) -> None:
+    """A wrapped centred title sometimes comes out with its lines swapped
+    ("...MUNICIPAL ENVELHECIMENTO SAUDÁVEL DE ASSISTÊNCIA, ESPORTE E").
+    When the same words appear in another act of the edition in a better
+    order (not ending in a connector), use that order."""
+    by_words: dict[tuple[str, ...], list[Act]] = {}
+    for act in found:
+        by_words.setdefault(tuple(sorted(act.raw_title.split())), []).append(act)
+    for group in by_words.values():
+        good = [a for a in group if not CONNECTOR_END.search(a.raw_title)]
+        if good and len(good) < len(group):
+            for act in group:
+                if CONNECTOR_END.search(act.raw_title):
+                    act.title_lines = list(good[0].title_lines)
 
 
 def _join(lines: list[str]) -> str:
