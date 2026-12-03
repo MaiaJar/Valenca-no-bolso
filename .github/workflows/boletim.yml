@@ -9,6 +9,8 @@
 #
 # On demand (Actions > Boletim Oficial > Run workflow):
 #   run      same as the daily run
+#   refresh  reads again the editions on the pending branch (after the
+#            extractor changed) and commits the result there
 #   list     prints the edition PDFs on the Prefeitura's 2026 page
 #   preview  prints the acts that would be stored for the given PDFs
 #   dump     prints their text (CPF and RG masked), to build tests.
@@ -21,7 +23,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [run, list, preview, dump]
+        options: [run, refresh, list, preview, dump]
         default: run
       urls:
         description: PDF URLs separated by spaces (preview and dump)
@@ -68,7 +70,7 @@ jobs:
           fi
 
       - name: Continue the pending branch, if any
-        if: github.event_name == 'schedule' || inputs.mode == 'run'
+        if: github.event_name == 'schedule' || inputs.mode == 'run' || inputs.mode == 'refresh'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -85,6 +87,15 @@ jobs:
         env:
           LIMIT: ${{ inputs.limit || '10' }}
         run: uv run python -m boletim.cli run --limit "$LIMIT" --report "$RUNNER_TEMP/report.md"
+
+      - name: Read stored editions again
+        if: inputs.mode == 'refresh'
+        working-directory: pipelines/boletim
+        run: |
+          uv run python -m boletim.cli refresh --report "$RUNNER_TEMP/report.md"
+          git add ../../data/boletim
+          git diff --cached --quiet || git commit -q -m "Boletim Oficial: edições relidas com o extrator atual"
+          git push --force-with-lease origin "$BRANCH"
 
       - name: Commit and keep the review issue up to date
         if: github.event_name == 'schedule' || inputs.mode == 'run'

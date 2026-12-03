@@ -2,6 +2,8 @@
 
     uv run python -m boletim.cli run [--limit 10] [--report FILE]
         reads editions not yet in data/boletim and writes one JSON per edition
+    uv run python -m boletim.cli refresh [--report FILE]
+        reads again the editions already in data/boletim (after the extractor changed)
     uv run python -m boletim.cli preview <pdf-url> [...]
         prints the acts it would store, without writing
     uv run python -m boletim.cli dump <pdf-url> [...]
@@ -133,6 +135,30 @@ def cmd_run(args) -> int:
     return 0
 
 
+def cmd_refresh(args) -> int:
+    """Read again every edition already stored, after the extractor changed."""
+    import json
+
+    today = datetime.now(TIMEZONE).date()
+    report: list[str] = []
+    for file in sorted(edition.DATA_DIR.glob("*.json")):
+        old = json.loads(file.read_text(encoding="utf-8"))
+        try:
+            head, pages = read(old["url"])
+        except Exception as error:
+            report.append(f"- não consegui reler a edição {old['edition']}: {error}")
+            continue
+        data = edition.build(head, old["url"], pages, today)
+        data["otherUrls"] = old.get("otherUrls", [])
+        edition.save(data)
+        report.append(f"- edição {data['edition']}: {len(data['acts'])} atos")
+    text = "\n".join(report) or "Nada para reler."
+    print(text)
+    if args.report:
+        Path(args.report).write_text(text + "\n", encoding="utf-8")
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="boletim")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -144,6 +170,9 @@ def main(argv=None) -> int:
     run.add_argument("--limit", type=int, default=10)
     run.add_argument("--report")
     run.set_defaults(run=cmd_run)
+    refresh = sub.add_parser("refresh")
+    refresh.add_argument("--report")
+    refresh.set_defaults(run=cmd_refresh)
     preview = sub.add_parser("preview")
     preview.add_argument("urls", nargs="+")
     preview.set_defaults(run=cmd_preview)
