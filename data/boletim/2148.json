@@ -20,18 +20,18 @@
       "page": 3,
       "kind": "procurement",
       "title": "INEXIGIBILIDADE DE LICITAÇÃO",
-      "section": "COMPRAS E LICITAÇÕES",
+      "section": "CONTRATOS E CONVÊNIOS",
       "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
-      "amountBRL": 1500.0
+      "amountBRL": 2200.0
     },
     {
       "id": "2148-003",
       "page": 3,
       "kind": "procurement",
       "title": "INEXIGIBILIDADE DE LICITAÇÃO",
-      "section": "COMPRAS E LICITAÇÕES",
+      "section": "CONTRATOS E CONVÊNIOS",
       "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
-      "amountBRL": 2200.0
+      "amountBRL": 5600.0
     },
     {
       "id": "2148-004",
@@ -40,7 +40,7 @@
       "title": "INEXIGIBILIDADE DE LICITAÇÃO",
       "section": "COMPRAS E LICITAÇÕES",
       "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
-      "amountBRL": 5600.0
+      "amountBRL": 1500.0
     },
     {
       "id": "2148-005",
@@ -100,7 +100,7 @@
       "kind": "contract",
       "title": "EXTRATO DE TERMO DE ADITAMENTO 003/2026",
       "section": "CONTRATOS E CONVÊNIOS",
-      "subject": "Desempenhar Função de Ouvidor"
+      "subject": "Tradutor e Interprete de Libras"
     },
     {
       "id": "2148-013",
@@ -108,7 +108,7 @@
       "kind": "contract",
       "title": "EXTRATO DE TERMO DE ADITAMENTO 003/2026",
       "section": "CONTRATOS E CONVÊNIOS",
-      "subject": "Agente Administrativo C"
+      "subject": "Desempenhar Função de Ouvidor"
     },
     {
       "id": "2148-014",
@@ -116,7 +116,7 @@
       "kind": "contract",
       "title": "EXTRATO DE TERMO DE ADITAMENTO 003/2026",
       "section": "CONTRATOS E CONVÊNIOS",
-      "subject": "Tradutor e Interprete de Libras"
+      "subject": "Agente administrativo C"
     },
     {
       "id": "2148-015",
@@ -124,7 +124,7 @@
       "kind": "contract",
       "title": "EXTRATO DE TERMO DE ADITAMENTO 003/2026",
       "section": "CONTRATOS E CONVÊNIOS",
-      "subject": "Agente administrativo C"
+      "subject": "Agente Administrativo C"
     },
     {
       "id": "2148-016",

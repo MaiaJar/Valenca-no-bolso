@@ -12,12 +12,19 @@
       "page": 3,
       "kind": "contract",
       "title": "EXTRATO TERMO DE AUTORIZAÇÃO DE USO DE ESPAÇO PÚBLICO Nº",
+      "section": "ATOS DO PODER EXECUTIVO"
+    },
+    {
+      "id": "2141-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
       "section": "ATOS DO PODER EXECUTIVO",
       "subject": "USO DE ESPAÇO PÚBLICO - PRAÇA GETÚLIO VARGAS, NO DISTRITO DE CONSERVATÓRIA - VALENÇA/RJ, para a realização do “5º FESTIVAL DELÍCIAS DO VALE DO CAFÉ” , no período de 7 e 8 de agosto do ano corrente.",
       "amountBRL": 1162.33
     },
     {
-      "id": "2141-002",
+      "id": "2141-003",
       "page": 3,
       "kind": "contract",
       "title": "EXTRATO DE CONTRATO",
@@ -26,7 +33,7 @@
       "amountBRL": 27998.0
     },
     {
-      "id": "2141-003",
+      "id": "2141-004",
       "page": 3,
       "kind": "contract",
       "title": "EXTRATO DE CONTRATO",
@@ -35,22 +42,13 @@
       "amountBRL": 12697.21
     },
     {
-      "id": "2141-004",
+      "id": "2141-005",
       "page": 3,
       "kind": "contract",
       "title": "EXTRATO DE CONTRATO",
       "section": "CONTRATOS E CONVÊNIOS",
       "subject": "Contratação de emissora de televisão para prestação de serviços de divulgação institucional, campanhas educativas, avisos oficiais, utilidade pública, publicidade institucional, cobertura de ações governamentais e demais conteúdos de interesse público da Prefeitura Municipal de Valença/RJ, por meio…",
       "amountBRL": 159999.0
-    },
-    {
-      "id": "2141-005",
-      "page": 3,
-      "kind": "contract",
-      "title": "EXTRATO DE CONTRATO",
-      "section": "CONTRATOS E CONVÊNIOS",
-      "subject": "Aquisição de medicamentos à base de Canabidiol (CBD) para atender as demandas de pacientes assistidos pelo Município de Valença – RJ, por meio do Centro Assistencial e de Mandado por vias administrativas e judiciais.",
-      "amountBRL": 248760.0
     },
     {
       "id": "2141-006",
@@ -297,7 +295,7 @@
       "id": "2141-035",
       "page": 11,
       "kind": "procurement",
-      "title": "ATA DE REGISTRO DE",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 055/2026",
       "section": "COMPRAS E LICITAÇÕES",
       "subject": "Contratação de emissora de televisão para prestação de serviços de divulgação institucional, campanhas",
       "amountBRL": 159999.0
@@ -311,20 +309,6 @@
     },
     {
       "id": "2141-037",
-      "page": 16,
-      "kind": "selection",
-      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR",
-      "section": "PROCESSOS SELETIVOS"
-    },
-    {
-      "id": "2141-038",
-      "page": 16,
-      "kind": "selection",
-      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
-      "section": "PROCESSOS SELETIVOS"
-    },
-    {
-      "id": "2141-039",
       "page": 17,
       "kind": "correction",
       "title": "ERRATA",
@@ -332,7 +316,7 @@
       "subject": "Errata para corrigir erro material, no Decreto Nº. 217, de 27 de agosto de 2026, publicado no Boletim Oficial Edição Nº. 2140, datado de 28/08/2026, página 13"
     },
     {
-      "id": "2141-040",
+      "id": "2141-038",
       "page": 17,
       "kind": "decree",
       "title": "DECRETO Nº 217, DE 27 DE AGOSTO DE 2026",
@@ -340,40 +324,33 @@
       "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
     },
     {
-      "id": "2141-041",
+      "id": "2141-039",
       "page": 17,
       "kind": "notice",
       "title": "EDITAL DE REGULAMENTO E DIVULGAÇÃO",
       "section": "EDITAIS"
     },
     {
-      "id": "2141-042",
+      "id": "2141-040",
       "page": 20,
       "kind": "selection",
-      "title": "CONCURSO PÚBLICO PARA PROVIMENTO DE VAGAS E FORMAÇÃO DE CADASTRO RESERVA PARA CARGOS EFETIVOS DE PROFESSOR III E PROFESSOR IV DA REDE MUNICIPAL DE ENSINO",
+      "title": "CONCURSO PÚBLICO PARA PROVIMENTO DE VAGAS E FORMAÇÃO DE CADASTRO RESERVA PARA CARGOS EFETIVOS DE PROFESSOR III E PROFESSOR IV DA REDE MUNICIPAL DE ENSINO, EDITAL Nº 001, DE 31 DE AGOSTO DE 2026",
       "section": "CONCURSOS PÚBLICOS"
     },
     {
-      "id": "2141-043",
-      "page": 20,
-      "kind": "notice",
-      "title": "EDITAL Nº 001, DE 31 DE AGOSTO DE 2026",
-      "section": "CONCURSOS PÚBLICOS"
-    },
-    {
-      "id": "2141-044",
+      "id": "2141-041",
       "page": 54,
       "kind": "correction",
       "title": "ERRATA",
-      "section": "CONCURSOS PÚBLICOS",
-      "subject": "LEGISLATIVO Errata para corrigir erro material, na Lei Municipal Nº. 4.010, de 27 de agosto de 2026, publicada no Boletim Oficial Edição Nº. 2140, datado de 28/08/2026, páginas 20/21"
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Errata para corrigir erro material, na Lei Municipal Nº. 4.010, de 27 de agosto de 2026, publicada no Boletim Oficial Edição Nº. 2140, datado de 28/08/2026, páginas 20/21"
     },
     {
-      "id": "2141-045",
+      "id": "2141-042",
       "page": 54,
       "kind": "law",
       "title": "LEI N.º 4.010/2026",
-      "section": "CONCURSOS PÚBLICOS",
+      "section": "ATOS DO PODER LEGISLATIVO",
       "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 9.000.000,00 (nove milhões de reais), e dá outras providências."
     }
   ]

@@ -11,17 +11,16 @@
       "id": "2142-001",
       "page": 3,
       "kind": "contract",
-      "title": "EXTRATO DE PUBLICAÇÃO DE APOSTILAMENTO",
-      "section": "CONTRATOS E CONVÊNIOS",
-      "subject": "O PRESENTE INSTRUMENTO CONTRATUAL TEM COMO OBJETIVO INCLUIR AO TERMO DE CONTRATO DE PRESTAÇÃO DE SERVIÇOS N° 091/2025 – ADESÃO À ATA DE REGISTRO DE PREÇOS PREFEITURA DE BARRA MANSA N° 021/2024, CELEBRADO NO PA 7983/2025, REGISTRADOS E PUBLICADOS POR PARTE DA ADMINISTRAÇÃO, VISANDO À INCLUSÃO DAS…"
+      "title": "EXTRATO DE CONTRATO",
+      "section": "ATOS DO PODER EXECUTIVO"
     },
     {
       "id": "2142-002",
       "page": 3,
       "kind": "contract",
-      "title": "EXTRATO DE CONTRATO",
+      "title": "EXTRATO DE PUBLICAÇÃO DE APOSTILAMENTO",
       "section": "CONTRATOS E CONVÊNIOS",
-      "subject": "Contratação de empresa realizar serviços gráficos de publicidade com a confecção de diversos materiais que serão usados em eventos e divulgações, para atender a Assessoria de Comunicação e outros setores, do Município de Valença – RJ.",
+      "subject": "O PRESENTE INSTRUMENTO CONTRATUAL TEM COMO OBJETIVO INCLUIR AO TERMO DE CONTRATO DE PRESTAÇÃO DE SERVIÇOS N° 091/2025 – ADESÃO À ATA DE REGISTRO DE PREÇOS PREFEITURA DE BARRA MANSA N° 021/2024, CELEBRADO NO PA 7983/2025, REGISTRADOS E PUBLICADOS POR PARTE DA ADMINISTRAÇÃO, VISANDO À INCLUSÃO DAS…",
       "amountBRL": 218295.47
     },
     {
@@ -69,10 +68,10 @@
       "id": "2142-008",
       "page": 5,
       "kind": "procurement",
-      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 056/2026",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
-      "amountBRL": 2200.0
+      "subject": "Contratação de empresa realizar serviços gráficos",
+      "amountBRL": 218295.47
     },
     {
       "id": "2142-009",
@@ -81,16 +80,16 @@
       "title": "INEXIGIBILIDADE DE LICITAÇÃO",
       "section": "COMPRAS E LICITAÇÕES",
       "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
-      "amountBRL": 6000.0
+      "amountBRL": 2200.0
     },
     {
       "id": "2142-010",
       "page": 5,
       "kind": "procurement",
-      "title": "ATA DE REGISTRO DE PREÇOS Nº 056/2026",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Contratação de empresa realizar serviços gráficos",
-      "amountBRL": 218295.47
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 6000.0
     },
     {
       "id": "2142-011",
@@ -191,69 +190,41 @@
       "id": "2142-024",
       "page": 11,
       "kind": "selection",
-      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
       "section": "PROCESSOS SELETIVOS"
     },
     {
       "id": "2142-025",
-      "page": 11,
-      "kind": "selection",
-      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
-    },
-    {
-      "id": "2142-026",
-      "page": 12,
-      "kind": "selection",
-      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
-    },
-    {
-      "id": "2142-027",
       "page": 13,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
       "section": "PROCESSOS SELETIVOS"
     },
     {
-      "id": "2142-028",
+      "id": "2142-026",
       "page": 14,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL",
       "section": "PROCESSOS SELETIVOS"
     },
     {
-      "id": "2142-029",
-      "page": 14,
-      "kind": "selection",
-      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL",
-      "section": "PROCESSOS SELETIVOS"
-    },
-    {
-      "id": "2142-030",
-      "page": 14,
-      "kind": "selection",
-      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL",
-      "section": "PROCESSOS SELETIVOS"
-    },
-    {
-      "id": "2142-031",
+      "id": "2142-027",
       "page": 15,
       "kind": "law",
       "title": "LEI N.º 3.987/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Estabelece diretrizes para a organização, consolidação e transparência de informações municipais sobre resíduos sólidos, recicláveis e logística reversa no âmbito do Município de Valença, sob a denominação SIMIR-Valença, dispõe sobre cadastro declaratório e dá outras providências."
+      "subject": "catadores de materiais reutilizáveis e recicláveis, observada a legislação aplicável; VII - transparência ativa, controle social, dados abertos e publicidade dos indicadores municipais, resguardados os dados pessoais, o sigilo legal e o segredo comercial; VIII - simplificação administrativa,…"
     },
     {
-      "id": "2142-032",
+      "id": "2142-028",
       "page": 18,
       "kind": "law",
       "title": "LEI N.º 3.989/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Veda a participação em licitações e a celebração de contratos administrativos com o Município por parte de agentes eletivos, ocupantes de cargo em comissão ou função de confiança, demais servidores públicos municipais e de seus cônjuges, companheiros ou parentes até o terceiro grau; institui…"
+      "subject": "adesão a atas de registro de preços com preços tabelados e sem margem de negociação pelo ente municipal. CAPÍTULO II Veda a participação em licitações DAS VEDAÇÕES e a celebração de contratos administrativos com o Município por parte de agentes eletivos, Art. 3º É vedada a participação em…"
     },
     {
-      "id": "2142-033",
+      "id": "2142-029",
       "page": 20,
       "kind": "law",
       "title": "LEI N.º 3.998/2026",
@@ -261,15 +232,15 @@
       "subject": "Institui o Selo Empresa Amiga da Infância no âmbito do Município de Valença/RJ e dá outras providências."
     },
     {
-      "id": "2142-034",
+      "id": "2142-030",
       "page": 22,
       "kind": "law",
       "title": "LEI N.º 3.999/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Institui o Programa Municipal de Incentivo à Empregabilidade e à Autonomia de Jovens Egressos da Casa Municipal da Criança e do Adolescente e de Serviços de Acolhimento Institucional no Município de Valença e dá outras providências."
+      "subject": "Institui o Programa Municipal de Incentivo à Empregabilidade e à Autonomia de Jovens Egressos da Casa Municipal da Criança e § 2º A participação das empresas observará a legislação trabalhista, previdenciária, de aprendizagem profissional, de estágio, de saúde e segurança do trabalho, bem como as…"
     },
     {
-      "id": "2142-035",
+      "id": "2142-031",
       "page": 23,
       "kind": "law",
       "title": "LEI N.º 4.000/2026",

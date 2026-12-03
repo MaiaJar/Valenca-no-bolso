@@ -11,7 +11,7 @@
       "id": "2140-001",
       "page": 3,
       "kind": "selection",
-      "title": "CONVOCAÇÃO Nº 01/2026",
+      "title": "CONVOCAÇÃO Nº 01/2026 CONCESSÃO DE LICENÇA",
       "section": "ATOS DO PODER EXECUTIVO"
     },
     {
@@ -24,8 +24,8 @@
     {
       "id": "2140-003",
       "page": 4,
-      "kind": "personnel",
-      "title": "EXTRATO DE PUBLICAÇÃO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONTRATO DE TRABALHO",
       "section": "CONTRATOS E CONVÊNIOS"
     },
     {
@@ -39,7 +39,7 @@
       "id": "2140-005",
       "page": 4,
       "kind": "personnel",
-      "title": "EXTRATO DE PUBLICAÇÃO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO POR PRAZO DETERMINADO",
       "section": "CONTRATOS E CONVÊNIOS"
     },
     {
@@ -59,15 +59,15 @@
     {
       "id": "2140-008",
       "page": 5,
-      "kind": "personnel",
-      "title": "EXTRATO DE PUBLICAÇÃO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONTRATO DE TRABALHO",
       "section": "CONTRATOS E CONVÊNIOS"
     },
     {
       "id": "2140-009",
       "page": 5,
       "kind": "personnel",
-      "title": "EXTRATO DE PUBLICAÇÃO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO POR PRAZO DETERMINADO",
       "section": "CONTRATOS E CONVÊNIOS"
     },
     {
@@ -80,9 +80,11 @@
     {
       "id": "2140-011",
       "page": 5,
-      "kind": "personnel",
-      "title": "EXTRATO DE PUBLICAÇÃO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
-      "section": "CONTRATOS E CONVÊNIOS"
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONTRATO DE TRABALHO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "PRESTAÇÃO DE SERVIÇOS PROFISSIONAIS AO CONTRATANTE, DESENVOLVENDO AS ATRIBUIÇÕES INERENTES AO CARGO DE PROFESSORA DE ORQUESTRA, NOS TERMOS DA LEGISLAÇÃO FEDERAL VIGENTE, JUNTO À SECRETARIA MUNICIPAL DE CULTURA E TURISMO, PARA ATENDIMENTO EM CARÁTER EMERGENCIAL-CONTRATAÇÃO REALIZADA PELO PROCESSO…",
+      "amountBRL": 3000.0
     },
     {
       "id": "2140-012",
@@ -95,14 +97,14 @@
       "id": "2140-013",
       "page": 5,
       "kind": "personnel",
-      "title": "EXTRATO DE PUBLICAÇÃO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO POR PRAZO DETERMINADO",
       "section": "CONTRATOS E CONVÊNIOS"
     },
     {
       "id": "2140-014",
       "page": 6,
       "kind": "personnel",
-      "title": "EXTRATO DE PUBLICAÇÃO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONTRATO DE TRABALHO SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E POR PRAZO DETERMINADO ENVELHECIMENTO SAUDÁVEL",
       "section": "CONTRATOS E CONVÊNIOS"
     },
     {
@@ -175,20 +177,12 @@
       "id": "2140-023",
       "page": 8,
       "kind": "correction",
-      "title": "ERRATA",
+      "title": "ERRATA ERRATA",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "ONDE SE LÊ: DESPACHO Processo nº: VLC-020508/001387/2026 Licitação na Modalidade Pregão Eletrônico nº: 90052/2026"
+      "subject": "ONDE SE LÊ: ONDE SE LÊ: DESPACHO DESPACHO Processo nº: VLC-020508/001387/2026"
     },
     {
       "id": "2140-024",
-      "page": 8,
-      "kind": "correction",
-      "title": "ERRATA",
-      "section": "COMPRAS E LICITAÇÕES",
-      "subject": "ONDE SE LÊ: DESPACHO Processo nº: VLC-020508/001143/2026 Licitação na Modalidade Pregão Eletrônico nº: 90049/2026"
-    },
-    {
-      "id": "2140-025",
       "page": 9,
       "kind": "procurement",
       "title": "AVISO DE LICITAÇÃO",
@@ -196,66 +190,59 @@
       "subject": "O objetivo da presente CONCORRÊNCIA PÚBLICA é a escolha da proposta mais vantajosa para a Execução de Pavimentação, Sinalização e Drenagem Superficial em Diversas Ruas no Município de Valença - RJ, SOB REGIME DE EMPREITADA POR PREÇO GLOBAL, de acordo com as exigências deste Edital e respectivos…"
     },
     {
-      "id": "2140-026",
+      "id": "2140-025",
       "page": 9,
       "kind": "procurement",
-      "title": "ATA DE REGISTRO DE",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 053/2026",
       "section": "COMPRAS E LICITAÇÕES",
       "subject": "Aquisição de pão francês de 50g. para atendimento das necessidades alimentares da Casa da Criança e do",
       "amountBRL": 24.0
     },
     {
+      "id": "2140-026",
+      "page": 10,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
       "id": "2140-027",
-      "page": 10,
-      "kind": "selection",
-      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL",
-      "section": "PROCESSOS SELETIVOS"
-    },
-    {
-      "id": "2140-028",
-      "page": 10,
-      "kind": "selection",
-      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL",
-      "section": "PROCESSOS SELETIVOS"
-    },
-    {
-      "id": "2140-029",
       "page": 11,
       "kind": "ordinance",
       "title": "PORTARIA PMV Nº 685, DE 21 DE AGOSTO DE 2026",
       "section": "PORTARIAS"
     },
     {
-      "id": "2140-030",
+      "id": "2140-028",
       "page": 11,
       "kind": "ordinance",
       "title": "PORTARIA PMV Nº 690, DE 26 DE AGOSTO DE 2026",
       "section": "PORTARIAS"
     },
     {
-      "id": "2140-031",
+      "id": "2140-029",
       "page": 11,
       "kind": "ordinance",
       "title": "PORTARIA PMV Nº 691, DE 26 DE AGOSTO DE 2026",
       "section": "PORTARIAS"
     },
     {
-      "id": "2140-032",
+      "id": "2140-030",
       "page": 11,
       "kind": "ordinance",
       "title": "PORTARIA PMV Nº 692, DE 27 DE AGOSTO DE 2026",
       "section": "PORTARIAS"
     },
     {
-      "id": "2140-033",
+      "id": "2140-031",
       "page": 12,
       "kind": "decree",
       "title": "DECRETO Nº 213, DE 27 DE AGOSTO DE 2026",
       "section": "DECRETOS",
-      "subject": "ALTERA O DECRETO Nº. 46, DE ““REGULAMENTA O SISTEMA DE ÂMBITO DA ADMINISTRAÇÃO 25 DE FEVEREIRO DE 2025 QUE, REGISTRO DE PREÇOS-SRP, NO PÚBLICA MUNICIPAL DIRETA, AUTÁRQUICA E FUNDACIONAL E DÁ OUTRAS PROVIDÊNCIAS."
+      "subject": "ALTERA O DECRETO Nº. 46, DE 25 DE FEVEREIRO DE 2025 QUE, ““REGULAMENTA O SISTEMA DE REGISTRO DE PREÇOS-SRP, NO ÂMBITO DA ADMINISTRAÇÃO PÚBLICA MUNICIPAL DIRETA, AUTÁRQUICA E FUNDACIONAL E DÁ OUTRAS PROVIDÊNCIAS."
     },
     {
-      "id": "2140-034",
+      "id": "2140-032",
       "page": 12,
       "kind": "decree",
       "title": "DECRETO Nº 215, DE 27 DE AGOSTO DE 2026",
@@ -263,7 +250,7 @@
       "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
     },
     {
-      "id": "2140-035",
+      "id": "2140-033",
       "page": 13,
       "kind": "decree",
       "title": "DECRETO Nº. 216, DE 27 DE AGOSTO",
@@ -271,7 +258,7 @@
       "subject": "Dispõe sobre correlatas."
     },
     {
-      "id": "2140-036",
+      "id": "2140-034",
       "page": 13,
       "kind": "decree",
       "title": "DECRETO Nº. 217, DE 27 DE AGOSTO",
@@ -279,7 +266,7 @@
       "subject": "Dispõe sobre correlatas."
     },
     {
-      "id": "2140-037",
+      "id": "2140-035",
       "page": 14,
       "kind": "decree",
       "title": "DECRETO Nº. 218, DE 27 DE AGOSTO",
@@ -287,7 +274,7 @@
       "subject": "Dispõe sobre correlatas."
     },
     {
-      "id": "2140-038",
+      "id": "2140-036",
       "page": 14,
       "kind": "decree",
       "title": "DECRETO Nº. 219, DE 27 DE AGOSTO",
@@ -295,7 +282,7 @@
       "subject": "Dispõe sobre correlatas."
     },
     {
-      "id": "2140-039",
+      "id": "2140-037",
       "page": 15,
       "kind": "decree",
       "title": "DECRETO Nº 220, DE 27 DE AGOSTO DE 2026",
@@ -303,7 +290,7 @@
       "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
     },
     {
-      "id": "2140-040",
+      "id": "2140-038",
       "page": 15,
       "kind": "decree",
       "title": "DECRETO Nº 221, DE 27 DE AGOSTO DE 2026",
@@ -311,7 +298,7 @@
       "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
     },
     {
-      "id": "2140-041",
+      "id": "2140-039",
       "page": 16,
       "kind": "decree",
       "title": "DECRETO Nº. 222, DE 27 DE AGOSTO",
@@ -319,7 +306,7 @@
       "subject": "Dispõe sobre correlatas."
     },
     {
-      "id": "2140-042",
+      "id": "2140-040",
       "page": 16,
       "kind": "decree",
       "title": "DECRETO Nº. 223, DE 28 DE AGOSTO",
@@ -327,7 +314,7 @@
       "subject": "Dispõe sobre correlatas."
     },
     {
-      "id": "2140-043",
+      "id": "2140-041",
       "page": 17,
       "kind": "law",
       "title": "LEI N.º 4.004/2026",
@@ -335,7 +322,7 @@
       "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 141.253,00 (cento e quarenta e um mil, duzentos e cinquenta e três reais), e dá outras providências."
     },
     {
-      "id": "2140-044",
+      "id": "2140-042",
       "page": 18,
       "kind": "law",
       "title": "LEI N.º 4.005/2026",
@@ -343,7 +330,7 @@
       "subject": "Dispõe R$ 3.000.000,00 sobre abertura de Crédito Especial até o valor de (três milhões de reais), e dá outras providências."
     },
     {
-      "id": "2140-045",
+      "id": "2140-043",
       "page": 18,
       "kind": "law",
       "title": "LEI N.º 4.006/2026",
@@ -351,7 +338,7 @@
       "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 2.000.000,00 (dois milhões de reais), e dá outras providências."
     },
     {
-      "id": "2140-046",
+      "id": "2140-044",
       "page": 19,
       "kind": "law",
       "title": "LEI N.º 4.007/2026",
@@ -359,7 +346,7 @@
       "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 1.000.000,00 (um milhão de reais), e dá outras providências."
     },
     {
-      "id": "2140-047",
+      "id": "2140-045",
       "page": 19,
       "kind": "law",
       "title": "LEI N.º 4.008/2026",
@@ -367,7 +354,7 @@
       "subject": "PREFEITO Ementa: “Dispõe sobre abertura de Crédito Especial até o valor de R$ 1.000.000,00 (um milhão de reais), e dá outras providências."
     },
     {
-      "id": "2140-048",
+      "id": "2140-046",
       "page": 20,
       "kind": "law",
       "title": "LEI N.º 4.009/2026",
@@ -375,7 +362,7 @@
       "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 1.700.000,00 (um milhão e setecentos mil reais), e dá outras providências."
     },
     {
-      "id": "2140-049",
+      "id": "2140-047",
       "page": 20,
       "kind": "law",
       "title": "LEI N.º 4.010/2026",
@@ -383,7 +370,7 @@
       "subject": "PREFEITO Ementa: “Dispõe sobre abertura de Crédito Especial até o valor de R$ 2.900.000,00 (dois milhões e novecentos mil reais), e dá outras providências."
     },
     {
-      "id": "2140-050",
+      "id": "2140-048",
       "page": 21,
       "kind": "law",
       "title": "LEI N.º 4.011/2026",
@@ -391,7 +378,7 @@
       "subject": "PREFEITO Ementa: “Dispõe sobre abertura de Crédito Especial até o valor de R$ 2.900.000,00 (dois milhões e novecentos mil reais), e dá outras providências."
     },
     {
-      "id": "2140-051",
+      "id": "2140-049",
       "page": 22,
       "kind": "law",
       "title": "LEI N.º 4.012/2026",
@@ -399,12 +386,12 @@
       "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 154.718,70 (cento e cinquenta e quatro mil, setecentos e dezoito reais e setenta centavos), e dá outras providências."
     },
     {
-      "id": "2140-052",
+      "id": "2140-050",
       "page": 22,
       "kind": "law",
       "title": "LEI N.º 4.013/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Institui a Política Municipal de Alfabetização no âmbito da Rede Pública Municipal de Ensino de Valença/RJ e dá outras providências."
+      "subject": "Art. 3° A Política Municipal de Alfabetização será articulada, especialmente, com: I - a Educação Infantil; II - os anos iniciais do Ensino Fundamental, com especial Institui a Política Municipal de atenção ao 1° e aо 2° ano; Alfabetização no âmbito da Rede Pública Municipal de Ensino III - as…"
     }
   ]
 }

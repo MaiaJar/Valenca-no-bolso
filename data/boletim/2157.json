@@ -63,14 +63,14 @@
       "id": "2157-007",
       "page": 5,
       "kind": "ordinance",
-      "title": "PORTARIA PMV Nº 777, DE 29 DE SETEMBRO DE 2026",
+      "title": "PORTARIA PMV Nº 778, DE 29 DE SETEMBRO DE 2026",
       "section": "PORTARIAS"
     },
     {
       "id": "2157-008",
       "page": 5,
       "kind": "ordinance",
-      "title": "PORTARIA PMV Nº 778, DE 29 DE SETEMBRO DE 2026",
+      "title": "PORTARIA PMV Nº 777, DE 29 DE SETEMBRO DE 2026",
       "section": "PORTARIAS"
     },
     {
@@ -90,16 +90,17 @@
     {
       "id": "2157-011",
       "page": 6,
-      "kind": "decree",
-      "title": "DECRETO Nº. 253, DE 30",
-      "section": "DECRETOS"
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 781, DE 29 DE SETEMBRO DE 2026",
+      "section": "PORTARIAS"
     },
     {
       "id": "2157-012",
       "page": 6,
-      "kind": "ordinance",
-      "title": "PORTARIA PMV Nº 781, DE 29 DE SETEMBRO DE 2026",
-      "section": "DECRETOS"
+      "kind": "decree",
+      "title": "DECRETO Nº 253, DE 30 DE SETEMBRO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
     }
   ]
 }
