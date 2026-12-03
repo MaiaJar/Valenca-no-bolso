@@ -41,9 +41,34 @@ def _line(row: list[Word]) -> Line:
     return Line(" ".join(w.text for w in row), all(w.bold for w in row))
 
 
+def find_gutter(rows: list[list[Word]], width: float) -> float | None:
+    """x of the gap between the two columns, or None for a one-column page.
+
+    Looks in the middle 40% of the page for the x crossed by the fewest rows.
+    Columns are justified, so they rarely meet exactly at width / 2.
+    """
+    if not rows:
+        return None
+    start, end = int(width * 0.3), int(width * 0.7)
+    best_x, best_hits = None, None
+    for x in range(start, end + 1):
+        hits = sum(1 for row in rows if any(w.x0 < x < w.x1 for w in row))
+        # Prefer the point closest to the centre among equally empty ones.
+        if best_hits is None or hits < best_hits or (
+            hits == best_hits and abs(x - width / 2) < abs(best_x - width / 2)
+        ):
+            best_x, best_hits = x, hits
+    if best_hits > len(rows) * 0.3:
+        return None
+    return float(best_x)
+
+
 def reading_order(words: list[Word], width: float) -> list[Line]:
-    mid = width / 2
     rows = _group(words)
+    gutter = find_gutter(rows, width)
+    if gutter is None:
+        return [_line(row) for row in rows]
+    mid = gutter
     out: list[Line] = []
     left: list[Line] = []
     right: list[Line] = []
