@@ -59,6 +59,14 @@ jobs:
         working-directory: pipelines/boletim
         run: uv sync --locked && uv run pytest -q
 
+      - name: Models check (temporary)
+        if: inputs.mode == 'list'
+        env:
+          T: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -i https://models.github.ai/inference/chat/completions -H "Authorization: Bearer $T" -H "Content-Type: application/json" -H "Accept: application/vnd.github+json" -d '{"model":"openai/gpt-4.1-mini","messages":[{"role":"user","content":"diga oi"}]}' | head -c 1500
+          echo; uv --version; cd pipelines/boletim && uv run python -c "import urllib.request,sys;print(sys.version);print(urllib.request.getproxies())"
+
       - name: Inspect
         if: inputs.mode == 'list' || inputs.mode == 'preview' || inputs.mode == 'dump'
         working-directory: pipelines/boletim
