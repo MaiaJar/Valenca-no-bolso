@@ -41,6 +41,14 @@
       "mode": "rendered",
       "linkPattern": "^https://valenca\\.rj\\.gov\\.br/todas-as-noticias/[0-9a-f-]{36}$",
       "related": null
+    },
+    {
+      "id": "prefeitura-plantao-farmacias",
+      "name": "Prefeitura: plantão das farmácias",
+      "url": "https://valenca.rj.gov.br/page/9c098eba-55ff-44e5-a867-e067113cace9/plantao-das-farmacias",
+      "mode": "text",
+      "textPattern": "[Pp]ara o per[íi]odo de \\d{2}/\\d{2}/\\d{4} a \\d{2}/\\d{2}/\\d{4}",
+      "related": null
     }
   ]
 }

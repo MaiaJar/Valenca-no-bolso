@@ -274,9 +274,28 @@ def fetch_rendered(url: str, pattern: str) -> list[tuple[str, str]]:
     return [(urllib.parse.urldefrag(u).url, t) for u, t in links]
 
 
+def text_items(html: str, url: str, pattern: str) -> dict[str, str]:
+    """For pages that change text instead of links (the pharmacy duty table):
+    each match becomes an item with a stable fake URL, so a new period in the
+    text shows up as a new item."""
+    text = re.sub(r"<[^>]+>", " ", html)
+    text = re.sub(r"\s+", " ", text)
+    items: dict[str, str] = {}
+    for match in re.finditer(pattern, text):
+        found = match.group(0).strip()
+        key = re.sub(r"[^0-9a-z]+", "-", _fold(found).lower()).strip("-")
+        items[f"{url}#{key}"] = found
+    return items
+
+
 def read_source(source: dict) -> SourceResult:
     result = SourceResult(source)
     try:
+        if source["mode"] == "text":
+            result.items = text_items(fetch_static(source["url"]), source["url"], source["textPattern"])
+            if not result.items:
+                result.error = "texto esperado não encontrado (a página mudou de formato?)"
+            return result
         if source["mode"] == "rendered":
             links = fetch_rendered(source["url"], source["linkPattern"])
         else:

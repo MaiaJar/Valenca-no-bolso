@@ -114,9 +114,9 @@ class SourcesFileTest(unittest.TestCase):
         for src in watch.load_sources():
             self.assertNotIn(src["id"], ids)
             ids.add(src["id"])
-            self.assertIn(src["mode"], ("static", "rendered"))
+            self.assertIn(src["mode"], ("static", "rendered", "text"))
             self.assertTrue(src["url"].startswith("https://"))
-            re.compile(src["linkPattern"])
+            re.compile(src["textPattern"] if src["mode"] == "text" else src["linkPattern"])
 
 
 class NewSourceTest(unittest.TestCase):
@@ -124,6 +124,13 @@ class NewSourceTest(unittest.TestCase):
         r = watch.SourceResult(source={"id": "a", "name": "Fonte A"}, items={"https://x/1": "1"}, error=None)
         self.assertFalse(watch.is_new_source(r, ["### Fonte A\n- [1](https://x/0)"]))
         self.assertTrue(watch.is_new_source(r, ["### Fonte B\n- [1](https://x/0)"]))
+
+
+class TextItemsTest(unittest.TestCase):
+    def test_period_in_text_becomes_an_item(self):
+        html = "<p>PLANTÃO NOTURNO</p><p>Para o período de 01/05/2025 a 31/12/2025</p>"
+        items = watch.text_items(html, "https://x/plantao", r"[Pp]ara o per[íi]odo de \d{2}/\d{2}/\d{4} a \d{2}/\d{2}/\d{4}")
+        self.assertEqual(items, {"https://x/plantao#para-o-periodo-de-01-05-2025-a-31-12-2025": "Para o período de 01/05/2025 a 31/12/2025"})
 
 
 if __name__ == "__main__":
