@@ -129,11 +129,20 @@ class GitHubModels:
         request = urllib.request.Request(
             self.URL,
             data=json.dumps(payload).encode(),
-            headers={"Authorization": f"Bearer {self.token}", "Content-Type": "application/json"},
+            headers={
+                "Authorization": f"Bearer {self.token}",
+                "Content-Type": "application/json",
+                "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28",
+            },
         )
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
-                body = json.loads(response.read())
+                raw = response.read()
+                try:
+                    body = json.loads(raw)
+                except json.JSONDecodeError as error:
+                    raise RuntimeError(f"resposta inesperada ({response.status}): {raw[:200]!r}") from error
         except urllib.error.HTTPError as error:
             if error.code == 429:
                 raise RateLimited() from error
