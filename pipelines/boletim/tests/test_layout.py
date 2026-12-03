@@ -12,10 +12,10 @@ def test_left_column_is_read_before_right_column():
 
 def test_centred_title_starts_a_new_band():
     words = [
-        w("a", 10, 10), w("b", 310, 10),
+        w("a", 10, 10, width=280), w("b", 310, 10, width=280),
         w("TITLE", 250, 30, bold=True, width=100),
-        w("c", 10, 50), w("d", 310, 50),
-        w("e", 10, 60), w("f", 310, 60),
+        w("c", 10, 50, width=280), w("d", 310, 50, width=280),
+        w("e", 10, 60, width=280), w("f", 310, 60, width=280),
     ]
     assert reading_order(words, 600) == [
         Line("a", False), Line("b", False), Line("TITLE", True),
