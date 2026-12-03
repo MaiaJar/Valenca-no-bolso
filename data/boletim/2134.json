@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "edition": 2134,
+  "date": "2026-08-17",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_21341.pdf",
+  "otherUrls": [],
+  "pages": 6,
+  "readAt": "2026-12-03",
+  "acts": [
+    {
+      "id": "2134-001",
+      "page": 3,
+      "kind": "procurement",
+      "title": "HOMOLOGAÇÃO",
+      "section": "ATOS DO PODER EXECUTIVO"
+    },
+    {
+      "id": "2134-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "REPASSE DE RECURSOS ORIUNDOS DA PORTARIA GM/MS N° 12.036, DE 27 DE JULHO DE 2026, DESTINADOS A ASSISTÊNCIA FINANCEIRA COMPLEMANTAR DA UNIÃO DESTINADA AO CUMPRIMENTO DO PISO SALARIAL NACIONAL DE ENFERMEIROS TÉCNICOS E AUXILIARES DE ENFERMAGEM E PARTEIRAS.",
+      "amountBRL": 2843.0
+    },
+    {
+      "id": "2134-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO, RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO NA PROPOSTA 36000710529202500, CADASTRADA NO SISTEMA OFICIAL INVESTSUS/ MS E APROVADA POR…",
+      "amountBRL": 106728.8
+    },
+    {
+      "id": "2134-004",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO ADITIVO AO CONTRATO Nº 002/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O presente termo aditivo tem por objeto a prorrogação do prazo de vigência do Contrato n° 106/2025 por mais 12 (meses), a partir de 26 de junho de 2026 até 26 de junho de 2027, podendo ser prorrogado sucessivamente, respeitada a vigência máxima decenal, na forma do artigo 107 da Lei nº 14.133, de…"
+    },
+    {
+      "id": "2134-005",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Manutenção e atualização do Portal Institucional do Previ Valença, incluindo a publicação, sob demanda, de informações de interesse dos segurados, beneficiários e demais conteúdos de utilidade pública.",
+      "amountBRL": 7200.0
+    },
+    {
+      "id": "2134-006",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 664, DE 17 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2134-007",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 665, DE 17 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2134-008",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 666, DE 17 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2134-009",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 667, DE 17 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2134-010",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 668, DE 17 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2134-011",
+      "page": 5,
+      "kind": "decree",
+      "title": "DECRETO Nº 200, DE 14 DE AGOSTO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando."
+    },
+    {
+      "id": "2134-012",
+      "page": 5,
+      "kind": "decree",
+      "title": "DECRETO Nº 201, DE 14 DE AGOSTO DE 2026",
+      "section": "DECRETOS",
+      "subject": "nº. 3.855, de 27 de novembro de 2025. CUMPRA-SE. Ementa: “Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando."
+    },
+    {
+      "id": "2134-013",
+      "page": 6,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO ADITIVO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "amountBRL": 24000.0
+    }
+  ]
+}
