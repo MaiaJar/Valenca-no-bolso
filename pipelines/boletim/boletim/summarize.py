@@ -101,55 +101,49 @@ class RateLimited(Exception):
     pass
 
 
-class GitHubModels:
-    """GitHub Models in Actions: no cost, authenticated by the job's token."""
+class Gemini:
+    """Google Gemini API, free tier, key stored as the repository secret GEMINI_API_KEY.
 
-    URL = "https://models.github.ai/inference/chat/completions"
+    (GitHub Models, the first choice in ADR 0014, was retired on 2026-07-30.)
+    The model is configurable with the repository variable BOLETIM_MODEL.
+    """
 
-    def __init__(self, token: str, model: str = "openai/gpt-4.1-mini", pause: float = 4.0):
-        self.token = token
+    BASE = "https://generativelanguage.googleapis.com/v1beta/models"
+
+    def __init__(self, key: str, model: str = "gemini-flash-lite-latest", pause: float = 4.5):
+        self.key = key
         self.model = model
-        self.pause = pause
+        self.pause = pause  # free tier allows about 15 requests a minute
 
     @classmethod
-    def from_env(cls) -> "GitHubModels | None":
-        token = os.environ.get("GITHUB_MODELS_TOKEN")
-        return cls(token, os.environ.get("BOLETIM_MODEL", "openai/gpt-4.1-mini")) if token else None
+    def from_env(cls) -> "Gemini | None":
+        key = os.environ.get("GEMINI_API_KEY")
+        if not key:
+            return None
+        return cls(key, os.environ.get("BOLETIM_MODEL") or "gemini-flash-lite-latest")
 
     def ask(self, text: str) -> str:
         payload = {
-            "model": self.model,
-            "temperature": 0.1,
-            "response_format": {"type": "json_object"},
-            "messages": [
-                {"role": "system", "content": PROMPT.format(topics=", ".join(TOPICS))},
-                {"role": "user", "content": text},
-            ],
+            "systemInstruction": {"parts": [{"text": PROMPT.format(topics=", ".join(TOPICS))}]},
+            "contents": [{"role": "user", "parts": [{"text": text}]}],
+            "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"},
         }
         request = urllib.request.Request(
-            self.URL,
+            f"{self.BASE}/{self.model}:generateContent",
             data=json.dumps(payload).encode(),
-            headers={
-                "Authorization": f"Bearer {self.token}",
-                "Content-Type": "application/json",
-                "Accept": "application/vnd.github+json",
-                "X-GitHub-Api-Version": "2022-11-28",
-            },
+            headers={"x-goog-api-key": self.key, "Content-Type": "application/json"},
         )
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
                 raw = response.read()
-                try:
-                    body = json.loads(raw)
-                except json.JSONDecodeError as error:
-                    raise RuntimeError(f"resposta inesperada ({response.status}): {raw[:200]!r}") from error
         except urllib.error.HTTPError as error:
             if error.code == 429:
                 raise RateLimited() from error
-            raise
+            raise RuntimeError(f"Gemini respondeu {error.code}: {error.read()[:200]!r}") from error
         finally:
             time.sleep(self.pause)
-        return body["choices"][0]["message"]["content"]
+        body = json.loads(raw)
+        return body["candidates"][0]["content"]["parts"][0]["text"]
 
     def summarize(self, title: str, body_lines: list[str]) -> Summary | None:
         return parse(self.ask(act_text(title, body_lines)))

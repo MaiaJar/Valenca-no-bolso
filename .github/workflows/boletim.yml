@@ -2,7 +2,8 @@
 #
 # Every day at 18:37 in Brasília it reads up to 10 editions that are not yet
 # in data/boletim (newest first, so older 2026 editions arrive a few per day),
-# writes plain-language summaries for up to 60 acts with GitHub Models,
+# writes plain-language summaries for up to 60 acts with the Gemini API
+# (free tier; secret GEMINI_API_KEY; skipped when the secret is missing),
 # commits them to the branch boletim/novas-edicoes and keeps one open issue
 # (label "boletim") with what was read and a link to open the pull request.
 # Nothing reaches the site until a person opens and merges that pull request,
@@ -10,7 +11,7 @@
 #
 # On demand (Actions > Boletim Oficial > Run workflow):
 #   run      same as the daily run
-#   summarize only the plain-language summaries (GitHub Models, step 3),
+#   summarize only the plain-language summaries (Gemini, step 3),
 #            up to `limit` acts, for editions already on the branch
 #   refresh  reads again the editions on the pending branch (after the
 #            extractor changed) and commits the result there
@@ -38,7 +39,6 @@ on:
 permissions:
   contents: write
   issues: write
-  models: read
 
 concurrency:
   group: boletim
@@ -58,17 +58,6 @@ jobs:
       - name: Tests
         working-directory: pipelines/boletim
         run: uv sync --locked && uv run pytest -q
-
-      - name: Models check (temporary)
-        if: inputs.mode == 'list'
-        env:
-          T: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          B='{"model":"openai/gpt-4.1-mini","messages":[{"role":"user","content":"diga oi"}]}'
-          for v in 2026-03-10 2022-11-28; do
-            echo "== $v"; curl -sS -L -i https://models.github.ai/inference/chat/completions -H "Authorization: Bearer $T" -H "Content-Type: application/json" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: $v" -d "$B" | head -c 700; echo
-          done
-          echo "== catalog"; curl -sS -i https://models.github.ai/catalog/models -H "Authorization: Bearer $T" | head -c 400
 
       - name: Inspect
         if: inputs.mode == 'list' || inputs.mode == 'preview' || inputs.mode == 'dump'
@@ -107,7 +96,8 @@ jobs:
         if: github.event_name == 'schedule' || inputs.mode == 'run' || inputs.mode == 'summarize'
         working-directory: pipelines/boletim
         env:
-          GITHUB_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BOLETIM_MODEL: ${{ vars.BOLETIM_MODEL }}
           LIMIT: ${{ inputs.mode == 'summarize' && inputs.limit || '60' }}
         run: uv run python -m boletim.cli summarize --limit "$LIMIT" --report "$RUNNER_TEMP/report.md"
 

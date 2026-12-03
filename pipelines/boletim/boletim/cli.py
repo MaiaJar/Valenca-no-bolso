@@ -3,7 +3,7 @@
     uv run python -m boletim.cli run [--limit 10] [--report FILE]
         reads editions not yet in data/boletim and writes one JSON per edition
     uv run python -m boletim.cli summarize [--limit 60] [--report FILE]
-        plain-language summaries for stored editions (needs GITHUB_MODELS_TOKEN)
+        plain-language summaries for stored editions (needs GEMINI_API_KEY)
     uv run python -m boletim.cli refresh [--report FILE]
         reads again the editions already in data/boletim (after the extractor changed)
     uv run python -m boletim.cli preview <pdf-url> [...]
@@ -25,7 +25,7 @@ from zoneinfo import ZoneInfo
 
 from . import acts as acts_mod
 from . import discover, edition, fetch, pdftext
-from .summarize import SUMMARIZED_KINDS, GitHubModels, RateLimited
+from .summarize import SUMMARIZED_KINDS, Gemini, RateLimited
 from .redact import redact
 
 TIMEZONE = ZoneInfo("America/Sao_Paulo")
@@ -179,9 +179,9 @@ def summarize_editions(limit: int, today) -> list[str]:
     """
     import json
 
-    model = GitHubModels.from_env()
+    model = Gemini.from_env()
     if model is None:
-        return ["- resumos: sem GITHUB_MODELS_TOKEN, nada resumido"]
+        return ["- resumos: o segredo GEMINI_API_KEY não está configurado, nada resumido"]
     report: list[str] = []
     calls = 0
     files = sorted(edition.DATA_DIR.glob("*.json"), key=lambda f: int(f.stem), reverse=True)
@@ -206,7 +206,7 @@ def summarize_editions(limit: int, today) -> list[str]:
             try:
                 found = model.summarize(act.title, [l.text for l in act.body])
             except RateLimited:
-                report.append("- resumos: limite diário do GitHub Models atingido, continua amanhã")
+                report.append("- resumos: limite gratuito do Gemini atingido, continua amanhã")
                 edition.save(data)
                 return report
             except Exception as error:  # one failed call must not stop the run

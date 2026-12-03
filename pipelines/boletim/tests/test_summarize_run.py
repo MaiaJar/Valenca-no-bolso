@@ -34,7 +34,7 @@ def test_only_wanted_kinds_are_sent_and_edition_is_marked(tmp_path, monkeypatch)
     edition.save(data, tmp_path)
     model = FakeModel()
     monkeypatch.setattr(edition, "DATA_DIR", tmp_path)
-    monkeypatch.setattr(cli.GitHubModels, "from_env", classmethod(lambda cls: model))
+    monkeypatch.setattr(cli.Gemini, "from_env", classmethod(lambda cls: model))
     monkeypatch.setattr(cli, "read", lambda url: (None, PAGES))
 
     cli.summarize_editions(limit=10, today=date(2026, 12, 3))
