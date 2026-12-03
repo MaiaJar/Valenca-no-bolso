@@ -46,27 +46,28 @@ def build(head: Masthead, url: str, pages: list[list[Line]], read_at: date) -> d
     }
 
 
-def path_for(edition: int, data_dir: Path = DATA_DIR) -> Path:
-    return data_dir / f"{edition}.json"
+def path_for(edition: int, data_dir: Path | None = None) -> Path:
+    return (data_dir or DATA_DIR) / f"{edition}.json"
 
 
-def known_urls(data_dir: Path = DATA_DIR) -> set[str]:
+def known_urls(data_dir: Path | None = None) -> set[str]:
     urls: set[str] = set()
-    for file in data_dir.glob("*.json"):
+    for file in (data_dir or DATA_DIR).glob("*.json"):
         data = json.loads(file.read_text(encoding="utf-8"))
         urls.add(data["url"])
         urls.update(data.get("otherUrls", []))
     return urls
 
 
-def save(data: dict, data_dir: Path = DATA_DIR) -> Path:
+def save(data: dict, data_dir: Path | None = None) -> Path:
+    data_dir = data_dir or DATA_DIR
     data_dir.mkdir(parents=True, exist_ok=True)
     target = path_for(data["edition"], data_dir)
     target.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return target
 
 
-def add_other_url(edition: int, url: str, data_dir: Path = DATA_DIR) -> None:
+def add_other_url(edition: int, url: str, data_dir: Path | None = None) -> None:
     """Same edition uploaded twice under different file names."""
     target = path_for(edition, data_dir)
     data = json.loads(target.read_text(encoding="utf-8"))

@@ -2,6 +2,8 @@
 
     uv run python -m boletim.cli run [--limit 10] [--report FILE]
         reads editions not yet in data/boletim and writes one JSON per edition
+    uv run python -m boletim.cli summarize [--limit 60] [--report FILE]
+        plain-language summaries for stored editions (needs GITHUB_MODELS_TOKEN)
     uv run python -m boletim.cli refresh [--report FILE]
         reads again the editions already in data/boletim (after the extractor changed)
     uv run python -m boletim.cli preview <pdf-url> [...]
@@ -21,7 +23,9 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from . import acts as acts_mod
 from . import discover, edition, fetch, pdftext
+from .summarize import SUMMARIZED_KINDS, GitHubModels, RateLimited
 from .redact import redact
 
 TIMEZONE = ZoneInfo("America/Sao_Paulo")
@@ -150,12 +154,84 @@ def cmd_refresh(args) -> int:
             continue
         data = edition.build(head, old["url"], pages, today)
         data["otherUrls"] = old.get("otherUrls", [])
+        previous = {(a["id"], a["title"]): a for a in old["acts"]}
+        for act in data["acts"]:
+            kept = previous.get((act["id"], act["title"]))
+            if kept and "summary" in kept:
+                act["summary"], act["topic"] = kept["summary"], kept["topic"]
+        for key in ("summarizedAt", "summaryModel"):
+            if key in old:
+                data[key] = old[key]
         edition.save(data)
         report.append(f"- edição {data['edition']}: {len(data['acts'])} atos")
     text = "\n".join(report) or "Nada para reler."
     print(text)
     if args.report:
         Path(args.report).write_text(text + "\n", encoding="utf-8")
+    return 0
+
+
+def summarize_editions(limit: int, today) -> list[str]:
+    """Fill in summaries for stored editions, newest first, at most `limit` model calls.
+
+    An edition is done when it gets `summarizedAt`; acts whose answer was
+    dropped stay without a summary and are not retried.
+    """
+    import json
+
+    model = GitHubModels.from_env()
+    if model is None:
+        return ["- resumos: sem GITHUB_MODELS_TOKEN, nada resumido"]
+    report: list[str] = []
+    calls = 0
+    files = sorted(edition.DATA_DIR.glob("*.json"), key=lambda f: int(f.stem), reverse=True)
+    for file in files:
+        data = json.loads(file.read_text(encoding="utf-8"))
+        if data.get("summarizedAt"):
+            continue
+        wanted = [a for a in data["acts"] if a["kind"] in SUMMARIZED_KINDS and "summary" not in a]
+        if wanted:
+            if calls >= limit:
+                break
+            _, pages = read(data["url"])
+            fresh = {f"{data['edition']}-{n:03d}": act for n, act in enumerate(acts_mod.split(pages), start=1)}
+        done = kept = 0
+        for item in wanted:
+            if calls >= limit:
+                break
+            act = fresh.get(item["id"])
+            if act is None or act.title != item["title"]:
+                continue  # extractor changed since; refresh first
+            calls += 1
+            try:
+                found = model.summarize(act.title, [l.text for l in act.body])
+            except RateLimited:
+                report.append("- resumos: limite diário do GitHub Models atingido, continua amanhã")
+                edition.save(data)
+                return report
+            except Exception as error:  # one failed call must not stop the run
+                report.append(f"- resumo de {item['id']} falhou: {error}")
+                continue
+            done += 1
+            if found:
+                item["summary"], item["topic"] = found.text, found.topic
+                kept += 1
+        if all("summary" in a or a["kind"] not in SUMMARIZED_KINDS for a in data["acts"]) or done == len(wanted):
+            data["summarizedAt"] = today.isoformat()
+            data["summaryModel"] = model.model
+        edition.save(data)
+        if wanted:
+            report.append(f"- edição {data['edition']}: {kept} resumos de {len(wanted)} atos")
+    return report
+
+
+def cmd_summarize(args) -> int:
+    today = datetime.now(TIMEZONE).date()
+    text = "\n".join(summarize_editions(args.limit, today)) or "Nada para resumir."
+    print(text)
+    if args.report:
+        with open(args.report, "a", encoding="utf-8") as out:
+            out.write("\n### Resumos\n" + text + "\n")
     return 0
 
 
@@ -170,6 +246,10 @@ def main(argv=None) -> int:
     run.add_argument("--limit", type=int, default=10)
     run.add_argument("--report")
     run.set_defaults(run=cmd_run)
+    summarize = sub.add_parser("summarize")
+    summarize.add_argument("--limit", type=int, default=60)
+    summarize.add_argument("--report")
+    summarize.set_defaults(run=cmd_summarize)
     refresh = sub.add_parser("refresh")
     refresh.add_argument("--report")
     refresh.set_defaults(run=cmd_refresh)

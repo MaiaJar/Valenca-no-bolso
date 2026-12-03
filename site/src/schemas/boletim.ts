@@ -19,6 +19,12 @@ export const ACT_KINDS = [
   'selection', 'personnel', 'correction', 'notice', 'other',
 ] as const;
 
+export const BOLETIM_TOPICS = [
+  'educacao', 'saude', 'assistencia-social', 'obras-e-urbanismo', 'transito-e-transporte',
+  'cultura-e-turismo', 'esporte-e-lazer', 'meio-ambiente', 'agricultura', 'financas-e-orcamento',
+  'administracao', 'seguranca', 'outros',
+] as const;
+
 export const BoletimActSchema = z.object({
   /** <edition>-<order in the edition>, e.g. 2171-003 */
   id: z.string().regex(/^\d+-\d{3}$/),
@@ -28,6 +34,9 @@ export const BoletimActSchema = z.object({
   section: text.optional(),
   subject: text.max(320).optional(),
   amountBRL: z.number().nonnegative().optional(),
+  /** Plain-language summary written by a model and reviewed in the pull request. */
+  summary: text.max(400).optional(),
+  topic: z.enum(BOLETIM_TOPICS).optional(),
 });
 
 export const BoletimEditionSchema = z
@@ -41,6 +50,9 @@ export const BoletimEditionSchema = z
     pages: z.number().int().positive(),
     readAt: isoDate,
     acts: z.array(BoletimActSchema),
+    /** Set when every act that gets a summary was sent to the model. */
+    summarizedAt: isoDate.optional(),
+    summaryModel: text.optional(),
   })
   .superRefine((e, ctx) => {
     e.acts.forEach((act, i) => {
@@ -48,7 +60,11 @@ export const BoletimEditionSchema = z
         ctx.addIssue({ code: 'custom', path: ['acts', i, 'id'], message: 'act id must start with the edition number' });
       }
       if (act.page > e.pages) ctx.addIssue({ code: 'custom', path: ['acts', i, 'page'], message: 'page beyond the edition' });
-      for (const field of ['title', 'subject'] as const) {
+      if ((act.summary === undefined) !== (act.topic === undefined)) {
+        ctx.addIssue({ code: 'custom', path: ['acts', i, 'topic'], message: 'summary and topic go together' });
+      }
+      if (act.summary?.includes('—')) ctx.addIssue({ code: 'custom', path: ['acts', i, 'summary'], message: 'no em dash' });
+      for (const field of ['title', 'subject', 'summary'] as const) {
         if (CPF.test(act[field] ?? '')) ctx.addIssue({ code: 'custom', path: ['acts', i, field], message: 'contains a CPF' });
       }
     });

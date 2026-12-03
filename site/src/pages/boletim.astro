@@ -9,13 +9,14 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/common/Icon.astro';
 import { formatDate } from '../lib/format';
-import { brl, groupActs, latest, pdfPage, readable } from '../lib/boletim';
+import { brl, explanation, groupActs, latest, pdfPage, readable, TOPIC_LABELS } from '../lib/boletim';
 
 const PORTAL = 'https://valenca.rj.gov.br/page/92c714d1-b4c7-4805-b8e3-16d6d8bf1dae/boletins-oficiais';
 const editions = (await getCollection('boletim')).map((e) => e.data).sort((a, b) => b.edition - a.edition);
 const newest = editions[0];
 const selections = latest(editions, ['selection', 'notice'], 6);
 const laws = latest(editions, ['law'], 6);
+const hasSummaries = editions.some((e) => e.acts.some((a) => a.summary));
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 ---
 <BaseLayout
@@ -55,7 +56,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
                 {selections.map(({ act, edition }) => (
                   <li>
                     <a href={pdfPage(edition.url, act.page)} rel="noopener">{readable(act.title)}</a>
-                    {act.subject && <p>{readable(act.subject)}</p>}
+                    {explanation(act) && <p>{explanation(act)!.text}</p>}
                     <p class="picks__where">Edição {edition.edition}, {formatDate(edition.date)}, página {act.page}</p>
                   </li>
                 ))}
@@ -67,7 +68,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
                 {laws.map(({ act, edition }) => (
                   <li>
                     <a href={pdfPage(edition.url, act.page)} rel="noopener">{act.title}</a>
-                    {act.subject && <p>{readable(act.subject)}</p>}
+                    {explanation(act) && <p>{explanation(act)!.text}</p>}
                     <p class="picks__where">Edição {edition.edition}, {formatDate(edition.date)}</p>
                   </li>
                 ))}
@@ -110,9 +111,10 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
                             <a href={pdfPage(edition.url, act.page)} rel="noopener">
                               {act.kind === 'law' || act.kind === 'decree' ? act.title : readable(act.title)}
                             </a>
-                            {act.subject && <span class="acts__subject">{readable(act.subject)}</span>}
+                            {explanation(act) && <span class="acts__subject">{explanation(act)!.text}</span>}
                             <span class="acts__meta">
                               p. {act.page}
+                              {act.topic && <> · {TOPIC_LABELS[act.topic]}</>}
                               {act.amountBRL !== undefined && <> · {brl(act.amountBRL)}</>}
                             </span>
                           </li>
@@ -135,6 +137,15 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
         Cada leitura passa por revisão antes de entrar no site. Ainda assim é uma leitura automática: se algo aqui estiver
         diferente do PDF, vale o PDF.
       </p>
+      {
+        hasSummaries && (
+          <p>
+            Os resumos de leis, decretos, resoluções, editais e processos seletivos são escritos por inteligência
+            artificial a partir do texto do Boletim e revisados antes de entrar no site. Eles não substituem o ato: o
+            link leva sempre ao PDF.
+          </p>
+        )
+      }
       <p>
         Portarias e contratos de pessoal tratam de pessoas, por isso aparecem só contados. CPF e RG nunca são guardados.
       </p>

@@ -41,6 +41,21 @@ export function latest(editions: BoletimEdition[], kinds: string[], limit: numbe
   return out;
 }
 
+export const TOPIC_LABELS: Record<string, string> = {
+  educacao: 'Educação', saude: 'Saúde', 'assistencia-social': 'Assistência social',
+  'obras-e-urbanismo': 'Obras e urbanismo', 'transito-e-transporte': 'Trânsito e transporte',
+  'cultura-e-turismo': 'Cultura e turismo', 'esporte-e-lazer': 'Esporte e lazer', 'meio-ambiente': 'Meio ambiente',
+  agricultura: 'Agricultura', 'financas-e-orcamento': 'Finanças e orçamento', administracao: 'Administração',
+  seguranca: 'Segurança', outros: 'Outros',
+};
+
+/** What to show under an act: the reviewed summary when there is one, else the subject. */
+export function explanation(act: BoletimAct): { text: string; byModel: boolean } | null {
+  if (act.summary) return { text: act.summary, byModel: true };
+  if (act.subject) return { text: readable(act.subject), byModel: false };
+  return null;
+}
+
 export function brl(value: number): string {
   return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
