@@ -22,3 +22,8 @@ def test_dashes_become_commas_and_text_is_redacted_before_sending():
     s = parse('{"resumo": "Abre crédito — para a saúde.", "tema": "saude"}')
     assert s.text == "Abre crédito, para a saúde."
     assert "[CPF]" in act_text("DECRETO", ["CPF 123.456.789-09"])
+
+
+def test_generic_ending_is_dropped():
+    s = parse('{"resumo": "Abre crédito de R$ 10.000,00 para a Secretaria de Educação. A medida afeta o orçamento da pasta.", "tema": "educacao"}')
+    assert s.text == "Abre crédito de R$ 10.000,00 para a Secretaria de Educação."

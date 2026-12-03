@@ -38,14 +38,19 @@ MAX_SUMMARY = 400
 PROMPT = """Você resume atos do Boletim Oficial da Prefeitura de Valença (RJ) para moradores.
 
 Regras:
-- Escreva em português simples, em no máximo 2 frases curtas, o que o ato faz e quem ele afeta.
+- Escreva em português simples, em no máximo 2 frases curtas, o que o ato faz.
+- Diga quem é afetado só quando isso não for óbvio, e com palavras próprias deste ato. Não termine com frases genéricas como "A medida afeta...".
 - Se houver prazo, valor, vaga, local ou data importante no texto, inclua.
+- Diga exatamente o tipo de ato. Parecer, voto, proposta, indicação ou recomendação é uma opinião: escreva "parecer favorável a...", "propõe...", nunca que algo foi aprovado ou decidido, a não ser que o texto diga isso.
 - Não invente nada que não esteja no texto. Se o texto estiver incompleto, resuma só o que está claro.
 - Nunca escreva nome de pessoa. Pode citar órgãos, secretarias, ruas, bairros e empresas.
 - Não opine nem elogie. Não use travessão.
 - Escolha um tema entre: {topics}.
 
 Responda só com JSON: {{"resumo": "...", "tema": "..."}}"""
+
+# Generic endings the model tends to add; dropped from the summary.
+GENERIC_ENDING = re.compile(r"\s*(A|Esta|Essa) (medida|norma|lei|decisão) (afeta|beneficia|impacta)[^.]*\.\s*$")
 
 # Two or more capitalised words in a row that are not institutions or places.
 NAME_LIKE = re.compile(r"\b[A-ZÀ-Ú][a-zà-ú]+(?:\s+(?:d[aeo]s?\s+)?[A-ZÀ-Ú][a-zà-ú]+)+\b")
@@ -90,6 +95,9 @@ def parse(answer: str) -> Summary | None:
             return None
     text = re.sub(r"\s*[—–]\s*", ", ", str(data.get("resumo", "")).strip())
     topic = str(data.get("tema", "")).strip()
+    shorter = GENERIC_ENDING.sub("", text).strip()
+    if shorter and shorter != text and len(shorter) > 40:
+        text = shorter
     if not text or len(text) > MAX_SUMMARY or topic not in TOPICS:
         return None
     if redact(text) != text or looks_like_a_person(text):
