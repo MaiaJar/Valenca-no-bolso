@@ -64,8 +64,11 @@ jobs:
         env:
           T: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          curl -sS -i https://models.github.ai/inference/chat/completions -H "Authorization: Bearer $T" -H "Content-Type: application/json" -H "Accept: application/vnd.github+json" -d '{"model":"openai/gpt-4.1-mini","messages":[{"role":"user","content":"diga oi"}]}' | head -c 1500
-          echo; uv --version; cd pipelines/boletim && uv run python -c "import urllib.request,sys;print(sys.version);print(urllib.request.getproxies())"
+          B='{"model":"openai/gpt-4.1-mini","messages":[{"role":"user","content":"diga oi"}]}'
+          for v in 2026-03-10 2022-11-28; do
+            echo "== $v"; curl -sS -L -i https://models.github.ai/inference/chat/completions -H "Authorization: Bearer $T" -H "Content-Type: application/json" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: $v" -d "$B" | head -c 700; echo
+          done
+          echo "== catalog"; curl -sS -i https://models.github.ai/catalog/models -H "Authorization: Bearer $T" | head -c 400
 
       - name: Inspect
         if: inputs.mode == 'list' || inputs.mode == 'preview' || inputs.mode == 'dump'
