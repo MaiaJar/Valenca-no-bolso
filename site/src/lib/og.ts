@@ -14,7 +14,7 @@ const require = createRequire(import.meta.url);
 const font = (pkg: string) => readFile(require.resolve(pkg));
 
 const palettes = {
-  base: { bg: '#14171c', panel: '#191c21', ink: '#ffffff', soft: '#c9cfd6', hl: '#f2c14e', line: '#3a414b' },
+  base: { bg: '#2b1a12', panel: '#3a2519', ink: '#ffffff', soft: '#e3d6c6', hl: '#e3b04b', line: '#4a3428' },
   gamer: { bg: '#1a1033', panel: '#2a1b52', ink: '#ffffff', soft: '#d6cef5', hl: '#b8f24a', line: '#4a3690' },
 } as const;
 

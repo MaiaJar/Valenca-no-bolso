@@ -1,5 +1,5 @@
 /*
- * Design tokens, base theme "Valença em foto" (see docs/DESIGN.md).
+ * Design tokens, base theme "Valença em foto" with the "Cafezal" colors (see docs/DESIGN.md).
  * The page is carried by real photos of the city; the interface stays quiet:
  * near-white surfaces, near-black ink, one blue for actions (the sky and the
  * municipal flag), one ochre for status on dark (the trim of the Cathedral).
@@ -73,30 +73,30 @@
 @media (prefers-color-scheme: dark) {
   :root,
   [data-theme='base'] {
-    --color-bg: #0f1114;
-    --color-surface: #191c21;
-    --color-ink: #eceef1;
-    --color-ink-soft: #b3bac3;
-    --color-border: #2c3139;
-    --color-primary: #8db8f0;
-    --color-on-primary: #0f1114;
-    --color-accent: #8db8f0;
-    --color-ochre: #f2c14e;
+    --color-bg: #1a110c;
+    --color-surface: #261a12;
+    --color-ink: #f6efe4;
+    --color-ink-soft: #cdbba8;
+    --color-border: #3b2b20;
+    --color-primary: #9fd0a8;
+    --color-on-primary: #1a110c;
+    --color-accent: #9fd0a8;
+    --color-ochre: #e3b04b;
     --color-warning-bg: #3d2c08;
     --color-warning-ink: #f8d98c;
     --color-success-bg: #15301f;
     --color-success-ink: #a9dcb5;
     --color-danger-bg: #3e1713;
     --color-danger-ink: #f5b3ab;
-    --color-focus: #8db8f0;
+    --color-focus: #9fd0a8;
 
-    --band-bg: var(--color-bg);
-    --band-ink: var(--color-ink);
-    --band-edge: 1px solid var(--color-border);
-    --rule: 3px solid var(--color-ink);
+    --band-bg: #1f3b28;
+    --band-ink: #f6efe4;
+    --band-edge: 6px dotted #c4473f;
+    --rule: 5px dotted #9fd0a8;
     --panel-radius: 6px 24px 6px 24px;
 
-    --pass-bg: #191c21;
-    --pass-border: #353b44;
+    --pass-bg: #261a12;
+    --pass-border: #4a3428;
   }
 }
