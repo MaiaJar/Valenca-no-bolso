@@ -1,0 +1,198 @@
+---
+/**
+ * Site search. The index is built by Pagefind after `astro build` (package.json)
+ * and served with the site: the search runs in the visitor's browser, nothing
+ * is sent anywhere (ADR 0005). Pages opt in through data-pagefind-body on <main>.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout
+  title="Buscar"
+  description="Busque em todo o Valença no Bolso: oportunidades, Boletim Oficial, agenda, ônibus e farmácias."
+  searchable={false}
+>
+  <div class="container search">
+    <h1>Buscar no site</h1>
+    <form class="search__form" role="search" action="" method="get">
+      <label for="q">O que você procura?</label>
+      <div class="search__row">
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="Ex.: professor, Conservatória, matrícula" />
+        <button type="submit"><Icon name="search" size={18} /> Buscar</button>
+      </div>
+    </form>
+    <p class="search__status" role="status" aria-live="polite"></p>
+    <ol class="search__results"></ol>
+    <noscript><p>A busca precisa de JavaScript ligado no navegador.</p></noscript>
+    <p class="search__note">
+      A busca roda no seu navegador: o que você digita não é enviado a ninguém. Ela cobre oportunidades, o Boletim
+      Oficial, a agenda, os ônibus e as farmácias.
+    </p>
+  </div>
+</BaseLayout>
+
+<script is:inline define:vars={{ base }}>
+  const input = document.getElementById('q');
+  const status = document.querySelector('.search__status');
+  const list = document.querySelector('.search__results');
+  let pagefind;
+  let latest = 0;
+
+  async function load() {
+    if (!pagefind) {
+      pagefind = await import(`${base}pagefind/pagefind.js`);
+      await pagefind.options({ baseUrl: base });
+    }
+    return pagefind;
+  }
+
+  function item(data) {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = data.url;
+    a.textContent = data.meta.title || data.url;
+    const p = document.createElement('p');
+    p.innerHTML = data.excerpt; // Pagefind escapes the text and only adds <mark>
+    li.append(a, p);
+    const subs = (data.sub_results || []).filter((s) => s.url !== data.url).slice(0, 3);
+    if (subs.length) {
+      const ul = document.createElement('ul');
+      for (const s of subs) {
+        const sli = document.createElement('li');
+        const sa = document.createElement('a');
+        sa.href = s.url;
+        sa.textContent = s.title;
+        sli.append(sa);
+        ul.append(sli);
+      }
+      li.append(ul);
+    }
+    return li;
+  }
+
+  async function run(q) {
+    const id = ++latest;
+    list.replaceChildren();
+    if (!q.trim()) {
+      status.textContent = '';
+      return;
+    }
+    status.textContent = 'Buscando…';
+    try {
+      const pf = await load();
+      const found = await pf.search(q);
+      const data = await Promise.all(found.results.slice(0, 15).map((r) => r.data()));
+      if (id !== latest) return;
+      const n = found.results.length;
+      status.textContent = n === 0 ? `Nada encontrado para "${q}".` : `${n} ${n === 1 ? 'página' : 'páginas'} com "${q}".`;
+      list.replaceChildren(...data.map(item));
+    } catch {
+      status.textContent = 'A busca não carregou. Tente recarregar a página.';
+    }
+  }
+
+  const params = new URLSearchParams(location.search);
+  const initial = params.get('q') || '';
+  input.value = initial;
+  if (initial) run(initial);
+  let timer;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const url = new URL(location.href);
+      if (input.value) url.searchParams.set('q', input.value);
+      else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+      run(input.value);
+    }, 250);
+  });
+  document.querySelector('.search__form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    run(input.value);
+  });
+</script>
+
+<style>
+  .search {
+    display: grid;
+    gap: var(--s-6);
+    padding-block: var(--s-12) var(--s-16);
+  }
+  .search h1 {
+    font-size: var(--text-3xl);
+  }
+  .search__form {
+    display: grid;
+    gap: var(--s-2);
+    max-width: var(--measure);
+  }
+  .search__form label {
+    font-weight: 700;
+  }
+  .search__row {
+    display: flex;
+    gap: var(--s-2);
+  }
+  .search__row input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: var(--s-2) var(--s-3);
+    font: inherit;
+    color: var(--color-ink);
+    background: var(--color-bg);
+    border: 2px solid var(--color-ink-soft);
+    border-radius: var(--radius-sm);
+  }
+  .search__row button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: 48px;
+    padding-inline: var(--s-4);
+    font: inherit;
+    font-weight: 700;
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .search__status {
+    color: var(--color-ink-soft);
+  }
+  .search__results {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    max-width: var(--measure);
+  }
+  .search__results > :global(li) {
+    display: grid;
+    gap: var(--s-1);
+    padding-block: var(--s-4);
+    border-top: 1px solid var(--color-border);
+  }
+  .search__results :global(li > a) {
+    font-weight: 700;
+    font-size: var(--text-md);
+  }
+  .search__results :global(mark) {
+    background: var(--color-warning-bg);
+    color: inherit;
+    font-weight: 700;
+    padding-inline: 2px;
+  }
+  .search__results :global(ul) {
+    margin: var(--s-1) 0 0;
+    padding-left: var(--s-4);
+    font-size: var(--text-sm);
+  }
+  .search__note {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+    max-width: var(--measure);
+  }
+</style>

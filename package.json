@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev --root site",
-    "build": "npm run validate && astro build --root site",
+    "build": "npm run validate && astro build --root site && pagefind --site site/dist",
     "preview": "astro preview --root site",
     "check": "astro check --root site",
     "validate": "tsx scripts/validate-data.ts",
@@ -34,6 +34,7 @@
     "@astrojs/check": "^0.9.12",
     "@types/node": "^22.20.7",
     "axe-core": "^4.14.1",
+    "pagefind": "^1.6.0",
     "playwright-core": "^1.65.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3"

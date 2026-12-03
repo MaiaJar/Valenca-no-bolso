@@ -18,8 +18,10 @@ interface Props {
   image?: string;
   /** Turns the page into a redirect (short links): canonical, og:url and refresh point here. */
   redirectTo?: string;
+  /** Include the page in the site search (Pagefind). Off for redirects, 404 and the search page. */
+  searchable?: boolean;
 }
-const { title, description, theme = 'base', image, redirectTo } = Astro.props;
+const { title, description, theme = 'base', image, redirectTo, searchable = !redirectTo } = Astro.props;
 const canonical = new URL(redirectTo ?? Astro.url.pathname, Astro.site);
 const pageTitle = `${title} | ${SITE_NAME}`;
 const imageUrl = image ? new URL(image, Astro.site).href : undefined;
@@ -63,7 +65,7 @@ const goatcounter = GOATCOUNTER_CODE;
   <body data-theme={theme}>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <SiteHeader />
-    <main id="conteudo">
+    <main id="conteudo" data-pagefind-body={searchable ? '' : undefined}>
       <slot />
     </main>
     <SiteFooter />

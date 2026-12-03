@@ -24,7 +24,7 @@ const guides = (await getCollection('opportunities', ({ data }) => data.status !
   .sort((a, b) => order[a.status] - order[b.status]);
 const index = guides.map(({ slug, short, url, title }) => ({ slug, short, url, title }));
 ---
-<BaseLayout title="Página não encontrada" description="Esta página não existe ou mudou de endereço.">
+<BaseLayout title="Página não encontrada" description="Esta página não existe ou mudou de endereço." searchable={false}>
   <div class="container nf">
     <h1>Esta página não existe ou mudou de endereço</h1>
     <p>Às vezes o link chega cortado ou com alguma letra trocada.</p>

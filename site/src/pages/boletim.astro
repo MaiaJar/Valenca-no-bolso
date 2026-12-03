@@ -95,7 +95,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
                 {groupActs(edition.acts).map((group) =>
                   group.id === 'pessoas' ? (
                     <div class="group">
-                      <h3>{group.title}</h3>
+                      <h3 id={`ed-${edition.edition}-${group.id}`}>{group.title}, edição {edition.edition}</h3>
                       <p class="group__people">
                         {plural(group.acts.length, 'ato', 'atos')} sobre servidores e contratados, a partir da{' '}
                         <a href={pdfPage(edition.url, group.acts[0].page)} rel="noopener">página {group.acts[0].page}</a>.
@@ -104,7 +104,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
                     </div>
                   ) : (
                     <div class="group">
-                      <h3>{group.title}</h3>
+                      <h3 id={`ed-${edition.edition}-${group.id}`}>{group.title}, edição {edition.edition}</h3>
                       <ul class="acts">
                         {group.acts.map((act) => (
                           <li>
@@ -152,6 +152,20 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
     </aside>
   </div>
 </BaseLayout>
+
+<script>
+  // Search results and shared links point inside a closed edition: open it.
+  function openTarget() {
+    const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    const details = target?.closest('details');
+    if (target && details && !details.open) {
+      details.open = true;
+      target.scrollIntoView();
+    }
+  }
+  openTarget();
+  window.addEventListener('hashchange', openTarget);
+</script>
 
 <style>
   .boletim {

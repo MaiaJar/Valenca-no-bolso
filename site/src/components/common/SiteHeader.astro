@@ -1,5 +1,6 @@
 ---
 import { href } from '../../lib/format';
+import Icon from './Icon.astro';
 const path = Astro.url.pathname;
 const current = (p: string) => (path.startsWith(href(p)) ? 'page' : undefined);
 ---
@@ -13,6 +14,9 @@ const current = (p: string) => (path.startsWith(href(p)) ? 'page' : undefined);
       <a href={href('/boletim/')} aria-current={current('/boletim/')}>Boletim</a>
       <a href={href('/sobre/')} aria-current={current('/sobre/')}>Quem faz</a>
     </nav>
+    <a class="site-header__search" href={href('/busca/')} aria-current={current('/busca/')}>
+      <Icon name="search" size={20} /><span>Buscar</span>
+    </a>
   </div>
 </header>
 
@@ -40,6 +44,20 @@ const current = (p: string) => (path.startsWith(href(p)) ? 'page' : undefined);
   nav {
     display: flex;
     gap: var(--s-4);
+    margin-left: auto;
+  }
+  .site-header__search {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: 40px;
+    padding-inline: var(--s-3);
+    border: 1px solid currentColor;
+    border-radius: var(--radius-sm);
+    color: var(--band-ink);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    text-decoration: none;
   }
   .site-header__brand,
   nav a {
@@ -58,8 +76,14 @@ const current = (p: string) => (path.startsWith(href(p)) ? 'page' : undefined);
       padding-block: var(--s-2);
     }
     nav {
+      order: 3;
       width: 100%;
+      margin-left: 0;
       justify-content: space-between;
+    }
+    .site-header__search {
+      order: 2;
+      min-height: 36px;
     }
     nav a {
       min-height: 40px;
