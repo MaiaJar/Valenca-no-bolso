@@ -48,9 +48,11 @@ export const BusLineSchema = z
     saleCheck: z
       .object({
         checkedAt: z.iso.date(),
+        /** Day the tickets were for (a single day shown on the ticket site). */
+        forDate: z.iso.date(),
         where: text,
         url: z.url({ protocol: /^https$/ }),
-        summary: text,
+        departures: z.array(z.object({ from: text, to: text, times: z.array(z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/)).min(1) })).min(1),
       })
       .optional(),
     verifiedAt: z.iso.date(),

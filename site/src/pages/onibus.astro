@@ -29,6 +29,8 @@ function origins(line: (typeof lines)[number]) {
   for (const d of line.departures) map.set(d.from, [...(map.get(d.from) ?? []), d]);
   return [...map.entries()];
 }
+const weekday = (iso: string) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR', { weekday: 'long', timeZone: 'America/Sao_Paulo' });
 const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => outOfOrder(d.times).size > 0);
 ---
 <BaseLayout
@@ -81,6 +83,37 @@ const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => ou
                     </summary>
 
                     <div class="line__body">
+                      {line.saleCheck && (
+                        <div class="sale">
+                          <p class="line__warn">
+                            <Icon name="alert" size={18} />
+                            <span>
+                              Os horários que a empresa vende não batem com o cadastro do DETRO-RJ. Veja os dois e
+                              confirme na hora de comprar.
+                            </span>
+                          </p>
+                          <h3>À venda</h3>
+                          <p class="sale__note">
+                            Passagens para {weekday(line.saleCheck.forDate)}, {formatDate(line.saleCheck.forDate)},
+                            consultadas em{' '}
+                            <a href={line.saleCheck.url} target="_blank" rel="noopener">{line.saleCheck.where}</a> em{' '}
+                            {formatDate(line.saleCheck.checkedAt)}.
+                          </p>
+                          {line.saleCheck.departures.map((s) => (
+                            <dl>
+                              <div>
+                                <dt>De {s.from} para {s.to}</dt>
+                                <dd>
+                                  <ul class="times">
+                                    {s.times.map((t) => <li>{t}</li>)}
+                                  </ul>
+                                </dd>
+                              </div>
+                            </dl>
+                          ))}
+                          <h3 class="sale__detro">Cadastro do DETRO-RJ</h3>
+                        </div>
+                      )}
                       {origins(line).map(([from, rows]) => (
                         <div class="line__origin">
                           <h3>Saindo de {from}</h3>
@@ -112,17 +145,6 @@ const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => ou
                           <Icon name="alert" size={18} /> Os horários marcados aparecem fora de ordem na fonte, logo depois
                           de horários do fim da manhã. Podem ser horários da tarde escritos sem o formato 24h. Confirme
                           com a empresa antes de sair.
-                        </p>
-                      )}
-
-                      {line.saleCheck && (
-                        <p class="line__warn">
-                          <Icon name="alert" size={18} />
-                          <span>
-                            {line.saleCheck.summary} Consultado em{' '}
-                            <a href={line.saleCheck.url} target="_blank" rel="noopener">{line.saleCheck.where}</a> em{' '}
-                            {formatDate(line.saleCheck.checkedAt)}.
-                          </span>
                         </p>
                       )}
 
@@ -320,6 +342,22 @@ const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => ou
     background: var(--color-warning-bg);
     padding: var(--s-2) var(--s-3);
     border-radius: var(--radius-sm);
+  }
+  .sale {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .sale h3 {
+    font-size: var(--text-md);
+  }
+  .sale__note {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+    margin-top: calc(-1 * var(--s-2));
+  }
+  .sale__detro {
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--color-border);
   }
   .line__warn :global(svg) {
     flex-shrink: 0;
