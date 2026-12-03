@@ -35,6 +35,36 @@ export function outOfOrder(times: string[]): Set<number> {
   return flagged;
 }
 
+export interface ShownTime {
+  /** Time to show, in 24h format. */
+  time: string;
+  /** Time as the source writes it, when it differs from `time`. */
+  source?: string;
+}
+
+/**
+ * The DETRO pages write some afternoon times in 12h format (…11:50, 12:50,
+ * 02:10, 03:10…). A time that breaks the order is read as afternoon (+12h)
+ * when that puts it back in order; the original stays attached so the page
+ * can show it. Times that still do not fit are left as published.
+ */
+export function inTwentyFourHours(times: string[]): ShownTime[] {
+  let max = '';
+  return times.map((t) => {
+    if (!max || t >= max) {
+      max = t;
+      return { time: t };
+    }
+    const [h, m] = t.split(':').map(Number);
+    const afternoon = `${String(h + 12).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    if (h < 12 && afternoon >= max) {
+      max = afternoon;
+      return { time: afternoon, source: t };
+    }
+    return { time: t, source: t };
+  });
+}
+
 export function formatPrice(value: number): string {
   return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }

@@ -47,3 +47,13 @@ test('municipal contract rejects times out of order', () => {
   line.departures[0].times = ['07:30', '05:30'];
   assert.equal(MunicipalBusLineSchema.safeParse(line).success, false);
 });
+
+import { inTwentyFourHours } from '../site/src/lib/bus.ts';
+
+test('afternoon times written in 12h format are shown in 24h, keeping the original', () => {
+  assert.deepEqual(inTwentyFourHours(['11:50', '12:50', '02:10', '10:15']), [
+    { time: '11:50' }, { time: '12:50' }, { time: '14:10', source: '02:10' }, { time: '22:15', source: '10:15' },
+  ]);
+  assert.deepEqual(inTwentyFourHours(['11:30', '05:20']), [{ time: '11:30' }, { time: '17:20', source: '05:20' }]);
+  assert.deepEqual(inTwentyFourHours(['05:00', '06:00']), [{ time: '05:00' }, { time: '06:00' }]);
+});

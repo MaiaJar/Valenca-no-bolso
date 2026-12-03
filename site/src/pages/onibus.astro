@@ -11,7 +11,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/common/Icon.astro';
 import { formatDate } from '../lib/format';
-import { areaLabel, daysLabel, formatPrice, outOfOrder } from '../lib/bus';
+import { areaLabel, daysLabel, formatPrice, inTwentyFourHours, outOfOrder } from '../lib/bus';
 import { busAreas } from '../schemas/bus';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -125,16 +125,16 @@ const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => ou
                           <h3>Saindo de {from}</h3>
                           <dl>
                             {rows.map((row) => {
-                              const flagged = outOfOrder(row.times);
+                              const shown = inTwentyFourHours(row.times);
                               return (
                                 <div>
                                   <dt>{daysLabel(row.days)}</dt>
                                   <dd>
                                     <ul class="times">
-                                      {row.times.map((t, i) => (
-                                        <li class:list={{ 'times__flag': flagged.has(i) }}>
-                                          {t}
-                                          {flagged.has(i) && <span class="visually-hidden"> (pode ser da tarde)</span>}
+                                      {shown.map((t) => (
+                                        <li class:list={{ 'times__flag': t.source }}>
+                                          {t.time}
+                                          {t.source && <span class="visually-hidden"> (na fonte: {t.source})</span>}
                                         </li>
                                       ))}
                                     </ul>
@@ -148,9 +148,10 @@ const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => ou
 
                       {hasFlag(line) && (
                         <p class="line__warn">
-                          <Icon name="alert" size={18} /> Os horários marcados aparecem fora de ordem na fonte, logo depois
-                          de horários do fim da manhã. Podem ser horários da tarde escritos sem o formato 24h. Confirme
-                          com a empresa antes de sair.
+                          <Icon name="alert" size={18} /> O DETRO-RJ escreve os horários marcados com * no formato de 12
+                          horas (por exemplo, 02:10 logo depois de 12:50). Aqui eles aparecem como horários da tarde e da
+                          noite (14:10). Esses horários não são vendidos em sites de passagem, então confirme com a empresa
+                          antes de sair.
                         </p>
                       )}
 
