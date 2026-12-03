@@ -95,5 +95,11 @@
     "publisher": "DETRO-RJ",
     "url": "https://www.detro.rj.gov.br/regulares-tarifas-itinerario?linha=226003001"
   },
-  "verifiedAt": "2026-12-02"
+  "verifiedAt": "2026-12-02",
+  "saleCheck": {
+    "checkedAt": "2026-12-02",
+    "where": "ClickBus",
+    "url": "https://www.clickbus.com.br/onibus/valenca-rj/rio-de-janeiro-rj-todos",
+    "summary": "Na venda de passagens para sexta, 04/12/2026, a UTIL oferecia saídas diretas de Valença para a Rodoviária Novo Rio às 04:00, 06:30, 08:30, 10:30, 15:30 e 18:00. O cadastro do DETRO-RJ mostra outros horários para sexta. Confira o horário na hora da compra."
+  }
 }

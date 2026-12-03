@@ -75,6 +75,7 @@ const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => ou
                       <span class="line__meta">
                         {line.operator}
                         {/com Ar/i.test(line.service) && <> · com ar-condicionado</>}
+                        {line.saleCheck && <> · horários divergentes</>}
                         {lineFare && <> · {formatPrice(lineFare.price)}</>}
                       </span>
                     </summary>
@@ -111,6 +112,17 @@ const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => ou
                           <Icon name="alert" size={18} /> Os horários marcados aparecem fora de ordem na fonte, logo depois
                           de horários do fim da manhã. Podem ser horários da tarde escritos sem o formato 24h. Confirme
                           com a empresa antes de sair.
+                        </p>
+                      )}
+
+                      {line.saleCheck && (
+                        <p class="line__warn">
+                          <Icon name="alert" size={18} />
+                          <span>
+                            {line.saleCheck.summary} Consultado em{' '}
+                            <a href={line.saleCheck.url} target="_blank" rel="noopener">{line.saleCheck.where}</a> em{' '}
+                            {formatDate(line.saleCheck.checkedAt)}.
+                          </span>
                         </p>
                       )}
 

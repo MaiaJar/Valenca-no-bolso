@@ -40,6 +40,19 @@ export const BusLineSchema = z
       )
       .min(1),
     source: z.object({ publisher: z.literal('DETRO-RJ'), url: z.url({ protocol: /^https$/ }) }),
+    /**
+     * Differences found between the DETRO page and what is actually on sale
+     * (checked by hand on a ticket site). Shown as a warning; the DETRO data
+     * above is never replaced by them.
+     */
+    saleCheck: z
+      .object({
+        checkedAt: z.iso.date(),
+        where: text,
+        url: z.url({ protocol: /^https$/ }),
+        summary: text,
+      })
+      .optional(),
     verifiedAt: z.iso.date(),
   })
   .superRefine((l, ctx) => {
