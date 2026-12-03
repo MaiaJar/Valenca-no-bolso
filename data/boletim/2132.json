@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "edition": 2132,
+  "date": "2026-08-12",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2132.pdf",
+  "otherUrls": [],
+  "pages": 13,
+  "readAt": "2026-12-03",
+  "acts": [
+    {
+      "id": "2132-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO TERMO DE AUTORIZAÇÃO DE USO DE ESPAÇO PÚBLICO Nº",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2132-002",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO de SUSPENSÃO",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2132-003",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 2200.0
+    },
+    {
+      "id": "2132-004",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "USO DE ESPAÇO PÚBLICO - PRAÇA VISCONDE DO RIO PRETO, NA RUA DA AGÊNCIA BANCÁRIA CAIXA ECONÔMICA FEDERAL, CENTRO - VALENÇA/RJ, para a realização do “18ª SAMBA DA INDEPENDÊNCIA” , no dias 6 e 7 de setembro de 2026.",
+      "amountBRL": 1162.33
+    },
+    {
+      "id": "2132-005",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 650.0
+    },
+    {
+      "id": "2132-006",
+      "page": 4,
+      "kind": "notice",
+      "title": "EDITAL Nº 002/PMV/2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2132-007",
+      "page": 4,
+      "kind": "selection",
+      "title": "PÓS-CONVOCAÇÃO N.º 005/SMAEES/2026 AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2132-008",
+      "page": 4,
+      "kind": "notice",
+      "title": "EDITAL Nº 002/PMV/2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2132-009",
+      "page": 4,
+      "kind": "selection",
+      "title": "CONVOCAÇÃO N.º 006/SMAEES/2026 AUXILIAR DE CUIDADOR FEMININO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2132-010",
+      "page": 4,
+      "kind": "notice",
+      "title": "EDITAL Nº 002/PMV/2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2132-011",
+      "page": 4,
+      "kind": "selection",
+      "title": "CONVOCAÇÃO N.º 006/SMAEES/2026 DA CONVOCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2132-012",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 042, DE 11 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2132-013",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 649, DE 5 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2132-014",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 651, DE 7 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2132-015",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 652, DE 10 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2132-016",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 653, DE 10 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2132-017",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 654, DE 10 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2132-018",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 655, DE 10 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2132-019",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 657, DE 10 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2132-020",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 659, DE 11 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2132-021",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 662, DE 12 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2132-022",
+      "page": 7,
+      "kind": "decree",
+      "title": "DECRETO Nº 195, DE 11 DE AGOSTO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2132-023",
+      "page": 7,
+      "kind": "decree",
+      "title": "DECRETO Nº 196, DE 11 DE AGOSTO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
+    },
+    {
+      "id": "2132-024",
+      "page": 8,
+      "kind": "decree",
+      "title": "DECRETO Nº 197, DE 11 DE AGOSTO DE 2026",
+      "section": "DECRETOS",
+      "subject": "TORNA SEM EFEITO O DECRETO MUNICIPAL Nº 167, DE 9 DE JULHO DE 2026, QUE DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR POR EXCESSO DE ARRECADAÇÃO."
+    },
+    {
+      "id": "2132-025",
+      "page": 8,
+      "kind": "decree",
+      "title": "DECRETO Nº 198, DE 11 DE AGOSTO DE 2026",
+      "section": "DECRETOS",
+      "subject": "TORNA SEM EFEITO O DECRETO MUNICIPAL Nº 180, DE 21 DE JULHO DE 2026, QUE DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR POR EXCESSO DE ARRECADAÇÃO."
+    }
+  ]
+}

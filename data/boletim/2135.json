@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "edition": 2135,
+  "date": "2026-08-19",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2135.pdf",
+  "otherUrls": [],
+  "pages": 20,
+  "readAt": "2026-12-03",
+  "acts": [
+    {
+      "id": "2135-001",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 5600.0
+    },
+    {
+      "id": "2135-002",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 2200.0
+    },
+    {
+      "id": "2135-003",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 2200.0
+    },
+    {
+      "id": "2135-004",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 2200.0
+    },
+    {
+      "id": "2135-005",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 2200.0
+    },
+    {
+      "id": "2135-006",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 2850.0
+    },
+    {
+      "id": "2135-007",
+      "page": 4,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2135-008",
+      "page": 4,
+      "kind": "decree",
+      "title": "DECRETO Nº 202, DE 18 DE AGOSTO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2135-009",
+      "page": 5,
+      "kind": "decree",
+      "title": "DECRETO Nº 207, DE 19 DE AGOSTO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2135-010",
+      "page": 6,
+      "kind": "contract",
+      "title": "EXTRATO DO CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição de armários arquivos de aço para estruturação e organização dos espaços físicos onde estão instalados o Departamento de Análise Técnica da SMOPU",
+      "amountBRL": 6391.92
+    },
+    {
+      "id": "2135-011",
+      "page": 6,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2135-012",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 669, DE 17 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2135-013",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 670, DE 17 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2135-014",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 671, DE 17 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2135-015",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 672, DE 17 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2135-016",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 673, DE 17 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2135-017",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 674, DE 17 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2135-018",
+      "page": 8,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL ENVELHECIMENTO SAUDÁVEL DE ASSISTÊNCIA, ESPORTE E",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2135-019",
+      "page": 8,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL ENVELHECIMENTO SAUDÁVEL",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2135-020",
+      "page": 8,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL ENVELHECIMENTO SAUDÁVEL",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2135-021",
+      "page": 9,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2135-022",
+      "page": 9,
+      "kind": "law",
+      "title": "LEI N.º 3.985/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Dispõe sobre diretrizes para a utilização de QR Code em placas de identificação de obras públicas municipais, para divulgação de informações de interesse público, e dá outras providências."
+    },
+    {
+      "id": "2135-023",
+      "page": 10,
+      "kind": "law",
+      "title": "LEI N.º 3.990/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Altera a lei municipal nº 3.260 de 2021, que estabelece as atividades religiosas realizadas nas igrejas e nos templos de qualquer culto como atividade essencial no município de Valença/RJ, e dá outras providências."
+    },
+    {
+      "id": "2135-024",
+      "page": 11,
+      "kind": "law",
+      "title": "LEI N.º 3.994/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Institui o Programa Municipal Império de Desenvolvimento Econômico Local, estabelece diretrizes para o desenvolvimento econômico, inovação, transformação digital e fortalecimento da economia local, e dá outras providências."
+    },
+    {
+      "id": "2135-025",
+      "page": 13,
+      "kind": "law",
+      "title": "LEI N.º 3.995/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Institui subsídio tarifário, custeado mediante subsídio orçamentário, destinado à manutenção da modicidade tarifária, à recomposição parcial do equilíbrio econômico-financeiro e à melhoria da qualidade do serviço público municipal de transporte coletivo urbano de passageiros, no âmbito do Contrato…"
+    },
+    {
+      "id": "2135-026",
+      "page": 16,
+      "kind": "law",
+      "title": "LEI N.º 3.996/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Altera a Lei Delegada nº 39, de 29 de dezembro de 2025, para adequar a atuação do Professor IV – Educação Física, Artes e Língua Inglesa no âmbito da Rede Municipal de Ensino de Valença."
+    },
+    {
+      "id": "2135-027",
+      "page": 17,
+      "kind": "law",
+      "title": "LEI N.º 3.997/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Concede revisão geral anual de 4% (quatro por cento) aos agentes públicos municipais e dá outras providências."
+    }
+  ]
+}

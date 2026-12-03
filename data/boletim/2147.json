@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "edition": 2147,
+  "date": "2026-09-11",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_21471.pdf",
+  "otherUrls": [],
+  "pages": 17,
+  "readAt": "2026-12-03",
+  "acts": [
+    {
+      "id": "2147-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Prestação de serviços de locação, com montagem e adequação da estrutura necessária para a realização da ordenha durante o evento Festa do Leite e Torneio Leiteiro que ocorrerá no distrito de Santa Isabel do Rio Preto, nos dias 10, 11, 12 e 13 de setembro de 2026, evento integrante da programação…",
+      "amountBRL": 2100.0
+    },
+    {
+      "id": "2147-002",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "1.1 Aquisição de uma retroescavadeira traçada que atendam as recomendações dos fabricantes para atender a Prefeitura Municipal de Valença para servir a Secretaria Municipal de Serviço Público."
+    },
+    {
+      "id": "2147-003",
+      "page": 3,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2147-004",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Locação de caminhão boiadeiro/gaiola, para transporte de animais - carga viva - para eventos agropecuários no Município de Valença/RJ, em especial o XII Torneio Leiteiro que ocorrerá no Distrito de Santa Isabel do Rio Preto, nos dias 10, 11, 12 e 13 de setembro de 2026.",
+      "amountBRL": 7000.0
+    },
+    {
+      "id": "2147-005",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE DISPENSA ELETRÔNICA (SRP) Nº 246/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "O objeto da presente Dispensa Eletrônica é a aquisição de telhas para ser ofertado na forma de benefício eventual para atender indivíduos e famílias em situação de vulnerabilidade temporária em decorrência das fortes chuvas que todos os anos atingem o município durante o ano.",
+      "amountBRL": 7.0
+    },
+    {
+      "id": "2147-006",
+      "page": 11,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2147-007",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV, Nº. 701, DE 1º DE SETEMBRO DE",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2147-008",
+      "page": 12,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 733, DE 9 DE SETEMBRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2147-009",
+      "page": 12,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 734, DE 10 DE SETEMBRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2147-010",
+      "page": 12,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 736, DE 10 DE SETEMBRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2147-011",
+      "page": 13,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 738, DE 10 DE SETEMBRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2147-012",
+      "page": 13,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 742, DE 11 DE SETEMBRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2147-013",
+      "page": 13,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 743, DE 11 DE SETEMBRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2147-014",
+      "page": 14,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 744, DE 11 DE SETEMBRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2147-015",
+      "page": 14,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 746, DE 11 DE SETEMBRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2147-016",
+      "page": 15,
+      "kind": "decree",
+      "title": "DECRETO Nº 227, DE 31 DE AGOSTO DE 2026",
+      "section": "DECRETOS",
+      "subject": "REGULAMENTA A LEI MUNICIPAL Nº 3.790/2025 E CONSOLIDA OS PROCEDIMENTOS DE CLASSIFICAÇÃO DE RISCO E LICENCIAMENTO ECONÔMICO NO MUNICÍPIO DE VALENÇA/RJ."
+    },
+    {
+      "id": "2147-017",
+      "page": 17,
+      "kind": "decree",
+      "title": "DECRETO Nº 237, DE 3 DE SETEMBRO DE 2026",
+      "section": "DECRETOS",
+      "subject": "DESIGNA SERVIDOR EM SUBSTITUIÇÃO PARA CARGO DE SECRETÁRIO."
+    },
+    {
+      "id": "2147-018",
+      "page": 17,
+      "kind": "law",
+      "title": "LEI N.º 4.014/2026",
+      "section": "DECRETOS",
+      "subject": "Institui diretrizes para o Programa Patrulha da Pessoa Idosa no Município de Valença."
+    }
+  ]
+}

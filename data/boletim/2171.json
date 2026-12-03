@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "edition": 2171,
+  "date": "2026-10-29",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2171.pdf",
+  "otherUrls": [],
+  "pages": 5,
+  "readAt": "2026-12-03",
+  "acts": [
+    {
+      "id": "2171-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE APOSTILAMENTO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE INSTRUMENTO CONTRATUAL TEM COMO OBJETIVO INCLUIR AO TERMO DE CONTRATO DE LOCAÇÃO N° 088/2026 – INEXIGIBILIDADE DE LICITAÇÃO, CELEBRADO NO PA 020508/001599/2026, REGISTRADOS E PUBLICADOS POR PARTE DA ADMINISTRAÇÃO, VISANDO À INCLUSÃO DAS FUNCIONAIS PROGRAMÁTICAS CITADAS ABAIXO À CLÁUSULA…"
+    },
+    {
+      "id": "2171-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO ADITIVO A CONVÊNIO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE 7º TERMO ADITIVO AO CONVÊNIO N° 414/2023 TEM POR OBJETO A REVISÃO DO PLANO DE TRABALHO INICIALMENTE PACTUADO, EM DECORRÊNCIA DE AJUSTES OPERACIONAIS, SENDO",
+      "amountBRL": 3526066.82
+    },
+    {
+      "id": "2171-003",
+      "page": 3,
+      "kind": "procurement",
+      "title": "EXTRATO DE DISPENSA ELETRÔNICA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição de materiais permanentes destinados ao Programa Melhor em Casa - Serviço de Atendimento Domiciliar - SAD.",
+      "amountBRL": 2142.0
+    },
+    {
+      "id": "2171-004",
+      "page": 3,
+      "kind": "procurement",
+      "title": "EXTRATO DE DISPENSA ELETRÔNICA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição de materiais de consumo, destinados a atender a Secretaria Municipal de Saúde.",
+      "amountBRL": 6936.4
+    },
+    {
+      "id": "2171-005",
+      "page": 3,
+      "kind": "procurement",
+      "title": "EXTRATO DE DISPENSA ELETRÔNICA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição de materiais de consumo, destinados a atender a Secretaria Municipal de Saúde.",
+      "amountBRL": 2298.0
+    },
+    {
+      "id": "2171-006",
+      "page": 3,
+      "kind": "procurement",
+      "title": "EXTRATO DE DISPENSA ELETRÔNICA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição de materiais de consumo, destinados a atender a Secretaria Municipal de Saúde.",
+      "amountBRL": 1404.0
+    },
+    {
+      "id": "2171-007",
+      "page": 4,
+      "kind": "resolution",
+      "title": "PARECER TÉCNICO Nº 005/CMAS/2026",
+      "section": "RESOLUÇÕES"
+    },
+    {
+      "id": "2171-008",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 12000.0
+    },
+    {
+      "id": "2171-009",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 12200.0
+    },
+    {
+      "id": "2171-010",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 12200.0
+    },
+    {
+      "id": "2171-011",
+      "page": 5,
+      "kind": "personnel",
+      "title": "EXTRATO DE CONTRATO DE PESSOAL PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2171-012",
+      "page": 5,
+      "kind": "law",
+      "title": "LEI N.º 4.070/2026",
+      "section": "LEIS",
+      "subject": "Institui a Irmandade (Cidade-Irmã) entre o Município de Valença/RJ e a cidade de Dubai, nos Emirados Árabes Unidos, estabelece diretrizes para cooperação internacional descentralizada."
+    }
+  ]
+}

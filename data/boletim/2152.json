@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "edition": 2152,
+  "date": "2026-09-23",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_21521.pdf",
+  "otherUrls": [],
+  "pages": 14,
+  "readAt": "2026-12-03",
+  "acts": [
+    {
+      "id": "2152-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE APOSTILAMENTO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE INSTRUMENTO CONTRATUAL TEM COMO OBJETIVO INCLUIR AOS TERMOS DE CONTRATO N° 106/2026 E 107/2026, CELEBRADOS NO PA 020508/000671/2026, REGISTRADOS E PUBLICADOS POR PARTE DA ADMINISTRAÇÃO, VISANDO À INCLUSÃO DAS FUNCIONAIS PROGRAMÁTICAS CITADAS ABAIXO ÀS CLÁUSULAS DÉCIMA QUARTA DOS TERMOS…"
+    },
+    {
+      "id": "2152-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição de telhas para ser ofertado na forma de benefício eventual para atender indivíduos e famílias em situação de vulnerabilidade temporária em decorrência das fortes chuvas que todos os anos atingem o município.",
+      "amountBRL": 10710.0
+    },
+    {
+      "id": "2152-003",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 5600.0
+    },
+    {
+      "id": "2152-004",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de materiais permanentes, com recursos financeiros provenientes da Portaria GM/MS n° 689, de 7 de junho de 2023, e da Portaria GM/MS n° 3.949, de 18 de junho de 2024, destinados ao fortalecimento e à qualificação das ações de assistência à saúde, bem como à estruturação e ampliação da…"
+    },
+    {
+      "id": "2152-005",
+      "page": 4,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de telhas para ser ofertado na forma de",
+      "amountBRL": 21.42
+    },
+    {
+      "id": "2152-006",
+      "page": 5,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ENVELHECIMENTO SAUDÁVEL ASSISTÊNCIA, ESPORTE E",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2152-007",
+      "page": 5,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ENVELHECIMENTO SAUDÁVEL ASSISTÊNCIA, ESPORTE E",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2152-008",
+      "page": 6,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2152-009",
+      "page": 7,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2152-010",
+      "page": 7,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2152-011",
+      "page": 8,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2152-012",
+      "page": 9,
+      "kind": "correction",
+      "title": "ERRATA",
+      "section": "PORTARIAS",
+      "subject": "Errata para corrigir erro material, na Portaria nº. 660, de 11 de agosto de 2026, publicada no Boletim Oficial Edição Nº. 2142, datado de 02/09/2026, página 7"
+    },
+    {
+      "id": "2152-013",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 660, DE 11 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2152-014",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 756, DE 22 DE SETEMBRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2152-015",
+      "page": 10,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 757, DE 22 DE SETEMBRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2152-016",
+      "page": 10,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV, Nº. 759, DE",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2152-017",
+      "page": 10,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 758, DE 22 DE SETEMBRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2152-018",
+      "page": 12,
+      "kind": "law",
+      "title": "LEI N.º 4.030/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Institui o Programa Municipal Rede de Vizinhos Agentes no Município de Valença/RJ e dá outras providências."
+    }
+  ]
+}

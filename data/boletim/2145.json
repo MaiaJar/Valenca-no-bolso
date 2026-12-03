@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "edition": 2145,
+  "date": "2026-09-09",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2145.pdf",
+  "otherUrls": [],
+  "pages": 28,
+  "readAt": "2026-12-03",
+  "acts": [
+    {
+      "id": "2145-001",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 2200.0
+    },
+    {
+      "id": "2145-002",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 3500.0
+    },
+    {
+      "id": "2145-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição de fardos prensados e selados de serragem de madeira limpa e seca, destinada à utilização como material de cama/forração nos espaços destinados à permanência dos bovinos participantes de Torneio Leiteiro promovido/apoiado pelo Município de Valença/RJ, no evento Festa do Leite, que…",
+      "amountBRL": 4032.0
+    },
+    {
+      "id": "2145-004",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "CONSTITUI O OBJETO DO PRESENTE CONVÊNIO O REPASSE DE RECURSOS ORIUNDOS DA RESOLUÇÃO SES Nº 4012, DE 14 DE MAIO DE 2026, QUE INSTITUI O COFINANCIAMENTO AOS PRESTADORES HABILITADOS JUNTO AO SUS, PARA O PROCEDIMENTO DE TERAPIA RENAL SUBSTITUTIVA (HEMODIÁLISE) E CONFECÇÃO DE FÍSTULA ARTERIOVENOSA…",
+      "amountBRL": 378000.0
+    },
+    {
+      "id": "2145-005",
+      "page": 3,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 477, DE 18 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2145-006",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 529, DE 1º DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2145-007",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 530, DE 1º DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2145-008",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 531, DE 1º DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2145-009",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 532, DE 1º DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2145-010",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 534, DE 1º DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2145-011",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 571, DE 9 DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2145-012",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 707, DE 2 DE SETEMBRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2145-013",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 732, DE 8 DE SETEMBRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2145-014",
+      "page": 6,
+      "kind": "correction",
+      "title": "ERRATA",
+      "section": "DECRETOS",
+      "subject": "Errata para corrigir erro material, no DECRETO Nº. 228, de 1º de setembro de 2026, publicado no Boletim Oficial Edição Nº. 2142, datado de 02/09/2026, página 9"
+    },
+    {
+      "id": "2145-015",
+      "page": 6,
+      "kind": "decree",
+      "title": "DECRETO Nº 228, DE 1º DE SETEMBRO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+    },
+    {
+      "id": "2145-016",
+      "page": 7,
+      "kind": "decree",
+      "title": "DECRETO Nº 238, DE 9 DE SETEMBRO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+    },
+    {
+      "id": "2145-017",
+      "page": 7,
+      "kind": "decree",
+      "title": "DECRETO Nº 239, DE 9 DE SETEMBRO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2145-018",
+      "page": 8,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2145-019",
+      "page": 8,
+      "kind": "selection",
+      "title": "RESULTADO FINAL",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2145-020",
+      "page": 9,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2145-021",
+      "page": 9,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2145-022",
+      "page": 10,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    }
+  ]
+}

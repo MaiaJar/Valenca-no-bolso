@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "edition": 2137,
+  "date": "2026-02-24",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2137.pdf",
+  "otherUrls": [],
+  "pages": 3,
+  "readAt": "2026-12-03",
+  "acts": [
+    {
+      "id": "2137-001",
+      "page": 3,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 045, DE 24 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2137-002",
+      "page": 3,
+      "kind": "procurement",
+      "title": "EXTRATO DE DISPENSA ELETRÔNICA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de teste rápido de gravidez, destinados à Atenção Primária à Saúde da Secretaria Municipal de Valença.",
+      "amountBRL": 4802.4
+    }
+  ]
+}
