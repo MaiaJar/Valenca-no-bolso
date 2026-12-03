@@ -214,6 +214,12 @@ def build_issue(today: str, results: list[SourceResult], seen: set[str]):
     return title, body
 
 
+def is_new_source(result: SourceResult, bodies: list[str]) -> bool:
+    """A source never mentioned in any vigia issue gets its own starting point."""
+    header = f"### {result.source['name']}"
+    return not any(header in body for body in bodies)
+
+
 def build_baseline(today: str, results: list[SourceResult]):
     lines = [
         "Primeira leitura das fontes. Estes itens já existiam e não são novidade; "
@@ -373,7 +379,12 @@ def main(argv=None) -> int:
             if any(r.items for r in results):
                 print("Ponto de partida:", github.open_issue(*build_baseline(today, results), close=True))
         else:
-            report = build_issue(today, results, seen_urls(bodies))
+            seen = seen_urls(bodies)
+            fresh = [r for r in results if r.items and is_new_source(r, bodies)]
+            if fresh:
+                print("Fonte nova:", github.open_issue(*build_baseline(today, fresh), close=True))
+            known = [r for r in results if r not in fresh]
+            report = build_issue(today, known, seen)
             if report:
                 print("Issue aberta:", github.open_issue(*report))
             else:

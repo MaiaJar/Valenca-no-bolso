@@ -119,5 +119,12 @@ class SourcesFileTest(unittest.TestCase):
             re.compile(src["linkPattern"])
 
 
+class NewSourceTest(unittest.TestCase):
+    def test_source_seen_before_is_not_new(self):
+        r = watch.SourceResult(source={"id": "a", "name": "Fonte A"}, items={"https://x/1": "1"}, error=None)
+        self.assertFalse(watch.is_new_source(r, ["### Fonte A\n- [1](https://x/0)"]))
+        self.assertTrue(watch.is_new_source(r, ["### Fonte B\n- [1](https://x/0)"]))
+
+
 if __name__ == "__main__":
     unittest.main()
