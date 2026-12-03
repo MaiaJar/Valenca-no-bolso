@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "226007000",
+  "number": "P110",
+  "name": "Valença - Volta Redonda",
+  "via": null,
+  "operator": "UTIL",
+  "operatorLegalName": "UTIL - UNIÃO TRANSPORTE INTERESTADUAL DE LUXO LTDA.",
+  "service": "Urbano sem Ar Condicionado",
+  "area": "valenca",
+  "fares": [
+    {
+      "kind": "line",
+      "stretch": "Valença - Volta Redonda",
+      "price": 28.65
+    }
+  ],
+  "departures": [
+    {
+      "from": "Valença",
+      "days": "11111111",
+      "times": [
+        "15:15"
+      ]
+    },
+    {
+      "from": "Volta Redonda",
+      "days": "11111111",
+      "times": [
+        "18:00"
+      ]
+    }
+  ],
+  "source": {
+    "publisher": "DETRO-RJ",
+    "url": "https://www.detro.rj.gov.br/regulares-tarifas-itinerario?linha=226007000"
+  },
+  "verifiedAt": "2026-12-02"
+}

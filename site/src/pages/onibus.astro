@@ -1,0 +1,347 @@
+---
+/**
+ * Intermunicipal bus lines that serve Valença and its districts, as published
+ * by DETRO-RJ (data/bus). Each line opens to its departures grouped by origin
+ * and days, the fares and the link to the official page. Municipal lines
+ * (districts <-> city centre) are not here: the Prefeitura publishes no
+ * timetable yet, and the page says so instead of copying unofficial sites.
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
+import { formatDate } from '../lib/format';
+import { areaLabel, daysLabel, formatPrice, outOfOrder } from '../lib/bus';
+import { busAreas } from '../schemas/bus';
+
+const lines = (await getCollection('bus')).map((e) => e.data);
+const verified = lines.map((l) => l.verifiedAt).sort()[0];
+const groups = busAreas
+  .map((area) => ({
+    area,
+    lines: lines
+      .filter((l) => l.area === area)
+      .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR') || (a.via ?? '').localeCompare(b.via ?? '', 'pt-BR')),
+  }))
+  .filter((g) => g.lines.length);
+
+function origins(line: (typeof lines)[number]) {
+  const map = new Map<string, typeof line.departures>();
+  for (const d of line.departures) map.set(d.from, [...(map.get(d.from) ?? []), d]);
+  return [...map.entries()];
+}
+const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => outOfOrder(d.times).size > 0);
+---
+<BaseLayout
+  title="Ônibus"
+  description="Horários e tarifas das linhas intermunicipais que passam por Valença, Conservatória, Barão de Juparanã e Santa Isabel do Rio Preto, conforme o DETRO-RJ."
+>
+  <div class="container bus">
+    <header class="bus__head">
+      <h1>Ônibus</h1>
+      <p class="bus__lead">
+        Horários e tarifas das linhas intermunicipais que passam por Valença e pelos distritos, do jeito que o DETRO-RJ
+        publica. Conferido em <time datetime={verified}>{formatDate(verified)}</time>.
+      </p>
+      <nav class="bus__jump" aria-label="Ir para">
+        {groups.map((g) => <a href={`#${g.area}`}>{areaLabel[g.area]}</a>)}
+      </nav>
+    </header>
+
+    <aside class="bus__notice" aria-labelledby="municipais">
+      <h2 id="municipais"><Icon name="alert" /> Ônibus entre os distritos e o centro</h2>
+      <p>
+        As linhas que ligam Conservatória, Barão de Juparanã, Santa Isabel, Parapeúna e os bairros ao centro de
+        Valença são municipais. A Prefeitura ainda não publica o quadro de horários delas, então elas não estão aqui.
+        Quando houver fonte oficial, entram nesta página.
+      </p>
+    </aside>
+
+    {
+      groups.map((g) => (
+        <section class="bus__area" aria-labelledby={g.area}>
+          <h2 id={g.area}>{areaLabel[g.area]}</h2>
+          <ul class="bus__lines">
+            {g.lines.map((line) => {
+              const lineFare = line.fares.find((f) => f.kind === 'line');
+              return (
+                <li>
+                  <details class="line">
+                    <summary>
+                      <span class="line__number">{line.number ?? 'sem nº'}</span>
+                      <span class="line__name">
+                        <strong>{line.name}</strong>
+                        {line.via && <span> via {line.via.replace(/^via\s+/i, '')}</span>}
+                      </span>
+                      <span class="line__meta">
+                        {line.operator}
+                        {/com Ar/i.test(line.service) && <> · com ar-condicionado</>}
+                        {lineFare && <> · {formatPrice(lineFare.price)}</>}
+                      </span>
+                    </summary>
+
+                    <div class="line__body">
+                      {origins(line).map(([from, rows]) => (
+                        <div class="line__origin">
+                          <h3>Saindo de {from}</h3>
+                          <dl>
+                            {rows.map((row) => {
+                              const flagged = outOfOrder(row.times);
+                              return (
+                                <div>
+                                  <dt>{daysLabel(row.days)}</dt>
+                                  <dd>
+                                    <ul class="times">
+                                      {row.times.map((t, i) => (
+                                        <li class:list={{ 'times__flag': flagged.has(i) }}>
+                                          {t}
+                                          {flagged.has(i) && <span class="visually-hidden"> (pode ser da tarde)</span>}
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </dd>
+                                </div>
+                              );
+                            })}
+                          </dl>
+                        </div>
+                      ))}
+
+                      {hasFlag(line) && (
+                        <p class="line__warn">
+                          <Icon name="alert" size={18} /> Os horários marcados aparecem fora de ordem na fonte, logo depois
+                          de horários do fim da manhã. Podem ser horários da tarde escritos sem o formato 24h. Confirme
+                          com a empresa antes de sair.
+                        </p>
+                      )}
+
+                      {line.fares.length > 0 && (
+                        <table class="fares">
+                          <caption>Tarifas</caption>
+                          <thead>
+                            <tr>
+                              <th scope="col">Trecho</th>
+                              <th scope="col">Valor</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {line.fares.map((f) => (
+                              <tr>
+                                <td>
+                                  {f.stretch}
+                                  {f.kind === 'line' && <span class="fares__whole"> (linha inteira)</span>}
+                                </td>
+                                <td>{formatPrice(f.price)}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      )}
+
+                      <p class="line__source">
+                        {line.service}. Operada por {line.operatorLegalName.replace(/\.$/, "")}.{' '}
+                        <a href={line.source.url} target="_blank" rel="noopener">
+                          Ver esta linha no DETRO-RJ <Icon name="external" size={16} />
+                        </a>
+                      </p>
+                    </div>
+                  </details>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))
+    }
+
+    <p class="bus__foot">
+      Horários podem mudar sem aviso. O DETRO-RJ informa que linhas de alta frequência podem variar por trânsito,
+      acidentes ou condições da via. Encontrou algo diferente no ponto? <a href={`${import.meta.env.BASE_URL}sobre/#erro`}>Avise</a>.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .bus {
+    padding-block: var(--s-12) var(--s-16);
+    display: grid;
+    gap: var(--s-8);
+  }
+  .bus__head {
+    display: grid;
+    gap: var(--s-4);
+  }
+  h1 {
+    font-size: var(--text-3xl);
+    line-height: 1.02;
+  }
+  .bus__lead {
+    font-size: var(--text-md);
+    max-width: 56ch;
+  }
+  .bus__jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-4);
+    font-weight: 700;
+  }
+  .bus__jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .bus__notice {
+    background: var(--color-warning-bg);
+    color: var(--color-warning-ink);
+    border-radius: var(--radius-md);
+    padding: var(--s-4) var(--s-6);
+    display: grid;
+    gap: var(--s-2);
+  }
+  .bus__notice h2 {
+    font-size: var(--text-md);
+    display: flex;
+    gap: var(--s-2);
+    align-items: center;
+  }
+  .bus__area {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .bus__area > h2 {
+    font-size: var(--text-xl);
+    padding-top: var(--s-3);
+    border-top: 3px solid var(--color-ink);
+    scroll-margin-top: var(--s-4);
+  }
+  .bus__lines {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .line {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+  }
+  .line[open] {
+    border-color: var(--color-ink-soft);
+  }
+  .line summary {
+    display: grid;
+    grid-template-columns: 4.25rem 1fr;
+    gap: var(--s-1) var(--s-3);
+    padding: var(--s-3) var(--s-4);
+    cursor: pointer;
+    min-height: 56px;
+    align-items: center;
+    list-style: none;
+  }
+  .line summary::-webkit-details-marker {
+    display: none;
+  }
+  .line__number {
+    grid-row: span 2;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    padding: var(--s-1) var(--s-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: var(--text-sm);
+  }
+  .line__name span {
+    color: var(--color-ink-soft);
+  }
+  .line__meta {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .line__body {
+    padding: 0 var(--s-4) var(--s-4);
+    display: grid;
+    gap: var(--s-4);
+  }
+  .line__origin h3 {
+    font-size: var(--text-md);
+    margin-bottom: var(--s-2);
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    gap: var(--s-3);
+  }
+  dt {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-ink-soft);
+  }
+  dd {
+    margin: var(--s-1) 0 0;
+  }
+  .times {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-3);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  .times__flag {
+    color: var(--color-warning-ink);
+    background: var(--color-warning-bg);
+    padding-inline: var(--s-1);
+    border-radius: var(--radius-sm);
+  }
+  .times__flag::after {
+    content: '*';
+  }
+  .line__warn {
+    display: flex;
+    gap: var(--s-2);
+    font-size: var(--text-sm);
+    color: var(--color-warning-ink);
+    background: var(--color-warning-bg);
+    padding: var(--s-2) var(--s-3);
+    border-radius: var(--radius-sm);
+  }
+  .fares {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: var(--text-sm);
+  }
+  .fares caption {
+    text-align: left;
+    font-weight: 700;
+    font-size: var(--text-md);
+    margin-bottom: var(--s-2);
+  }
+  .fares th,
+  .fares td {
+    text-align: left;
+    padding: var(--s-2) var(--s-2) var(--s-2) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .fares td:last-child,
+  .fares th:last-child {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .fares__whole {
+    color: var(--color-ink-soft);
+  }
+  .line__source {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .bus__foot {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+    max-width: 60ch;
+  }
+</style>

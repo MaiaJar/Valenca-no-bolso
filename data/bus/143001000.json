@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "143001000",
+  "number": "P415",
+  "name": "Barão de Juparanã - Barra do Piraí",
+  "via": null,
+  "operator": "Viação Progresso",
+  "operatorLegalName": "VIAÇÃO PROGRESSO E TURISMO LTDA.",
+  "service": "Urbano sem Ar Condicionado",
+  "area": "barao-de-juparana",
+  "fares": [
+    {
+      "kind": "line",
+      "stretch": "Barão de Juparanã - Barra do Piraí",
+      "price": 10.85
+    },
+    {
+      "kind": "section",
+      "stretch": "Barão de Juparanã - Demétrio Ribeiro",
+      "price": 4.95
+    },
+    {
+      "kind": "section",
+      "stretch": "Demétrio Ribeiro - Barra do Piraí",
+      "price": 5.95
+    }
+  ],
+  "departures": [
+    {
+      "from": "Barão de Juparanã",
+      "days": "11111000",
+      "times": [
+        "05:00"
+      ]
+    },
+    {
+      "from": "Barão de Juparanã",
+      "days": "00000011",
+      "times": [
+        "08:30"
+      ]
+    },
+    {
+      "from": "Barra do Piraí",
+      "days": "11111000",
+      "times": [
+        "18:30"
+      ]
+    },
+    {
+      "from": "Barra do Piraí",
+      "days": "00000011",
+      "times": [
+        "17:00"
+      ]
+    }
+  ],
+  "source": {
+    "publisher": "DETRO-RJ",
+    "url": "https://www.detro.rj.gov.br/regulares-tarifas-itinerario?linha=143001000"
+  },
+  "verifiedAt": "2026-12-02"
+}

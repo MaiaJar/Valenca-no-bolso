@@ -8,6 +8,7 @@ const current = (p: string) => (path.startsWith(href(p)) ? 'page' : undefined);
     <a class="site-header__brand" href={href('/')}>Valença no Bolso</a>
     <nav aria-label="Principal">
       <a href={href('/oportunidades/')} aria-current={current('/oportunidades/')}>Oportunidades</a>
+      <a href={href('/onibus/')} aria-current={current('/onibus/')}>Ônibus</a>
       <a href={href('/sobre/')} aria-current={current('/sobre/')}>Quem faz</a>
     </nav>
   </div>
@@ -47,9 +48,21 @@ const current = (p: string) => (path.startsWith(href(p)) ? 'page' : undefined);
       gap: var(--s-6);
     }
   }
-  @media (max-width: 23rem) {
-    .site-header__brand {
-      font-size: var(--text-base);
+  /* Three links do not fit next to the name on phones: the menu goes to its own row. */
+  @media (max-width: 35rem) {
+    .site-header__inner {
+      flex-wrap: wrap;
+      row-gap: 0;
+      padding-block: var(--s-2);
+    }
+    nav {
+      width: 100%;
+      justify-content: space-between;
+    }
+    nav a {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
     }
   }
   nav a {

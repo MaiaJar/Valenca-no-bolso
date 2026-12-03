@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "226002000",
+  "number": null,
+  "name": "Niterói - Valença",
+  "via": "via PPCS",
+  "operator": "UTIL",
+  "operatorLegalName": "UTIL - UNIÃO TRANSPORTE INTERESTADUAL DE LUXO LTDA.",
+  "service": "Rodoviários sem Ar Condicionado",
+  "area": "valenca",
+  "fares": [
+    {
+      "kind": "line",
+      "stretch": "Niterói - Valença",
+      "price": 77.0
+    },
+    {
+      "kind": "section",
+      "stretch": "Barra do Piraí - Niterói",
+      "price": 60.45
+    },
+    {
+      "kind": "section",
+      "stretch": "Mendes - Niterói",
+      "price": 47.45
+    },
+    {
+      "kind": "section",
+      "stretch": "Rio de Janeiro - Barra do Piraí",
+      "price": 53.9
+    },
+    {
+      "kind": "section",
+      "stretch": "Rio de Janeiro - Valença",
+      "price": 71.8
+    }
+  ],
+  "departures": [
+    {
+      "from": "Niterói",
+      "days": "11111111",
+      "times": [
+        "09:15",
+        "15:15"
+      ]
+    },
+    {
+      "from": "Valença",
+      "days": "11111111",
+      "times": [
+        "08:30",
+        "18:00"
+      ]
+    }
+  ],
+  "source": {
+    "publisher": "DETRO-RJ",
+    "url": "https://www.detro.rj.gov.br/regulares-tarifas-itinerario?linha=226002000"
+  },
+  "verifiedAt": "2026-12-02"
+}

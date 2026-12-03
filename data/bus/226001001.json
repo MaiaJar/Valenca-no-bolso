@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "226001001",
+  "number": null,
+  "name": "Conservatória - Rio de Janeiro",
+  "via": null,
+  "operator": "UTIL",
+  "operatorLegalName": "UTIL - UNIÃO TRANSPORTE INTERESTADUAL DE LUXO LTDA.",
+  "service": "Rodoviários sem Ar Condicionado",
+  "area": "conservatoria",
+  "fares": [
+    {
+      "kind": "section",
+      "stretch": "Barra do Piraí - Rio de Janeiro",
+      "price": 53.9
+    }
+  ],
+  "departures": [
+    {
+      "from": "Conservatória",
+      "days": "00000010",
+      "times": [
+        "16:00"
+      ]
+    },
+    {
+      "from": "Rio de Janeiro",
+      "days": "00001000",
+      "times": [
+        "20:45"
+      ]
+    }
+  ],
+  "source": {
+    "publisher": "DETRO-RJ",
+    "url": "https://www.detro.rj.gov.br/regulares-tarifas-itinerario?linha=226001001"
+  },
+  "verifiedAt": "2026-12-02"
+}

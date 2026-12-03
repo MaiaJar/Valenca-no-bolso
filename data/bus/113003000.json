@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "113003000",
+  "number": "P430",
+  "name": "Barra do Piraí - Conservatória",
+  "via": "via Ipiabas",
+  "operator": "Viação Barra do Piraí",
+  "operatorLegalName": "VIAÇÃO BARRA DO PIRAÍ TURISMO LTDA.",
+  "service": "Urbano sem Ar Condicionado",
+  "area": "conservatoria",
+  "fares": [
+    {
+      "kind": "line",
+      "stretch": "Barra do Piraí - Conservatória",
+      "price": 12.95
+    },
+    {
+      "kind": "section",
+      "stretch": "Barra do Piraí - Prosperidade",
+      "price": 4.15
+    },
+    {
+      "kind": "section",
+      "stretch": "Desvio Gomes - Prosperidade",
+      "price": 5.05
+    },
+    {
+      "kind": "section",
+      "stretch": "Conservatória - Desvio Gomes",
+      "price": 3.75
+    }
+  ],
+  "departures": [
+    {
+      "from": "Barra do Piraí",
+      "days": "11111111",
+      "times": [
+        "06:00",
+        "08:20",
+        "11:20",
+        "13:40",
+        "16:00",
+        "18:20",
+        "21:00"
+      ]
+    },
+    {
+      "from": "Conservatória",
+      "days": "11111111",
+      "times": [
+        "07:00",
+        "09:30",
+        "12:30",
+        "14:50",
+        "17:10",
+        "19:30",
+        "22:00"
+      ]
+    }
+  ],
+  "source": {
+    "publisher": "DETRO-RJ",
+    "url": "https://www.detro.rj.gov.br/regulares-tarifas-itinerario?linha=113003000"
+  },
+  "verifiedAt": "2026-12-02"
+}

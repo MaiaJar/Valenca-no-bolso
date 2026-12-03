@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "113004002",
+  "number": null,
+  "name": "Barra do Piraí - Valença",
+  "via": null,
+  "operator": "Viação Barra do Piraí",
+  "operatorLegalName": "VIAÇÃO BARRA DO PIRAÍ TURISMO LTDA.",
+  "service": "Rodoviários sem Ar Condicionado",
+  "area": "valenca",
+  "fares": [],
+  "departures": [
+    {
+      "from": "Barra do Piraí",
+      "days": "11111000",
+      "times": [
+        "05:50",
+        "18:10"
+      ]
+    },
+    {
+      "from": "Valença",
+      "days": "11111000",
+      "times": [
+        "06:50",
+        "20:40"
+      ]
+    }
+  ],
+  "source": {
+    "publisher": "DETRO-RJ",
+    "url": "https://www.detro.rj.gov.br/regulares-tarifas-itinerario?linha=113004002"
+  },
+  "verifiedAt": "2026-12-02"
+}

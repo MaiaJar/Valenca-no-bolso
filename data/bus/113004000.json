@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "113004000",
+  "number": "P115",
+  "name": "Barra do Piraí - Valença",
+  "via": null,
+  "operator": "Viação Barra do Piraí",
+  "operatorLegalName": "VIAÇÃO BARRA DO PIRAÍ TURISMO LTDA.",
+  "service": "Urbano sem Ar Condicionado",
+  "area": "valenca",
+  "fares": [
+    {
+      "kind": "line",
+      "stretch": "Barra do Piraí - Valença",
+      "price": 17.35
+    },
+    {
+      "kind": "section",
+      "stretch": "Santa Terezinha - Valença",
+      "price": 4.25
+    },
+    {
+      "kind": "section",
+      "stretch": "Santa Catarina - Santa Terezinha",
+      "price": 4.35
+    },
+    {
+      "kind": "section",
+      "stretch": "Aliança - Santa Catarina",
+      "price": 3.05
+    },
+    {
+      "kind": "section",
+      "stretch": "Aliança - Barra do Piraí",
+      "price": 5.7
+    },
+    {
+      "kind": "section",
+      "stretch": "Barra do Piraí - Santa Terezinha",
+      "price": 13.1
+    },
+    {
+      "kind": "section",
+      "stretch": "Santa Catarina - Valença",
+      "price": 8.6
+    },
+    {
+      "kind": "section",
+      "stretch": "Aliança - Santa Terezinha",
+      "price": 7.45
+    },
+    {
+      "kind": "section",
+      "stretch": "Barra do Piraí - Santa Catarina",
+      "price": 8.75
+    },
+    {
+      "kind": "section",
+      "stretch": "Aliança - Valença",
+      "price": 10.8
+    }
+  ],
+  "departures": [
+    {
+      "from": "Valença",
+      "days": "11111111",
+      "times": [
+        "04:55",
+        "05:50",
+        "07:00",
+        "08:00",
+        "09:30",
+        "10:30",
+        "11:50",
+        "12:50",
+        "02:10",
+        "03:10",
+        "04:20",
+        "05:30",
+        "06:30",
+        "07:20",
+        "09:15",
+        "10:15"
+      ]
+    },
+    {
+      "from": "Barra do Piraí",
+      "days": "11111111",
+      "times": [
+        "05:50",
+        "07:00",
+        "08:20",
+        "09:30",
+        "10:40",
+        "11:30",
+        "01:00",
+        "02:00",
+        "03:15",
+        "04:15",
+        "05:30",
+        "06:40",
+        "07:40",
+        "09:00",
+        "10:30",
+        "11:15"
+      ]
+    }
+  ],
+  "source": {
+    "publisher": "DETRO-RJ",
+    "url": "https://www.detro.rj.gov.br/regulares-tarifas-itinerario?linha=113004000"
+  },
+  "verifiedAt": "2026-12-02"
+}

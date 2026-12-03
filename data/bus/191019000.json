@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "191019000",
+  "number": "P210",
+  "name": "Três Rios - Valença",
+  "via": "via Manoel Duarte",
+  "operator": "Viação Progresso",
+  "operatorLegalName": "VIAÇÃO PROGRESSO E TURISMO LTDA.",
+  "service": "Urbano sem Ar Condicionado",
+  "area": "valenca",
+  "fares": [
+    {
+      "kind": "line",
+      "stretch": "Três Rios - Valença",
+      "price": 35.6
+    },
+    {
+      "kind": "section",
+      "stretch": "Afonso Arinos - Três Rios",
+      "price": 13.1
+    },
+    {
+      "kind": "section",
+      "stretch": "Manuel Duarte - Três Ilhas",
+      "price": 6.6
+    },
+    {
+      "kind": "section",
+      "stretch": "Manuel Duarte - Rio das Flores",
+      "price": 4.75
+    },
+    {
+      "kind": "section",
+      "stretch": "Manuel Duarte - Valença",
+      "price": 12.55
+    },
+    {
+      "kind": "section",
+      "stretch": "Três Ilhas - Três Rios",
+      "price": 18.85
+    },
+    {
+      "kind": "section",
+      "stretch": "Manuel Duarte - Três Rios",
+      "price": 25.45
+    },
+    {
+      "kind": "section",
+      "stretch": "Três Rios - Rio das Flores",
+      "price": 30.2
+    },
+    {
+      "kind": "section",
+      "stretch": "Três Ilhas - Rio das Flores",
+      "price": 11.35
+    },
+    {
+      "kind": "section",
+      "stretch": "Três Ilhas - Valença",
+      "price": 19.15
+    },
+    {
+      "kind": "section",
+      "stretch": "Mont Serrat - Três Ilhas",
+      "price": 5.75
+    },
+    {
+      "kind": "section",
+      "stretch": "Manuel Duarte - Mont Serrat",
+      "price": 12.35
+    },
+    {
+      "kind": "section",
+      "stretch": "Mont Serrat - Rio das Flores",
+      "price": 17.1
+    },
+    {
+      "kind": "section",
+      "stretch": "Mont Serrat - Valença",
+      "price": 24.85
+    }
+  ],
+  "departures": [
+    {
+      "from": "Três Rios",
+      "days": "10000000",
+      "times": [
+        "08:00"
+      ]
+    },
+    {
+      "from": "Três Rios",
+      "days": "00001000",
+      "times": [
+        "08:00",
+        "15:00"
+      ]
+    },
+    {
+      "from": "Três Rios",
+      "days": "00000100",
+      "times": [
+        "08:00"
+      ]
+    },
+    {
+      "from": "Três Rios",
+      "days": "00000011",
+      "times": [
+        "15:00"
+      ]
+    },
+    {
+      "from": "Valença",
+      "days": "10000000",
+      "times": [
+        "11:30"
+      ]
+    },
+    {
+      "from": "Valença",
+      "days": "00001000",
+      "times": [
+        "11:30",
+        "17:45"
+      ]
+    },
+    {
+      "from": "Valença",
+      "days": "00000100",
+      "times": [
+        "11:30"
+      ]
+    },
+    {
+      "from": "Valença",
+      "days": "00000011",
+      "times": [
+        "17:45"
+      ]
+    }
+  ],
+  "source": {
+    "publisher": "DETRO-RJ",
+    "url": "https://www.detro.rj.gov.br/regulares-tarifas-itinerario?linha=191019000"
+  },
+  "verifiedAt": "2026-12-02"
+}

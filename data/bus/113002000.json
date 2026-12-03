@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "113002000",
+  "number": "P125",
+  "name": "Rio das Flores - Valença",
+  "via": null,
+  "operator": "Viação Barra do Piraí",
+  "operatorLegalName": "VIAÇÃO BARRA DO PIRAÍ TURISMO LTDA.",
+  "service": "Urbano sem Ar Condicionado",
+  "area": "valenca",
+  "fares": [
+    {
+      "kind": "line",
+      "stretch": "Rio das Flores - Valença",
+      "price": 9.4
+    },
+    {
+      "kind": "section",
+      "stretch": "Táboas - Valença",
+      "price": 5.25
+    },
+    {
+      "kind": "section",
+      "stretch": "Rio das Flores - Táboas",
+      "price": 4.15
+    }
+  ],
+  "departures": [
+    {
+      "from": "Valença",
+      "days": "11111111",
+      "times": [
+        "04:20",
+        "05:00",
+        "06:00",
+        "07:00",
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00",
+        "20:10",
+        "21:20",
+        "22:15"
+      ]
+    },
+    {
+      "from": "Rio das Flores",
+      "days": "11111111",
+      "times": [
+        "05:00",
+        "06:00",
+        "07:00",
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00",
+        "20:00",
+        "21:00",
+        "22:30",
+        "23:00"
+      ]
+    }
+  ],
+  "source": {
+    "publisher": "DETRO-RJ",
+    "url": "https://www.detro.rj.gov.br/regulares-tarifas-itinerario?linha=113002000"
+  },
+  "verifiedAt": "2026-12-02"
+}

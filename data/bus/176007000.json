@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "176007000",
+  "number": "P494",
+  "name": "Santa Isabel do Rio Preto - Barra Mansa",
+  "via": "via Volta Redonda",
+  "operator": "Viação Elite",
+  "operatorLegalName": "VIAÇÃO ELITE LTDA.",
+  "service": "Urbano sem Ar Condicionado",
+  "area": "santa-isabel-do-rio-preto",
+  "fares": [
+    {
+      "kind": "section",
+      "stretch": "Amparo - Volta Redonda",
+      "price": 9.7
+    },
+    {
+      "kind": "section",
+      "stretch": "Amparo - Barra Mansa",
+      "price": 11.3
+    }
+  ],
+  "departures": [
+    {
+      "from": "Barra Mansa",
+      "days": "11111000",
+      "times": [
+        "11:30",
+        "06:30"
+      ]
+    },
+    {
+      "from": "Barra Mansa",
+      "days": "00000100",
+      "times": [
+        "11:30"
+      ]
+    },
+    {
+      "from": "Barra Mansa",
+      "days": "00000010",
+      "times": [
+        "11:30",
+        "05:20"
+      ]
+    },
+    {
+      "from": "Santa Isabel do Rio Preto",
+      "days": "11111000",
+      "times": [
+        "05:20",
+        "02:30"
+      ]
+    },
+    {
+      "from": "Santa Isabel do Rio Preto",
+      "days": "00000100",
+      "times": [
+        "05:20"
+      ]
+    },
+    {
+      "from": "Santa Isabel do Rio Preto",
+      "days": "00000010",
+      "times": [
+        "05:20",
+        "07:10"
+      ]
+    }
+  ],
+  "source": {
+    "publisher": "DETRO-RJ",
+    "url": "https://www.detro.rj.gov.br/regulares-tarifas-itinerario?linha=176007000"
+  },
+  "verifiedAt": "2026-12-02"
+}

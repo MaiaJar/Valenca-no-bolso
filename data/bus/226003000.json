@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "226003000",
+  "number": null,
+  "name": "Rio de Janeiro - Valença",
+  "via": "via Barra do Piraí",
+  "operator": "UTIL",
+  "operatorLegalName": "UTIL - UNIÃO TRANSPORTE INTERESTADUAL DE LUXO LTDA.",
+  "service": "Rodoviários sem Ar Condicionado",
+  "area": "valenca",
+  "fares": [
+    {
+      "kind": "line",
+      "stretch": "Rio de Janeiro - Valença",
+      "price": 71.8
+    },
+    {
+      "kind": "section",
+      "stretch": "Barra do Piraí - Rio de Janeiro",
+      "price": 53.9
+    }
+  ],
+  "departures": [
+    {
+      "from": "Rio de Janeiro",
+      "days": "01111100",
+      "times": [
+        "13:00"
+      ]
+    },
+    {
+      "from": "Valença",
+      "days": "01100000",
+      "times": [
+        "06:30"
+      ]
+    },
+    {
+      "from": "Valença",
+      "days": "00001010",
+      "times": [
+        "14:00"
+      ]
+    }
+  ],
+  "source": {
+    "publisher": "DETRO-RJ",
+    "url": "https://www.detro.rj.gov.br/regulares-tarifas-itinerario?linha=226003000"
+  },
+  "verifiedAt": "2026-12-02"
+}

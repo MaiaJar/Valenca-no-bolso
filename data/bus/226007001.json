@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "226007001",
+  "number": null,
+  "name": "Barra Mansa - Valença",
+  "via": "via Volta Redonda",
+  "operator": "UTIL",
+  "operatorLegalName": "UTIL - UNIÃO TRANSPORTE INTERESTADUAL DE LUXO LTDA.",
+  "service": "Rodoviários sem Ar Condicionado",
+  "area": "valenca",
+  "fares": [
+    {
+      "kind": "section",
+      "stretch": "Valença - Volta Redonda",
+      "price": 29.35
+    }
+  ],
+  "departures": [
+    {
+      "from": "Barra Mansa",
+      "days": "11111000",
+      "times": [
+        "07:00",
+        "11:00",
+        "12:30",
+        "15:00",
+        "17:00",
+        "18:00",
+        "19:30",
+        "23:30"
+      ]
+    },
+    {
+      "from": "Barra Mansa",
+      "days": "00000100",
+      "times": [
+        "07:00",
+        "15:00",
+        "17:00",
+        "19:30"
+      ]
+    },
+    {
+      "from": "Barra Mansa",
+      "days": "00000010",
+      "times": [
+        "07:00",
+        "15:00",
+        "17:00",
+        "19:30",
+        "23:30"
+      ]
+    },
+    {
+      "from": "Valença",
+      "days": "11111000",
+      "times": [
+        "05:00",
+        "05:30",
+        "07:00",
+        "10:30",
+        "11:30",
+        "13:00",
+        "17:15",
+        "19:20",
+        "20:00"
+      ]
+    },
+    {
+      "from": "Valença",
+      "days": "00000100",
+      "times": [
+        "05:00",
+        "07:00",
+        "13:00",
+        "17:15"
+      ]
+    },
+    {
+      "from": "Valença",
+      "days": "00000010",
+      "times": [
+        "05:00",
+        "07:00",
+        "13:00",
+        "17:15",
+        "20:00"
+      ]
+    }
+  ],
+  "source": {
+    "publisher": "DETRO-RJ",
+    "url": "https://www.detro.rj.gov.br/regulares-tarifas-itinerario?linha=226007001"
+  },
+  "verifiedAt": "2026-12-02"
+}

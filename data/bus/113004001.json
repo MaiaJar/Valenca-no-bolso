@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "113004001",
+  "number": "P451",
+  "name": "Aliança - Valença",
+  "via": null,
+  "operator": "Viação Barra do Piraí",
+  "operatorLegalName": "VIAÇÃO BARRA DO PIRAÍ TURISMO LTDA.",
+  "service": "Urbano sem Ar Condicionado",
+  "area": "valenca",
+  "fares": [],
+  "departures": [
+    {
+      "from": "Valença",
+      "days": "11111000",
+      "times": [
+        "18:30"
+      ]
+    },
+    {
+      "from": "Aliança",
+      "days": "11111000",
+      "times": [
+        "22:00"
+      ]
+    }
+  ],
+  "source": {
+    "publisher": "DETRO-RJ",
+    "url": "https://www.detro.rj.gov.br/regulares-tarifas-itinerario?linha=113004001"
+  },
+  "verifiedAt": "2026-12-02"
+}
