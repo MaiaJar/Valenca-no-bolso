@@ -65,7 +65,9 @@
       "page": 4,
       "kind": "resolution",
       "title": "PARECER TÉCNICO Nº 005/CMAS/2026",
-      "section": "RESOLUÇÕES"
+      "section": "RESOLUÇÕES",
+      "summary": "Parecer do Conselho Municipal de Assistência Social é favorável à renovação dos certificados de inscrição de várias instituições que prestam serviços socioassistenciais em Valença.",
+      "topic": "assistencia-social"
     },
     {
       "id": "2171-008",
@@ -107,7 +109,11 @@
       "kind": "law",
       "title": "LEI N.º 4.070/2026",
       "section": "LEIS",
-      "subject": "Institui a Irmandade (Cidade-Irmã) entre o Município de Valença/RJ e a cidade de Dubai, nos Emirados Árabes Unidos, estabelece diretrizes para cooperação internacional descentralizada."
+      "subject": "Institui a Irmandade (Cidade-Irmã) entre o Município de Valença/RJ e a cidade de Dubai, nos Emirados Árabes Unidos, estabelece diretrizes para cooperação internacional descentralizada.",
+      "summary": "A lei institui a irmandade entre o município de Valença e a cidade de Dubai para cooperação em áreas como educação, cultura, economia, turismo e sustentabilidade. A lei não cria obrigação financeira automática para o município.",
+      "topic": "cultura-e-turismo"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-03",
+  "summaryModel": "gemini-flash-lite-latest"
 }
