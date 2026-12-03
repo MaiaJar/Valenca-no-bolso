@@ -24,6 +24,10 @@ jobs:
         run: npm test
       - name: Watcher tests (Python)
         run: python3 -m unittest discover -s watch
+      - uses: astral-sh/setup-uv@v6
+      - name: Boletim pipeline tests (Python)
+        working-directory: pipelines/boletim
+        run: uv sync --locked && uv run pytest -q
       - name: Type check
         run: npm run check
       - name: Build

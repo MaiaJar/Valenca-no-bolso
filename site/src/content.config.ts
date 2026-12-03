@@ -3,6 +3,7 @@ import { glob } from 'astro/loaders';
 import { OpportunitySchema } from './schemas/opportunity';
 import { BusLineSchema } from './schemas/bus';
 import { AnnualEventSchema, EventSchema } from './schemas/event';
+import { BoletimEditionSchema } from './schemas/boletim';
 
 // Data lives outside the site (../data) so pipelines and the site share it.
 const opportunities = defineCollection({
@@ -25,4 +26,9 @@ const annualEvents = defineCollection({
   schema: AnnualEventSchema,
 });
 
-export const collections = { opportunities, bus, events, annualEvents };
+const boletim = defineCollection({
+  loader: glob({ pattern: '*.json', base: new URL('../../data/boletim', import.meta.url) }),
+  schema: BoletimEditionSchema,
+});
+
+export const collections = { opportunities, bus, events, annualEvents, boletim };

@@ -156,3 +156,30 @@ def test_correction_and_republished_decree():
     )
     assert decree.title == "DECRETO Nº. 217, DE 27 DE AGOSTO DE 2026."
     assert acts.subject(decree) == "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
+
+
+def test_ordinance_title_does_not_swallow_the_signature():
+    found = acts.split([[
+        B("PORTARIA PMV, Nº. 839, DE 26 DE AGOSTO DE 2026"),
+        B("SAULO DE TARSO PEREIRA CORRÊA DA SILVA,"),
+        N("PREFEITO DO MUNICÍPIO DE VALENÇA"),
+    ]])
+    assert found[0].title == "PORTARIA PMV, Nº. 839, DE 26 DE AGOSTO DE 2026"
+
+
+def test_object_stops_at_considerando_and_at_the_responsible_person():
+    found = acts.split([[
+        B("EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE"),
+        N("Objeto: Aquisição de implante subdérmico."),
+        N("Considerando o procedimento ora realizado pela Pregoeira."),
+        B("EXTRATO TERMO DE AUTORIZAÇÃO DE USO DE ESPAÇO PÚBLICO"),
+        N("OBJETO: USO DE ESPAÇO PÚBLICO - PRAÇA GETÚLIO VARGAS, para o festival"),
+        N("no período de 7 e 8 de agosto. RESPONSÁVEL – PESSOA INVENTADA"),
+    ]])
+    assert acts.subject(found[0]) == "Aquisição de implante subdérmico."
+    assert acts.subject(found[1]) == "USO DE ESPAÇO PÚBLICO - PRAÇA GETÚLIO VARGAS, para o festival no período de 7 e 8 de agosto."
+
+
+def test_parecer_keeps_only_its_title():
+    found = acts.split([[B("PARECER TÉCNICO Nº 005/CMAS/2026"), B("INTERESSADAS (OSCs):"), N("1 - ASSOCIAÇÃO EXEMPLO")]])
+    assert acts.subject(found[0]) is None

@@ -59,7 +59,9 @@ BODY_START = re.compile(
 )
 FIELD = re.compile(r"^[A-ZÀ-Úa-zà-ú][\wÀ-ú /.º°]{1,40}\s*:")
 SUBJECT_FIELD = re.compile(r"^OBJETO\s*:\s*", re.IGNORECASE)
-CUT_BEFORE_PARTY = re.compile(r",?\s*(denominad|CNPJ|CPF|inscrit|representand)", re.IGNORECASE)
+CUT_BEFORE_PARTY = re.compile(
+    r",?\s*(denominad|CNPJ|CPF|inscrit|representand|respons[áa]vel\b)", re.IGNORECASE
+)
 AMOUNT = re.compile(r"R\$\s*(?:R\$\s*)?(\d{1,3}(?:\.\d{3})*,\d{2})")
 SUBJECT_MAX = 300
 
@@ -89,7 +91,9 @@ def _is_title_continuation(line: Line, title_lines: list[str]) -> bool:
         return False
     if ACT_START.match(text) or text in SECTIONS or text.startswith("PROCESSO"):
         return False
-    if text != text.upper():
+    if text != text.upper() or text in " ".join(title_lines):
+        return False
+    if re.search(r"DE \d{4}\.?$", title_lines[-1]):  # "PORTARIA ..., DE 19 DE OUTUBRO DE 2026"
         return False
     return not re.search(r"\d", text) or bool(DATE_TAIL.match(text))
 
@@ -165,9 +169,11 @@ def _object(body: list[Line]) -> str | None:
         picked = [line.text.strip()[match.end():]]
         for following in body[index + 1 : index + 10]:
             text = following.text.strip()
-            if following.bold or FIELD.match(text):
+            if following.bold or FIELD.match(text) or text.lower().startswith("considerando"):
                 break
             picked.append(text)
+            if text.endswith("."):
+                break
         text = CUT_BEFORE_PARTY.split(_join(picked), maxsplit=1)[0]
         return _clip(text) if text else None
     return None
@@ -181,7 +187,7 @@ def _correction(body: list[Line]) -> str | None:
 
 def subject(act: Act) -> str | None:
     kind = act.kind
-    if kind in TITLE_ONLY:
+    if kind in TITLE_ONLY or act.title.startswith("PARECER"):
         return None
     if kind in {"law", "decree", "resolution"}:
         found = _ementa(act.body)

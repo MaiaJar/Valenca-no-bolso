@@ -35,6 +35,29 @@ def read(url: str):
     return pdftext.read_pdf(fetch.get(url))
 
 
+HIGHLIGHT = ("selection", "notice", "law", "decree", "resolution")
+PLURALS = {
+    "law": "leis", "decree": "decretos", "ordinance": "portarias", "resolution": "resoluções",
+    "contract": "contratos ou convênios", "procurement": "compras ou licitações",
+    "selection": "processos seletivos ou concursos", "personnel": "contratações de pessoal",
+    "correction": "erratas", "notice": "editais ou atas", "other": "outros",
+}
+
+
+def brief(data: dict) -> list[str]:
+    """Short version for the review issue: counts plus the acts people look for."""
+    counts: dict[str, int] = {}
+    for act in data["acts"]:
+        counts[act["kind"]] = counts.get(act["kind"], 0) + 1
+    parts = ", ".join(f"{n} {PLURALS[k] if n > 1 else KIND_LABELS[k].lower()}" for k, n in counts.items())
+    lines = [f"**Edição {data['edition']}**, {data['date']}: {parts or 'nenhum ato encontrado'}"]
+    for act in data["acts"]:
+        if act["kind"] in HIGHLIGHT:
+            note = f": {act['subject']}" if "subject" in act else ""
+            lines.append(f"- p.{act['page']} {act['title']}{note}")
+    return lines
+
+
 def describe(data: dict) -> list[str]:
     lines = [f"### Edição {data['edition']}, {data['date']} ({data['pages']} páginas, {len(data['acts'])} atos)"]
     for act in data["acts"]:
@@ -96,7 +119,7 @@ def cmd_run(args) -> int:
             continue
         data = edition.build(head, url, pages, today)
         edition.save(data)
-        report += describe(data)
+        report += brief(data) + [""]
     if problems:
         report += ["", "### Problemas", *problems]
     text = "\n".join(report) if report else "Nenhuma edição nova."
