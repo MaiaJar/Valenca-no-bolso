@@ -2,9 +2,10 @@
 /**
  * Intermunicipal bus lines that serve Valença and its districts, as published
  * by DETRO-RJ (data/bus). Each line opens to its departures grouped by origin
- * and days, the fares and the link to the official page. Municipal lines
- * (districts <-> city centre) are not here: the Prefeitura publishes no
- * timetable yet, and the page says so instead of copying unofficial sites.
+ * and days, the fares and the link to the official page.
+ * Municipal lines (districts <-> city centre, data/bus-municipal) come from
+ * the timetable posted at the Rodoviária, shown with its photo and a pending
+ * check until the Prefeitura confirms it (ADR 0015).
  */
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -12,6 +13,17 @@ import Icon from '../components/common/Icon.astro';
 import { formatDate } from '../lib/format';
 import { areaLabel, daysLabel, formatPrice, outOfOrder } from '../lib/bus';
 import { busAreas } from '../schemas/bus';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+const municipal = (await getCollection('busMunicipal')).map((e) => e.data).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+const busPhotos = import.meta.glob<{ default: ImageMetadata }>('../assets/bus/*', { eager: true });
+const photoOf = (file: string) => busPhotos[`../assets/bus/${file}`].default;
+function municipalOrigins(line: (typeof municipal)[number]) {
+  const map = new Map<string, typeof line.departures>();
+  for (const d of line.departures) map.set(d.from, [...(map.get(d.from) ?? []), d]);
+  return [...map.entries()];
+}
 
 const lines = (await getCollection('bus')).map((e) => e.data);
 const verified = lines.map((l) => l.verifiedAt).sort()[0];
@@ -36,7 +48,7 @@ const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => ou
 ---
 <BaseLayout
   title="Ônibus"
-  description="Horários e tarifas das linhas intermunicipais que passam por Valença, Conservatória, Barão de Juparanã e Santa Isabel do Rio Preto, conforme o DETRO-RJ."
+  description="Horários e tarifas das linhas intermunicipais que passam por Valença e pelos distritos, conforme o DETRO-RJ, e da linha Parapeúna x Valença, pelo quadro da rodoviária."
 >
   <div class="container bus">
     <header class="bus__head">
@@ -47,18 +59,10 @@ const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => ou
       </p>
       <nav class="bus__jump" aria-label="Ir para">
         {groups.map((g) => <a href={`#${g.area}`}>{jumpLabel[g.area] ?? areaLabel[g.area]}</a>)}
+        <a href="#municipais">Distritos e centro</a>
       </nav>
     </header>
 
-    <aside class="bus__notice" aria-labelledby="municipais">
-      <h2 id="municipais"><Icon name="alert" /> Ônibus entre os distritos e o centro</h2>
-      <p>
-        As linhas que ligam Conservatória, Barão de Juparanã, Santa Isabel, Parapeúna e os bairros ao centro de
-        Valença são municipais. A Prefeitura ainda não publica o quadro de horários delas, então elas não estão aqui.
-        Pedimos o quadro à Prefeitura pela Lei de Acesso à Informação em 02/12/2026. Quando houver fonte oficial, elas
-        entram nesta página.
-      </p>
-    </aside>
 
     {
       groups.map((g) => (
@@ -189,6 +193,73 @@ const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => ou
       ))
     }
 
+    <section class="bus__area" aria-labelledby="municipais">
+      <h2 id="municipais">Entre os distritos e o centro</h2>
+      <p class="bus__intro">
+        Estas linhas são municipais e a Prefeitura não publica os horários na internet. Os daqui são do quadro afixado
+        na Rodoviária de Valença. Pedimos o quadro oficial à Prefeitura pela Lei de Acesso à Informação em
+        02/12/2026; quando ela responder, os horários são conferidos.
+      </p>
+      <ul class="bus__lines">
+        {municipal.map((line) => (
+          <li>
+            <details class="line">
+              <summary>
+                <span class="line__number line__number--none">municipal</span>
+                <span class="line__name"><strong>{line.name}</strong></span>
+                <span class="line__meta">
+                  Quadro da rodoviária
+                  {line.officialCheck?.status === 'pending' && <> · aguardando confirmação da Prefeitura</>}
+                </span>
+              </summary>
+              <div class="line__body">
+                {municipalOrigins(line).map(([from, rows]) => (
+                  <div class="line__origin">
+                    <h3>Saindo de {from}</h3>
+                    <dl>
+                      {rows.map((row) => (
+                        <div>
+                          <dt>{daysLabel(row.days)}</dt>
+                          <dd>
+                            <ul class="times">
+                              {row.times.map((t) => <li>{t}</li>)}
+                            </ul>
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ))}
+                <div class="posted">
+                  <a class="posted__photo" href={photoOf(line.source.photo).src} target="_blank" rel="noopener">
+                    <Image
+                      src={photoOf(line.source.photo)}
+                      alt={`Foto do quadro de horários da linha ${line.name} afixado na ${line.source.where}`}
+                      width={160}
+                      densities={[1, 2]}
+                      loading="lazy"
+                    />
+                  </a>
+                  <p class="line__source">
+                    Quadro afixado na {line.source.where}
+                    {line.source.validFrom && <>, com início em {formatDate(line.source.validFrom)}</>}. Transcrito em{' '}
+                    {formatDate(line.source.seenAt)}.{' '}
+                    {line.officialCheck?.status === 'pending' &&
+                      'Ainda sem confirmação da Prefeitura, então confirme no ponto ou na rodoviária. '}
+                    Toque na foto para ver o quadro.
+                  </p>
+                </div>
+              </div>
+            </details>
+          </li>
+        ))}
+      </ul>
+      <p class="bus__intro">
+        Conservatória, Barão de Juparanã, Santa Isabel e os bairros ainda não têm quadro aqui. Entram quando houver
+        fonte.
+      </p>
+    </section>
+
     <p class="bus__foot">
       Horários podem mudar sem aviso. O DETRO-RJ informa que linhas de alta frequência podem variar por trânsito,
       acidentes ou condições da via. Encontrou algo diferente no ponto? <a href={`${import.meta.env.BASE_URL}sobre/#erro`}>Avise</a>.
@@ -225,19 +296,29 @@ const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => ou
     align-items: center;
     min-height: 44px;
   }
-  .bus__notice {
-    background: var(--color-warning-bg);
-    color: var(--color-warning-ink);
-    border-radius: var(--radius-md);
-    padding: var(--s-4) var(--s-6);
-    display: grid;
-    gap: var(--s-2);
+  .bus__intro {
+    max-width: 60ch;
   }
-  .bus__notice h2 {
-    font-size: var(--text-md);
+  .posted {
     display: flex;
-    gap: var(--s-2);
-    align-items: center;
+    gap: var(--s-4);
+    align-items: flex-start;
+    margin-top: var(--s-2);
+  }
+  .posted__photo {
+    flex-shrink: 0;
+    display: block;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm, 4px);
+    overflow: hidden;
+    line-height: 0;
+  }
+  .posted__photo img {
+    width: 96px;
+    height: auto;
+  }
+  .posted .line__source {
+    margin: 0;
   }
   .bus__area {
     display: grid;

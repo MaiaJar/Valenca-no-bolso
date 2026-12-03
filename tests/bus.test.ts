@@ -28,3 +28,22 @@ test('every bus line file follows the contract', () => {
     assert.equal(`${result.data!.id}.json`, file);
   }
 });
+
+import { readdirSync as listMunicipal, readFileSync as readMunicipal, existsSync } from 'node:fs';
+import { MunicipalBusLineSchema } from '../site/src/schemas/bus-municipal.ts';
+
+test('municipal lines follow the contract, are named by slug and have their photo', () => {
+  const base = new URL('../data/bus-municipal/', import.meta.url);
+  for (const file of listMunicipal(base).filter((f) => f.endsWith('.json'))) {
+    const r = MunicipalBusLineSchema.safeParse(JSON.parse(readMunicipal(new URL(file, base), 'utf8')));
+    assert.ok(r.success, `bus-municipal/${file}: ${r.success ? '' : r.error.message}`);
+    assert.equal(file, `${r.data!.slug}.json`);
+    assert.ok(existsSync(new URL(`../site/src/assets/bus/${r.data!.source.photo}`, import.meta.url)), 'photo missing');
+  }
+});
+
+test('municipal contract rejects times out of order', () => {
+  const line = JSON.parse(readMunicipal(new URL('../data/bus-municipal/parapeuna-valenca.json', import.meta.url), 'utf8'));
+  line.departures[0].times = ['07:30', '05:30'];
+  assert.equal(MunicipalBusLineSchema.safeParse(line).success, false);
+});

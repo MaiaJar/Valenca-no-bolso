@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { OpportunitySchema } from './schemas/opportunity';
 import { BusLineSchema } from './schemas/bus';
+import { MunicipalBusLineSchema } from './schemas/bus-municipal';
 import { AnnualEventSchema, EventSchema } from './schemas/event';
 import { BoletimEditionSchema } from './schemas/boletim';
 
@@ -31,4 +32,9 @@ const boletim = defineCollection({
   schema: BoletimEditionSchema,
 });
 
-export const collections = { opportunities, bus, events, annualEvents, boletim };
+const busMunicipal = defineCollection({
+  loader: glob({ pattern: '*.json', base: new URL('../../data/bus-municipal', import.meta.url) }),
+  schema: MunicipalBusLineSchema,
+});
+
+export const collections = { opportunities, bus, busMunicipal, events, annualEvents, boletim };
