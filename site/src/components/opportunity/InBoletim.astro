@@ -13,6 +13,11 @@ const { opportunity } = Astro.props;
 const editions = (await getCollection('boletim')).map((e) => e.data);
 const found = opportunity.boletim ? actsMatching(editions, opportunity.boletim.match) : [];
 const base = import.meta.env.BASE_URL;
+// On the guide the selection is already known: "…, EDITAL Nº 002, DE 29…" reads as "Edital nº 002, de 29…".
+const shortTitle = (title: string) => {
+  const at = title.search(/,\s*(EDITAL|CONVOCAÇÃO|PÓS-CONVOCAÇÃO)\b/);
+  return readable(at > 0 ? title.slice(title.indexOf(',', at) + 1).trim() : title);
+};
 ---
 {
   found.length > 0 && (
@@ -24,7 +29,7 @@ const base = import.meta.env.BASE_URL;
       <ul class="in-boletim">
         {found.map(({ act, edition }) => (
           <li>
-            <a href={pdfPage(edition.url, act.page)} rel="noopener">{readable(act.title)}</a>
+            <a href={pdfPage(edition.url, act.page)} rel="noopener">{shortTitle(act.title)}</a>
             {explanation(act) && <p>{explanation(act)!.text}</p>}
             <p class="in-boletim__where">Edição {edition.edition}, {formatDate(edition.date)}, página {act.page}</p>
           </li>
@@ -39,7 +44,7 @@ const base = import.meta.env.BASE_URL;
   .in-boletim {
     list-style: none;
     padding: 0;
-    margin: 0;
+    margin: var(--s-4) 0 0;
     display: grid;
     gap: var(--s-4);
   }
