@@ -178,6 +178,11 @@ def fix_scrambled_titles(found: list[Act]) -> None:
     ("...MUNICIPAL ENVELHECIMENTO SAUDÁVEL DE ASSISTÊNCIA, ESPORTE E").
     When the same words appear in another act of the edition in a better
     order (not ending in a connector), use that order."""
+    for act in found:
+        lines = act.title_lines
+        # A last line ending in "E"/"DE" belongs before the line above it.
+        if len(lines) >= 3 and CONNECTOR_END.search(lines[-1]) and not CONNECTOR_END.search(lines[-2]):
+            lines[-2], lines[-1] = lines[-1], lines[-2]
     by_words: dict[tuple[str, ...], list[Act]] = {}
     for act in found:
         by_words.setdefault(tuple(sorted(act.raw_title.split())), []).append(act)

@@ -252,3 +252,8 @@ def test_scrambled_title_takes_the_order_of_its_twin():
 def test_scrambled_title_takes_the_order_of_its_repeat():
     found = acts.split([[*SCRAMBLED, N("x")], [*ORDERED, N("y")]])
     assert [a.title for a in found] == [GOOD]
+
+
+def test_scrambled_title_without_twin_is_reordered():
+    found = acts.split([[B("PROCESSO SELETIVO PARA SECRETARIA MUNICIPAL DE"), B("ENVELHECIMENTO SAUDÁVEL"), B("ASSISTÊNCIA, ESPORTE E"), N("x")]])
+    assert found[0].title == "PROCESSO SELETIVO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL"
