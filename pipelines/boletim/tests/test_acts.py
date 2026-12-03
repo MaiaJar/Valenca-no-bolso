@@ -223,7 +223,7 @@ def test_selection_edital_joins_the_title_and_date_tail_without_day():
     ]])
     assert len(found) == 1
     assert found[0].title == (
-        "CONCURSO PÚBLICO PARA CARGOS DE PROFESSOR III E PROFESSOR IV DA REDE MUNICIPAL DE ENSINO "
+        "CONCURSO PÚBLICO PARA CARGOS DE PROFESSOR III E PROFESSOR IV DA REDE MUNICIPAL DE ENSINO, "
         "EDITAL Nº 002, DE 29 DE SETEMBRO DE 2026"
     )
 

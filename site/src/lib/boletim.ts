@@ -63,7 +63,7 @@ export function brl(value: number): string {
 /** Words that stay capitalised when an all-caps text is made readable. */
 const KEEP = new Set([
   'valença', 'rj', 'conservatória', 'juparanã', 'parapeúna', 'pentagna', 'isabel', 'preto',
-  'barão', 'brasil', 'sus', 'pmv', 'sme', 'smct', 'sad', 'cbd', 'libras', 'previ', 'cmas',
+  'barão', 'brasil', 'sus', 'pmv', 'sme', 'smct', 'sad', 'cbd', 'libras', 'previ', 'cmas', 'pnab', 'pss', 'smaees', 'smpg',
 ]);
 const ROMAN = /^(i{1,3}|iv|vi{0,3}|ix|xi{0,3})$/;
 

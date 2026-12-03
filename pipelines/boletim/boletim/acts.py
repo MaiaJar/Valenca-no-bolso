@@ -134,6 +134,7 @@ def split(pages: list[list[Line]]) -> list[Act]:
                 # "EDITAL Nº 002" right under a selection title, with nothing
                 # in between, is that selection's edital, not a new act.
                 if current and not current.body and current.kind == "selection" and text.startswith(("EDITAL", "CONVOCAÇÃO", "PÓS-CONVOCAÇÃO")):
+                    current.title_lines[-1] += ","
                     current.title_lines.append(text)
                     in_title = True
                     continue
