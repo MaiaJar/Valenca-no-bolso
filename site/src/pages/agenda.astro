@@ -7,6 +7,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/common/Icon.astro';
+import AgendaSwitch from '../components/agenda/AgendaSwitch.astro';
 import { formatDate, href } from '../lib/format';
 import { todayInValenca } from '../lib/dates';
 import { dayParts, splitSessions, timeLabel } from '../lib/agenda';
@@ -41,6 +42,7 @@ const groups = [
         O que tem para ver em Valença, com data, hora e o link de quem organiza. Por enquanto, a programação do Teatro Sesc
         Rosinha de Valença e as festas de todo ano.
       </p>
+      <AgendaSwitch current="lista" />
     </header>
 
     {

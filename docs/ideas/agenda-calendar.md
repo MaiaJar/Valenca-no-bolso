@@ -1,6 +1,6 @@
 # Idea: city calendar (Agenda), "Stardew Valley style"
 
-Status: idea, not scheduled. Proposed by Gabriela on 2026-12-02.
+Status: first version live on 2026-12-02 at /agenda/calendario/ (three months from today; logic in site/src/lib/calendar.ts). Day pop-ups are not built: each month has a text list under the grid instead. Proposed by Gabriela on 2026-12-02.
 
 ## What it is
 A monthly calendar of Valença, inspired by the town calendar in Stardew Valley:

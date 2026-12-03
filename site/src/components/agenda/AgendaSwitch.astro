@@ -1,0 +1,43 @@
+---
+/** Switch between the agenda list and the month calendar. */
+import Icon from '../common/Icon.astro';
+import { href } from '../../lib/format';
+interface Props { current: 'lista' | 'calendario' }
+const { current } = Astro.props;
+---
+<nav class="switch" aria-label="Ver a agenda como">
+  <a href={href('/agenda/')} aria-current={current === 'lista' ? 'page' : undefined}>
+    <Icon name="list" size={18} /> Lista
+  </a>
+  <a href={href('/agenda/calendario/')} aria-current={current === 'calendario' ? 'page' : undefined}>
+    <Icon name="calendar" size={18} /> Calendário
+  </a>
+</nav>
+
+<style>
+  .switch {
+    display: inline-flex;
+    justify-self: start;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 44px;
+    padding: 0 var(--s-4);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  a + a {
+    border-left: 1px solid var(--color-border);
+  }
+  a[aria-current='page'] {
+    background: var(--color-ink);
+    color: var(--color-bg);
+  }
+</style>

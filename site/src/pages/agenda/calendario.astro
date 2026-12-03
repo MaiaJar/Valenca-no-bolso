@@ -1,0 +1,500 @@
+---
+/**
+ * City calendar, "Stardew Valley style" (docs/ideas/agenda-calendar.md):
+ * three months from today; periods are bars across the days they cover,
+ * open-ended periods are dashed, a legend explains colours and symbols.
+ * The bars are a visual summary; the list under each month carries the same
+ * information as text and links, for screen readers and small screens.
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/common/Icon.astro';
+import AgendaSwitch from '../../components/agenda/AgendaSwitch.astro';
+import { href } from '../../lib/format';
+import { todayInValenca } from '../../lib/dates';
+import { effectiveStatus } from '../../lib/status';
+import { timeLabel } from '../../lib/agenda';
+import {
+  categoryInfo,
+  itemsInMonth,
+  monthWeeks,
+  nextMonths,
+  openPeriod,
+  type CalCategory,
+  type CalItem,
+} from '../../lib/calendar';
+
+const today = todayInValenca();
+const opportunities = (await getCollection('opportunities', ({ data }) => data.status !== 'draft')).map((e) => e.data);
+const events = (await getCollection('events')).map((e) => e.data);
+const annual = (await getCollection('annualEvents')).map((e) => e.data);
+
+const items: CalItem[] = [];
+for (const o of opportunities) {
+  const status = effectiveStatus(o, today);
+  const reg = o.registration;
+  if (!(status === 'closed' && reg.closesAt === null)) {
+    const p = openPeriod(reg.opensAt, reg.closesAt);
+    items.push({
+      id: `${o.slug}-inscricoes`,
+      title: `Inscrições: ${o.title}`,
+      category: 'registration',
+      ...p,
+      href: href(`/oportunidades/${o.slug}/`),
+      detail: p.openEnd ? reg.closesNote : undefined,
+    });
+  }
+  o.timeline.forEach((step, i) => {
+    if (!step.start || /^inscri/i.test(step.title)) return;
+    items.push({
+      id: `${o.slug}-etapa-${i}`,
+      title: `${step.title} (${o.title})`,
+      category: 'stage',
+      start: step.start,
+      end: step.end ?? step.start,
+      openStart: false,
+      openEnd: false,
+      href: href(`/oportunidades/${o.slug}/`),
+    });
+  });
+}
+for (const e of events) {
+  e.sessions.forEach((s, i) => {
+    items.push({
+      id: `${e.slug}-${i}`,
+      title: e.title,
+      category: 'culture',
+      start: s.date,
+      end: s.date,
+      openStart: false,
+      openEnd: false,
+      href: e.source.url,
+      detail: `${timeLabel(s.time)} · ${e.venue.name}${e.free ? ' · Grátis' : ''}`,
+    });
+  });
+}
+for (const a of annual) {
+  if (!a.nextEdition) continue;
+  items.push({
+    id: `${a.slug}-proxima`,
+    title: a.title,
+    category: 'festival',
+    start: a.nextEdition.start,
+    end: a.nextEdition.end ?? a.nextEdition.start,
+    openStart: false,
+    openEnd: false,
+    href: href('/agenda/#todo-ano'),
+    detail: a.place,
+  });
+}
+
+const MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const WEEKDAYS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const months = nextMonths(today, 3).map(({ year, month }) => ({
+  id: `mes-${year}-${month}`,
+  label: `${MONTHS[month - 1]} de ${year}`,
+  weeks: monthWeeks(year, month, items, today),
+  list: itemsInMonth(items, year, month),
+}));
+
+const dm = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+function when(it: CalItem) {
+  if (it.openStart && it.openEnd) return 'Aberto, sem data de fim';
+  if (it.openEnd) return `Desde ${dm(it.start)}, sem data de fim`;
+  if (it.openStart) return `Até ${dm(it.end)}`;
+  return it.start === it.end ? dm(it.start) : `${dm(it.start)} a ${dm(it.end)}`;
+}
+const categories = Object.entries(categoryInfo) as [CalCategory, (typeof categoryInfo)[CalCategory]][];
+---
+<BaseLayout
+  title="Calendário da cidade"
+  description="Calendário de Valença com prazos de inscrição, etapas de seleção, cultura e festas, mês a mês."
+>
+  <div class="container container--wide cal">
+    <header class="cal__head">
+      <h1>Calendário da cidade</h1>
+      <p class="cal__lead">
+        Prazos das oportunidades e o que acontece na cidade, mês a mês. Toque num item para ver os detalhes.
+      </p>
+      <AgendaSwitch current="calendario" />
+    </header>
+
+    <aside class="legend" aria-labelledby="legenda">
+      <h2 id="legenda">Legenda</h2>
+      <ul>
+        {
+          categories.map(([cat, info]) => (
+            <li>
+              <span class:list={['swatch', `cat-${cat}`]} aria-hidden="true">
+                <Icon name={info.icon} size={14} />
+              </span>
+              {info.label}
+            </li>
+          ))
+        }
+        <li>
+          <span class="swatch swatch--open" aria-hidden="true"></span>
+          Sem data de início ou de fim
+        </li>
+      </ul>
+    </aside>
+
+    {
+      months.map((m) => (
+        <section class="month" aria-labelledby={m.id}>
+          <h2 id={m.id}>{m.label}</h2>
+          <div class="grid" aria-hidden="true">
+            <div class="grid__head">
+              {WEEKDAYS.map((d) => (
+                <span>{d}</span>
+              ))}
+            </div>
+            {m.weeks.map((w) => (
+              <div class="week" style={`--lanes:${Math.max(w.lanes, 1)}`}>
+                {w.days.map((d, i) => (
+                  <span
+                    class:list={['day', { 'day--out': !d.inMonth, 'day--today': d.isToday }]}
+                    style={`grid-column:${i + 1}`}
+                  >
+                    <span class="day__n">{Number(d.iso.slice(8, 10))}</span>
+                  </span>
+                ))}
+                {w.segments.map((s) => (
+                  <a
+                    class:list={[
+                      'bar',
+                      `cat-${s.item.category}`,
+                      {
+                        'bar--open-left': s.continuesLeft && s.item.openStart,
+                        'bar--open-right': s.continuesRight && s.item.openEnd,
+                        'bar--cont-left': s.continuesLeft,
+                        'bar--cont-right': s.continuesRight,
+                      },
+                    ]}
+                    style={`grid-column:${s.colStart} / ${s.colEnd};grid-row:${s.lane + 2}`}
+                    href={s.item.href}
+                    tabindex="-1"
+                    title={`${s.item.title} · ${when(s.item)}`}
+                  >
+                    <Icon name={categoryInfo[s.item.category].icon} size={12} />
+                    <span>{s.item.title}</span>
+                  </a>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          <h3 class="month__list-title">Em {m.label.split(' de ')[0]}</h3>
+          {m.list.length === 0 ? (
+            <p class="month__empty">Nada marcado ainda nas fontes que acompanhamos.</p>
+          ) : (
+            <ul class="month__list">
+              {m.list.map((it) => (
+                <li>
+                  <span class:list={['swatch', `cat-${it.category}`, { 'swatch--dashed': it.openStart || it.openEnd }]}>
+                    <Icon name={categoryInfo[it.category].icon} size={14} />
+                  </span>
+                  <span class="month__when">{when(it)}</span>
+                  <a href={it.href} {...(it.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
+                    {it.title}
+                  </a>
+                  {it.detail && <span class="month__detail">{it.detail}</span>}
+                  <span class="visually-hidden">({categoryInfo[it.category].label})</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .cal {
+    padding-block: var(--s-12) var(--s-16);
+    display: grid;
+    gap: var(--s-8);
+    /* Category colours: pale fill, strong border and icon. Never the only signal. */
+    --registration-bg: #dbe8f7;
+    --registration-fg: #12457a;
+    --stage-bg: #ece2f5;
+    --stage-fg: #5b2f7d;
+    --culture-bg: #fbecc6;
+    --culture-fg: #6e4b00;
+    --festival-bg: #dcefe2;
+    --festival-fg: #17432a;
+  }
+  @media (prefers-color-scheme: dark) {
+    .cal {
+      --registration-bg: #1b2f47;
+      --registration-fg: #b9d4f6;
+      --stage-bg: #2d2238;
+      --stage-fg: #dcc3f0;
+      --culture-bg: #3d2c08;
+      --culture-fg: #f8d98c;
+      --festival-bg: #15301f;
+      --festival-fg: #a9dcb5;
+    }
+  }
+  .cat-registration { --bg: var(--registration-bg); --fg: var(--registration-fg); }
+  .cat-stage { --bg: var(--stage-bg); --fg: var(--stage-fg); }
+  .cat-culture { --bg: var(--culture-bg); --fg: var(--culture-fg); }
+  .cat-festival { --bg: var(--festival-bg); --fg: var(--festival-fg); }
+
+  .cal__head {
+    display: grid;
+    gap: var(--s-4);
+  }
+  h1 {
+    font-size: var(--text-3xl);
+    line-height: 1.02;
+  }
+  .cal__lead {
+    font-size: var(--text-md);
+    max-width: 56ch;
+  }
+
+  .legend h2 {
+    font-size: var(--text-sm);
+    margin-bottom: var(--s-2);
+  }
+  .legend ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-6);
+    font-size: var(--text-sm);
+  }
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+  @media (min-width: 60rem) {
+    /* The legend sits in the corner of the first month, like a printed calendar. */
+    .cal {
+      grid-template-columns: 1fr auto;
+    }
+    .cal__head {
+      grid-column: 1 / -1;
+    }
+    .legend {
+      grid-column: 2;
+      grid-row: 2;
+      align-self: start;
+      padding: var(--s-4);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      position: sticky;
+      top: var(--s-4);
+    }
+    .legend ul {
+      flex-direction: column;
+    }
+    .month {
+      grid-column: 1;
+    }
+  }
+
+  .swatch {
+    display: inline-grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.1rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--fg);
+    border: 1.5px solid var(--fg);
+    flex-shrink: 0;
+  }
+  .swatch--open,
+  .swatch--dashed {
+    border-style: dashed;
+  }
+  .swatch--open {
+    --fg: var(--color-ink-soft);
+    background: transparent;
+  }
+
+  .month {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .month > h2 {
+    font-size: var(--text-xl);
+    padding-top: var(--s-3);
+    border-top: 3px solid var(--color-ink);
+  }
+  .month > h2::first-letter {
+    text-transform: uppercase;
+  }
+
+  .grid {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .grid__head,
+  .week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .grid__head span {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-ink-soft);
+    padding: var(--s-2);
+    text-align: center;
+    background: var(--color-surface);
+  }
+  .week {
+    grid-template-rows: 1.75rem repeat(var(--lanes), 1.5rem);
+    row-gap: 3px;
+    padding-bottom: var(--s-2);
+    border-top: 1px solid var(--color-border);
+    position: relative;
+    min-height: 4.5rem;
+  }
+  .day {
+    grid-row: 1 / -1;
+    border-left: 1px solid var(--color-border);
+    padding: var(--s-1) var(--s-2);
+  }
+  .day:first-child {
+    border-left: 0;
+  }
+  .day__n {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .day--out .day__n {
+    color: var(--color-ink-soft);
+    font-weight: 400;
+  }
+  .day--today {
+    background: var(--color-surface);
+  }
+  .day--today .day__n {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .bar {
+    position: relative;
+    z-index: 1;
+    margin: 0 2px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 0 6px;
+    border: 1.5px solid var(--fg);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--fg);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .bar :global(svg) {
+    flex-shrink: 0;
+  }
+  .bar span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bar--cont-left {
+    margin-left: 0;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-left-width: 0;
+  }
+  .bar--cont-right {
+    margin-right: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right-width: 0;
+  }
+  /* Open-ended: dashed border and a lighter fill. */
+  .bar--open-left,
+  .bar--open-right {
+    border-style: dashed;
+    background: color-mix(in srgb, var(--bg) 55%, transparent);
+  }
+  @media (max-width: 34rem) {
+    .bar span {
+      display: none;
+    }
+    .bar {
+      justify-content: center;
+      padding: 0;
+    }
+    .day {
+      padding: 2px 4px;
+    }
+  }
+
+  .month__list-title {
+    font-size: var(--text-md);
+  }
+  .month__empty {
+    color: var(--color-ink-soft);
+    font-size: var(--text-sm);
+  }
+  .month__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .month__list li {
+    display: grid;
+    grid-template-columns: auto 7.5rem minmax(0, 1fr);
+    gap: 0 var(--s-3);
+    align-items: baseline;
+    padding-block: var(--s-2);
+    border-top: 1px solid var(--color-border);
+  }
+  .month__list li:first-child {
+    border-top: 0;
+  }
+  .month__list .swatch {
+    align-self: center;
+  }
+  .month__when {
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+  .month__list a {
+    font-weight: 600;
+  }
+  .month__detail {
+    grid-column: 3;
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  @media (max-width: 34rem) {
+    .month__list li {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .month__when {
+      grid-column: 2;
+    }
+    .month__list a,
+    .month__detail {
+      grid-column: 2;
+    }
+  }
+</style>
