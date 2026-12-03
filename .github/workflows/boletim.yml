@@ -1,0 +1,43 @@
+# Boletim Oficial pipeline (ADR 0014). For now it runs only on demand:
+#   list: prints the edition PDFs on the Prefeitura's 2026 page
+#   dump: prints the text of the given PDFs, with CPF and RG masked,
+#         to build the extractor's tests
+name: Boletim Oficial
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [list, dump]
+        default: list
+      urls:
+        description: PDF URLs separated by spaces (dump only)
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  boletim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: pipelines/boletim
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Tests
+        run: uv run pytest -q
+      - name: Run
+        env:
+          MODE: ${{ inputs.mode }}
+          URLS: ${{ inputs.urls }}
+        run: |
+          if [ "$MODE" = dump ]; then
+            # shellcheck disable=SC2086
+            uv run python -m boletim.cli dump $URLS
+          else
+            uv run python -m boletim.cli list
+          fi

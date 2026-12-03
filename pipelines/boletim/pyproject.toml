@@ -1,0 +1,13 @@
+[project]
+name = "boletim"
+version = "0.1.0"
+description = "Reads the Boletim Oficial de Valença (RJ) and lists its acts (ADR 0014)."
+requires-python = ">=3.12"
+dependencies = ["pdfplumber==0.11.4"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

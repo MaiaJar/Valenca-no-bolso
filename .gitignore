@@ -6,3 +6,6 @@ site/.astro/
 .DS_Store
 
 __pycache__/
+.venv/
+__pycache__/
+.pytest_cache/
