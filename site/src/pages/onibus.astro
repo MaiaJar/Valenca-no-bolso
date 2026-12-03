@@ -31,6 +31,7 @@ function origins(line: (typeof lines)[number]) {
 }
 const weekday = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR', { weekday: 'long', timeZone: 'America/Sao_Paulo' });
+const jumpLabel: Record<string, string> = { valenca: 'Valença', 'santa-isabel-do-rio-preto': 'Santa Isabel' };
 const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => outOfOrder(d.times).size > 0);
 ---
 <BaseLayout
@@ -45,7 +46,7 @@ const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => ou
         publica. Conferido em <time datetime={verified}>{formatDate(verified)}</time>.
       </p>
       <nav class="bus__jump" aria-label="Ir para">
-        {groups.map((g) => <a href={`#${g.area}`}>{areaLabel[g.area]}</a>)}
+        {groups.map((g) => <a href={`#${g.area}`}>{jumpLabel[g.area] ?? areaLabel[g.area]}</a>)}
       </nav>
     </header>
 
@@ -54,7 +55,8 @@ const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => ou
       <p>
         As linhas que ligam Conservatória, Barão de Juparanã, Santa Isabel, Parapeúna e os bairros ao centro de
         Valença são municipais. A Prefeitura ainda não publica o quadro de horários delas, então elas não estão aqui.
-        Quando houver fonte oficial, entram nesta página.
+        Pedimos o quadro à Prefeitura pela Lei de Acesso à Informação em 02/12/2026. Quando houver fonte oficial, elas
+        entram nesta página.
       </p>
     </aside>
 
@@ -69,7 +71,7 @@ const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => ou
                 <li>
                   <details class="line">
                     <summary>
-                      <span class="line__number">{line.number ?? 'sem nº'}</span>
+                      <span class:list={['line__number', { 'line__number--none': !line.number }]}>{line.number ?? 'sem nº'}</span>
                       <span class="line__name">
                         <strong>{line.name}</strong>
                         {line.via && <span> via {line.via.replace(/^via\s+/i, '')}</span>}
@@ -285,6 +287,12 @@ const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => ou
     background: var(--color-primary);
     color: var(--color-on-primary);
     font-size: var(--text-sm);
+  }
+  .line__number--none {
+    background: transparent;
+    color: var(--color-ink-soft);
+    border: 1px solid var(--color-border);
+    font-weight: 600;
   }
   .line__name span {
     color: var(--color-ink-soft);

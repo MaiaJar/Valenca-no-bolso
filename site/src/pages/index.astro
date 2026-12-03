@@ -14,12 +14,17 @@ import { groupOpportunities, upcomingDates } from '../lib/digest';
 import { todayInValenca } from '../lib/dates';
 import { getPhoto } from '../lib/photos';
 import { HOME_PHOTO } from '../config';
+import { dayParts, splitSessions, timeLabel } from '../lib/agenda';
+import { href } from '../lib/format';
 
 const today = todayInValenca();
 const all = (await getCollection('opportunities', ({ data }) => data.status !== 'draft')).map((e) => e.data);
 const groups = groupOpportunities(all, today);
 const dates = upcomingDates(all, today, 6);
 const hero = getPhoto(HOME_PHOTO);
+const events = (await getCollection('events')).map((e) => e.data);
+const { week, later } = splitSessions(events, today);
+const nextShows = [...week, ...later].slice(0, 3);
 ---
 <BaseLayout
   title="O que está aberto em Valença"
@@ -58,14 +63,51 @@ const hero = getPhoto(HOME_PHOTO);
       }
     </div>
 
-    {
-      dates.length > 0 && (
-        <aside class="home__dates" aria-labelledby="proximas-datas">
-          <h2 id="proximas-datas">Próximas datas</h2>
-          <DateSheet dates={dates} />
-        </aside>
-      )
-    }
+    <aside class="home__side">
+      {
+        dates.length > 0 && (
+          <section aria-labelledby="proximas-datas">
+            <h2 id="proximas-datas">Próximas datas</h2>
+            <DateSheet dates={dates} />
+          </section>
+        )
+      }
+      {
+        nextShows.length > 0 && (
+          <section aria-labelledby="na-agenda">
+            <h2 id="na-agenda">No Teatro Sesc Rosinha</h2>
+            <ul class="shows">
+              {nextShows.map((s) => {
+                const d = dayParts(s.date);
+                return (
+                  <li>
+                    <span class="shows__when">
+                      {d.weekday} {d.day}/{s.date.slice(5, 7)}, {timeLabel(s.time)}
+                    </span>
+                    <a href={s.event.source.url} target="_blank" rel="noopener">{s.event.title}</a>
+                    <span class="shows__meta">
+                      {s.event.category}
+                      {s.event.free && ' · grátis'}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+            <p class="home__more">
+              <a href={href('/agenda/')}>Agenda completa</a> · <a href={href('/agenda/calendario/')}>calendário do mês</a>
+            </p>
+          </section>
+        )
+      }
+      <section aria-labelledby="home-onibus">
+        <h2 id="home-onibus">Ônibus</h2>
+        <p class="home__bus">
+          Horários e tarifas das linhas que ligam Valença, Conservatória, Barão de Juparanã e Santa Isabel do Rio Preto a
+          outras cidades, do DETRO-RJ.
+        </p>
+        <p class="home__more"><a href={href('/onibus/')}>Ver horários</a></p>
+      </section>
+    </aside>
   </div>
 </BaseLayout>
 
@@ -148,8 +190,46 @@ const hero = getPhoto(HOME_PHOTO);
   .home__group > .home__notes:first-of-type {
     margin-top: 0;
   }
-  .home__dates h2 {
+  .home__side {
+    display: grid;
+    gap: var(--s-12);
+    align-content: start;
+  }
+  .home__side h2 {
     padding-top: var(--s-3);
     border-top: 3px solid var(--color-ink);
+  }
+  .shows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .shows li {
+    display: grid;
+    padding-block: var(--s-3);
+    border-top: 1px solid var(--color-border);
+  }
+  .shows li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .shows__when {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-ochre);
+  }
+  .shows a {
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .shows__meta,
+  .home__bus {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .home__more {
+    margin-top: var(--s-3);
+    font-size: var(--text-sm);
+    font-weight: 700;
   }
 </style>

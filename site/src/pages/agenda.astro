@@ -26,6 +26,8 @@ const yearly = [...annual].sort((a, b) => usualMonth(a) - usualMonth(b));
 const period = (start: string, end?: string) =>
   end && end !== start ? `${formatDate(start)} a ${formatDate(end)}` : formatDate(start);
 
+const venues = [...new Set(events.map((e) => e.venue.name))];
+const mainVenue = venues.length === 1 ? events[0].venue : undefined;
 const groups = [
   { id: 'esta-semana', title: 'Esta semana', items: week, empty: 'Nada marcado para os próximos 7 dias nas fontes que acompanhamos.' },
   { id: 'proximos', title: 'Mais pra frente', items: later, empty: 'Ainda sem datas divulgadas para depois desta semana.' },
@@ -42,6 +44,12 @@ const groups = [
         O que tem para ver em Valença, com data, hora e o link de quem organiza. Por enquanto, a programação do Teatro Sesc
         Rosinha de Valença e as festas de todo ano.
       </p>
+      {mainVenue && (
+        <p class="agenda__venue">
+          <Icon name="pin" size={16} /> Peças e shows abaixo: <strong>{mainVenue.name}</strong>
+          {mainVenue.address && <>, {mainVenue.address}</>}. Como retirar o ingresso está no link de cada evento.
+        </p>
+      )}
       <AgendaSwitch current="lista" />
     </header>
 
@@ -70,15 +78,19 @@ const groups = [
                         {e.free ? <strong class="event__free">Grátis</strong> : <span>{e.price}</span>}
                         {e.ageRating && <span>{e.ageRating === 'Livre' ? 'Livre' : `${e.ageRating}`}</span>}
                       </p>
-                      <h3>{e.title}</h3>
+                      <h3>
+                        <a href={e.source.url} target="_blank" rel="noopener">
+                          {e.title} <Icon name="external" size={16} label={`abre no site do ${e.source.publisher}`} />
+                        </a>
+                      </h3>
                       <p class="event__summary">{e.summary}</p>
-                      <p class="event__where">
-                        <Icon name="pin" size={16} /> {e.venue.name}
-                        {e.accessibility.length > 0 && <> · {e.accessibility.join(', ')}</>}
-                      </p>
-                      <a class="event__link" href={e.source.url} target="_blank" rel="noopener">
-                        Ver no {e.source.publisher} <Icon name="external" size={16} />
-                      </a>
+                      {(!mainVenue || e.accessibility.length > 0) && (
+                        <p class="event__where">
+                          {!mainVenue && <><Icon name="pin" size={16} /> {e.venue.name}</>}
+                          {!mainVenue && e.accessibility.length > 0 && ' · '}
+                          {e.accessibility.join(', ')}
+                        </p>
+                      )}
                     </div>
                   </li>
                 );
@@ -242,6 +254,23 @@ const groups = [
   .event__where :global(svg),
   .yearly__where :global(svg) {
     vertical-align: -3px;
+  }
+  .agenda__venue {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+    max-width: 60ch;
+  }
+  .agenda__venue :global(svg) {
+    vertical-align: -3px;
+  }
+  .event h3 a {
+    color: var(--color-ink);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .event h3 :global(svg) {
+    vertical-align: -2px;
+    color: var(--color-ink-soft);
   }
   .event__link {
     display: inline-flex;
