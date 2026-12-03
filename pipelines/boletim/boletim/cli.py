@@ -154,10 +154,16 @@ def cmd_refresh(args) -> int:
             continue
         data = edition.build(head, old["url"], pages, today)
         data["otherUrls"] = old.get("otherUrls", [])
-        previous = {(a["id"], a["title"]): a for a in old["acts"]}
+        # Ids can shift when the extractor merges or splits acts: match by
+        # kind and title, in order, so reviewed summaries are kept.
+        previous: dict[tuple[str, str], list[dict]] = {}
+        for a in old["acts"]:
+            if "summary" in a:
+                previous.setdefault((a["kind"], a["title"]), []).append(a)
         for act in data["acts"]:
-            kept = previous.get((act["id"], act["title"]))
-            if kept and "summary" in kept:
+            queue = previous.get((act["kind"], act["title"]))
+            if queue:
+                kept = queue.pop(0)
                 act["summary"], act["topic"] = kept["summary"], kept["topic"]
         for key in ("summarizedAt", "summaryModel"):
             if key in old:

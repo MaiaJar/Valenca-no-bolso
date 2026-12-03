@@ -79,11 +79,20 @@ def reading_order(words: list[Word], width: float) -> list[Line]:
         left.clear()
         right.clear()
 
+    previous_spanning = False
     for row in rows:
-        if any(w.x0 < mid < w.x1 for w in row):
+        left_x, right_x = min(w.x0 for w in row), max(w.x1 for w in row)
+        centred = abs((left_x + right_x) / 2 - mid) < width * 0.06 and right_x - left_x < width * 0.7
+        both_sides = any(w.x1 <= mid for w in row) and any(w.x0 >= mid for w in row)
+        crossing = any(w.x0 < mid < w.x1 for w in row)
+        # A centred title wraps into short lines that may sit on one side of
+        # the gap; they belong to the title above, not to a column.
+        if crossing or (centred and (both_sides or previous_spanning)):
             flush()
             out.append(_line(row))
+            previous_spanning = True
             continue
+        previous_spanning = False
         lpart = [w for w in row if w.x1 <= mid]
         rpart = [w for w in row if w.x0 >= mid]
         if lpart:

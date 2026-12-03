@@ -56,7 +56,7 @@ CONTINUATION_STOP = ("PROCESSO", "CAPÍTULO", "SEÇÃO", "TÍTULO", "ANEXO", "CO
 NUMBERED_ACT = re.compile(
     r"^(DECRETO|PORTARIA(?: [A-Z]+)?,?)\b.*?\b(\d{1,4}),?\s+DE\s+(\d{1,2}º?)\s+DE\s+([A-ZÇ]+)\s+DE\s+(\d{4})"
 )
-DATE_TAIL = re.compile(r"^\d{1,2}º? DE [A-ZÇ]+ DE \d{4}\.?$")
+DATE_TAIL = re.compile(r"^(\d{1,2}º? )?DE [A-ZÇ]+ DE \d{4}\.?$")
 DATE_LINE = re.compile(r"^\d{1,2}º? de [a-zç]+ de \d{4}\.?$", re.IGNORECASE)
 BODY_START = re.compile(
     r"^(O PREFEITO|O Prefeito|A CÂMARA|A Câmara|A Secretária|O Secretário|A Secretaria|"
@@ -77,6 +77,8 @@ class Act:
     section: str | None
     title_lines: list[str]
     body: list[Line] = field(default_factory=list)
+
+    repeat: bool = False
 
     @property
     def raw_title(self) -> str:
@@ -104,7 +106,7 @@ class Act:
 
 def _is_title_continuation(line: Line, title_lines: list[str]) -> bool:
     text = line.text
-    if not line.bold or len(title_lines) >= 4 or ":" in text:
+    if not line.bold or len(title_lines) >= 6 or ":" in text:
         return False
     if ACT_START.match(text) or text in SECTIONS or text.startswith(CONTINUATION_STOP):
         return False
@@ -128,12 +130,27 @@ def split(pages: list[list[Line]]) -> list[Act]:
                 current, in_title = None, False
                 continue
             if line.bold and ACT_START.match(text):
+                # "EDITAL Nº 002" right under a selection title, with nothing
+                # in between, is that selection's edital, not a new act.
+                if current and not current.body and current.kind == "selection" and text.startswith(("EDITAL", "CONVOCAÇÃO", "PÓS-CONVOCAÇÃO")):
+                    current.title_lines.append(text)
+                    in_title = True
+                    continue
+                # Long lists repeat the selection heading on every page.
+                if current and current.kind == "selection" and page_number - current.page <= 1 and text == current.title_lines[0]:
+                    current.repeat = True
+                    in_title = True
+                    continue
                 current = Act(page_number, section, [text])
                 acts.append(current)
                 in_title = True
                 continue
             if current is None:
                 continue
+            if in_title and getattr(current, "repeat", False):
+                if line.bold and text.isupper() and ":" not in text and not text.startswith(CONTINUATION_STOP):
+                    continue  # rest of the repeated heading
+                current.repeat = False
             if in_title and _is_title_continuation(line, current.title_lines):
                 current.title_lines.append(text)
                 continue

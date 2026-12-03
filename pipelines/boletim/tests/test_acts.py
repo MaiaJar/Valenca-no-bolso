@@ -211,3 +211,29 @@ def test_price_registration_is_procurement_not_a_notice():
     found = acts.split([[B("ATA DE REGISTRO DE PREÇOS Nº 054/2026 ( PUBLICAÇÃO)"), N("Objeto: Aquisição de medicamentos.")]])
     assert found[0].kind == "procurement"
     assert found[0].title == "ATA DE REGISTRO DE PREÇOS Nº 054/2026"
+
+
+def test_selection_edital_joins_the_title_and_date_tail_without_day():
+    found = acts.split([[
+        B("CONCURSO PÚBLICO PARA CARGOS DE PROFESSOR"),
+        B("III E PROFESSOR IV DA REDE MUNICIPAL DE ENSINO"),
+        B("EDITAL Nº 002, DE 29"),
+        B("DE SETEMBRO DE 2026"),
+        N("A Prefeitura torna pública a retificação."),
+    ]])
+    assert len(found) == 1
+    assert found[0].title == (
+        "CONCURSO PÚBLICO PARA CARGOS DE PROFESSOR III E PROFESSOR IV DA REDE MUNICIPAL DE ENSINO "
+        "EDITAL Nº 002, DE 29 DE SETEMBRO DE 2026"
+    )
+
+
+def test_repeated_selection_heading_on_the_next_pages_is_one_act():
+    head = [B("PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL"), B("DE EDUCAÇÃO")]
+    found = acts.split([
+        [*head, N("EDITAL Nº 002/PMV/2026"), N("1º PESSOA")],
+        [*head, N("2º PESSOA")],
+        [B("DECRETOS"), B("DECRETO Nº. 1, DE 1 DE AGOSTO DE 2026")],
+    ])
+    assert [a.kind for a in found] == ["selection", "decree"]
+    assert found[0].title == "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO"

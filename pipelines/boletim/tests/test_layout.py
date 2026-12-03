@@ -32,3 +32,18 @@ def test_gutter_off_centre_is_found():
 def test_single_column_page_reads_rows_in_order():
     words = [w("one", 10, 10, width=550), w("two", 10, 20, width=550)]
     assert [l.text for l in reading_order(words, 600)] == ["one", "two"]
+
+
+def test_short_centred_title_lines_stay_with_the_title():
+    words = [
+        w("a", 10, 10, width=280), w("b", 310, 10, width=280),
+        w("PROCESSO SELETIVO PARA SECRETARIA MUNICIPAL", 150, 30, bold=True, width=300),
+        w("DE ASSISTÊNCIA, ESPORTE E", 230, 40, bold=True, width=120),
+        w("ENVELHECIMENTO SAUDÁVEL", 240, 50, bold=True, width=60),
+        w("c", 10, 70, width=280), w("d", 310, 70, width=280),
+        w("e", 10, 80, width=280), w("f", 310, 80, width=280),
+        w("g", 10, 90, width=280), w("h", 310, 90, width=280),
+    ]
+    assert [l.text for l in reading_order(words, 600)][2:5] == [
+        "PROCESSO SELETIVO PARA SECRETARIA MUNICIPAL", "DE ASSISTÊNCIA, ESPORTE E", "ENVELHECIMENTO SAUDÁVEL",
+    ]
