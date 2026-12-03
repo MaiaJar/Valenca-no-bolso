@@ -154,7 +154,7 @@ def test_correction_and_republished_decree():
         "Errata para corrigir erro material, no Decreto Nº. 217, de 27 de agosto de 2026, "
         "publicado no Boletim Oficial Edição Nº. 2140, datado de 28/08/2026, página 13"
     )
-    assert decree.title == "DECRETO Nº. 217, DE 27 DE AGOSTO DE 2026."
+    assert decree.title == "DECRETO Nº 217, DE 27 DE AGOSTO DE 2026"
     assert acts.subject(decree) == "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
 
 
@@ -164,7 +164,7 @@ def test_ordinance_title_does_not_swallow_the_signature():
         B("SAULO DE TARSO PEREIRA CORRÊA DA SILVA,"),
         N("PREFEITO DO MUNICÍPIO DE VALENÇA"),
     ]])
-    assert found[0].title == "PORTARIA PMV, Nº. 839, DE 26 DE AGOSTO DE 2026"
+    assert found[0].title == "PORTARIA PMV Nº 839, DE 26 DE AGOSTO DE 2026"
 
 
 def test_object_stops_at_considerando_and_at_the_responsible_person():
@@ -183,3 +183,25 @@ def test_object_stops_at_considerando_and_at_the_responsible_person():
 def test_parecer_keeps_only_its_title():
     found = acts.split([[B("PARECER TÉCNICO Nº 005/CMAS/2026"), B("INTERESSADAS (OSCs):"), N("1 - ASSOCIAÇÃO EXEMPLO")]])
     assert acts.subject(found[0]) is None
+
+
+def test_decree_title_is_normalised_and_its_inline_ementa_kept():
+    found = acts.split([[
+        B("DECRETO Nº.: Tarso Pereira Corrêa da Silva Prefeito Municipal 278, DE 21 DE OUTUBRO DE 2026 Ementa: “Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."),
+        N("O Prefeito do Município de Valença"),
+        B("PORTARIA PMV, Nº. 844, DE 27 DE OUTUBRO DE 2026."),
+    ]])
+    assert found[0].title == "DECRETO Nº 278, DE 21 DE OUTUBRO DE 2026"
+    assert acts.subject(found[0]) == "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    assert found[1].title == "PORTARIA PMV Nº 844, DE 27 DE OUTUBRO DE 2026"
+
+
+def test_heading_stops_at_chapter_and_commission_lines():
+    found = acts.split([[
+        B("PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO"),
+        B("COMISSÃO PERMANENTE DE PROCESSOS SELETIVOS"),
+        B("DECRETO Nº. 273, DE 14"),
+        B("CAPÍTULO III"),
+    ]])
+    assert found[0].title == "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO"
+    assert found[1].title == "DECRETO Nº. 273, DE 14"

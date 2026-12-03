@@ -51,6 +51,11 @@ KINDS = [
 TITLE_ONLY = {"ordinance", "personnel", "selection"}
 WITH_AMOUNT = {"contract", "procurement"}
 
+CONTINUATION_STOP = ("PROCESSO", "CAPÍTULO", "SEÇÃO", "TÍTULO", "ANEXO", "COMISSÃO")
+# "DECRETO Nº.: <stray words> 278, DE 21 DE OUTUBRO DE 2026 Ementa: ..."
+NUMBERED_ACT = re.compile(
+    r"^(DECRETO|PORTARIA(?: [A-Z]+)?,?)\b.*?\b(\d{1,4}),?\s+DE\s+(\d{1,2}º?)\s+DE\s+([A-ZÇ]+)\s+DE\s+(\d{4})"
+)
 DATE_TAIL = re.compile(r"^\d{1,2}º? DE [A-ZÇ]+ DE \d{4}\.?$")
 DATE_LINE = re.compile(r"^\d{1,2}º? de [a-zç]+ de \d{4}\.?$", re.IGNORECASE)
 BODY_START = re.compile(
@@ -74,8 +79,19 @@ class Act:
     body: list[Line] = field(default_factory=list)
 
     @property
-    def title(self) -> str:
+    def raw_title(self) -> str:
         return " ".join(self.title_lines)
+
+    @property
+    def title(self) -> str:
+        """Decrees and ordinances in one canonical form, even when a stray
+        signature or the ementa got into the heading lines."""
+        raw = self.raw_title.split(" Ementa:")[0].strip()
+        match = NUMBERED_ACT.match(raw)
+        if match:
+            kind, number, day, month, year = match.groups()
+            return f"{kind.rstrip(',')} Nº {number}, DE {day} DE {month} DE {year}"
+        return raw
 
     @property
     def kind(self) -> str:
@@ -89,7 +105,7 @@ def _is_title_continuation(line: Line, title_lines: list[str]) -> bool:
     text = line.text
     if not line.bold or len(title_lines) >= 4 or ":" in text:
         return False
-    if ACT_START.match(text) or text in SECTIONS or text.startswith("PROCESSO"):
+    if ACT_START.match(text) or text in SECTIONS or text.startswith(CONTINUATION_STOP):
         return False
     if text != text.upper() or text in " ".join(title_lines):
         return False
@@ -185,12 +201,19 @@ def _correction(body: list[Line]) -> str | None:
     return _clip(text) if text else None
 
 
+def _ementa_in_title(act: Act) -> str | None:
+    if " Ementa:" not in act.raw_title:
+        return None
+    text = act.raw_title.split(" Ementa:", 1)[1].strip("“”\" .")
+    return _clip(text) + "." if text else None
+
+
 def subject(act: Act) -> str | None:
     kind = act.kind
     if kind in TITLE_ONLY or act.title.startswith("PARECER"):
         return None
     if kind in {"law", "decree", "resolution"}:
-        found = _ementa(act.body)
+        found = _ementa_in_title(act) or _ementa(act.body)
     elif kind == "correction":
         found = _correction(act.body)
     else:

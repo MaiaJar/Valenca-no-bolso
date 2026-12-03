@@ -50,11 +50,15 @@ def brief(data: dict) -> list[str]:
     for act in data["acts"]:
         counts[act["kind"]] = counts.get(act["kind"], 0) + 1
     parts = ", ".join(f"{n} {PLURALS[k] if n > 1 else KIND_LABELS[k].lower()}" for k, n in counts.items())
+    seen: set[str] = set()
     lines = [f"**Edição {data['edition']}**, {data['date']}: {parts or 'nenhum ato encontrado'}"]
     for act in data["acts"]:
         if act["kind"] in HIGHLIGHT:
             note = f": {act['subject']}" if "subject" in act else ""
-            lines.append(f"- p.{act['page']} {act['title']}{note}")
+            key = act["title"] + note
+            if key not in seen:
+                seen.add(key)
+                lines.append(f"- {act['title']}{note} (p.{act['page']})")
     return lines
 
 
