@@ -48,8 +48,9 @@ export function brl(value: number): string {
 /** Words that stay capitalised when an all-caps text is made readable. */
 const KEEP = new Set([
   'valença', 'rj', 'conservatória', 'juparanã', 'parapeúna', 'pentagna', 'isabel', 'preto',
-  'barão', 'brasil', 'sus', 'pmv', 'sme', 'smct', 'sad', 'cbd', 'libras', 'previ',
+  'barão', 'brasil', 'sus', 'pmv', 'sme', 'smct', 'sad', 'cbd', 'libras', 'previ', 'cmas',
 ]);
+const ROMAN = /^(i{1,3}|iv|vi{0,3}|ix|xi{0,3})$/;
 
 /**
  * The Boletim writes many subjects in capitals. Turn those into sentence
@@ -61,7 +62,9 @@ export function readable(text: string): string {
   if (letters.length === 0 || upper / letters.length < 0.8) return text;
   const lower = text.toLocaleLowerCase('pt-BR');
   const words = lower.replace(/[\p{L}]+/gu, (w) =>
-    KEEP.has(w) ? (w.length <= 4 && w !== 'rio' ? w.toLocaleUpperCase('pt-BR') : w[0].toLocaleUpperCase('pt-BR') + w.slice(1)) : w,
+    ROMAN.test(w) && w !== 'i' && w !== 'v' && w !== 'x'
+      ? w.toLocaleUpperCase('pt-BR')
+      : KEEP.has(w) ? (w.length <= 4 && w !== 'rio' ? w.toLocaleUpperCase('pt-BR') : w[0].toLocaleUpperCase('pt-BR') + w.slice(1)) : w,
   );
   return words.replace(/^(\P{L}*)(\p{L})/u, (_, pre, c) => pre + c.toLocaleUpperCase('pt-BR'));
 }

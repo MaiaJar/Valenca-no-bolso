@@ -54,6 +54,7 @@ test('readable turns all-caps subjects into sentence case and keeps names', () =
     readable('AQUISIÇÃO DE VEÍCULO PARA O DISTRITO DE CONSERVATÓRIA, VALENÇA/RJ.'),
     'Aquisição de veículo para o distrito de Conservatória, Valença/RJ.',
   );
+  assert.equal(readable('CARGOS DE PROFESSOR III E PROFESSOR IV'), 'Cargos de professor III e professor IV');
   assert.equal(readable('Dispõe sobre a Rua Alberto Leite.'), 'Dispõe sobre a Rua Alberto Leite.');
 });
 

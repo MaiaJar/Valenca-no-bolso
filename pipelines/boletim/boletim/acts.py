@@ -42,7 +42,7 @@ KINDS = [
     ("ordinance", r"^PORTARIA"),
     ("resolution", r"^RESOLUÇÃO|^PARECER"),
     ("correction", r"^ERRATA"),
-    ("procurement", r"INEXIGIBILIDADE|DISPENSA|LICITAÇÃO|PREGÃO|HOMOLOGAÇÃO|ADJUDICAÇÃO|RATIFICAÇÃO|^AVISO|REGISTRO DE PREÇOS"),
+    ("procurement", r"INEXIGIBILIDADE|DISPENSA|LICITAÇÃO|PREGÃO|HOMOLOGAÇÃO|ADJUDICAÇÃO|RATIFICAÇÃO|^AVISO|REGISTRO DE PREÇOS|^ATA DE REGISTRO"),
     ("contract", r"^EXTRATO|CONVÊNIO|TERMO ADITIVO|CONTRATO"),
     ("notice", r"^EDITAL|^ATA"),
 ]
