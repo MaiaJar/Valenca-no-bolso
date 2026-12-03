@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "edition": 2160,
+  "date": "2026-10-07",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_21601.pdf",
+  "otherUrls": [],
+  "pages": 17,
+  "readAt": "2026-12-03",
+  "acts": [
+    {
+      "id": "2160-001",
+      "page": 3,
+      "kind": "correction",
+      "title": "ERRATA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ONDE SE LÊ"
+    },
+    {
+      "id": "2160-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO ADITIVO AO CONTRATO Nº 150/2025",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O presente termo aditivo tem por objeto a prorrogação do prazo contratual por mais 12 meses, com vigência de 10/09/2026 a 09/09/2027 do contrato nº 152/2025, referente ao Pregão Eletrônico nº 042/2024 (Adesão Prefeitura Municipal de Delfinópolis/MG)."
+    },
+    {
+      "id": "2160-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO ADITIVO AO CONTRATO Nº 150/2025",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O presente termo aditivo tem por objeto a prorrogação do prazo contratual por mais 12 meses, com vigência de 10/09/2026 a 09/09/2027 do contrato nº 150/2025, referente ao Pregão Eletrônico nº 042/2024 (Adesão Prefeitura Municipal de Delfinópolis/MG)."
+    },
+    {
+      "id": "2160-004",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO ADITIVO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE 1° TERMO ADITIVO TEM POR OBJETO AMPLIAR A COBERTURA ASSISTENCIAL PREVISTA NO CONVÊNIO N° 044/2026/SMS, MEDIANTE: I – AMPLIAÇÃO DA COBERTURA DO TRANSPORTE SANITÁRIO DE PACIENTES, COM A DISPONIBILIZAÇÃO DE UNIDADE DE SUPORTE BÁSICO DESTINADA AO ATENDIMENTO DA DEMANDA DA REDE MUNICIPAL DE…",
+      "amountBRL": 124000.0
+    },
+    {
+      "id": "2160-005",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVENIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO, RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO NA PROPOSTA 36000710546202500, CADASTRADA NO SISTEMA OFICIAL INVESTSUS/MS E APROVADA POR ÁREA…",
+      "amountBRL": 127503.84
+    },
+    {
+      "id": "2160-006",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVENIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO, RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO NA PROPOSTA 36000710529202500, CADASTRADA NO SISTEMA OFICIAL INVESTSUS/MS E APROVADA POR ÁREA…",
+      "amountBRL": 177186.82
+    },
+    {
+      "id": "2160-007",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVENIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO, RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO NA PROPOSTA 36000710546202500, CADASTRADA NO SISTEMA OFICIAL INVESTSUS/MS E APROVADA POR ÁREA…",
+      "amountBRL": 76530.0
+    },
+    {
+      "id": "2160-008",
+      "page": 4,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 2200.0
+    },
+    {
+      "id": "2160-009",
+      "page": 4,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 20000.0
+    },
+    {
+      "id": "2160-010",
+      "page": 4,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 11200.0
+    },
+    {
+      "id": "2160-011",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 4400.0
+    },
+    {
+      "id": "2160-012",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 14000.0
+    },
+    {
+      "id": "2160-013",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 7523.0
+    },
+    {
+      "id": "2160-014",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 4700.0
+    },
+    {
+      "id": "2160-015",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 2200.0
+    },
+    {
+      "id": "2160-016",
+      "page": 6,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ENVELHECIMENTO SAUDÁVEL ASSISTÊNCIA, ESPORTE E",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2160-017",
+      "page": 6,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ENVELHECIMENTO SAUDÁVEL",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2160-018",
+      "page": 6,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ENVELHECIMENTO SAUDÁVEL",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2160-019",
+      "page": 7,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2160-020",
+      "page": 7,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2160-021",
+      "page": 8,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2160-022",
+      "page": 8,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2160-023",
+      "page": 9,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2160-024",
+      "page": 9,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2160-025",
+      "page": 10,
+      "kind": "decree",
+      "title": "DECRETO Nº 256, DE 6 DE OUTUBRO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a restrição de acesso e circulação de veículos de turismo, a organização do trânsito, a comercialização e o consumo de bebidas em recipientes de vidro, a utilização de equipamentos sonoros e outras medidas de segurança durante a realização do evento “Carnaval Antigo”, no Distrito de…"
+    },
+    {
+      "id": "2160-026",
+      "page": 12,
+      "kind": "decree",
+      "title": "DECRETO Nº 257, DE 7 DE OUTUBRO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando."
+    },
+    {
+      "id": "2160-027",
+      "page": 13,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 790, DE 5 DE OUTUBRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2160-028",
+      "page": 13,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 791, DE 5 DE OUTUBRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2160-029",
+      "page": 13,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 792, DE 5 DE OUTUBRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2160-030",
+      "page": 13,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 794, DE 6 DE OUTUBRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2160-031",
+      "page": 14,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 795, DE 6 DE OUTUBRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2160-032",
+      "page": 14,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 796, DE 6 DE OUTUBRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2160-033",
+      "page": 14,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 797, DE 6 DE OUTUBRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2160-034",
+      "page": 14,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 798, DE 6 DE OUTUBRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2160-035",
+      "page": 15,
+      "kind": "law",
+      "title": "LEI N.º 4.032/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Dispõe sobre a instituição do Programa Municipal de Incentivo à Residência em Saúde na Atenção Primária no Município de Valença/ RJ, autoriza a concessão de BolsaIncentivo custeada com recursos federais repassados pelo Ministério da Saúde e dá outras providências."
+    },
+    {
+      "id": "2160-036",
+      "page": 16,
+      "kind": "law",
+      "title": "LEI N.º 4.039/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Dispõe sobre a criação da nomenclatura da Rua Luiz Antônio Pereira Graça, e dá outras providências."
+    },
+    {
+      "id": "2160-037",
+      "page": 16,
+      "kind": "law",
+      "title": "LEI N.º 4.040/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Dispõe sobre a criação da nomenclatura da Rua Dr. Miguel Tavares, e dá outras providências."
+    },
+    {
+      "id": "2160-038",
+      "page": 16,
+      "kind": "law",
+      "title": "LEI N.º 4.041/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Dispõe sobre a criação da nomenclatura da Rua Jorge de Castro Maia, e dá outras providências."
+    },
+    {
+      "id": "2160-039",
+      "page": 17,
+      "kind": "law",
+      "title": "LEI N.º 4.042/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Dispõe sobre a criação da nomenclatura da Rua Dr. Pedro Antônio Iorio, e dá outras providências."
+    },
+    {
+      "id": "2160-040",
+      "page": 17,
+      "kind": "law",
+      "title": "LEI N.º 4.043/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Dispõe sobre a criação da nomenclatura da Rua Alvaro de Carvalho Filho, e dá outras providências."
+    },
+    {
+      "id": "2160-041",
+      "page": 17,
+      "kind": "law",
+      "title": "LEI N.º 4.044/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Dispõe sobre a criação da nomenclatura da Rua Jose Felicio Vieira, e dá outras providências."
+    }
+  ]
+}
