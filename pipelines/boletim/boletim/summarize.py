@@ -50,7 +50,8 @@ Regras:
 Responda só com JSON: {{"resumo": "...", "tema": "..."}}"""
 
 # Generic endings the model tends to add; dropped from the summary.
-GENERIC_ENDING = re.compile(r"\s*(A|Esta|Essa) (medida|norma|lei|decisão) (afeta|beneficia|impacta)[^.]*\.\s*$")
+# Only short closing sentences: a long one usually carries real content.
+GENERIC_ENDING = re.compile(r"\s*(A|Esta|Essa) (medida|norma|lei|decisão) (afeta|beneficia|impacta)[^.]{0,70}\.\s*$")
 
 # Two or more capitalised words in a row that are not institutions or places.
 NAME_LIKE = re.compile(r"\b[A-ZÀ-Ú][a-zà-ú]+(?:\s+(?:d[aeo]s?\s+)?[A-ZÀ-Ú][a-zà-ú]+)+\b")

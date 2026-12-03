@@ -27,3 +27,8 @@ def test_dashes_become_commas_and_text_is_redacted_before_sending():
 def test_generic_ending_is_dropped():
     s = parse('{"resumo": "Abre crédito de R$ 10.000,00 para a Secretaria de Educação. A medida afeta o orçamento da pasta.", "tema": "educacao"}')
     assert s.text == "Abre crédito de R$ 10.000,00 para a Secretaria de Educação."
+
+
+def test_long_closing_sentence_with_content_is_kept():
+    text = "Cria a política. A norma afeta os moradores com diagnóstico da doença, orientando prevenção, acolhimento e humanização do atendimento."
+    assert parse('{"resumo": "%s", "tema": "saude"}' % text).text == text
