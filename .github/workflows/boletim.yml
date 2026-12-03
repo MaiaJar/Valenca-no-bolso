@@ -104,9 +104,21 @@ jobs:
       - name: Read stored editions again
         if: inputs.mode == 'refresh'
         working-directory: pipelines/boletim
+        run: uv run python -m boletim.cli refresh --report "$RUNNER_TEMP/report.md"
+
+      # Pushes made with the job token do not start CI on the open pull
+      # request, so the data contract is checked here before committing.
+      - uses: actions/setup-node@v4
+        if: github.event_name == 'schedule' || inputs.mode == 'run' || inputs.mode == 'summarize' || inputs.mode == 'refresh'
+        with: { node-version-file: .nvmrc, cache: npm }
+      - name: Check the data contract
+        if: github.event_name == 'schedule' || inputs.mode == 'run' || inputs.mode == 'summarize' || inputs.mode == 'refresh'
+        run: npm ci && npm run validate && npx tsx --test tests/boletim.test.ts
+
+      - name: Commit re-read editions
+        if: inputs.mode == 'refresh'
         run: |
-          uv run python -m boletim.cli refresh --report "$RUNNER_TEMP/report.md"
-          git add ../../data/boletim
+          git add data/boletim
           git diff --cached --quiet || git commit -q -m "Boletim Oficial: edições relidas com o extrator atual"
           git push --force-with-lease origin "$BRANCH"
 
