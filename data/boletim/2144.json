@@ -19,9 +19,10 @@
       "id": "2144-002",
       "page": 3,
       "kind": "procurement",
-      "title": "AVISO DE LICITAÇÃO",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Contratação de empresa especializada para realização de Sessões de Oxigenoterapia por Câmara Hiperbárica, visando atender as demandas de pacientes regulados pela Secretaria Municipal de Saúde."
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 5000.0
     },
     {
       "id": "2144-003",
@@ -29,16 +30,15 @@
       "kind": "procurement",
       "title": "AVISO DE LICITAÇÃO",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Aquisição de kits bucais e escovas elétricas, destinados ao atendimento das necessidades do Centro de Especialidades Odontológicas (CEO)."
+      "subject": "Contratação de empresa especializada para realização de Sessões de Oxigenoterapia por Câmara Hiperbárica, visando atender as demandas de pacientes regulados pela Secretaria Municipal de Saúde."
     },
     {
       "id": "2144-004",
       "page": 3,
       "kind": "procurement",
-      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "title": "AVISO DE LICITAÇÃO",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
-      "amountBRL": 5000.0
+      "subject": "Aquisição de kits bucais e escovas elétricas, destinados ao atendimento das necessidades do Centro de Especialidades Odontológicas (CEO)."
     },
     {
       "id": "2144-005",
@@ -79,25 +79,25 @@
     {
       "id": "2144-009",
       "page": 4,
-      "kind": "procurement",
-      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
-      "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
-      "amountBRL": 3900.0
-    },
-    {
-      "id": "2144-010",
-      "page": 4,
       "kind": "ordinance",
       "title": "PORTARIA PMV Nº 720, DE 4 DE SETEMBRO DE 2026",
       "section": "PORTARIAS"
     },
     {
-      "id": "2144-011",
+      "id": "2144-010",
       "page": 4,
       "kind": "ordinance",
       "title": "PORTARIA PMV Nº 721, DE 4 DE SETEMBRO DE 2026",
       "section": "PORTARIAS"
+    },
+    {
+      "id": "2144-011",
+      "page": 4,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "PORTARIAS",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 3900.0
     },
     {
       "id": "2144-012",
@@ -110,14 +110,14 @@
       "id": "2144-013",
       "page": 5,
       "kind": "ordinance",
-      "title": "PORTARIA PMV Nº 724, DE 4 DE SETEMBRO DE 2026",
+      "title": "PORTARIA PMV Nº 725, DE 4 DE SETEMBRO DE 2026",
       "section": "PORTARIAS"
     },
     {
       "id": "2144-014",
       "page": 5,
       "kind": "ordinance",
-      "title": "PORTARIA PMV Nº 725, DE 4 DE SETEMBRO DE 2026",
+      "title": "PORTARIA PMV Nº 724, DE 4 DE SETEMBRO DE 2026",
       "section": "PORTARIAS"
     },
     {
@@ -138,14 +138,14 @@
       "id": "2144-017",
       "page": 6,
       "kind": "ordinance",
-      "title": "PORTARIA PMV Nº 728, DE 4 DE SETEMBRO DE 2026",
+      "title": "PORTARIA PMV Nº 729, DE 4 DE SETEMBRO DE 2026",
       "section": "PORTARIAS"
     },
     {
       "id": "2144-018",
       "page": 6,
       "kind": "ordinance",
-      "title": "PORTARIA PMV Nº 729, DE 4 DE SETEMBRO DE 2026",
+      "title": "PORTARIA PMV Nº 728, DE 4 DE SETEMBRO DE 2026",
       "section": "PORTARIAS"
     },
     {

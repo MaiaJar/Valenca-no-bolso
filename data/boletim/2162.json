@@ -83,7 +83,7 @@
       "id": "2162-009",
       "page": 6,
       "kind": "procurement",
-      "title": "ATA DE REGISTRO DE",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 052/2026",
       "section": "COMPRAS E LICITAÇÕES",
       "subject": "Aquisição de gêneros alimentícios destinados à",
       "amountBRL": 31.98
@@ -158,21 +158,21 @@
       "id": "2162-019",
       "page": 9,
       "kind": "ordinance",
-      "title": "PORTARIA PMV Nº 785, DE 1º DE OUTUBRO DE 2026",
+      "title": "PORTARIA PMV Nº 799, DE 6 DE OUTUBRO DE 2026",
       "section": "PORTARIAS"
     },
     {
       "id": "2162-020",
       "page": 9,
       "kind": "ordinance",
-      "title": "PORTARIA PMV Nº 786, DE 2 DE OUTUBRO DE 2026",
+      "title": "PORTARIA PMV Nº 785, DE 1º DE OUTUBRO DE 2026",
       "section": "PORTARIAS"
     },
     {
       "id": "2162-021",
       "page": 9,
       "kind": "ordinance",
-      "title": "PORTARIA PMV Nº 799, DE 6 DE OUTUBRO DE 2026",
+      "title": "PORTARIA PMV Nº 786, DE 2 DE OUTUBRO DE 2026",
       "section": "PORTARIAS"
     },
     {
@@ -220,17 +220,17 @@
     {
       "id": "2162-028",
       "page": 11,
-      "kind": "ordinance",
-      "title": "PORTARIA PMV Nº 809, DE 9 DE OUTUBRO DE 2026",
-      "section": "PORTARIAS"
-    },
-    {
-      "id": "2162-029",
-      "page": 11,
       "kind": "decree",
       "title": "DECRETO Nº 251, DE 22 DE SETEMBRO DE 2026",
       "section": "DECRETOS",
       "subject": "DISPÕE SOBRE AS CONDIÇÕES HIGIÊNICO-SANITÁRIAS PARA A COMERCIALIZAÇÃO E MANIPULAÇÃO DE ALIMENTOS E BEBIDAS EM FESTAS POPULARES, EVENTOS E DEMAIS ATIVIDADES REALIZADAS EM VIAS E LOGRADOUROS PÚBLICOS NO MUNICÍPIO DE VALENÇA/RJ."
+    },
+    {
+      "id": "2162-029",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 809, DE 9 DE OUTUBRO DE 2026",
+      "section": "DECRETOS"
     },
     {
       "id": "2162-030",
