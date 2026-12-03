@@ -180,7 +180,7 @@ const nextShows = [...week, ...later].slice(0, 3);
   }
   .home__group h2 {
     padding-top: var(--s-3);
-    border-top: 3px solid var(--color-ink);
+    border-top: var(--rule);
   }
   .home__notes {
     list-style: none;
@@ -194,10 +194,13 @@ const nextShows = [...week, ...later].slice(0, 3);
     display: grid;
     gap: var(--s-12);
     align-content: start;
+    background: var(--color-surface);
+    border-radius: var(--panel-radius);
+    padding: var(--s-6);
   }
   .home__side h2 {
     padding-top: var(--s-3);
-    border-top: 3px solid var(--color-ink);
+    border-top: var(--rule);
   }
   .shows {
     list-style: none;

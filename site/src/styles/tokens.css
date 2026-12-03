@@ -35,27 +35,35 @@
   --page: 46rem;
   --page-wide: 72rem;
 
-  /* Color, light */
+  /* Color, light: "Cafezal" (2026-12-03). Coffee ink, cafezal green for links and the
+     header, coffee-cherry red for dates and small accents, cream panels. */
   --color-bg: #ffffff;
-  --color-surface: #f3f4f6;
-  --color-ink: #14171c;
-  --color-ink-soft: #4d5560;
-  --color-border: #dfe2e6;
-  --color-primary: #12457a;      /* blue: sky and municipal flag */
+  --color-surface: #f6efe4;      /* creme */
+  --color-ink: #2b1a12;          /* café torrado */
+  --color-ink-soft: #5e4a3d;
+  --color-border: #e9dfd1;
+  --color-primary: #2e5e3e;      /* verde cafezal */
   --color-on-primary: #ffffff;
-  --color-accent: #12457a;
-  --color-ochre: #835a00;        /* Cathedral trim, darkened to pass AA as text on white */
+  --color-accent: #2e5e3e;
+  --color-ochre: #a8322b;        /* cereja: dates and small accents (name kept for the dark theme) */
   --color-warning-bg: #fbecc6;
   --color-warning-ink: #5a3b00;
   --color-success-bg: #dcefe2;
   --color-success-ink: #17432a;
   --color-danger-bg: #f8dedb;
   --color-danger-ink: #7a1f19;
-  --color-focus: #12457a;
+  --color-focus: #2e5e3e;
+
+  /* Header and footer band, and the rule above section titles */
+  --band-bg: #2e5e3e;
+  --band-ink: #f6efe4;
+  --band-edge: 6px dotted #a8322b;   /* a row of coffee cherries */
+  --rule: 5px dotted #2e5e3e;        /* a row of coffee plants */
+  --panel-radius: 6px 24px 6px 24px;
 
   /* The "pass" card at the top of opportunity pages, and dark photo bands */
-  --pass-bg: #14171c;
-  --pass-border: #3a414b;
+  --pass-bg: #2b1a12;
+  --pass-border: #4a3428;
   --pass-ink: #ffffff;
   --pass-ink-soft: #c9cfd6;
   --pass-highlight: #f2c14e;     /* Cathedral ochre, bright, only on dark */
@@ -81,6 +89,12 @@
     --color-danger-bg: #3e1713;
     --color-danger-ink: #f5b3ab;
     --color-focus: #8db8f0;
+
+    --band-bg: var(--color-bg);
+    --band-ink: var(--color-ink);
+    --band-edge: 1px solid var(--color-border);
+    --rule: 3px solid var(--color-ink);
+    --panel-radius: 6px 24px 6px 24px;
 
     --pass-bg: #191c21;
     --pass-border: #353b44;

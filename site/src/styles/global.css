@@ -140,7 +140,7 @@ a:hover {
 .section > h2:first-of-type {
   font-size: var(--text-xl);
   padding-top: var(--s-3);
-  border-top: 3px solid var(--color-ink);
+  border-top: var(--rule);
 }
 
 .section__intro {
