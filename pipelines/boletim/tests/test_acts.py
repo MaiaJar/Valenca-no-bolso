@@ -205,3 +205,9 @@ def test_heading_stops_at_chapter_and_commission_lines():
     ]])
     assert found[0].title == "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO"
     assert found[1].title == "DECRETO Nº. 273, DE 14"
+
+
+def test_price_registration_is_procurement_not_a_notice():
+    found = acts.split([[B("ATA DE REGISTRO DE PREÇOS Nº 054/2026 ( PUBLICAÇÃO)"), N("Objeto: Aquisição de medicamentos.")]])
+    assert found[0].kind == "procurement"
+    assert found[0].title == "ATA DE REGISTRO DE PREÇOS Nº 054/2026"

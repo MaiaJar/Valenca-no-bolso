@@ -32,6 +32,12 @@ test('contract blocks CPFs, pages beyond the PDF and PDFs from other hosts', () 
   }
 });
 
+test('long reference numbers are not mistaken for a CPF', () => {
+  const ok = structuredClone(valid);
+  ok.acts[0].subject = 'Conforme a proposta 36000710529202500.';
+  assert.ok(BoletimEditionSchema.safeParse(ok).success);
+});
+
 test('Boletim files follow the contract and are named after the edition', () => {
   const base = new URL('../data/boletim/', import.meta.url);
   for (const file of readdirSync(base).filter((f) => f.endsWith('.json'))) {
@@ -39,4 +45,24 @@ test('Boletim files follow the contract and are named after the edition', () => 
     assert.ok(r.success, `boletim/${file}: ${r.success ? '' : r.error.message}`);
     assert.equal(file, `${r.data!.edition}.json`);
   }
+});
+
+import { groupActs, latest, pdfPage, readable } from '../site/src/lib/boletim.ts';
+
+test('readable turns all-caps subjects into sentence case and keeps names', () => {
+  assert.equal(
+    readable('AQUISIÇÃO DE VEÍCULO PARA O DISTRITO DE CONSERVATÓRIA, VALENÇA/RJ.'),
+    'Aquisição de veículo para o distrito de Conservatória, Valença/RJ.',
+  );
+  assert.equal(readable('Dispõe sobre a Rua Alberto Leite.'), 'Dispõe sobre a Rua Alberto Leite.');
+});
+
+test('groups, latest and page links', () => {
+  const ed = (edition: number, acts: unknown[]) => ({ ...valid, edition, acts }) as never;
+  const a = { id: '1-001', page: 2, kind: 'law', title: 'LEI 1' };
+  const b = { id: '2-001', page: 3, kind: 'law', title: 'LEI 2' };
+  const c = { id: '2-002', page: 3, kind: 'ordinance', title: 'PORTARIA 9' };
+  assert.deepEqual(groupActs([a, c] as never).map((g) => g.id), ['normas', 'pessoas']);
+  assert.deepEqual(latest([ed(1, [a]), ed(2, [b, c])], ['law'], 5).map((x) => x.act.title), ['LEI 2', 'LEI 1']);
+  assert.equal(pdfPage(valid.url, 4), `${valid.url}#page=4`);
 });

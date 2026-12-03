@@ -42,7 +42,7 @@ KINDS = [
     ("ordinance", r"^PORTARIA"),
     ("resolution", r"^RESOLUÇÃO|^PARECER"),
     ("correction", r"^ERRATA"),
-    ("procurement", r"INEXIGIBILIDADE|DISPENSA|LICITAÇÃO|PREGÃO|HOMOLOGAÇÃO|ADJUDICAÇÃO|RATIFICAÇÃO|^AVISO"),
+    ("procurement", r"INEXIGIBILIDADE|DISPENSA|LICITAÇÃO|PREGÃO|HOMOLOGAÇÃO|ADJUDICAÇÃO|RATIFICAÇÃO|^AVISO|REGISTRO DE PREÇOS"),
     ("contract", r"^EXTRATO|CONVÊNIO|TERMO ADITIVO|CONTRATO"),
     ("notice", r"^EDITAL|^ATA"),
 ]
@@ -87,6 +87,7 @@ class Act:
         """Decrees and ordinances in one canonical form, even when a stray
         signature or the ementa got into the heading lines."""
         raw = self.raw_title.split(" Ementa:")[0].strip()
+        raw = re.sub(r"\s*\(\s*PUBLICAÇÃO\s*\)", "", raw)
         match = NUMBERED_ACT.match(raw)
         if match:
             kind, number, day, month, year = match.groups()

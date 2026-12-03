@@ -1,0 +1,275 @@
+---
+/**
+ * Boletim Oficial (ADR 0014): the Prefeitura's official gazette, edition by
+ * edition, split by subject, each act linking to its page in the PDF.
+ * Data: data/boletim/<edition>.json, written by pipelines/boletim and merged
+ * after review. Acts about named people show only a count; names stay in the PDF.
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
+import { formatDate } from '../lib/format';
+import { brl, groupActs, latest, pdfPage, readable } from '../lib/boletim';
+
+const PORTAL = 'https://valenca.rj.gov.br/page/92c714d1-b4c7-4805-b8e3-16d6d8bf1dae/boletins-oficiais';
+const editions = (await getCollection('boletim')).map((e) => e.data).sort((a, b) => b.edition - a.edition);
+const newest = editions[0];
+const selections = latest(editions, ['selection', 'notice'], 6);
+const laws = latest(editions, ['law'], 6);
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+---
+<BaseLayout
+  title="Boletim Oficial explicado"
+  description="As edições do Boletim Oficial de Valença separadas por assunto: concursos, leis, decretos, compras e contratos, com link para a página do PDF."
+>
+  <div class="container boletim">
+    <header class="boletim__head">
+      <h1>Boletim Oficial</h1>
+      <p class="boletim__lead">
+        É no Boletim que a Prefeitura publica leis, decretos, concursos, compras e contratos. Aqui cada edição aparece
+        separada por assunto, e cada ato leva direto à página dele no PDF.
+      </p>
+      {
+        newest && (
+          <p class="boletim__status">
+            Edição mais recente no{' '}
+            <a href={PORTAL} rel="noopener">portal da Prefeitura</a>: <strong>nº {newest.edition}</strong>, de{' '}
+            {formatDate(newest.date)}. O portal costuma publicar as edições com atraso.
+          </p>
+        )
+      }
+    </header>
+
+    {
+      editions.length === 0 ? (
+        <p class="boletim__empty">
+          As primeiras edições estão em revisão e aparecem aqui em breve. Enquanto isso, o Boletim está no{' '}
+          <a href={PORTAL} rel="noopener">portal da Prefeitura</a>.
+        </p>
+      ) : (
+        <>
+          <div class="boletim__picks">
+            <section aria-labelledby="selecao">
+              <h2 id="selecao">Concursos, seleções e editais</h2>
+              <ul class="picks">
+                {selections.map(({ act, edition }) => (
+                  <li>
+                    <a href={pdfPage(edition.url, act.page)} rel="noopener">{readable(act.title)}</a>
+                    {act.subject && <p>{readable(act.subject)}</p>}
+                    <p class="picks__where">Edição {edition.edition}, {formatDate(edition.date)}, página {act.page}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section aria-labelledby="leis">
+              <h2 id="leis">Leis publicadas</h2>
+              <ul class="picks">
+                {laws.map(({ act, edition }) => (
+                  <li>
+                    <a href={pdfPage(edition.url, act.page)} rel="noopener">{act.title}</a>
+                    {act.subject && <p>{readable(act.subject)}</p>}
+                    <p class="picks__where">Edição {edition.edition}, {formatDate(edition.date)}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+
+          <section aria-labelledby="edicoes" class="boletim__editions">
+            <h2 id="edicoes">Edição por edição</h2>
+            {editions.map((edition, index) => (
+              <details class="edition" open={index === 0}>
+                <summary>
+                  <span class="edition__number">nº {edition.edition}</span>
+                  <span>{formatDate(edition.date)}</span>
+                  <span class="edition__count">
+                    {plural(edition.acts.length, 'ato', 'atos')}, {plural(edition.pages, 'página', 'páginas')}
+                  </span>
+                </summary>
+                <p class="edition__pdf">
+                  <a href={edition.url} rel="noopener">
+                    <Icon name="doc" size={16} /> Abrir o PDF da edição {edition.edition}
+                  </a>
+                </p>
+                {groupActs(edition.acts).map((group) =>
+                  group.id === 'pessoas' ? (
+                    <div class="group">
+                      <h3>{group.title}</h3>
+                      <p class="group__people">
+                        {plural(group.acts.length, 'ato', 'atos')} sobre servidores e contratados, a partir da{' '}
+                        <a href={pdfPage(edition.url, group.acts[0].page)} rel="noopener">página {group.acts[0].page}</a>.
+                        Os nomes ficam só no PDF.
+                      </p>
+                    </div>
+                  ) : (
+                    <div class="group">
+                      <h3>{group.title}</h3>
+                      <ul class="acts">
+                        {group.acts.map((act) => (
+                          <li>
+                            <a href={pdfPage(edition.url, act.page)} rel="noopener">
+                              {act.kind === 'law' || act.kind === 'decree' ? act.title : readable(act.title)}
+                            </a>
+                            {act.subject && <span class="acts__subject">{readable(act.subject)}</span>}
+                            <span class="acts__meta">
+                              p. {act.page}
+                              {act.amountBRL !== undefined && <> · {brl(act.amountBRL)}</>}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ),
+                )}
+              </details>
+            ))}
+          </section>
+        </>
+      )
+    }
+
+    <aside class="boletim__how">
+      <h2>Como esta página é feita</h2>
+      <p>
+        Todo dia um programa confere se saiu edição nova no portal da Prefeitura, lê o PDF e separa os atos pelo título.
+        Cada leitura passa por revisão antes de entrar no site. Ainda assim é uma leitura automática: se algo aqui estiver
+        diferente do PDF, vale o PDF.
+      </p>
+      <p>
+        Portarias e contratos de pessoal tratam de pessoas, por isso aparecem só contados. CPF e RG nunca são guardados.
+      </p>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .boletim {
+    display: grid;
+    gap: var(--s-12);
+    padding-block: var(--s-12) var(--s-16);
+  }
+  .boletim__head {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .boletim__head h1 {
+    font-size: var(--text-3xl);
+  }
+  .boletim__lead {
+    font-size: var(--text-md);
+    max-width: var(--measure);
+  }
+  .boletim__status {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+    max-width: var(--measure);
+  }
+  .boletim h2 {
+    font-size: var(--text-xl);
+    padding-top: var(--s-3);
+    border-top: 3px solid var(--color-ink);
+  }
+  .boletim__picks {
+    display: grid;
+    gap: var(--s-12);
+  }
+  @media (min-width: 52rem) {
+    .boletim__picks {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s-8);
+    }
+  }
+  .picks,
+  .acts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .picks li {
+    display: grid;
+    gap: var(--s-1);
+    padding-block: var(--s-4);
+    border-top: 1px solid var(--color-border);
+  }
+  .picks li:first-child {
+    border-top: 0;
+  }
+  .picks a {
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .picks__where,
+  .acts__meta,
+  .edition__count {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .boletim__editions {
+    display: grid;
+    gap: var(--s-2);
+  }
+  .edition {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .edition summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--s-3);
+    min-height: 44px;
+    padding-block: var(--s-3);
+    cursor: pointer;
+  }
+  .edition__number {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-lg);
+  }
+  .edition[open] summary {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .edition__pdf {
+    padding-block: var(--s-3);
+  }
+  .edition__pdf a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: 44px;
+    font-weight: 700;
+  }
+  .group {
+    display: grid;
+    gap: var(--s-2);
+    padding-bottom: var(--s-6);
+  }
+  .group h3 {
+    font-size: var(--text-base);
+    color: var(--color-ochre);
+  }
+  .acts li {
+    display: grid;
+    gap: 2px;
+    padding-block: var(--s-2);
+  }
+  .acts a {
+    font-weight: 600;
+  }
+  .acts__subject {
+    max-width: var(--measure);
+  }
+  .group__people {
+    max-width: var(--measure);
+  }
+  .boletim__how {
+    display: grid;
+    gap: var(--s-3);
+    max-width: var(--measure);
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .boletim__how h2 {
+    font-size: var(--text-lg);
+    color: var(--color-ink);
+  }
+</style>

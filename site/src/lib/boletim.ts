@@ -1,0 +1,67 @@
+/**
+ * Helpers for the Boletim Oficial page. Pure functions, tested in
+ * tests/boletim.test.ts.
+ */
+import type { BoletimAct, BoletimEdition } from '../schemas/boletim';
+
+export const KIND_GROUPS = [
+  { id: 'selecao', title: 'Concursos e processos seletivos', kinds: ['selection'] },
+  { id: 'normas', title: 'Leis, decretos e resoluções', kinds: ['law', 'decree', 'resolution', 'correction'] },
+  { id: 'editais', title: 'Editais e atas', kinds: ['notice'] },
+  { id: 'gastos', title: 'Compras, contratos e convênios', kinds: ['procurement', 'contract'] },
+  { id: 'pessoas', title: 'Portarias e contratações de pessoal', kinds: ['ordinance', 'personnel'] },
+  { id: 'outros', title: 'Outros', kinds: ['other'] },
+] as const;
+
+/** Link straight to the page of the act inside the PDF. */
+export function pdfPage(url: string, page: number): string {
+  return `${url}#page=${page}`;
+}
+
+export function groupActs(acts: BoletimAct[]) {
+  return KIND_GROUPS.map((g) => ({
+    ...g,
+    acts: acts.filter((a) => (g.kinds as readonly string[]).includes(a.kind)),
+  })).filter((g) => g.acts.length > 0);
+}
+
+/** Acts of some kinds across editions, newest edition first, without repeats. */
+export function latest(editions: BoletimEdition[], kinds: string[], limit: number) {
+  const seen = new Set<string>();
+  const out: { act: BoletimAct; edition: BoletimEdition }[] = [];
+  for (const edition of [...editions].sort((a, b) => b.edition - a.edition)) {
+    for (const act of edition.acts) {
+      const key = act.title + (act.subject ?? '');
+      if (!kinds.includes(act.kind) || seen.has(key)) continue;
+      seen.add(key);
+      out.push({ act, edition });
+      if (out.length === limit) return out;
+    }
+  }
+  return out;
+}
+
+export function brl(value: number): string {
+  return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+/** Words that stay capitalised when an all-caps text is made readable. */
+const KEEP = new Set([
+  'valença', 'rj', 'conservatória', 'juparanã', 'parapeúna', 'pentagna', 'isabel', 'preto',
+  'barão', 'brasil', 'sus', 'pmv', 'sme', 'smct', 'sad', 'cbd', 'libras', 'previ',
+]);
+
+/**
+ * The Boletim writes many subjects in capitals. Turn those into sentence
+ * case so they can be read; text with normal casing is left alone.
+ */
+export function readable(text: string): string {
+  const letters = text.replace(/[^A-Za-zÀ-ÿ]/g, '');
+  const upper = letters.replace(/[^A-ZÀ-Þ]/g, '').length;
+  if (letters.length === 0 || upper / letters.length < 0.8) return text;
+  const lower = text.toLocaleLowerCase('pt-BR');
+  const words = lower.replace(/[\p{L}]+/gu, (w) =>
+    KEEP.has(w) ? (w.length <= 4 && w !== 'rio' ? w.toLocaleUpperCase('pt-BR') : w[0].toLocaleUpperCase('pt-BR') + w.slice(1)) : w,
+  );
+  return words.replace(/^(\P{L}*)(\p{L})/u, (_, pre, c) => pre + c.toLocaleUpperCase('pt-BR'));
+}

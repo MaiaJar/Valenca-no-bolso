@@ -12,7 +12,7 @@ import { z } from 'zod';
 const text = z.string().trim().min(1);
 const isoDate = z.iso.date();
 const pdfUrl = z.url({ protocol: /^https$/ }).regex(/^https:\/\/gestor\.valenca\.rj\.gov\.br\/uploads\/files\/valenca\/BO_[A-Za-z0-9_]+\.pdf$/);
-const CPF = /\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)/;
+const CPF = /(?<!\d)\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)/;
 
 export const ACT_KINDS = [
   'law', 'decree', 'ordinance', 'resolution', 'contract', 'procurement',
