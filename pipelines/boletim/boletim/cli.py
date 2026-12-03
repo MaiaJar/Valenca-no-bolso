@@ -32,10 +32,7 @@ KIND_LABELS = {
 
 
 def read(url: str):
-    pdf = fetch.get(url)
-    pages = pdftext.page_lines(pdf)
-    head = pdftext.masthead(pdftext.page_texts(pdf))
-    return head, pages
+    return pdftext.read_pdf(fetch.get(url))
 
 
 def describe(data: dict) -> list[str]:

@@ -28,9 +28,10 @@ PAGE_FURNITURE = re.compile(
 )
 
 
-def page_lines(pdf_bytes: bytes) -> list[list[Line]]:
-    """Lines of each page in reading order, page furniture removed."""
-    pages = []
+def read_pdf(pdf_bytes: bytes) -> tuple[Masthead | None, list[list[Line]]]:
+    """Masthead and the lines of each page in reading order, without page furniture."""
+    pages: list[list[Line]] = []
+    raw: list[str] = []
     with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
         for page in pdf.pages:
             words = [
@@ -38,12 +39,9 @@ def page_lines(pdf_bytes: bytes) -> list[list[Line]]:
                 for w in page.extract_words(extra_attrs=["fontname"])
             ]
             lines = reading_order(words, page.width)
+            raw.append("\n".join(l.text for l in lines))
             pages.append([l for l in lines if not PAGE_FURNITURE.match(l.text)])
-    return pages
-
-
-def page_texts(pdf_bytes: bytes) -> list[str]:
-    return ["\n".join(l.text for l in lines) for lines in page_lines(pdf_bytes)]
+    return masthead(raw), pages
 
 
 def masthead(pages: list[str]) -> Masthead | None:
