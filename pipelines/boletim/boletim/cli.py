@@ -22,12 +22,14 @@ def cmd_list(_args) -> int:
 
 def cmd_dump(args) -> int:
     for url in args.urls:
-        pages = pdftext.page_texts(fetch.get(url))
-        head = pdftext.masthead(pages)
+        pdf = fetch.get(url)
+        pages = pdftext.page_lines(pdf)
+        head = pdftext.masthead(pdftext.page_texts(pdf))
         print(f"##### {url} | {head}")
-        for number, text in enumerate(pages, start=1):
+        for number, lines in enumerate(pages, start=1):
             print(f"===== page {number}")
-            print(redact(text))
+            for line in lines:
+                print(("** " if line.bold else "   ") + redact(line.text))
     return 0
 
 
