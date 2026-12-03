@@ -147,6 +147,12 @@ export const OpportunitySchema = z
     verifiedAt: isoDate,
     origin: z.object({ kind: z.enum(['manual', 'boletim']), ref: text.optional() }),
     lawRefs: z.array(text).default([]),
+    /**
+     * Phrases that identify this opportunity's acts in the Boletim Oficial
+     * (data/boletim). An act matches when its title contains one of them,
+     * ignoring case and accents. The page lists the matches (ADR 0016).
+     */
+    boletim: z.object({ match: z.array(z.string().trim().min(8)).min(1) }).optional(),
   })
   .superRefine((o, ctx) => {
     // Every sourceId used anywhere must exist in `sources`.

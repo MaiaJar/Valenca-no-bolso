@@ -83,3 +83,17 @@ export function readable(text: string): string {
   );
   return words.replace(/^(\P{L}*)(\p{L})/u, (_, pre, c) => pre + c.toLocaleUpperCase('pt-BR'));
 }
+
+const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ');
+
+/** Acts whose title contains one of the phrases, newest edition first. */
+export function actsMatching(editions: BoletimEdition[], phrases: string[]) {
+  const wanted = phrases.map(fold);
+  const out: { act: BoletimAct; edition: BoletimEdition }[] = [];
+  for (const edition of [...editions].sort((a, b) => b.edition - a.edition)) {
+    for (const act of edition.acts) {
+      if (wanted.some((p) => fold(act.title).includes(p))) out.push({ act, edition });
+    }
+  }
+  return out;
+}

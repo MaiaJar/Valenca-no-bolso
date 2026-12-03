@@ -107,12 +107,48 @@ def cmd_preview(args) -> int:
     return 0
 
 
+OPPORTUNITIES_DIR = edition.DATA_DIR.parent / "opportunities"
+LEAD_KINDS = {"selection", "notice"}
+
+
+def _fold(text: str) -> str:
+    import unicodedata
+
+    plain = unicodedata.normalize("NFD", text)
+    return " ".join("".join(c for c in plain if not unicodedata.combining(c)).upper().split())
+
+
+def known_phrases(directory: Path = OPPORTUNITIES_DIR) -> list[str]:
+    import json
+
+    phrases: list[str] = []
+    for file in directory.glob("*.json"):
+        data = json.loads(file.read_text(encoding="utf-8"))
+        phrases += [_fold(p) for p in data.get("boletim", {}).get("match", [])]
+    return phrases
+
+
+def leads(editions: list[dict], phrases: list[str]) -> list[str]:
+    """Selections and editais that no guide in Oportunidades covers yet (ADR 0016)."""
+    out: list[str] = []
+    seen: set[str] = set()
+    for data in editions:
+        for act in data["acts"]:
+            title = _fold(act["title"])
+            if act["kind"] not in LEAD_KINDS or title in seen or any(p in title for p in phrases):
+                continue
+            seen.add(title)
+            out.append(f"- {act['title']} ([edição {data['edition']}, p. {act['page']}]({data['url']}#page={act['page']}))")
+    return out
+
+
 def cmd_run(args) -> int:
     today = datetime.now(TIMEZONE).date()
     html = fetch.get(discover.YEAR_PAGES[2026]).decode("utf-8", "replace")
     known = edition.known_urls()
     todo = [u for u in discover.pdf_urls(html) if u not in known][: args.limit]
     report: list[str] = []
+    new_editions: list[dict] = []
     problems: list[str] = []
     for url in todo:
         try:
@@ -129,7 +165,16 @@ def cmd_run(args) -> int:
             continue
         data = edition.build(head, url, pages, today)
         edition.save(data)
+        new_editions.append(data)
         report += brief(data) + [""]
+    found = leads(new_editions, known_phrases())
+    if found:
+        report += [
+            "### Possíveis oportunidades novas",
+            "Seleções e editais que ainda não têm guia no Oportunidades. Se valer um guia, ele é escrito a partir do edital completo.",
+            *found,
+            "",
+        ]
     if problems:
         report += ["", "### Problemas", *problems]
     text = "\n".join(report) if report else "Nenhuma edição nova."

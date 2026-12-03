@@ -45,3 +45,20 @@ def test_known_urls_and_second_upload(tmp_path):
     other = URL.replace("BO_2171", "BO_21411")
     edition.add_other_url(2141, other, tmp_path)
     assert edition.known_urls(tmp_path) == {URL, other}
+
+
+def test_leads_skip_acts_covered_by_a_guide(tmp_path):
+    import json
+
+    from boletim import cli
+
+    (tmp_path / "concurso.json").write_text(json.dumps({"boletim": {"match": ["professor iii e professor iv"]}}))
+    phrases = cli.known_phrases(tmp_path)
+    data = {"edition": 2164, "url": URL, "acts": [
+        {"kind": "selection", "page": 5, "title": "CONCURSO PÚBLICO PARA PROFESSOR III E PROFESSOR IV"},
+        {"kind": "selection", "page": 6, "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE SAÚDE"},
+        {"kind": "selection", "page": 7, "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE SAÚDE"},
+        {"kind": "law", "page": 8, "title": "LEI N.º 1/2026"},
+    ]}
+    found = cli.leads([data], phrases)
+    assert len(found) == 1 and "SAÚDE" in found[0] and "#page=6" in found[0]

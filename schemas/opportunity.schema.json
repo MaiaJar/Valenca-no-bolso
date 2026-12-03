@@ -480,6 +480,22 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "boletim": {
+      "type": "object",
+      "properties": {
+        "match": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 8
+          }
+        }
+      },
+      "required": [
+        "match"
+      ]
     }
   },
   "required": [

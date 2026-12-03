@@ -11,6 +11,7 @@ import Discrepancies from '../../components/opportunity/Discrepancies.astro';
 import Timeline from '../../components/opportunity/Timeline.astro';
 import WhereAndWho from '../../components/opportunity/WhereAndWho.astro';
 import GuideNotice from '../../components/opportunity/GuideNotice.astro';
+import InBoletim from '../../components/opportunity/InBoletim.astro';
 import StaleNotice from '../../components/common/StaleNotice.astro';
 import { effectiveStatus } from '../../lib/status';
 import { todayInValenca } from '../../lib/dates';
@@ -48,6 +49,7 @@ const pageTitle = opportunity.question ? `${opportunity.title}: ${opportunity.qu
     {opportunity.eligibility && <EligibilityChecker opportunity={opportunity} status={status} />}
     <Steps opportunity={opportunity} />
     <Discrepancies opportunity={opportunity} />
+    <InBoletim opportunity={opportunity} />
     <WhereAndWho opportunity={opportunity} />
     <GuideNotice opportunity={opportunity} pageTitle={pageTitle} />
   </div>

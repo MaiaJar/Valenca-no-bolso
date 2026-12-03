@@ -199,5 +199,10 @@
   "origin": {
     "kind": "manual"
   },
-  "photo": "praca-coreto"
+  "photo": "praca-coreto",
+  "boletim": {
+    "match": [
+      "PROFESSOR III E PROFESSOR IV"
+    ]
+  }
 }

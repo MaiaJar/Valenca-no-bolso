@@ -67,3 +67,13 @@ test('groups, latest and page links', () => {
   assert.deepEqual(latest([ed(1, [a]), ed(2, [b, c])], ['law'], 5).map((x) => x.act.title), ['LEI 2', 'LEI 1']);
   assert.equal(pdfPage(valid.url, 4), `${valid.url}#page=4`);
 });
+
+import { actsMatching } from '../site/src/lib/boletim.ts';
+
+test('acts are matched to an opportunity ignoring case and accents', () => {
+  const ed = { ...valid, acts: [
+    { id: '2171-001', page: 5, kind: 'selection', title: 'CONCURSO PÚBLICO PARA CARGOS DE PROFESSOR III E PROFESSOR IV, EDITAL Nº 002' },
+    { id: '2171-002', page: 3, kind: 'law', title: 'LEI N.º 4.070/2026' },
+  ] } as never;
+  assert.deepEqual(actsMatching([ed], ['professor iii e professor iv']).map((x) => x.act.id), ['2171-001']);
+});
