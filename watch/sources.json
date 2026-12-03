@@ -2,6 +2,22 @@
   "$comment": "Official pages the daily watcher reads. 'static' pages are read as plain HTML; 'rendered' pages build their list in the browser, so they are opened in headless Chromium. 'linkPattern' is a regular expression an href must match to count as an item. 'related' names the guide a new item may affect. The Quadrix page answers 403 to automated readers, so the weekly review checks it instead.",
   "sources": [
     {
+      "id": "prefeitura-boletim-2026",
+      "name": "Prefeitura: Boletim Oficial 2026",
+      "url": "https://valenca.rj.gov.br/page/10d11e2c-dab2-48c5-84ad-7529cc6b033c/boletim-2026",
+      "mode": "static",
+      "linkPattern": "^https://gestor\\.valenca\\.rj\\.gov\\.br/uploads/files/valenca/BO_[^/]+\\.pdf$",
+      "related": null
+    },
+    {
+      "id": "prefeitura-boletins-anos",
+      "name": "Prefeitura: páginas do Boletim Oficial por ano",
+      "url": "https://valenca.rj.gov.br/page/92c714d1-b4c7-4805-b8e3-16d6d8bf1dae/boletins-oficiais",
+      "mode": "static",
+      "linkPattern": "^https://valenca\\.rj\\.gov\\.br/page/[0-9a-f-]{36}/boletim-\\d{4}$",
+      "related": null
+    },
+    {
       "id": "prefeitura-concursos",
       "name": "Prefeitura: Concursos e Processos Seletivos",
       "url": "https://valenca.rj.gov.br/page/8d2fa037-7196-4c39-8c9a-67816552c6bb/concursos",
