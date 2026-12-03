@@ -321,6 +321,10 @@ const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => ou
     padding: var(--s-2) var(--s-3);
     border-radius: var(--radius-sm);
   }
+  .line__warn :global(svg) {
+    flex-shrink: 0;
+    margin-top: 0.15em;
+  }
   .fares {
     border-collapse: collapse;
     width: 100%;
