@@ -27,7 +27,7 @@
     {
       "id": "2142-003",
       "page": 3,
-      "kind": "contract",
+      "kind": "procurement",
       "title": "EXTRATO DE TERMO DE CONTRATO DE ADESÃO A ATA DE REGISTRO DE PREÇOS DO CONSÓRCIO PÚBLICO INTERMUNICIPAL DE SAÚDE DO ALTO RIO PARDO.",
       "section": "COMPRAS E LICITAÇÕES",
       "subject": "REGISTRO DE PREÇOS PARA EVENTUAL E FUTURA CONTRATAÇÃO DE EMPRESA PARA FORNECIMENTO DE MATERIAIS DE LIMPEZA, HIGIENE E DESCARTÁVEIS.",
@@ -86,10 +86,11 @@
     {
       "id": "2142-010",
       "page": 5,
-      "kind": "notice",
-      "title": "ATA DE REGISTRO DE PREÇOS Nº 056/2026 ( PUBLICAÇÃO)",
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 056/2026",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Contratação de empresa realizar serviços gráficos"
+      "subject": "Contratação de empresa realizar serviços gráficos",
+      "amountBRL": 218295.47
     },
     {
       "id": "2142-011",

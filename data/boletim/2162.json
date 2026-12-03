@@ -46,34 +46,38 @@
     {
       "id": "2162-005",
       "page": 4,
-      "kind": "notice",
-      "title": "ATA DE REGISTRO DE PREÇOS Nº 052/2026 (PUBLICAÇÃO)",
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 052/2026",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Aquisição de gêneros alimentícios destinados à composição da merenda escolar, a serem utilizados no"
+      "subject": "Aquisição de gêneros alimentícios destinados à composição da merenda escolar, a serem utilizados no",
+      "amountBRL": 4.93
     },
     {
       "id": "2162-006",
       "page": 5,
-      "kind": "notice",
-      "title": "ATA DE REGISTRO DE PREÇOS Nº 052/2026 (PUBLICAÇÃO)",
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 052/2026",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Aquisição de gêneros alimentícios destinados à composição da merenda escolar, a serem utilizados no"
+      "subject": "Aquisição de gêneros alimentícios destinados à composição da merenda escolar, a serem utilizados no",
+      "amountBRL": 15.0
     },
     {
       "id": "2162-007",
       "page": 5,
-      "kind": "notice",
-      "title": "ATA DE REGISTRO DE PREÇOS Nº 052/2026 (PUBLICAÇÃO)",
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 052/2026",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Aquisição de gêneros alimentícios destinados à composição da merenda escolar, a serem utilizados no"
+      "subject": "Aquisição de gêneros alimentícios destinados à composição da merenda escolar, a serem utilizados no",
+      "amountBRL": 4.18
     },
     {
       "id": "2162-008",
       "page": 5,
-      "kind": "notice",
-      "title": "ATA DE REGISTRO DE PREÇOS Nº 052/2026 ( PUBLICAÇÃO)",
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 052/2026",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Aquisição de gêneros alimentícios destinados à composição da merenda escolar, a serem utilizados no"
+      "subject": "Aquisição de gêneros alimentícios destinados à composição da merenda escolar, a serem utilizados no",
+      "amountBRL": 4.9
     },
     {
       "id": "2162-009",
@@ -94,7 +98,7 @@
     {
       "id": "2162-011",
       "page": 6,
-      "kind": "contract",
+      "kind": "procurement",
       "title": "EXTRATO DE TERMO DE CONTRATO DE ADESÃO A ATA DE REGISTRO DE PREÇOS DA PREFEITURA MUNICIPAL DE SIMÃO PEREIRA/MG",
       "section": "COMPRAS E LICITAÇÕES",
       "subject": "CONTRATAÇÃO DE EMPRESA PARA A FUTURA E EVENTUAL AQUISIÇÃO DE VEGETAÇÃO E INSUMOS, PRESTAÇÃO DE SER VIÇOS DE PLANTIO E MANUTENÇÃO.",

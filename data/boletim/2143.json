@@ -113,10 +113,11 @@
     {
       "id": "2143-013",
       "page": 6,
-      "kind": "notice",
-      "title": "ATA DE REGISTRO DE PREÇOS Nº 057/2026 ( PUBLICAÇÃO)",
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 057/2026",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Contratação de empresa especializada para realização de procedimentos"
+      "subject": "Contratação de empresa especializada para realização de procedimentos",
+      "amountBRL": 8155.0
     },
     {
       "id": "2143-014",

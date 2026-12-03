@@ -61,10 +61,11 @@
     {
       "id": "2156-007",
       "page": 4,
-      "kind": "notice",
-      "title": "ATA DE REGISTRO DE PREÇOS Nº 062/2026 ( PUBLICAÇÃO)",
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 062/2026",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Aquisição de cateteres uretrais destinados a atender pacientes assistidos pelo Município de Valença – RJ"
+      "subject": "Aquisição de cateteres uretrais destinados a atender pacientes assistidos pelo Município de Valença – RJ",
+      "amountBRL": 12.0
     },
     {
       "id": "2156-008",

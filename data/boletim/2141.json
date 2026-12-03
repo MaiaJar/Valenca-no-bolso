@@ -287,10 +287,11 @@
     {
       "id": "2141-034",
       "page": 10,
-      "kind": "notice",
-      "title": "ATA DE REGISTRO DE PREÇOS Nº 054/2026 ( PUBLICAÇÃO)",
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 054/2026",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Aquisição de medicamentos à base de Canabidiol (CBD) para atender as demandas de pacientes assistidos"
+      "subject": "Aquisição de medicamentos à base de Canabidiol (CBD) para atender as demandas de pacientes assistidos",
+      "amountBRL": 118.08
     },
     {
       "id": "2141-035",

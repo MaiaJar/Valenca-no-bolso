@@ -80,18 +80,19 @@
     {
       "id": "2165-009",
       "page": 4,
-      "kind": "notice",
-      "title": "ATA DE REGISTRO DE PREÇOS Nº 052/2026 (PUBLICAÇÃO)",
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 052/2026",
       "section": "COMPRAS E LICITAÇÕES",
       "subject": "Aquisição de gêneros alimentícios destinados à composição da merenda"
     },
     {
       "id": "2165-010",
       "page": 4,
-      "kind": "notice",
-      "title": "ATA DE REGISTRO DE PREÇOS Nº 052/2026 (PUBLICAÇÃO)",
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 052/2026",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Aquisição de gêneros alimentícios destinados à composição da merenda"
+      "subject": "Aquisição de gêneros alimentícios destinados à composição da merenda",
+      "amountBRL": 15.0
     },
     {
       "id": "2165-011",
