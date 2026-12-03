@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "slug": "cronologos-musicais-o-bandolim-multicultural",
+  "title": "Cronólogos Musicais: o bandolim multicultural",
+  "category": "Música",
+  "summary": "Apresentação de bandolim que passa por músicas de vários países.",
+  "venue": {
+    "name": "Teatro Sesc Rosinha de Valença",
+    "address": "Av. Professora Silvina Borges Graciosa, 44, Belo Horizonte"
+  },
+  "sessions": [
+    {
+      "date": "2026-12-18",
+      "time": "20:00"
+    }
+  ],
+  "free": true,
+  "ageRating": "Livre",
+  "accessibility": [],
+  "source": {
+    "publisher": "Sesc RJ",
+    "url": "https://cultura.sescrio.org.br/programacao/cronologos-musicais-o-bandolim-multicultural",
+    "kind": "official"
+  },
+  "verifiedAt": "2026-12-02"
+}

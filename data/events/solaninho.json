@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "slug": "solaninho",
+  "title": "Solaninho",
+  "category": "Teatro",
+  "summary": "Peça de teatro que homenageia o poeta Solano Trindade.",
+  "venue": {
+    "name": "Teatro Sesc Rosinha de Valença",
+    "address": "Av. Professora Silvina Borges Graciosa, 44, Belo Horizonte"
+  },
+  "sessions": [
+    {
+      "date": "2026-12-19",
+      "time": "16:00"
+    }
+  ],
+  "free": true,
+  "ageRating": "Livre",
+  "accessibility": [
+    "Acessibilidade estrutural"
+  ],
+  "source": {
+    "publisher": "Sesc RJ",
+    "url": "https://cultura.sescrio.org.br/programacao/solaninho",
+    "kind": "official"
+  },
+  "verifiedAt": "2026-12-02"
+}

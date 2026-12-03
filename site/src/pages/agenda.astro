@@ -1,0 +1,278 @@
+---
+/**
+ * Cultural agenda: dated events (Teatro Sesc Rosinha de Valença, from the
+ * Sesc RJ programme) split into "this week" and "later", then the festivals
+ * that return every year. Built daily, so "this week" follows the calendar.
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
+import { formatDate, href } from '../lib/format';
+import { todayInValenca } from '../lib/dates';
+import { dayParts, splitSessions, timeLabel } from '../lib/agenda';
+
+const today = todayInValenca();
+const events = (await getCollection('events')).map((e) => e.data);
+const annual = (await getCollection('annualEvents')).map((e) => e.data);
+const { week, later } = splitSessions(events, today);
+
+const monthOrder = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const usualMonth = (a: (typeof annual)[number]) => {
+  const ref = a.nextEdition?.start ?? a.lastEdition?.start;
+  return ref ? Number(ref.slice(5, 7)) : 13;
+};
+const yearly = [...annual].sort((a, b) => usualMonth(a) - usualMonth(b));
+const period = (start: string, end?: string) =>
+  end && end !== start ? `${formatDate(start)} a ${formatDate(end)}` : formatDate(start);
+
+const groups = [
+  { id: 'esta-semana', title: 'Esta semana', items: week, empty: 'Nada marcado para os próximos 7 dias nas fontes que acompanhamos.' },
+  { id: 'proximos', title: 'Mais pra frente', items: later, empty: 'Ainda sem datas divulgadas para depois desta semana.' },
+];
+---
+<BaseLayout
+  title="Agenda cultural"
+  description="Peças, shows e filmes no Teatro Sesc Rosinha de Valença e as festas que acontecem todo ano na cidade, com data, hora e link oficial."
+>
+  <div class="container agenda">
+    <header class="agenda__head">
+      <h1>Agenda cultural</h1>
+      <p class="agenda__lead">
+        O que tem para ver em Valença, com data, hora e o link de quem organiza. Por enquanto, a programação do Teatro Sesc
+        Rosinha de Valença e as festas de todo ano.
+      </p>
+    </header>
+
+    {
+      groups.map((g) => (
+        <section class="agenda__group" aria-labelledby={g.id}>
+          <h2 id={g.id}>{g.title}</h2>
+          {g.items.length === 0 ? (
+            <p class="agenda__empty">{g.empty}</p>
+          ) : (
+            <ol class="events">
+              {g.items.map((s) => {
+                const d = dayParts(s.date);
+                const e = s.event;
+                return (
+                  <li class="event">
+                    <time class="event__date" datetime={`${s.date}T${s.time}`}>
+                      <span class="event__day">{d.day}</span>
+                      <span class="event__month">{d.month}</span>
+                      <span class="event__weekday">{d.weekday}</span>
+                    </time>
+                    <div class="event__body">
+                      <p class="event__meta">
+                        <span>{e.category}</span>
+                        <span>{timeLabel(s.time)}</span>
+                        {e.free ? <strong class="event__free">Grátis</strong> : <span>{e.price}</span>}
+                        {e.ageRating && <span>{e.ageRating === 'Livre' ? 'Livre' : `${e.ageRating}`}</span>}
+                      </p>
+                      <h3>{e.title}</h3>
+                      <p class="event__summary">{e.summary}</p>
+                      <p class="event__where">
+                        <Icon name="pin" size={16} /> {e.venue.name}
+                        {e.accessibility.length > 0 && <> · {e.accessibility.join(', ')}</>}
+                      </p>
+                      <a class="event__link" href={e.source.url} target="_blank" rel="noopener">
+                        Ver no {e.source.publisher} <Icon name="external" size={16} />
+                      </a>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+        </section>
+      ))
+    }
+
+    <section class="agenda__group" aria-labelledby="todo-ano">
+      <h2 id="todo-ano">Todo ano em Valença</h2>
+      <p class="agenda__note">
+        A data só aparece aqui quando a edição do ano é confirmada. Até lá, fica o mês de costume e a última edição.
+      </p>
+      <ul class="yearly">
+        {
+          yearly.map((a) => (
+            <li>
+              <h3>{a.title}</h3>
+              <p>{a.summary} Costuma acontecer em {a.usually}.</p>
+              <p class="yearly__where">
+                <Icon name="pin" size={16} /> {a.place}
+                {a.organizer && <> · {a.organizer}</>}
+              </p>
+              {a.nextEdition ? (
+                <p class="yearly__next">
+                  <strong>Próxima:</strong> {a.nextEdition.label}, {period(a.nextEdition.start, a.nextEdition.end)}.{' '}
+                  <a href={a.nextEdition.source.url} target="_blank" rel="noopener">{a.nextEdition.source.publisher}</a>
+                </p>
+              ) : (
+                <p class="yearly__next">Data da próxima edição ainda não divulgada.</p>
+              )}
+              {a.lastEdition && (
+                <p class="yearly__last">
+                  Última: {a.lastEdition.label}, {period(a.lastEdition.start, a.lastEdition.end)}
+                  {a.lastEdition.endNote && <> ({a.lastEdition.endNote.toLowerCase()})</>}. Fonte:{' '}
+                  <a href={a.lastEdition.source.url} target="_blank" rel="noopener">{a.lastEdition.source.publisher}</a>
+                  {a.lastEdition.source.kind === 'news' && <> (notícia)</>}.
+                </p>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <p class="agenda__foot">
+      Programação sujeita a mudanças por quem organiza. Confira no link oficial antes de sair. Sabe de um evento com
+      divulgação oficial que não está aqui? <a href={href('/sobre/#erro')}>Avise</a>.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .agenda {
+    padding-block: var(--s-12) var(--s-16);
+    display: grid;
+    gap: var(--s-12);
+  }
+  .agenda__head {
+    display: grid;
+    gap: var(--s-4);
+  }
+  h1 {
+    font-size: var(--text-3xl);
+    line-height: 1.02;
+  }
+  .agenda__lead {
+    font-size: var(--text-md);
+    max-width: 56ch;
+  }
+  .agenda__group {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .agenda__group > h2 {
+    font-size: var(--text-xl);
+    padding-top: var(--s-3);
+    border-top: 3px solid var(--color-ink);
+  }
+  .agenda__empty,
+  .agenda__note,
+  .agenda__foot {
+    color: var(--color-ink-soft);
+    font-size: var(--text-sm);
+    max-width: 60ch;
+  }
+  .events,
+  .yearly {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .event {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: var(--s-4);
+    padding-block: var(--s-4);
+    border-top: 1px solid var(--color-border);
+  }
+  .event:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .event__date {
+    display: grid;
+    align-content: start;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .event__day {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+  .event__month {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: var(--text-sm);
+    color: var(--color-ochre);
+  }
+  .event__weekday {
+    margin-top: var(--s-1);
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .event__body {
+    display: grid;
+    gap: var(--s-1);
+    align-content: start;
+  }
+  .event__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-2);
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .event__meta > * + *::before {
+    content: '·';
+    margin-right: var(--s-2);
+  }
+  .event__free {
+    color: var(--color-success-ink);
+  }
+  .event h3,
+  .yearly h3 {
+    font-size: var(--text-lg);
+    line-height: 1.2;
+  }
+  .event__summary {
+    max-width: 52ch;
+  }
+  .event__where,
+  .yearly__where {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .event__where :global(svg),
+  .yearly__where :global(svg) {
+    vertical-align: -3px;
+  }
+  .event__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: 44px;
+    font-weight: 700;
+    font-size: var(--text-sm);
+    justify-self: start;
+  }
+  .yearly {
+    display: grid;
+    gap: var(--s-3);
+  }
+  @media (min-width: 46rem) {
+    .yearly {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .yearly li {
+    display: grid;
+    gap: var(--s-1);
+    align-content: start;
+    padding: var(--s-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+  .yearly__next {
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+  .yearly__last {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+</style>

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "slug": "delicias-do-vale-do-cafe",
+  "title": "Festival Delícias do Vale do Café",
+  "summary": "Festival de gastronomia da região do Vale do Café, em Conservatória.",
+  "usually": "agosto",
+  "place": "Conservatória",
+  "lastEdition": {
+    "label": "5ª edição, 2026",
+    "start": "2026-08-07",
+    "end": "2026-08-16",
+    "source": {
+      "publisher": "Sopa Cultural",
+      "url": "https://sopacultural.com/?p=131640",
+      "kind": "news"
+    }
+  },
+  "verifiedAt": "2026-12-02"
+}

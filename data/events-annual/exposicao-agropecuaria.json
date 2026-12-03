@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "slug": "exposicao-agropecuaria",
+  "title": "Exposição Agropecuária de Valença",
+  "summary": "Exposição de animais, produtores e premiações, com programação de shows.",
+  "usually": "maio",
+  "place": "Hospital Veterinário Escola (HVE)",
+  "lastEdition": {
+    "label": "19ª edição, 2026",
+    "start": "2026-05-14",
+    "end": "2026-05-17",
+    "source": {
+      "publisher": "A Voz da Cidade",
+      "url": "https://avozdacidade.com/wp/prefeitura-disponibiliza-onibus-gratuitos-para-a-19a-exposicao-agropecuaria-de-valenca/",
+      "kind": "news"
+    }
+  },
+  "verifiedAt": "2026-12-02"
+}

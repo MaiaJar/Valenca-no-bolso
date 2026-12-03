@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "slug": "festa-do-queijo",
+  "title": "Festa do Queijo",
+  "summary": "Festa da produção queijeira de Valença, com gastronomia, cultura e música.",
+  "usually": "junho",
+  "place": "Praça Visconde do Rio Preto (Jardim de Cima)",
+  "organizer": "Associação dos Queijeiros de Valença, com apoio da Prefeitura",
+  "lastEdition": {
+    "label": "5ª edição, 2026",
+    "start": "2026-06-04",
+    "end": "2026-06-07",
+    "source": {
+      "publisher": "Correio da Manhã",
+      "url": "https://www.correiodamanha.com.br/sul-fluminense/vale-do-cafe/2026/06/290754-valenca-realiza-5-festa-do-queijo.html",
+      "kind": "news"
+    }
+  },
+  "verifiedAt": "2026-12-02"
+}

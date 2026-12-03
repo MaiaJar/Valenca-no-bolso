@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "slug": "fausto-fawcett",
+  "title": "Fausto Fawcett",
+  "category": "Música",
+  "summary": "Espetáculo que mistura música, literatura e vídeo.",
+  "venue": {
+    "name": "Teatro Sesc Rosinha de Valença",
+    "address": "Av. Professora Silvina Borges Graciosa, 44, Belo Horizonte"
+  },
+  "sessions": [
+    {
+      "date": "2026-12-11",
+      "time": "20:00"
+    }
+  ],
+  "free": true,
+  "ageRating": "16 anos",
+  "accessibility": [
+    "Acessibilidade estrutural"
+  ],
+  "source": {
+    "publisher": "Sesc RJ",
+    "url": "https://cultura.sescrio.org.br/programacao/fausto-fawcett",
+    "kind": "official"
+  },
+  "verifiedAt": "2026-12-02"
+}

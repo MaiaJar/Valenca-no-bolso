@@ -27,3 +27,9 @@ Rules enforced in CI, beyond types:
 | 1 | 2026-12-02 | First version (pre-release adjustment the same day: `highlights[].sourceId` became `sourceIds[]`) |
 | 1 | 2026-12-02 | Additive: `timeline[]` (stages with `start`, optional `end`, `dateNote` when undated, in chronological order), `eligibility` optional, organizer role `exam_board` |
 | 1 | 2026-12-02 | Additive: `shortLinks[]` (short addresses that redirect to the guide); `registration.channel: "in_person"` changes the checker's wording |
+
+## Bus lines (`data/bus/<detro id>.json`)
+Contract: `site/src/schemas/bus.ts`. Copied from DETRO-RJ; see ADR 0012.
+
+## Cultural agenda (`data/events/`, `data/events-annual/`)
+Contract: `site/src/schemas/event.ts`. See ADR 0013.

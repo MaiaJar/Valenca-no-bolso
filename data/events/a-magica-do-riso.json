@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "slug": "a-magica-do-riso",
+  "title": "A Mágica do Riso",
+  "category": "Teatro",
+  "summary": "Espetáculo de mágica e humor.",
+  "venue": {
+    "name": "Teatro Sesc Rosinha de Valença",
+    "address": "Av. Professora Silvina Borges Graciosa, 44, Belo Horizonte"
+  },
+  "sessions": [
+    {
+      "date": "2026-12-12",
+      "time": "16:00"
+    }
+  ],
+  "free": true,
+  "ageRating": "Livre",
+  "accessibility": [
+    "Acessibilidade estrutural"
+  ],
+  "source": {
+    "publisher": "Sesc RJ",
+    "url": "https://cultura.sescrio.org.br/programacao/a-magica-do-riso",
+    "kind": "official"
+  },
+  "verifiedAt": "2026-12-02"
+}

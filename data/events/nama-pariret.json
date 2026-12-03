@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "slug": "nama-pariret",
+  "title": "Nama Pariret",
+  "category": "Música",
+  "summary": "Show de música com cantos de várias partes do mundo.",
+  "venue": {
+    "name": "Teatro Sesc Rosinha de Valença",
+    "address": "Av. Professora Silvina Borges Graciosa, 44, Belo Horizonte"
+  },
+  "sessions": [
+    {
+      "date": "2026-12-04",
+      "time": "20:00"
+    }
+  ],
+  "free": true,
+  "ageRating": "10 anos",
+  "accessibility": [
+    "Acessibilidade estrutural"
+  ],
+  "source": {
+    "publisher": "Sesc RJ",
+    "url": "https://cultura.sescrio.org.br/programacao/nama-pariret",
+    "kind": "official"
+  },
+  "verifiedAt": "2026-12-02"
+}
