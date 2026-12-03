@@ -24,7 +24,7 @@ class Masthead:
 # Repeated on every page; not part of any act.
 PAGE_FURNITURE = re.compile(
     r"^(BOLETIM OFICIAL|Prefeitura Municipal de Valença - RJ"
-    r"|Edição nº \d+ - \d{2}/\d{2}/\d{4}.*Página \d+)$"
+    r"|Edição nº \d+ - \d{2}/\d{2}/\d{4}.*|Página \d+|www\.valenca\.rj\.gov\.br)$"
 )
 
 

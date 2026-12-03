@@ -1,5 +1,6 @@
 # Boletim Oficial pipeline (ADR 0014). For now it runs only on demand:
 #   list: prints the edition PDFs on the Prefeitura's 2026 page
+#   preview: prints the acts that would be stored for the given PDFs
 #   dump: prints the text of the given PDFs, with CPF and RG masked,
 #         to build the extractor's tests
 name: Boletim Oficial
@@ -8,10 +9,10 @@ on:
     inputs:
       mode:
         type: choice
-        options: [list, dump]
+        options: [list, preview, dump]
         default: list
       urls:
-        description: PDF URLs separated by spaces (dump only)
+        description: PDF URLs separated by spaces (preview and dump)
         required: false
 
 permissions:
@@ -35,9 +36,9 @@ jobs:
           MODE: ${{ inputs.mode }}
           URLS: ${{ inputs.urls }}
         run: |
-          if [ "$MODE" = dump ]; then
+          if [ "$MODE" = dump ] || [ "$MODE" = preview ]; then
             # shellcheck disable=SC2086
-            uv run python -m boletim.cli dump $URLS
+            uv run python -m boletim.cli "$MODE" $URLS
           else
             uv run python -m boletim.cli list
           fi

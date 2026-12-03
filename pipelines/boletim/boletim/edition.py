@@ -1,0 +1,75 @@
+"""Build and store the JSON for one edition (contract: site/src/schemas/boletim.ts)."""
+
+from __future__ import annotations
+
+import json
+from datetime import date
+from pathlib import Path
+
+from . import acts as acts_mod
+from .layout import Line
+from .pdftext import Masthead
+from .redact import redact
+
+DATA_DIR = Path(__file__).resolve().parents[3] / "data" / "boletim"
+SCHEMA_VERSION = 1
+
+
+def build(head: Masthead, url: str, pages: list[list[Line]], read_at: date) -> dict:
+    found = acts_mod.split(pages)
+    items = []
+    for number, act in enumerate(found, start=1):
+        item = {
+            "id": f"{head.edition}-{number:03d}",
+            "page": act.page,
+            "kind": act.kind,
+            "title": redact(act.title),
+        }
+        if act.section:
+            item["section"] = act.section
+        subject = acts_mod.subject(act)
+        if subject:
+            item["subject"] = subject
+        value = acts_mod.amount(act)
+        if value is not None:
+            item["amountBRL"] = value
+        items.append(item)
+    return {
+        "schemaVersion": SCHEMA_VERSION,
+        "edition": head.edition,
+        "date": head.date.isoformat(),
+        "url": url,
+        "otherUrls": [],
+        "pages": len(pages),
+        "readAt": read_at.isoformat(),
+        "acts": items,
+    }
+
+
+def path_for(edition: int, data_dir: Path = DATA_DIR) -> Path:
+    return data_dir / f"{edition}.json"
+
+
+def known_urls(data_dir: Path = DATA_DIR) -> set[str]:
+    urls: set[str] = set()
+    for file in data_dir.glob("*.json"):
+        data = json.loads(file.read_text(encoding="utf-8"))
+        urls.add(data["url"])
+        urls.update(data.get("otherUrls", []))
+    return urls
+
+
+def save(data: dict, data_dir: Path = DATA_DIR) -> Path:
+    data_dir.mkdir(parents=True, exist_ok=True)
+    target = path_for(data["edition"], data_dir)
+    target.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return target
+
+
+def add_other_url(edition: int, url: str, data_dir: Path = DATA_DIR) -> None:
+    """Same edition uploaded twice under different file names."""
+    target = path_for(edition, data_dir)
+    data = json.loads(target.read_text(encoding="utf-8"))
+    if url != data["url"] and url not in data["otherUrls"]:
+        data["otherUrls"].append(url)
+        save(data, data_dir)

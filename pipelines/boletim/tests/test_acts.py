@@ -1,0 +1,158 @@
+"""Lines below are copied from real editions (2141, 2169, 2170, 2171) as
+read by layout.py; people's names were replaced by invented ones."""
+
+from boletim import acts
+from boletim.layout import Line
+
+
+def B(text):
+    return Line(text, True)
+
+
+def N(text):
+    return Line(text, False)
+
+
+PAGE_DIRECTORY = [B("CHEFE DE GABINETE:"), N("Maria Exemplo"), B("UFIVA - R$ 116,00")]
+
+PAGE_CONTRACTS = [
+    N("ATOS DO PODER EXECUTIVO"),
+    B("CONTRATOS E CONVÊNIOS"),
+    B("EXTRATO DE PUBLICAÇÃO DE TERMO ADITIVO A CONVÊNIO"),
+    B("7° TERMO ADITIVO AO CONVÊNIO 414/2023"),
+    B("PROCESSO ADMINISTRATIVO Nº 020508/000065/2026"),
+    N("PARTES : MUNICÍPIO DE VALENÇA – FUNDO MUNICIPAL DE SAÚDE e"),
+    N("FUNDAÇÃO EDUCACIONAL D. ANDRÉ ARCOVERDE"),
+    N("OBJETO: O PRESENTE 7º TERMO ADITIVO AO CONVÊNIO N° 414/2023"),
+    N("TEM POR OBJETO A REVISÃO DO PLANO DE TRABALHO INICIALMENTE"),
+    N("PACTUADO, EM DECORRÊNCIA DE AJUSTES OPERACIONAIS."),
+    N("VALOR: O VALOR GLOBAL DO CONVÊNIO PASSA A SER DE R$"),
+    N("R$ 3.526.066,82 (TRÊS MILHÕES, QUINHENTOS E VINTE E SEIS MIL"),
+    B("DATA: 29 DE OUTUBRO DE 2026"),
+    B("EXTRATO DE DISPENSA ELETRÔNICA"),
+    B("Partes:"),
+    N("Contratante: Fundo Municipal de Saúde"),
+    N("Contratado : 11.222.333 JOAO INVENTADO SILVA"),
+    N("CNPJ : 11.222.333/0001-81"),
+    N("Objeto : Aquisição de materiais de consumo, destinados a atender a"),
+    N("Secretaria Municipal de Saúde."),
+    N("Empenho nº : 1506/2026"),
+    N("Valor: R$ 6.936,40 (seis mil novecentos e trinta e seis reais e quarenta"),
+    B("EXTRATO DE CONTRATO DE PESSOAL PRAZO DETERMINADO"),
+    B("Contratado: PESSOA INVENTADA"),
+    B("Objeto: Desempenhar Função de RECEPCIONISTA."),
+    B("Valor Mensal: R$ R$1.926,18"),
+]
+
+PAGE_LAWS = [
+    B("COMPRAS E LICITAÇÕES"),
+    B("INEXIGIBILIDADE DE LICITAÇÃO"),
+    B("Processo Administrativo nº VLC – 020507/000422/2026"),
+    N("Objeto : Contratação de empresa especializada em agenciamento"),
+    N("de profissionais para atividades artísticas e culturais, denominada"),
+    N("12.345.678 FULANO INVENTADO, CNPJ nº 12.345.678/0001-"),
+    B("LEIS"),
+    B("LEI N.º 4.070/2026"),
+    B("29 de outubro de 2026"),
+    B("Autoria Poder Executivo – Mensagem 113"),
+    B("Institui a Irmandade (Cidade-Irmã) entre o Município de Valen-"),
+    B("ça/RJ e a cidade de Dubai, nos Emirados Árabes Unidos, esta-"),
+    B("belece diretrizes para cooperação internacional descentralizada."),
+    N("A Câmara Municipal de Vereadores de Valença-RJ aprovou e o Prefeito"),
+    B("DECRETOS"),
+    B("DECRETO Nº. 270, DE 14 DE OUTUBRO DE 2026"),
+    B("“Dispõe sobre a alteração do sentido"),
+    B("de circulação da Rua Alberto Leite,"),
+    B("no Distrito de Conservatória, no"),
+    B("Município de Valença, e dá outras"),
+    B("providências.”"),
+    N("SAULO DE TARSO PEREIRA CORRÊA DA SILVA , Prefeito"),
+    B("PORTARIAS"),
+    B("PORTARIA PMV, Nº. 815, DE 19 DE OUTUBRO DE 2026"),
+    N("Art. 1º . DESIGNAR o (a) servidor (a) PESSOA INVENTADA, CPF 123.456.789-09"),
+    B("PROCESSOS SELETIVOS"),
+    B("PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR"),
+    B("TEMPO DETERMINADO PARA OS CARGOS DE"),
+    B("PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO,"),
+    B("SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA"),
+    B("COMISSÃO PERMANENTE DE PROCESSOS SELETIVOS SIMPLIFICADOS"),
+    N("50º PESSOA INVENTADA"),
+    B("ERRATA"),
+    N("Errata para corrigir erro material, no Decreto Nº. 217,"),
+    N("de 27 de agosto de 2026, publicado no Boletim Oficial Edição Nº."),
+    N("2140, datado de 28/08/2026, página 13. Desta forma, torna-se necessária"),
+    B("DECRETO Nº. 217, DE"),
+    B("27 DE AGOSTO DE 2026."),
+    N("Ementa: “ Dispõe sobre a abertura de Crédito Especial dando providências"),
+    N("correlatas”."),
+    N("O Prefeito do Município de Valença, Estado do Rio de"),
+]
+
+FOUND = acts.split([PAGE_DIRECTORY, PAGE_CONTRACTS, PAGE_LAWS])
+
+
+def summary():
+    return [(a.page, a.kind, a.title, acts.subject(a), acts.amount(a)) for a in FOUND]
+
+
+def test_directory_page_has_no_acts_and_every_act_is_found():
+    assert [a.kind for a in FOUND] == [
+        "contract", "procurement", "personnel", "procurement", "law", "decree",
+        "ordinance", "selection", "correction", "decree",
+    ]
+    assert {a.page for a in FOUND} == {2, 3}
+
+
+def test_contract_subject_and_amount():
+    act = FOUND[0]
+    assert act.section == "CONTRATOS E CONVÊNIOS"
+    assert act.title == "EXTRATO DE PUBLICAÇÃO DE TERMO ADITIVO A CONVÊNIO"
+    assert acts.subject(act) == (
+        "O PRESENTE 7º TERMO ADITIVO AO CONVÊNIO N° 414/2023 TEM POR OBJETO A REVISÃO "
+        "DO PLANO DE TRABALHO INICIALMENTE PACTUADO, EM DECORRÊNCIA DE AJUSTES OPERACIONAIS."
+    )
+    assert acts.amount(act) == 3526066.82
+
+
+def test_dispensa_keeps_subject_but_not_the_supplier():
+    act = FOUND[1]
+    assert acts.subject(act) == "Aquisição de materiais de consumo, destinados a atender a Secretaria Municipal de Saúde."
+    assert acts.amount(act) == 6936.40
+
+
+def test_acts_about_people_keep_only_the_title():
+    personnel, ordinance, selection = FOUND[2], FOUND[6], FOUND[7]
+    for act in (personnel, ordinance, selection):
+        assert acts.subject(act) is None
+        assert acts.amount(act) is None
+    assert selection.title.endswith("SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA")
+
+
+def test_subject_stops_before_the_named_company():
+    assert acts.subject(FOUND[3]) == (
+        "Contratação de empresa especializada em agenciamento de profissionais "
+        "para atividades artísticas e culturais"
+    )
+
+
+def test_law_and_decree_ementa():
+    law, decree = FOUND[4], FOUND[5]
+    assert law.section == "LEIS"
+    assert acts.subject(law) == (
+        "Institui a Irmandade (Cidade-Irmã) entre o Município de Valença/RJ e a cidade de Dubai, "
+        "nos Emirados Árabes Unidos, estabelece diretrizes para cooperação internacional descentralizada."
+    )
+    assert acts.subject(decree) == (
+        "Dispõe sobre a alteração do sentido de circulação da Rua Alberto Leite, "
+        "no Distrito de Conservatória, no Município de Valença, e dá outras providências."
+    )
+
+
+def test_correction_and_republished_decree():
+    correction, decree = FOUND[8], FOUND[9]
+    assert acts.subject(correction) == (
+        "Errata para corrigir erro material, no Decreto Nº. 217, de 27 de agosto de 2026, "
+        "publicado no Boletim Oficial Edição Nº. 2140, datado de 28/08/2026, página 13"
+    )
+    assert decree.title == "DECRETO Nº. 217, DE 27 DE AGOSTO DE 2026."
+    assert acts.subject(decree) == "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."

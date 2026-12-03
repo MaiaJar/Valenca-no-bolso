@@ -1,0 +1,201 @@
+"""Split an edition's lines into acts and keep only what the site needs.
+
+Input: lines in reading order (layout.py), with the bold hint.
+Output: one Act per law, decree, ordinance, contract extract, procurement
+notice, selection notice and so on, each with its page, a kind, its title
+and, when it is about a subject rather than a person, a short subject and
+the amount in reais.
+
+Privacy (ADR 0005, ADR 0014): ordinances, personnel contracts and selection
+results are mostly about named people, so only their title is kept. For the
+other acts the subject stops before company registrations and names
+("denominada ...", "CNPJ ...") and CPF/RG numbers are masked.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+
+from .layout import Line
+from .redact import redact
+
+SECTIONS = {
+    "ATOS DO PODER EXECUTIVO", "ATOS DO PODER LEGISLATIVO", "CONTRATOS E CONVÊNIOS",
+    "COMPRAS E LICITAÇÕES", "LICITAÇÕES", "DECRETOS", "PORTARIAS", "LEIS", "RESOLUÇÕES",
+    "PROCESSOS SELETIVOS", "CONCURSOS PÚBLICOS", "EDITAIS", "AVISOS", "ERRATAS", "DIVERSOS",
+}
+
+ACT_START = re.compile(
+    r"^(LEI(?: COMPLEMENTAR)? N|DECRETO N|PORTARIA\b|RESOLUÇÃO N|PARECER TÉCNICO|EXTRATO\b"
+    r"|INEXIGIBILIDADE DE LICITAÇÃO|DISPENSA DE LICITAÇÃO|AVISO\b|EDITAL\b|ERRATA\b"
+    r"|PROCESSO SELETIVO\b|CONCURSO PÚBLICO|CONVOCAÇÃO|PÓS-CONVOCAÇÃO|RESULTADO\b"
+    r"|HOMOLOGAÇÃO|ADJUDICAÇÃO|RATIFICAÇÃO|TERMO DE (?:HOMOLOGA|ADJUDICA|RATIFICA)|ATA DE)"
+)
+
+# (kind, pattern on the title). First match wins, so order matters.
+KINDS = [
+    ("selection", r"PROCESSO SELETIVO|CONCURSO PÚBLICO|CONVOCAÇÃO|RESULTADO"),
+    ("personnel", r"PESSOAL|PRAZO DETERMINADO|TEMPO DETERMINADO"),
+    ("law", r"^LEI"),
+    ("decree", r"^DECRETO"),
+    ("ordinance", r"^PORTARIA"),
+    ("resolution", r"^RESOLUÇÃO|^PARECER"),
+    ("correction", r"^ERRATA"),
+    ("procurement", r"INEXIGIBILIDADE|DISPENSA|LICITAÇÃO|PREGÃO|HOMOLOGAÇÃO|ADJUDICAÇÃO|RATIFICAÇÃO|^AVISO"),
+    ("contract", r"^EXTRATO|CONVÊNIO|TERMO ADITIVO|CONTRATO"),
+    ("notice", r"^EDITAL|^ATA"),
+]
+
+# Kinds whose subject is a person: title only.
+TITLE_ONLY = {"ordinance", "personnel", "selection"}
+WITH_AMOUNT = {"contract", "procurement"}
+
+DATE_TAIL = re.compile(r"^\d{1,2}º? DE [A-ZÇ]+ DE \d{4}\.?$")
+DATE_LINE = re.compile(r"^\d{1,2}º? de [a-zç]+ de \d{4}\.?$", re.IGNORECASE)
+BODY_START = re.compile(
+    r"^(O PREFEITO|O Prefeito|A CÂMARA|A Câmara|A Secretária|O Secretário|A Secretaria|"
+    r"O Presidente|A Presidente|SAULO|Art\. ?1|CONSIDERANDO|Considerando|RESOLVE|DECRETA)"
+)
+FIELD = re.compile(r"^[A-ZÀ-Úa-zà-ú][\wÀ-ú /.º°]{1,40}\s*:")
+SUBJECT_FIELD = re.compile(r"^OBJETO\s*:\s*", re.IGNORECASE)
+CUT_BEFORE_PARTY = re.compile(r",?\s*(denominad|CNPJ|CPF|inscrit|representand)", re.IGNORECASE)
+AMOUNT = re.compile(r"R\$\s*(?:R\$\s*)?(\d{1,3}(?:\.\d{3})*,\d{2})")
+SUBJECT_MAX = 300
+
+
+@dataclass
+class Act:
+    page: int
+    section: str | None
+    title_lines: list[str]
+    body: list[Line] = field(default_factory=list)
+
+    @property
+    def title(self) -> str:
+        return " ".join(self.title_lines)
+
+    @property
+    def kind(self) -> str:
+        for kind, pattern in KINDS:
+            if re.search(pattern, self.title):
+                return kind
+        return "other"
+
+
+def _is_title_continuation(line: Line, title_lines: list[str]) -> bool:
+    text = line.text
+    if not line.bold or len(title_lines) >= 4 or ":" in text:
+        return False
+    if ACT_START.match(text) or text in SECTIONS or text.startswith("PROCESSO"):
+        return False
+    if text != text.upper():
+        return False
+    return not re.search(r"\d", text) or bool(DATE_TAIL.match(text))
+
+
+def split(pages: list[list[Line]]) -> list[Act]:
+    acts: list[Act] = []
+    section: str | None = None
+    current: Act | None = None
+    in_title = False
+    for page_number, lines in enumerate(pages, start=1):
+        for line in lines:
+            text = line.text.strip()
+            if text in SECTIONS:
+                section = text
+                current, in_title = None, False
+                continue
+            if line.bold and ACT_START.match(text):
+                current = Act(page_number, section, [text])
+                acts.append(current)
+                in_title = True
+                continue
+            if current is None:
+                continue
+            if in_title and _is_title_continuation(line, current.title_lines):
+                current.title_lines.append(text)
+                continue
+            in_title = False
+            current.body.append(line)
+    return acts
+
+
+def _join(lines: list[str]) -> str:
+    out = ""
+    for text in lines:
+        text = text.strip()
+        if out.endswith("-") and text[:1].isalpha():
+            out = out[:-1] + text
+        else:
+            out = f"{out} {text}" if out else text
+    return re.sub(r"\s+", " ", out).strip()
+
+
+def _clip(text: str) -> str:
+    text = text.strip(" ;,")
+    if len(text) <= SUBJECT_MAX:
+        return text
+    return text[: SUBJECT_MAX].rsplit(" ", 1)[0] + "…"
+
+
+def _ementa(body: list[Line]) -> str | None:
+    picked: list[str] = []
+    for line in body[:12]:
+        text = line.text.strip()
+        if DATE_LINE.match(text) or text.startswith(("Autoria", "Mensagem")):
+            continue
+        if BODY_START.match(text):
+            break
+        picked.append(text)
+        joined = _join(picked)
+        if re.search(r"(providências[.”\"]+|correlatas\W*)$", joined) or joined.endswith(("”", '."')):
+            break
+    text = re.sub(r"^Ementa\s*:\s*", "", _join(picked))
+    text = text.strip("“”\" .")
+    text = text + "." if text else text
+    return _clip(text) if text else None
+
+
+def _object(body: list[Line]) -> str | None:
+    for index, line in enumerate(body):
+        match = SUBJECT_FIELD.match(line.text.strip())
+        if not match:
+            continue
+        picked = [line.text.strip()[match.end():]]
+        for following in body[index + 1 : index + 10]:
+            text = following.text.strip()
+            if following.bold or FIELD.match(text):
+                break
+            picked.append(text)
+        text = CUT_BEFORE_PARTY.split(_join(picked), maxsplit=1)[0]
+        return _clip(text) if text else None
+    return None
+
+
+def _correction(body: list[Line]) -> str | None:
+    text = _join([l.text for l in body[:4]])
+    text = re.split(r"\.\s+Desta forma|:\s*$", text, maxsplit=1)[0]
+    return _clip(text) if text else None
+
+
+def subject(act: Act) -> str | None:
+    kind = act.kind
+    if kind in TITLE_ONLY:
+        return None
+    if kind in {"law", "decree", "resolution"}:
+        found = _ementa(act.body)
+    elif kind == "correction":
+        found = _correction(act.body)
+    else:
+        found = _object(act.body)
+    return redact(found) if found else None
+
+
+def amount(act: Act) -> float | None:
+    if act.kind not in WITH_AMOUNT:
+        return None
+    match = AMOUNT.search(_join([l.text for l in act.body]))
+    if not match:
+        return None
+    return float(match.group(1).replace(".", "").replace(",", "."))
