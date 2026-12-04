@@ -8,8 +8,9 @@
   },
   "scripts": {
     "dev": "astro dev --root site",
-    "build": "npm run validate && astro build --root site && pagefind --site site/dist && tsx scripts/build-sw.ts",
+    "build": "npm run validate && astro build --root site && npm run search-index && tsx scripts/build-sw.ts",
     "preview": "astro preview --root site",
+    "search-index": "tsx scripts/search-source.ts site/dist site/.search-source && pagefind --site site/.search-source --output-path site/dist/pagefind",
     "check": "astro check --root site",
     "validate": "tsx scripts/validate-data.ts",
     "schema:generate": "tsx scripts/generate-json-schema.ts",
