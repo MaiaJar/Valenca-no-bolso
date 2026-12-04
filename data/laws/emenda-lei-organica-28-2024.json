@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "slug": "emenda-lei-organica-28-2024",
+  "title": "Emenda à Lei Orgânica nº 28/2024",
+  "shortTitle": "Emenda 28 à Lei Orgânica",
+  "about": "Altera dispositivos da Lei Orgânica.",
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/uploads/2025/01/Emenda-a-Lei-Organica-do-Municipio-n-28.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/641eebbd-c9ee-4c75-b2e8-249798e23e2f/leis",
+    "checkedAt": "2026-12-03"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "Fica suprimido, na Lei Orgânica do Município de Valença, o vocábulo “complementar” nas seguintes disposições: “ I – Art. 13, § 2º, que passa a vigorar com a seguinte redação: “ § 2o - Lei de criação da guarda municipal estabelecerá a organização e competência dessa força auxiliar na proteção dos bens, serviços e instalações municipais.”.\nII - Art. 77, inciso III, alínea a, que passa a vigorar com a seguinte redação: a) É a instituição que representa judicial e extra judicialmente o Município como advocacia geral, cabendo-lhe nos termos da lei que dispuser sobre sua organização e funcionamento, as atividades de defesa judicial do Município e a Consultoria e Assessoramento Jurídico ao Poder Executivo.\nIII – Art. 87, § 1º, que passa a vigorar com a seguinte redação: “§ 1o - Lei poderá estabelecer exceções, ao disposto no inciso III, alíneas “a” e “c”, no caso de exercício de atividades consi deradas penosas, insalubres ou perigosas”.\nIV – Art. 89, caput e §1º que passam a vigorar com a seguinte redação “Art. 89 - O Município poderá constituir guarda-municipal, força auxiliar destinada à proteção de seus bens, serviços e instalações, nos termos da Lei.”. “ § 1o - A Lei de criação da guarda-municipal disporá sobre acesso, direitos, deveres, vantagens e regime de trabalho, com base na hierarquia e disciplina. ””"
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [],
+      "text": "Fica revogado o parágrafo único do art. 48 da Lei Orgânica Municipal."
+    },
+    {
+      "id": "art-3",
+      "label": "Art. 3º",
+      "page": 1,
+      "path": [],
+      "text": "Esta Emenda à Lei Orgânica do Município de Valença entra em vigor na data de sua publicação."
+    }
+  ]
+}

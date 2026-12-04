@@ -1,0 +1,290 @@
+---
+/**
+ * Pergunte às leis (ADR 0021): search over the articles of the city's main
+ * laws, in the browser (Pagefind, filtered to article pages), and the list of
+ * laws. Every answer is the article itself, with a link to the official PDF.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/common/Icon.astro';
+import { allLaws } from '../../lib/laws-data';
+import { href, formatDate } from '../../lib/format';
+
+const laws = allLaws();
+const total = laws.reduce((n, l) => n + l.articles.length, 0);
+const base = import.meta.env.BASE_URL;
+const examples = ['calçada', 'barulho', 'IPTU', 'árvore', 'alvará', 'animais'];
+---
+<BaseLayout
+  title="Pergunte às leis de Valença"
+  description="Busque nas leis da cidade de Valença (Lei Orgânica, Código de Posturas, Código Tributário, Código Ambiental e Código de Obras) e leia o artigo com o link para o texto oficial."
+  searchable={false}
+>
+  <div class="container ask">
+    <header class="ask__head">
+      <h1>Pergunte às leis</h1>
+      <p class="ask__lead">
+        Escreva sua dúvida com palavras simples e veja os artigos das leis da cidade que falam disso. Cada resultado é o
+        texto da lei, com o link para o PDF oficial.
+      </p>
+    </header>
+
+    <form class="ask__form" role="search" action="" method="get">
+      <label for="q">Sobre o que é sua dúvida?</label>
+      <div class="ask__row">
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="Ex.: calçada, barulho, IPTU" />
+        <button type="submit"><Icon name="search" size={18} /> Buscar</button>
+      </div>
+      <p class="ask__try">
+        Experimente:
+        {examples.map((e) => <a href={`?q=${encodeURIComponent(e)}`} data-example={e}>{e}</a>)}
+      </p>
+    </form>
+    <p class="ask__status" role="status" aria-live="polite"></p>
+    <ol class="ask__results"></ol>
+    <noscript><p>A busca precisa de JavaScript ligado. Você ainda pode abrir cada lei abaixo e ler os artigos.</p></noscript>
+
+    <p class="ask__warn">
+      As leis mudam e um artigo pode depender de outros. Isto não é orientação jurídica: para um caso concreto, procure a
+      Prefeitura, a Defensoria Pública ou um advogado.
+    </p>
+
+    <section class="ask__laws" aria-labelledby="as-leis">
+      <h2 id="as-leis">As leis que estão aqui</h2>
+      <p class="ask__intro">{laws.length} textos, {total.toLocaleString('pt-BR')} artigos.</p>
+      <ul>
+        {
+          laws.map((law) => (
+            <li>
+              <a href={href(`/pergunte/${law.slug}/`)}>{law.title}</a>
+              <span>{law.about}</span>
+              <span class="ask__meta">
+                {law.articles.length} {law.articles.length === 1 ? 'artigo' : 'artigos'}
+                {law.note && <> · {law.note}</>}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="ask__source">
+        Textos tirados dos PDFs oficiais das páginas de Legislação da Prefeitura, conferidos em
+        {formatDate(laws[0].source.checkedAt)}. Se algum artigo parecer cortado ou estranho, vale conferir no PDF: o link
+        está em cada artigo.
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<script is:inline define:vars={{ base }}>
+  const input = document.getElementById('q');
+  const status = document.querySelector('.ask__status');
+  const list = document.querySelector('.ask__results');
+  let pagefind;
+  let latest = 0;
+
+  async function load() {
+    if (!pagefind) {
+      pagefind = await import(`${base}pagefind/pagefind.js`);
+      await pagefind.options({ baseUrl: base });
+    }
+    return pagefind;
+  }
+
+  function item(data) {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = data.url;
+    a.textContent = data.meta.title || data.url;
+    const where = document.createElement('span');
+    where.className = 'ask__where';
+    where.textContent = data.meta.where || '';
+    const p = document.createElement('p');
+    p.innerHTML = data.excerpt; // Pagefind escapes the text and only adds <mark>
+    li.append(a, where, p);
+    return li;
+  }
+
+  async function run(q) {
+    const id = ++latest;
+    list.replaceChildren();
+    if (!q.trim()) {
+      status.textContent = '';
+      return;
+    }
+    status.textContent = 'Procurando nas leis…';
+    try {
+      const pf = await load();
+      const found = await pf.search(q, { filters: { secao: 'Pergunte às leis' } });
+      const data = await Promise.all(found.results.slice(0, 20).map((r) => r.data()));
+      if (id !== latest) return;
+      const n = found.results.length;
+      status.textContent =
+        n === 0
+          ? `Nenhum artigo com "${q}". Tente outra palavra, como o nome do imposto ou do lugar.`
+          : `${n} ${n === 1 ? 'artigo fala' : 'artigos falam'} de "${q}"${n > 20 ? '. Mostrando os 20 mais próximos' : ''}.`;
+      list.replaceChildren(...data.map(item));
+    } catch {
+      status.textContent = 'A busca não carregou. Tente recarregar a página.';
+    }
+  }
+
+  const params = new URLSearchParams(location.search);
+  const initial = params.get('q') || '';
+  input.value = initial;
+  if (initial) run(initial);
+  let timer;
+  const update = () => {
+    const url = new URL(location.href);
+    if (input.value) url.searchParams.set('q', input.value);
+    else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+    run(input.value);
+  };
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(update, 250);
+  });
+  document.querySelector('.ask__form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    update();
+  });
+  document.querySelectorAll('[data-example]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      input.value = a.dataset.example;
+      update();
+    }),
+  );
+</script>
+
+<style>
+  .ask {
+    display: grid;
+    gap: var(--s-6);
+    padding-block: var(--s-12) var(--s-16);
+  }
+  .ask__head {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .ask h1 {
+    font-size: var(--text-3xl);
+  }
+  .ask__lead {
+    font-size: var(--text-md);
+    max-width: var(--measure);
+  }
+  .ask__form {
+    display: grid;
+    gap: var(--s-2);
+    max-width: var(--measure);
+  }
+  .ask__form label {
+    font-weight: 700;
+  }
+  .ask__row {
+    display: flex;
+    gap: var(--s-2);
+  }
+  .ask__row input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: var(--s-2) var(--s-3);
+    font: inherit;
+    color: var(--color-ink);
+    background: var(--color-bg);
+    border: 2px solid var(--color-ink-soft);
+    border-radius: var(--radius-sm);
+  }
+  .ask__row button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: 48px;
+    padding-inline: var(--s-4);
+    font: inherit;
+    font-weight: 700;
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .ask__try {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-3);
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .ask__try a {
+    font-weight: 700;
+  }
+  .ask__status,
+  .ask__warn,
+  .ask__source,
+  .ask__intro,
+  .ask__meta {
+    color: var(--color-ink-soft);
+    font-size: var(--text-sm);
+    max-width: var(--measure);
+  }
+  .ask__warn {
+    padding: var(--s-3) var(--s-4);
+    background: var(--color-surface);
+    border-radius: var(--panel-radius);
+  }
+  .ask__results {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    max-width: var(--measure);
+  }
+  .ask__results > :global(li) {
+    display: grid;
+    gap: 2px;
+    padding-block: var(--s-4);
+    border-top: 1px solid var(--color-border);
+  }
+  .ask__results :global(li > a) {
+    font-weight: 700;
+    font-size: var(--text-md);
+  }
+  .ask__results :global(.ask__where) {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .ask__results :global(mark) {
+    background: var(--color-warning-bg);
+    color: inherit;
+    font-weight: 700;
+    padding-inline: 2px;
+  }
+  .ask__laws {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .ask__laws h2 {
+    font-size: var(--text-xl);
+    padding-top: var(--s-3);
+    border-top: var(--rule);
+  }
+  .ask__laws ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 0 var(--s-8);
+  }
+  .ask__laws li {
+    display: grid;
+    gap: 2px;
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .ask__laws li > a {
+    font-weight: 700;
+  }
+</style>

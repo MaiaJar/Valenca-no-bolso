@@ -63,6 +63,11 @@ def find_gutter(rows: list[list[Word]], width: float) -> float | None:
     return float(best_x)
 
 
+def single_column(words: list[Word]) -> list[Line]:
+    """Rows top to bottom, for one-column documents such as consolidated laws."""
+    return [_line(row) for row in _group(words)]
+
+
 def reading_order(words: list[Word], width: float) -> list[Line]:
     rows = _group(words)
     gutter = find_gutter(rows, width)

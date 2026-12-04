@@ -9,7 +9,7 @@ from datetime import date
 
 import pdfplumber
 
-from .layout import Line, Word, reading_order
+from .layout import Line, Word, reading_order, single_column
 
 # "Edição nº 2171 - 29/10/2026" appears at the top of every page.
 MASTHEAD = re.compile(r"Edi[çc][ãa]o\s*n[º°o.]*\s*(\d{3,5})\s*-\s*(\d{2})/(\d{2})/(\d{4})")
@@ -28,8 +28,11 @@ PAGE_FURNITURE = re.compile(
 )
 
 
-def read_pdf(pdf_bytes: bytes) -> tuple[Masthead | None, list[list[Line]]]:
-    """Masthead and the lines of each page in reading order, without page furniture."""
+def read_pdf(pdf_bytes: bytes, columns: bool = True) -> tuple[Masthead | None, list[list[Line]]]:
+    """Masthead and the lines of each page in reading order, without page furniture.
+
+    columns=False reads each page as one column (laws), which keeps lines whole.
+    """
     pages: list[list[Line]] = []
     raw: list[str] = []
     with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
@@ -38,7 +41,7 @@ def read_pdf(pdf_bytes: bytes) -> tuple[Masthead | None, list[list[Line]]]:
                 Word(w["text"], w["x0"], w["x1"], w["top"], "bold" in w["fontname"].lower())
                 for w in page.extract_words(extra_attrs=["fontname"])
             ]
-            lines = reading_order(words, page.width)
+            lines = reading_order(words, page.width) if columns else single_column(words)
             raw.append("\n".join(l.text for l in lines))
             pages.append([l for l in lines if not PAGE_FURNITURE.match(l.text)])
     return masthead(raw), pages
