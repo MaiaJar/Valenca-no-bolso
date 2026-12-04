@@ -7,10 +7,10 @@ Gabriela asked to show how much goes to each district. The LOA 2026 and the PPA 
 
 ## Decision
 - Show what official data allows: the contracts of the Prefeitura whose text names a district (Barão de Juparanã, Conservatória, Parapeúna, Pentagna, Santa Isabel do Rio Preto), from the open API of the Portal Nacional de Contratações Públicas (PNCP), from January 1st of last year to today.
-- Say plainly that this is a part of the spending, with its share of the value of all contracts in the period, and that a request under the Lei de Acesso à Informação asked the Prefeitura for spending per district.
+- Say plainly that this is a part of the spending, with its share of the value of all contracts in the period. No information request is made for now.
 - Supplier names are not stored. The contract text is cut before "denominada", "CNPJ", "CPF" or "representada", because MEI suppliers are named after their owners; the contract checks that none of these words is left. Each contract links to its PNCP page.
 - `scripts/pncp.ts` (pure, tested with real rows) and `scripts/fetch-contracts.ts` write `data/district-contracts.json`; the monthly `Finanças` workflow runs it with the SICONFI read, retries slow pages and fails rather than publishing a partial list.
 
 ## Consequences
 - Contracts that do not write the district name (most of them) are not counted. A contract that names two districts counts in both.
-- If the Prefeitura answers the LAI request with spending per district, that data replaces or complements this list.
+- If the Prefeitura ever publishes spending per district, that data replaces or complements this list.
