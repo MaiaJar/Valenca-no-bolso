@@ -1,0 +1,52 @@
+---
+/**
+ * Shown by the service worker when a page that was never saved is opened
+ * without internet (ADR 0025). Lists the pages that are always saved.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { href } from '../lib/format';
+
+const saved = [
+  ['Telefones e endereços', '/telefones/'],
+  ['Farmácia de plantão', '/farmacias/'],
+  ['Coleta de lixo', '/coleta/'],
+  ['Horários de ônibus', '/onibus/'],
+  ['Oportunidades', '/oportunidades/'],
+  ['Agenda', '/agenda/'],
+  ['Pergunte às leis (perguntas comuns)', '/pergunte/'],
+  ['Página inicial', '/'],
+] as const;
+---
+<BaseLayout title="Sem internet" description="Esta página ainda não está salva no celular." searchable={false}>
+  <div class="container off">
+    <h1>Sem internet</h1>
+    <p>Esta página ainda não foi salva no seu celular. Estas estão sempre disponíveis:</p>
+    <ul>
+      {saved.map(([label, path]) => <li><a href={href(path)}>{label}</a></li>)}
+    </ul>
+    <p class="off__small">Quando a internet voltar, a página que você tentou abrir carrega normalmente.</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .off {
+    display: grid;
+    gap: var(--s-4);
+    padding-block: var(--s-12) var(--s-16);
+    max-width: calc(var(--measure) + 2 * var(--s-4));
+  }
+  .off h1 {
+    font-size: var(--text-3xl);
+  }
+  .off ul {
+    display: grid;
+    gap: var(--s-2);
+    padding-left: 1.4em;
+    margin: 0;
+    font-weight: 700;
+  }
+  .off__small {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+</style>

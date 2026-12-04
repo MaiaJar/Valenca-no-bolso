@@ -1,0 +1,157 @@
+---
+/**
+ * How to install the site as an app and what works without internet (ADR 0025).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { href } from '../lib/format';
+
+const offline = [
+  ['Telefones e endereços', '/telefones/'],
+  ['Farmácia de plantão', '/farmacias/'],
+  ['Coleta de lixo', '/coleta/'],
+  ['Horários de ônibus', '/onibus/'],
+  ['Oportunidades e agenda', '/oportunidades/'],
+  ['Para onde vai o dinheiro', '/dinheiro/'],
+] as const;
+---
+<BaseLayout
+  title="Instalar no celular"
+  description="Como instalar o Valença no Bolso no celular como um aplicativo e usar telefones, farmácia de plantão, coleta e ônibus mesmo sem internet."
+>
+  <div class="container install">
+    <header class="install__head">
+      <h1>Instalar no celular</h1>
+      <p class="install__lead">
+        O Valença no Bolso pode ficar na tela do seu celular como um aplicativo, sem loja e sem cadastro. Depois de
+        instalado, as páginas principais abrem mesmo sem internet.
+      </p>
+    </header>
+
+    <div class="install__action">
+      <p class="install__done" data-installed hidden>Você já está usando o Valença no Bolso como aplicativo.</p>
+      <button type="button" class="install__button" data-install hidden>Instalar agora</button>
+      <p class="install__small" data-install-help>
+        Se o botão não aparecer, siga o passo a passo do seu celular abaixo.
+      </p>
+    </div>
+
+    <section class="install__section" aria-labelledby="android">
+      <h2 id="android">Android (Chrome)</h2>
+      <ol>
+        <li>Abra este site no Chrome.</li>
+        <li>Toque nos três pontinhos, no canto de cima.</li>
+        <li>Toque em <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.</li>
+      </ol>
+    </section>
+
+    <section class="install__section" aria-labelledby="iphone">
+      <h2 id="iphone">iPhone (Safari)</h2>
+      <ol>
+        <li>Abra este site no Safari.</li>
+        <li>Toque no botão de compartilhar (o quadrado com a seta para cima).</li>
+        <li>Toque em <strong>Adicionar à Tela de Início</strong>.</li>
+      </ol>
+    </section>
+
+    <section class="install__section" aria-labelledby="sem-internet">
+      <h2 id="sem-internet">O que funciona sem internet</h2>
+      <ul>
+        {offline.map(([label, path]) => <li><a href={href(path)}>{label}</a></li>)}
+        <li>E qualquer outra página que você já tenha aberto no celular.</li>
+      </ul>
+      <p>
+        Sem internet, o aplicativo mostra a última versão salva e avisa no topo da tela de quando ela é. A busca precisa de
+        internet. Quando a internet voltar, é só abrir o aplicativo que ele se atualiza sozinho.
+      </p>
+      <p class="install__small">
+        Tudo fica guardado só no seu celular. O site não pede cadastro e não recebe nenhum dado seu. Para apagar, desinstale
+        o aplicativo ou limpe os dados do site no navegador.
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (standalone) {
+    document.querySelector('[data-installed]').hidden = false;
+    document.querySelector('[data-install-help]').hidden = true;
+  }
+  let deferred;
+  const button = document.querySelector('[data-install]');
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferred = event;
+    button.hidden = false;
+  });
+  button.addEventListener('click', async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    await deferred.userChoice;
+    deferred = undefined;
+    button.hidden = true;
+  });
+  window.addEventListener('appinstalled', () => {
+    button.hidden = true;
+    document.querySelector('[data-installed]').hidden = false;
+  });
+</script>
+
+<style>
+  .install {
+    display: grid;
+    gap: var(--s-8);
+    padding-block: var(--s-12) var(--s-16);
+    max-width: calc(var(--measure) + 2 * var(--s-4));
+  }
+  .install__head {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .install h1 {
+    font-size: var(--text-3xl);
+  }
+  .install__lead {
+    font-size: var(--text-md);
+  }
+  .install__action {
+    display: grid;
+    gap: var(--s-2);
+    justify-items: start;
+  }
+  .install__button {
+    min-height: 48px;
+    padding-inline: var(--s-6);
+    font: inherit;
+    font-weight: 700;
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .install__done {
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+  .install__section {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .install__section h2 {
+    font-size: var(--text-xl);
+    padding-top: var(--s-3);
+    border-top: var(--rule);
+  }
+  .install__section ol,
+  .install__section ul {
+    display: grid;
+    gap: var(--s-2);
+    padding-left: 1.4em;
+    margin: 0;
+  }
+  .install__small {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+</style>
