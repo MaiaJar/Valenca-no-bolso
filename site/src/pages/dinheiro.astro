@@ -1,0 +1,306 @@
+---
+/**
+ * Para onde vai o dinheiro (ADR 0020): spending by function from the reports
+ * the Prefeitura sends to the Tesouro Nacional (SICONFI). The last closed year
+ * comes first, compared with the year before; the current year follows as
+ * "até agora". Descriptive only: no rankings against other cities, no verdicts.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import raw from '../../../data/finances.json';
+import { FinancesSchema } from '../schemas/finances';
+import { money, perPerson, share, change, periodLabel, FUNCTION_NOTES } from '../lib/finances';
+import { formatDate } from '../lib/format';
+
+const data = FinancesSchema.parse(raw);
+const closed = data.years.filter((y) => y.report === 'DCA').sort((a, b) => b.year - a.year);
+const current = data.years.find((y) => y.report === 'RREO');
+const main = closed[0];
+const before = closed[1];
+const previousValue = (name: string) => before?.functions.find((f) => f.name === name)?.value;
+const top = main.functions[0].value;
+const big = main.functions.filter((f) => f.value / main.total >= 0.01);
+const small = main.functions.filter((f) => f.value / main.total < 0.01);
+const first3 = main.functions.slice(0, 3);
+const first3Share = share(first3.reduce((s, f) => s + f.value, 0), main.total);
+---
+<BaseLayout
+  title="Para onde vai o dinheiro da Prefeitura de Valença"
+  description={`Quanto a Prefeitura de Valença gastou em saúde, educação e cada outra área em ${main.year}, por habitante, pelos relatórios entregues ao Tesouro Nacional.`}
+>
+  <div class="container money">
+    <header class="money__head">
+      <h1>Para onde vai o dinheiro</h1>
+      <p class="money__lead">
+        Quanto a Prefeitura gastou em cada área, pelos relatórios de contas que ela mesma entrega ao Tesouro Nacional.
+      </p>
+      <dl class="money__facts">
+        <div>
+          <dt>Gasto em {main.year}</dt>
+          <dd>{money(main.total)}</dd>
+        </div>
+        <div>
+          <dt>Por habitante</dt>
+          <dd>{perPerson(main.total, main.population)}</dd>
+        </div>
+        <div>
+          <dt>{first3.map((f) => f.name).join(', ').replace(/, ([^,]*)$/, ' e $1')}</dt>
+          <dd>{first3Share} do total</dd>
+        </div>
+      </dl>
+    </header>
+
+    <section class="money__year" aria-labelledby="ano-fechado">
+      <h2 id="ano-fechado">Por área em {main.year}</h2>
+      <p class="money__intro">
+        Cada barra é uma área. Abra para ver em que ela se divide.
+        {before && <> Embaixo de cada área, o valor por habitante e a comparação com {before.year}.</>}
+      </p>
+      <ol class="money__bars">
+        {
+          big.map((f) => {
+            const delta = change(f.value, previousValue(f.name));
+            return (
+              <li>
+                <details>
+                  <summary>
+                    <span class="money__name">{f.name}</span>
+                    <span class="money__value">{money(f.value)}</span>
+                    <span class="money__share">{share(f.value, main.total)}</span>
+                    <span class="money__bar" aria-hidden="true">
+                      <span style={`inline-size:${((f.value / top) * 100).toFixed(1)}%`} />
+                    </span>
+                    <span class="money__meta">
+                      {perPerson(f.value, main.population)} por habitante
+                      {delta && <> · {delta} em relação a {before!.year}</>}
+                    </span>
+                  </summary>
+                  {FUNCTION_NOTES[f.name] && <p class="money__note">{FUNCTION_NOTES[f.name]}</p>}
+                  {f.subfunctions.length > 0 && (
+                    <ul class="money__subs">
+                      {f.subfunctions.map((s) => (
+                        <li>
+                          <span>{s.name}</span> <span class="money__subvalue">{money(s.value)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </details>
+              </li>
+            );
+          })
+        }
+      </ol>
+      {
+        small.length > 0 && (
+          <p class="money__small">
+            Menos de 1% cada: {small.map((f) => `${f.name} (${money(f.value)})`).join(', ')}.
+          </p>
+        )
+      }
+    </section>
+
+    {
+      current && (
+        <section class="money__year" aria-labelledby="ano-atual">
+          <h2 id="ano-atual">{current.year} até agora</h2>
+          <p class="money__intro">
+            {periodLabel(current).replace(`${current.year}, d`, 'D')}, pelo último relatório entregue:{' '}
+            <strong>{money(current.total)}</strong>, ou {perPerson(current.total, current.population)} por habitante. O ano
+            ainda não fechou, então não dá para comparar com o ano inteiro de {main.year}.
+          </p>
+          <ul class="money__compact">
+            {current.functions
+              .filter((f) => f.value / current.total >= 0.01)
+              .map((f) => (
+                <li>
+                  <span>{f.name}</span> <span class="money__subvalue">{money(f.value)}</span>
+                </li>
+              ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section class="money__how" aria-labelledby="como-ler">
+      <h2 id="como-ler">Como ler estes números</h2>
+      <ul>
+        <li>
+          Os valores são de <strong>despesa liquidada</strong>: o serviço ou a compra foi entregue e conferido, e a
+          Prefeitura reconheceu que deve pagar. É a medida usada nos relatórios oficiais para dizer quanto foi gasto.
+        </li>
+        <li>
+          As áreas seguem a classificação nacional de despesas, igual para todos os municípios. Uma escola, por exemplo,
+          entra em Educação; o setor de compras da Prefeitura entra em Administração.
+        </li>
+        <li>Ficam de fora as transferências entre órgãos da própria Prefeitura, para não contar o mesmo dinheiro duas vezes.</li>
+        <li>
+          Os números são os que a Prefeitura informou. O Valença no Bolso não corrige nem interpreta; se algo parecer
+          estranho, a fonte é o lugar de conferir.
+        </li>
+      </ul>
+    </section>
+
+    <p class="money__source">
+      Fonte: Tesouro Nacional, SICONFI, com dados enviados pela {data.entity.name}:{' '}
+      {
+        [...closed, ...(current ? [current] : [])].map((y, i) => (
+          <>
+            {i > 0 && ', '}
+            <a href={y.source} rel="noopener">
+              {y.report === 'DCA' ? `Declaração de Contas Anuais ${y.year}` : `RREO ${y.year}, ${y.bimester}º bimestre`}
+            </a>
+          </>
+        ))
+      }. Atualizado em {formatDate(data.fetchedAt)}. População usada no cálculo por habitante: a informada pelo Tesouro
+      ({main.population.toLocaleString('pt-BR')} em {main.year}).
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .money {
+    display: grid;
+    gap: var(--s-12);
+    padding-block: var(--s-12) var(--s-16);
+  }
+  .money__head,
+  .money__year,
+  .money__how {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .money__head h1 {
+    font-size: var(--text-3xl);
+  }
+  .money__lead {
+    font-size: var(--text-md);
+    max-width: var(--measure);
+  }
+  .money h2 {
+    font-size: var(--text-xl);
+    padding-top: var(--s-3);
+    border-top: var(--rule);
+  }
+  .money__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--s-4);
+    margin: 0;
+  }
+  .money__facts > div {
+    padding: var(--s-4);
+    background: var(--color-surface);
+    border-radius: var(--panel-radius);
+  }
+  .money__facts dt {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .money__facts dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .money__intro,
+  .money__how ul,
+  .money__small,
+  .money__source {
+    max-width: var(--measure);
+  }
+  .money__small,
+  .money__source {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .money__how ul {
+    display: grid;
+    gap: var(--s-2);
+    padding-left: 1.2em;
+  }
+  .money__bars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+  .money__bars > li {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .money__bars summary {
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 2px var(--s-4);
+    align-items: baseline;
+    padding-block: var(--s-3);
+    list-style: none;
+  }
+  .money__bars summary::-webkit-details-marker {
+    display: none;
+  }
+  .money__name {
+    font-weight: 700;
+  }
+  .money__name::before {
+    content: '+';
+    display: inline-block;
+    inline-size: 1.1em;
+    color: var(--color-primary);
+    font-weight: 800;
+  }
+  details[open] .money__name::before {
+    content: '−';
+  }
+  .money__value {
+    font-weight: 700;
+  }
+  .money__share {
+    color: var(--color-ink-soft);
+    min-inline-size: 4.5em;
+    text-align: end;
+  }
+  .money__bar {
+    grid-column: 1 / -1;
+    block-size: 0.6rem;
+    background: var(--color-surface);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .money__bar > span {
+    display: block;
+    block-size: 100%;
+    background: var(--color-primary);
+    border-radius: inherit;
+  }
+  .money__meta {
+    grid-column: 1 / -1;
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .money__note {
+    font-size: var(--text-sm);
+    max-width: var(--measure);
+    margin-bottom: var(--s-2);
+  }
+  .money__subs,
+  .money__compact {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 var(--s-4);
+    display: grid;
+    gap: var(--s-1);
+    max-width: 36rem;
+  }
+  .money__subs li,
+  .money__compact li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-4);
+    border-bottom: 1px dotted var(--color-border);
+  }
+  .money__subvalue {
+    white-space: nowrap;
+  }
+</style>
