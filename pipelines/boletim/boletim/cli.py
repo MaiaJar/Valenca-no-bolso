@@ -21,6 +21,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import time
 import sys
 
@@ -288,6 +289,18 @@ def cmd_refresh(args) -> int:
             if queue:
                 kept = queue.pop(0)
                 act["summary"], act["topic"] = kept["summary"], kept["topic"]
+        # A title that only gained its number ("DECRETO Nº." -> "DECRETO Nº 277, ...")
+        # keeps the summary of the same kind on the same page, in order.
+        for act in data["acts"]:
+            if "summary" in act:
+                continue
+            for (kind, title), queue in previous.items():
+                stem = re.sub(r"\s*N[º°o]\.?$", "", title)
+                match = next((a for a in queue if a["page"] == act["page"]), None)
+                if kind == act["kind"] and stem != title and act["title"].startswith(stem) and match:
+                    queue.remove(match)
+                    act["summary"], act["topic"] = match["summary"], match["topic"]
+                    break
         for key in ("summarizedAt", "summaryModel"):
             if key in old:
                 data[key] = old[key]

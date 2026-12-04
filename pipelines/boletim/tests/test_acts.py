@@ -282,3 +282,21 @@ def test_garbled_ementa_is_dropped():
 def test_quoted_name_inside_ementa_is_kept():
     found = acts.split([[B("LEI N.º 3.975/2026"), N("Institui o Programa “Adote uma Árvore” no Município de Valença."), N("A Câmara Municipal aprovou")]])
     assert acts.subject(found[0]) == "Institui o Programa “Adote uma Árvore” no Município de Valença."
+
+
+def test_number_on_the_line_after_the_heading():
+    bold = lambda t: Line(t, True)  # noqa: E731
+    pages = [[
+        Line("DECRETOS", True),
+        bold("DECRETO Nº."), bold("277, DE 21 DE OUTUBRO DE 2026"),
+        bold("Ementa: “Dispõe sobre crédito adicional”."), Line("Art. 1º Fica aberto crédito.", False),
+        bold("DECRETO Nº."), bold("Fulano de Tal"), bold("Prefeito Municipal"), bold("278, DE 21 DE OUTUBRO DE 2026"),
+        Line("Art. 1º Fica aberto outro crédito.", False),
+        bold("EXTRATO DE TERMO ADITIVO AO CONTRATO Nº"), bold("126/2025"), Line("Partes: Município", False),
+    ]]
+    found = acts.split(pages)
+    titles = [a.title for a in found]
+    assert "DECRETO Nº 277, DE 21 DE OUTUBRO DE 2026" in titles
+    assert "DECRETO Nº 278, DE 21 DE OUTUBRO DE 2026" in titles
+    assert "EXTRATO DE TERMO ADITIVO AO CONTRATO Nº 126/2025" in titles
+    assert not any("Fulano" in t for t in titles)
