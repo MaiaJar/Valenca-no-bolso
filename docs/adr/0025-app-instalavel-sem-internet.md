@@ -19,3 +19,8 @@ People on the street need a phone number, the pharmacy on duty or the bus times,
 ## Consequences
 - No data leaves the phone; there is no account or push notification.
 - If the person stays offline for days, the bar shows how old the copy is. The watcher and daily build keep the online version current.
+
+## Update (2026-12-04): "Usar sem internet"
+- `/instalar/` became "Usar sem internet", written for people who rarely install apps: it shows only the steps for the phone in use (Android, iPhone or computer), a one-tap "Instalar no celular" button when Chrome offers it, plain lists of what opens and what needs internet, and short answers (no store, no data, under 1 MB, how to uninstall).
+- A Chrome badge on the icon means it was added as a shortcut (for example before the manifest was live, or through a browser that cannot install); the page says to remove it and install again.
+- The home page links to it right after the theme tiles; the link hides when the site is already open as the app. The manifest has an `id` so the app keeps its identity if the start page changes.
