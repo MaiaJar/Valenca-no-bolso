@@ -127,5 +127,7 @@
       "summary": "O decreto abre um crédito adicional suplementar no valor de 780 reais para cobrir despesas com benefícios eventuais. O recurso é obtido por meio da anulação de outras dotações orçamentárias.",
       "topic": "financas-e-orcamento"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-04",
+  "summaryModel": "gemini-flash-lite-latest"
 }

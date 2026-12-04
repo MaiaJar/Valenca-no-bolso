@@ -77,7 +77,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 262, DE 13 DE OUTUBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "O Decreto nº 262 de 13 de outubro de 2026 abre crédito adicional suplementar no valor de R$ 850.000,00 para a Secretaria Municipal de Fazenda. Os recursos são provenientes da anulação de dotações de outros órgãos municipais.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2163-010",
@@ -85,7 +87,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 263, DE 13 DE OUTUBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 220.000,00 para despesas com trânsito, tráfego e ronda escolar. O valor é obtido por meio da anulação de outras dotações do orçamento vigente.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2163-011",
@@ -151,7 +155,9 @@
       "kind": "law",
       "title": "LEI N.º 4.051/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Autoriza a abertura de Crédito Adicional Suplementar ao Orçamento vigente e dá outras providências."
+      "subject": "Autoriza a abertura de Crédito Adicional Suplementar ao Orçamento vigente e dá outras providências.",
+      "summary": "A lei autoriza a abertura de crédito adicional suplementar no valor de R$ 100.000,00 para reforço da dívida interna. O recurso é proveniente da anulação de dotação da Secretaria de Fazenda.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2163-018",
@@ -159,7 +165,9 @@
       "kind": "law",
       "title": "LEI N.º 4.052/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "PREFEITO Autoriza a abertura de Crédito Adicional Suplementar ao Orçamento vigente e dá outras providências."
+      "subject": "PREFEITO Autoriza a abertura de Crédito Adicional Suplementar ao Orçamento vigente e dá outras providências.",
+      "summary": "Esta lei autoriza a abertura de crédito adicional suplementar no valor de R$ 150.000,00 para reforçar a manutenção de veículos e a atenção especializada. Os recursos vêm da anulação de dotações do orçamento para combustíveis.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2163-019",
@@ -169,5 +177,7 @@
       "section": "ATOS DO PODER LEGISLATIVO",
       "subject": "Autoriza a abertura de Crédito Adicional Suplementar ao Orçamento vigente e dá outras providências."
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-04",
+  "summaryModel": "gemini-flash-lite-latest"
 }

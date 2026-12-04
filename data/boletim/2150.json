@@ -67,7 +67,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 243, DE 15 DE SETEMBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "DISPÕE SOBRE TRANSFERÊNCIA DE PERMISSÃO DE USO PARA EXPLORAÇÃO DO SERVIÇO DE TÁXI NO MUNICÍPIO DE VALENÇA, E DÁ OUTRAS PROVIDÊNCIAS CORRELATAS."
+      "subject": "DISPÕE SOBRE TRANSFERÊNCIA DE PERMISSÃO DE USO PARA EXPLORAÇÃO DO SERVIÇO DE TÁXI NO MUNICÍPIO DE VALENÇA, E DÁ OUTRAS PROVIDÊNCIAS CORRELATAS.",
+      "summary": "Este decreto transfere a permissão de uso do ponto de táxi número 05, localizado na descida da Rua dos Mineiros, para um novo permissionário. A medida anula os atos anteriores referentes ao ponto.",
+      "topic": "transito-e-transporte"
     },
     {
       "id": "2150-009",
@@ -75,7 +77,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 244, DE 16 DE SETEMBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "DISPÕE SOBRE A DECRETAÇÃO DE PONTO FACULTATIVO NO ÂMBITO DO MUNICÍPIO DE VALENÇA."
+      "subject": "DISPÕE SOBRE A DECRETAÇÃO DE PONTO FACULTATIVO NO ÂMBITO DO MUNICÍPIO DE VALENÇA.",
+      "summary": "Decreto decreta ponto facultativo em 15 de outubro de 2026 devido aos jogos Intermed 2026. Transfere o ponto facultativo do aniversário da cidade para 16 de outubro de 2026.",
+      "topic": "administracao"
     },
     {
       "id": "2150-010",
@@ -83,7 +87,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 246, DE 16 DE SETEMBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Suplementar dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Suplementar dando providências correlatas.",
+      "summary": "Este decreto abre um crédito suplementar no valor de R$ 46.625,00 para a manutenção da Secretaria de Desenvolvimento Econômico, Indústria, Comércio e Serviços. O recurso é obtido por meio de anulação de dotação do orçamento atual.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2150-011",
@@ -99,7 +105,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 248, DE 16 DE SETEMBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "relatas”. “ Dispõe sobre a abertura de Crédito Suplementar dando providências cor-."
+      "subject": "relatas”. “ Dispõe sobre a abertura de Crédito Suplementar dando providências cor-.",
+      "summary": "Este decreto abre um crédito suplementar no valor de R$ 132.000,00 para reforçar despesas da atenção primária e especializada em saúde. Os recursos vêm da anulação de outras dotações do orçamento vigente.",
+      "topic": "saude"
     },
     {
       "id": "2150-013",

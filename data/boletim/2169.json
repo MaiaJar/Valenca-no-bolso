@@ -67,7 +67,11 @@
       "kind": "decree",
       "title": "DECRETO Nº 281, DE 26 DE OUTUBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre crédito adicional suplementar no valor de R$ 20.000,00 para despesas com educação física, desportos, lazer e veículos. Os recursos são obtidos por anulação de dotações destinadas a parques, praças e jardins.",
+      "topic": "financas-e-orcamento"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-04",
+  "summaryModel": "gemini-flash-lite-latest"
 }

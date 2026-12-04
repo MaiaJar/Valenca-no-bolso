@@ -43,5 +43,7 @@
       "subject": "Contratação de empresa especializada para realização da revisão periódica programada do veículo oficial",
       "amountBRL": 1035.61
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-04",
+  "summaryModel": "gemini-flash-lite-latest"
 }

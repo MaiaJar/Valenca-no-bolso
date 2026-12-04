@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "edition": 2115,
+  "date": "2026-07-08",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2115.pdf",
+  "otherUrls": [],
+  "pages": 15,
+  "readAt": "2026-12-04",
+  "acts": [
+    {
+      "id": "2115-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2115-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição de aparelhos eletrônicos destinado a premiar os professores da Rede Municipal de Ensino do Município de Valença, que participarão do Prêmio Magda Soares, do Governo do Estado do Rio de Janeiro, com a finalidade de valorizar e incentivar práticas pedagógi cas inovadoras, bem como apoiar o…",
+      "amountBRL": 1138.67
+    },
+    {
+      "id": "2115-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de serviços de instalação e manutenção de ares condicionados, serviços de manutenção de refrigeradores, bebedouros e freezers e, locação de ares condicionados.",
+      "amountBRL": 3247150.8
+    },
+    {
+      "id": "2115-004",
+      "page": 3,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2115-005",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "manutenção preventiva e corretiva dos imóveis e bens públicos, inclusive praças do município de Valença/RJ.",
+      "amountBRL": 14978647.0
+    },
+    {
+      "id": "2115-006",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO DE CONTRATO DE ADESÃO A ATA DE RE- GISTRO DE PREÇOS DO CONSÓRCIO REGIONAL DE SANEAMEN- TO BÁSICO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "PRESTAÇÃO DE SERVIÇOS PROFISSIONAIS AO CONTRATANTE, DESENVOLVENDO AS ATRIBUIÇÕES INERENTES AO CARGO DE AUXILIAR DE SERVIÇOS EDUCACIONAIS II, NOS TERMOS DA LEGISLAÇÃO FEDERAL VIGENTE, JUNTO À SECRETARIA MUNICIPAL DE EDUCAÇÃO, PARA ATENDIMENTO EM CARÁTER EMERGENCIAL-CONTRATAÇÃO REALIZADA PELO…",
+      "amountBRL": 1957.21
+    },
+    {
+      "id": "2115-007",
+      "page": 3,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2115-008",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO CONTRATO DE TRABALHO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2115-009",
+      "page": 4,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO CONTRATO DE TRABALHO POR PRAZO DETERMINADO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2115-010",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO CONTRATO DE TRABALHO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "PRESTAÇÃO DE SERVIÇOS PROFISSIONAIS AO CONTRATANTE, DESENVOLVENDO AS ATRIBUIÇÕES INERENTES AO CARGO DE AUXILIAR DE SERVIÇOS EDUCACIONAIS I, NOS TERMOS DA LEGISLAÇÃO FEDERAL VIGENTE, JUNTO À SECRETARIA MUNICIPAL DE EDUCAÇÃO, PARA ATENDIMENTO EM CARÁTER EMERGENCIAL-CONTRATAÇÃO REALIZADA PELO PROCESSO…"
+    },
+    {
+      "id": "2115-011",
+      "page": 4,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO CONTRATO DE TRABALHO POR PRAZO DETERMINADO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2115-012",
+      "page": 4,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2115-013",
+      "page": 4,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2115-014",
+      "page": 4,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2115-015",
+      "page": 4,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2115-016",
+      "page": 4,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2115-017",
+      "page": 4,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2115-018",
+      "page": 5,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2115-019",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de e m p r e s a especializada em agenciamento de profissionais para atividades artísticas e culturais, denomina da 57.131.859 SERGIO RICARDO GONCALVES TANCREDO",
+      "amountBRL": 2000.0
+    },
+    {
+      "id": "2115-020",
+      "page": 5,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE ADITIVO DE CONTRATO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "PRORROGAÇÃO DO TERMO DE CONTRATO Nº 015/2025, CUJA A AQUISIÇÃO DE GÊNEROS ALIMENTÍCIOS (PRODUTOS HORTIFRUTIGRANJEIROS) DA AGRICULTURA FAMILIAR PARA A ALIMENTAÇÃO ESCOLAR, PARA ALUNOS DA REDE MUNICIPAL DE ENSINO, VERBA FNDE/ PNAE, POR UM PERÍODO DE 06 (SEIS) MESES, DE ACORDO COM A CHAMADA PÚBLICA Nº…",
+      "amountBRL": 2800.0
+    },
+    {
+      "id": "2115-021",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 2500.0
+    },
+    {
+      "id": "2115-022",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 3000.0
+    },
+    {
+      "id": "2115-023",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 1500.0
+    },
+    {
+      "id": "2115-024",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 2300.0
+    },
+    {
+      "id": "2115-025",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais, denomi nada 65.892.763 JARDEL ANTONIO SERAFIM OLIVEIRA",
+      "amountBRL": 3000.0
+    },
+    {
+      "id": "2115-026",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO Vanessa Cristina Pereira Fraga",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2115-027",
+      "page": 6,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 2125.0
+    },
+    {
+      "id": "2115-028",
+      "page": 6,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 4000.0
+    },
+    {
+      "id": "2115-029",
+      "page": 6,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa para a prestação do serviço de coleta, transporte, tratamento e destinação final de resíduos hospitalares do Grupo A, B e E, de acordo com as boas práticas de gerenciamento de resíduos de serviços de saúde, regulamentado pela Resolução da Diretoria Colegiada da ANVISA e…",
+      "amountBRL": 4520.0
+    },
+    {
+      "id": "2115-030",
+      "page": 6,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 2600.0
+    },
+    {
+      "id": "2115-031",
+      "page": 6,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais"
+    },
+    {
+      "id": "2115-032",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 541, DE 3 DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2115-033",
+      "page": 6,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "PORTARIAS",
+      "subject": "Contratação de seguro total (compreensivo) para os veículos: Fiat/Argo Drive 1.0 incorporados à frota da Secretaria Municipal de Saúde."
+    },
+    {
+      "id": "2115-034",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 559, DE 7 DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2115-035",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 560, DE 7 DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2115-036",
+      "page": 8,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO DE ESTAGIÁRIO TERMO 003/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Estágio Obrigatório de Estudante",
+      "amountBRL": 1200.0
+    },
+    {
+      "id": "2115-037",
+      "page": 9,
+      "kind": "procurement",
+      "title": "AVISO DE CONTRATAÇÃO DIRETA",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2115-038",
+      "page": 9,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO Nº 013/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "amountBRL": 2999.95
+    },
+    {
+      "id": "2115-039",
+      "page": 10,
+      "kind": "procurement",
+      "title": "AVISO DE CONTRATAÇÃO DIRETA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "amountBRL": 63119.5
+    }
+  ]
+}

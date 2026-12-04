@@ -65,7 +65,11 @@
       "kind": "law",
       "title": "LEI N.º 4.036/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Autoriza o Poder Executivo Municipal a aderir ao Programa Territórios da Cultura, na modalidade MovCEU, a celebrar os instrumentos necessários à sua implementação no Município de Valença e dá outras providências."
+      "subject": "Autoriza o Poder Executivo Municipal a aderir ao Programa Territórios da Cultura, na modalidade MovCEU, a celebrar os instrumentos necessários à sua implementação no Município de Valença e dá outras providências.",
+      "summary": "Esta lei autoriza a Prefeitura a aderir ao Programa Territórios da Cultura na modalidade MovCEU, do Ministério da Cultura. A medida visa ampliar o acesso a equipamentos e atividades culturais itinerantes em comunidades, distritos, áreas rurais e periféricas de Valença.",
+      "topic": "cultura-e-turismo"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-04",
+  "summaryModel": "gemini-flash-lite-latest"
 }
