@@ -1,0 +1,22 @@
+{
+  "name": "Valença no Bolso",
+  "short_name": "Valença",
+  "description": "Telefones, farmácia de plantão, ônibus, coleta de lixo, leis e Boletim Oficial de Valença (RJ), explicados e com fonte oficial.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6efe4",
+  "theme_color": "#2e5e3e",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Farmácia de plantão", "url": "./farmacias/" },
+    { "name": "Telefones", "url": "./telefones/" },
+    { "name": "Coleta de lixo", "url": "./coleta/" },
+    { "name": "Ônibus", "url": "./onibus/" }
+  ]
+}

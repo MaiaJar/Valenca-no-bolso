@@ -27,6 +27,9 @@ const pageTitle = `${title} | ${SITE_NAME}`;
 const imageUrl = image ? new URL(image, Astro.site).href : undefined;
 // Visit counter without cookies (ADR 0007). Only enabled when the code is configured.
 const goatcounter = GOATCOUNTER_CODE;
+const base = import.meta.env.BASE_URL;
+// When this page was built: shown when the saved copy is opened without internet (ADR 0025).
+const builtAt = new Date().toISOString();
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -51,6 +54,10 @@ const goatcounter = GOATCOUNTER_CODE;
     <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    <link rel="manifest" href={`${base}manifest.webmanifest`} />
+    <link rel="apple-touch-icon" href={`${base}icons/apple-touch-icon.png`} />
+    <meta name="theme-color" content="#2e5e3e" />
+    <meta name="vnb-built-at" content={builtAt} />
     {
       goatcounter && (
         <script
@@ -65,14 +72,48 @@ const goatcounter = GOATCOUNTER_CODE;
   <body data-theme={theme}>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <SiteHeader />
+    <p class="offline-note" id="offline-note" role="status" hidden></p>
     <main id="conteudo" data-pagefind-body={searchable ? '' : undefined}>
       <slot />
     </main>
     <SiteFooter />
+    <script is:inline define:vars={{ base }}>
+      // App mode (ADR 0025): keep pages on the phone; say when a saved copy is shown.
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register(`${base}sw.js`, { scope: base }).catch(() => {});
+      }
+      (function () {
+        const note = document.getElementById('offline-note');
+        const built = document.querySelector('meta[name="vnb-built-at"]')?.content;
+        function show() {
+          if (navigator.onLine || !note) {
+            if (note) note.hidden = true;
+            return;
+          }
+          const when = built
+            ? new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(built)).replace(', ', ' às ')
+            : '';
+          note.textContent = `Sem internet. Esta é a versão salva no celular${when ? `, atualizada em ${when}` : ''}.`;
+          note.hidden = false;
+        }
+        window.addEventListener('online', show);
+        window.addEventListener('offline', show);
+        show();
+      })();
+    </script>
   </body>
 </html>
 
 <style>
+  .offline-note {
+    margin: 0;
+    padding: var(--s-2) var(--s-4);
+    text-align: center;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    background: var(--color-warning-bg);
+    color: var(--color-warning-ink);
+  }
   .skip-link {
     position: absolute;
     left: var(--s-4);
