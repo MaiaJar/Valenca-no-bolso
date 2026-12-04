@@ -6,18 +6,37 @@
 import { href } from '../../lib/format';
 import { THEMES } from '../../lib/nav';
 import Icon from './Icon.astro';
+import { landscape, VIEW_W, VIEW_H, ART_X, ART_Y, ART_W, ART_H } from '../../lib/header-art';
 const path = Astro.url.pathname;
+const shapes = landscape();
+const art = `${import.meta.env.BASE_URL}header-art.webp`;
+// Stripes fade in over this width as they leave the illustration, so the seam does not show.
+const fadeFrom = ART_W * 0.32;
 const current = (p: string) => (path === href(p) ? 'page' : undefined);
 ---
 <header class="site-header" data-theme="base">
+  <svg class="site-header__art" viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="fade-right" gradientUnits="userSpaceOnUse" x1={VIEW_W / 2 + fadeFrom} x2={VIEW_W / 2 + ART_W * 0.75} y1="0" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset="1" stop-color="#fff" />
+      </linearGradient>
+      <linearGradient id="fade-left" gradientUnits="userSpaceOnUse" x1={VIEW_W / 2 - fadeFrom} x2={VIEW_W / 2 - ART_W * 0.75} y1="0" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset="1" stop-color="#fff" />
+      </linearGradient>
+      <mask id="mask-right" maskUnits="userSpaceOnUse" x="0" y="0" width={VIEW_W} height={VIEW_H}><rect width={VIEW_W} height={VIEW_H} fill="url(#fade-right)" /></mask>
+      <mask id="mask-left" maskUnits="userSpaceOnUse" x="0" y="0" width={VIEW_W} height={VIEW_H}><rect width={VIEW_W} height={VIEW_H} fill="url(#fade-left)" /></mask>
+    </defs>
+    {shapes.map((s) => <path d={s.d} fill={s.fill} mask={s.fade ? `url(#mask-${s.fade})` : undefined} />)}
+    <image href={art} x={ART_X} y={ART_Y} width={ART_W} height={ART_H} preserveAspectRatio="none" />
+  </svg>
   <div class="container--wide site-header__inner">
     <a class="site-header__brand" href={href('/')}>Valença no Bolso</a>
     <div class="site-header__actions">
       <a class="site-header__btn" id="menu-btn" href={href('/#temas')} aria-controls="menu-panel">
-        <Icon name="list" size={20} /><span>Menu</span>
+        <Icon name="list" size={20} /><span class="site-header__label">Menu</span>
       </a>
       <a class="site-header__btn" href={href('/busca/')} aria-current={current('/busca/')}>
-        <Icon name="search" size={20} /><span>Buscar</span>
+        <Icon name="search" size={20} /><span class="site-header__label">Buscar</span>
       </a>
     </div>
   </div>
@@ -86,16 +105,31 @@ const current = (p: string) => (path === href(p) ? 'page' : undefined);
 <style>
   .site-header {
     position: relative;
-    background: var(--band-bg);
+    /* The illustration's own coffee brown, so the art and the sky meet without a seam. */
+    background: #341a0b;
     color: var(--band-ink);
     border-bottom: var(--band-edge);
+    height: 6.5rem;
+  }
+  .site-header__art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
   }
   .site-header__inner {
+    position: relative;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: var(--s-4);
-    min-height: 3.5rem;
+    padding-top: var(--s-3);
+  }
+  @media (min-width: 48rem) {
+    .site-header {
+      height: 9.5rem;
+    }
   }
   .site-header__brand {
     font-family: var(--font-display);
@@ -105,6 +139,22 @@ const current = (p: string) => (path === href(p) ? 'page' : undefined);
     text-decoration: none;
     letter-spacing: -0.03em;
     white-space: nowrap;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.6);
+  }
+  @media (max-width: 30rem) {
+    .site-header__brand {
+      white-space: normal;
+      line-height: 1.15;
+      max-width: 7.5rem;
+    }
+    .site-header__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
   }
   .site-header__actions {
     display: flex;
@@ -119,6 +169,7 @@ const current = (p: string) => (path === href(p) ? 'page' : undefined);
     border: 1px solid currentColor;
     border-radius: var(--radius-sm);
     color: var(--band-ink);
+    background: rgb(52 26 11 / 0.85);
     font-weight: 700;
     font-size: var(--text-sm);
     text-decoration: none;
