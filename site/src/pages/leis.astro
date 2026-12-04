@@ -1,0 +1,211 @@
+---
+/**
+ * Leis novas: every municipal law published in the Boletim Oficial that the
+ * pipeline has read (data/boletim), one entry per law, newest number first.
+ * Plain-language summaries and topics come from the reviewed Boletim data
+ * (ADR 0014); laws without them show the ementa. Topic buttons filter the
+ * list in the browser; without JavaScript the full list shows.
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate, href } from '../lib/format';
+import { explanation, laws, pdfPage, TOPIC_LABELS } from '../lib/boletim';
+
+const editions = (await getCollection('boletim')).map((e) => e.data);
+const list = laws(editions);
+const dates = editions.map((e) => e.date).sort();
+const topics = [...new Set(list.map((l) => l.act.topic).filter((t): t is NonNullable<typeof t> => Boolean(t)))].sort(
+  (a, b) => TOPIC_LABELS[a].localeCompare(TOPIC_LABELS[b], 'pt-BR'),
+);
+const withoutTopic = list.filter((l) => !l.act.topic).length;
+---
+<BaseLayout
+  title="Leis novas de Valença"
+  description="As leis municipais publicadas no Boletim Oficial de Valença, explicadas em linguagem simples, com link para o texto oficial."
+>
+  <div class="container laws">
+    <header class="laws__head">
+      <h1>Leis novas</h1>
+      <p class="laws__lead">
+        As leis municipais de Valença, na ordem em que saíram no Boletim Oficial, com um resumo em linguagem simples. Cada
+        uma leva ao texto oficial no PDF.
+      </p>
+      {
+        list.length > 0 && (
+          <p class="laws__range">
+            {list.length} leis, de edições publicadas entre {formatDate(dates[0])} e {formatDate(dates.at(-1)!)}.
+            Edições mais antigas entram aos poucos.
+          </p>
+        )
+      }
+    </header>
+
+    {
+      topics.length > 0 && (
+        <div class="laws__filter" role="group" aria-label="Filtrar por tema" hidden>
+          <button type="button" aria-pressed="true" data-topic="">Todas</button>
+          {topics.map((t) => (
+            <button type="button" aria-pressed="false" data-topic={t}>
+              {TOPIC_LABELS[t]}
+            </button>
+          ))}
+          {withoutTopic > 0 && (
+            <button type="button" aria-pressed="false" data-topic="none">
+              Ainda sem tema
+            </button>
+          )}
+        </div>
+      )
+    }
+
+    {
+      list.length === 0 ? (
+        <p>
+          As leis aparecem aqui quando as primeiras edições do Boletim forem revisadas. Veja o{' '}
+          <a href={href('/boletim/')}>Boletim Oficial explicado</a>.
+        </p>
+      ) : (
+        <ol class="law-list">
+          {list.map(({ number, act, edition, alsoIn }) => (
+            <li data-topic={act.topic ?? 'none'}>
+              <p class="law-list__number">
+                <span class="law-list__label">Lei</span> {number}
+              </p>
+              <div class="law-list__body">
+                {explanation(act) && <p class="law-list__text">{explanation(act)!.text}</p>}
+                <p class="law-list__meta">
+                  {act.topic && <span class="law-list__topic">{TOPIC_LABELS[act.topic]}</span>}
+                  <a href={pdfPage(edition.url, act.page)} rel="noopener">
+                    Ler a lei no Boletim nº {edition.edition}, de {formatDate(edition.date)}, página {act.page}
+                  </a>
+                  {alsoIn.length > 0 && <span> · publicada de novo na edição {alsoIn.map((e) => e.edition).join(', ')}</span>}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )
+    }
+
+    <p class="laws__note">
+      Os resumos são escritos por inteligência artificial a partir do texto do Boletim e revisados antes de entrar no
+      site. Leis sem resumo mostram a ementa oficial. Em caso de dúvida, vale o texto da lei.
+    </p>
+  </div>
+</BaseLayout>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.laws__filter');
+  if (bar) {
+    bar.hidden = false;
+    const items = [...document.querySelectorAll<HTMLElement>('.law-list > li')];
+    bar.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button');
+      if (!button) return;
+      const topic = button.dataset.topic ?? '';
+      for (const b of bar.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === button));
+      for (const li of items) li.hidden = topic !== '' && li.dataset.topic !== topic;
+    });
+  }
+</script>
+
+<style>
+  .laws {
+    display: grid;
+    gap: var(--s-8);
+    padding-block: var(--s-12) var(--s-16);
+  }
+  .laws__head {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .laws__head h1 {
+    font-size: var(--text-3xl);
+  }
+  .laws__lead {
+    font-size: var(--text-md);
+    max-width: var(--measure);
+  }
+  .laws__range,
+  .laws__note {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+    max-width: var(--measure);
+  }
+  .laws__filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+  .laws__filter[hidden] {
+    display: none;
+  }
+  .laws__filter button {
+    min-height: 40px;
+    padding-inline: var(--s-3);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-primary);
+    background: transparent;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .laws__filter button[aria-pressed='true'] {
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+  }
+  .law-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: var(--rule);
+  }
+  .law-list > li {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: var(--s-4);
+    padding-block: var(--s-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .law-list > li[hidden] {
+    display: none;
+  }
+  .law-list__number {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-lg);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .law-list__label {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-ochre);
+  }
+  .law-list__body {
+    display: grid;
+    gap: var(--s-2);
+    max-width: var(--measure);
+  }
+  .law-list__meta {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .law-list__topic {
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-right: var(--s-2);
+  }
+  @media (max-width: 30rem) {
+    .law-list > li {
+      grid-template-columns: 1fr;
+      gap: var(--s-1);
+    }
+    .law-list__label {
+      display: inline;
+    }
+  }
+</style>

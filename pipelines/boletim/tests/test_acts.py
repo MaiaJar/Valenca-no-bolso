@@ -257,3 +257,14 @@ def test_scrambled_title_takes_the_order_of_its_repeat():
 def test_scrambled_title_without_twin_is_reordered():
     found = acts.split([[B("PROCESSO SELETIVO PARA SECRETARIA MUNICIPAL DE"), B("ENVELHECIMENTO SAUDÁVEL"), B("ASSISTÊNCIA, ESPORTE E"), N("x")]])
     assert found[0].title == "PROCESSO SELETIVO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL"
+
+
+def test_ementa_stops_where_articles_leak_in():
+    found = acts.split([[
+        B("LEI N.º 4.060/2026"),
+        N("Dispõe sobre a extensão dos efeitos financeiros da revisão geral anual. Art. 5º As despesas decorrentes"),
+        B("LEI N.º 4.054/2026"),
+        N("Reconhece a Bíblia Sagrada como patArt. 4º O Poder Executivo poderá"),
+    ]])
+    assert acts.subject(found[0]) == "Dispõe sobre a extensão dos efeitos financeiros da revisão geral anual."
+    assert acts.subject(found[1]) == "Reconhece a Bíblia Sagrada como…"

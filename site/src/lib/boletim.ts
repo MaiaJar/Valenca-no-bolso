@@ -97,3 +97,42 @@ export function actsMatching(editions: BoletimEdition[], phrases: string[]) {
   }
   return out;
 }
+
+export interface LawEntry {
+  /** "4.070/2026" */
+  number: string;
+  act: BoletimAct;
+  edition: BoletimEdition;
+  /** Other editions where the same law was published again (errata, republication). */
+  alsoIn: BoletimEdition[];
+}
+
+/** "LEI N.º 4.070/2026" -> "4.070/2026" (also "LEI N 0 3.991/2026"). */
+export function lawNumber(title: string): string | null {
+  const m = title.match(/(\d{1,2}\.?\d{3})\s*\/\s*(\d{4})/);
+  return m ? `${m[1].replace(/^(\d{1,2})(\d{3})$/, '$1.$2')}/${m[2]}` : null;
+}
+
+/** Laws published in the Boletim, one entry per law, highest number first. */
+export function laws(editions: BoletimEdition[]): LawEntry[] {
+  const byNumber = new Map<string, LawEntry>();
+  for (const edition of [...editions].sort((a, b) => b.edition - a.edition)) {
+    for (const act of edition.acts) {
+      if (act.kind !== 'law') continue;
+      const number = lawNumber(act.title);
+      if (!number) continue;
+      const found = byNumber.get(number);
+      if (!found) byNumber.set(number, { number, act, edition, alsoIn: [] });
+      else {
+        found.alsoIn.push(edition);
+        // Keep the copy that has a reviewed summary.
+        if (!found.act.summary && act.summary) Object.assign(found, { act, edition });
+      }
+    }
+  }
+  const key = (n: string) => {
+    const [num, year] = n.split('/');
+    return Number(year) * 100000 + Number(num.replace('.', ''));
+  };
+  return [...byNumber.values()].sort((a, b) => key(b.number) - key(a.number));
+}

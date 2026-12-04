@@ -77,3 +77,22 @@ test('acts are matched to an opportunity ignoring case and accents', () => {
   ] } as never;
   assert.deepEqual(actsMatching([ed], ['professor iii e professor iv']).map((x) => x.act.id), ['2171-001']);
 });
+
+import { lawNumber, laws } from '../site/src/lib/boletim.ts';
+
+test('law numbers are read in every spelling the Boletim uses', () => {
+  assert.equal(lawNumber('LEI N.º 4.070/2026'), '4.070/2026');
+  assert.equal(lawNumber('LEI N 0 3.991/2026'), '3.991/2026');
+  assert.equal(lawNumber('LEI Nº 4070/2026'), '4.070/2026');
+});
+
+test('a law published twice appears once, newest number first', () => {
+  const ed = (edition: number, acts: unknown[]) => ({ ...valid, edition, acts }) as never;
+  const a = { id: '1-001', page: 2, kind: 'law', title: 'LEI N.º 4.033/2026' };
+  const b = { id: '2-001', page: 3, kind: 'law', title: 'LEI N.º 4.070/2026' };
+  const again = { id: '3-001', page: 1, kind: 'law', title: 'LEI Nº 4.033/2026', summary: 'Cria o programa.', topic: 'meio-ambiente' };
+  const out = laws([ed(1, [a]), ed(2, [b]), ed(3, [again])]);
+  assert.deepEqual(out.map((l) => l.number), ['4.070/2026', '4.033/2026']);
+  assert.equal(out[1].act.summary, 'Cria o programa.');
+  assert.equal(out[1].alsoIn.length, 1);
+});

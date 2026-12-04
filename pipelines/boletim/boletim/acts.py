@@ -226,8 +226,15 @@ def _ementa(body: list[Line]) -> str | None:
         if re.search(r"(providências[.”\"]+|correlatas\W*)$", joined) or joined.endswith(("”", '."')):
             break
     text = re.sub(r"^Ementa\s*:\s*", "", _join(picked))
+    # Two-column pages can pull the first articles into the ementa: cut there.
+    cut = re.search(r"\s*(Art\.?\s*\d+\s*[º°o]?|A Câmara Municipal|O Prefeito)", text)
+    if cut and cut.start() > 0:
+        before = text[: cut.start()]
+        if before and before[-1].isalpha() and not text[cut.start()].isspace():
+            before = before.rsplit(" ", 1)[0] + "…"  # the cut fell inside a word
+        text = before
     text = text.strip("“”\" .")
-    text = text + "." if text else text
+    text = text + "." if text and not text.endswith("…") else text
     return _clip(text) if text else None
 
 
