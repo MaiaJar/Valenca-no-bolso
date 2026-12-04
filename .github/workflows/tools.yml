@@ -1,0 +1,29 @@
+# Maintenance tools that need to reach the Prefeitura's servers.
+#   page-images: prints the images of the given official pages as base64
+#                (tools/page_images.py), to transcribe tables published only
+#                as images. Delete the run when done.
+name: Ferramentas
+on:
+  workflow_dispatch:
+    inputs:
+      tool:
+        type: choice
+        options: [page-images]
+      urls:
+        description: Page URLs separated by spaces
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  tool:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run
+        env:
+          URLS: ${{ inputs.urls }}
+        # shellcheck disable=SC2086
+        run: python3 tools/page_images.py $URLS
