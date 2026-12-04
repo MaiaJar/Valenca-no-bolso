@@ -82,10 +82,22 @@ const base = import.meta.env.BASE_URL;
     try {
       const pf = await load();
       const found = await pf.search(q);
-      const data = await Promise.all(found.results.slice(0, 15).map((r) => r.data()));
+      // Without internet, law articles never searched before have no saved
+      // excerpt (ADR 0030): show the rest and say how many were left out.
+      const settled = await Promise.allSettled(found.results.slice(0, 15).map((r) => r.data()));
       if (id !== latest) return;
+      const data = settled.filter((s) => s.status === 'fulfilled').map((s) => s.value);
+      const missing = settled.length - data.length;
       const n = found.results.length;
-      status.textContent = n === 0 ? `Nada encontrado para "${q}".` : `${n} ${n === 1 ? 'página' : 'páginas'} com "${q}".`;
+      let text = n === 0 ? `Nada encontrado para "${q}".` : `${n} ${n === 1 ? 'página' : 'páginas'} com "${q}".`;
+      if (missing && !data.length) {
+        text = `Os resultados para "${q}" são artigos de lei, que só aparecem com internet. Tente de novo quando a conexão voltar.`;
+      } else if (missing) {
+        text += missing === 1
+          ? ' Sem internet, 1 artigo de lei ficou de fora; ele aparece quando a conexão voltar.'
+          : ` Sem internet, ${missing} artigos de lei ficaram de fora; eles aparecem quando a conexão voltar.`;
+      }
+      status.textContent = text;
       list.replaceChildren(...data.map(item));
     } catch {
       status.textContent = 'A busca não carregou. Tente recarregar a página.';

@@ -15,6 +15,7 @@ const works = [
   ['Horários de ônibus', '/onibus/'],
   ['Concursos, cursos e agenda', '/oportunidades/'],
   ['Perguntas comuns sobre as leis', '/pergunte/'],
+  ['A busca do site', '/busca/'],
 ] as const;
 const siteUrl = new URL(import.meta.env.BASE_URL, Astro.site).href;
 ---
@@ -94,7 +95,7 @@ const siteUrl = new URL(import.meta.env.BASE_URL, Astro.site).href;
     <section class="off__section" aria-labelledby="precisa">
       <h2 id="precisa">O que precisa de internet</h2>
       <ul class="off__checks off__checks--no">
-        <li><Icon name="x" size={20} /> A busca</li>
+        <li><Icon name="x" size={20} /> Na busca, os artigos de lei que você nunca abriu</li>
         <li><Icon name="x" size={20} /> Páginas que você nunca abriu</li>
         <li><Icon name="x" size={20} /> As novidades publicadas depois da última vez que você abriu com internet</li>
       </ul>
