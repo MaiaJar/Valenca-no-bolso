@@ -1,0 +1,583 @@
+{
+  "schemaVersion": 1,
+  "central": "(24) 3524-0050",
+  "sources": [
+    {
+      "id": "boletim-2171",
+      "label": "Boletim Oficial nº 2171, de 29/10/2026, página 2 (expediente da Prefeitura)",
+      "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2171.pdf#page=2",
+      "documentDate": "2026-10-29",
+      "checkedAt": "2026-12-03"
+    },
+    {
+      "id": "unidades-saude-2024",
+      "label": "Lista \"Unidades de Saúde: Atenção Básica\" da Prefeitura",
+      "url": "https://valenca.rj.gov.br/wp-content/uploads/2024/06/UNIDADES-DE-SAUDE-Atencao-basica.pdf",
+      "documentDate": "2024-06-03",
+      "checkedAt": "2026-12-03"
+    },
+    {
+      "id": "emergencia-nacional",
+      "label": "Números de emergência",
+      "checkedAt": "2026-12-03",
+      "note": "Números nacionais, gratuitos e iguais em todo o Brasil."
+    }
+  ],
+  "groups": [
+    {
+      "id": "emergencia",
+      "title": "Emergência",
+      "sourceId": "emergencia-nacional",
+      "entries": [
+        {
+          "name": "SAMU",
+          "phones": [
+            {
+              "number": "192"
+            }
+          ]
+        },
+        {
+          "name": "Bombeiros",
+          "phones": [
+            {
+              "number": "193"
+            }
+          ]
+        },
+        {
+          "name": "Polícia Militar",
+          "phones": [
+            {
+              "number": "190"
+            }
+          ]
+        },
+        {
+          "name": "Defesa Civil",
+          "phones": [
+            {
+              "number": "199"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prefeitura",
+      "title": "Prefeitura, no Centro Administrativo",
+      "intro": "Todos no Centro Administrativo, na Rua Dr. Figueiredo, 320, Centro. Ligue para (24) 3524-0050 e peça o ramal.",
+      "sourceId": "boletim-2171",
+      "entries": [
+        {
+          "name": "Central de atendimento da Prefeitura",
+          "address": "Rua Dr. Figueiredo, 320, Centro",
+          "phones": [
+            {
+              "number": "(24) 3524-0050"
+            }
+          ]
+        },
+        {
+          "name": "Ouvidoria",
+          "emails": [
+            "ouvidoria@valenca.rj.gov.br"
+          ]
+        },
+        {
+          "name": "Gabinete do Prefeito",
+          "extensions": [
+            "3001"
+          ],
+          "emails": [
+            "gabinete@valenca.rj.gov.br"
+          ]
+        },
+        {
+          "name": "Secretaria de Governo",
+          "extensions": [
+            "3005",
+            "3007"
+          ],
+          "emails": [
+            "segov@valenca.rj.gov.br"
+          ]
+        },
+        {
+          "name": "Secretaria de Saúde",
+          "extensions": [
+            "3040"
+          ],
+          "emails": [
+            "sms@valenca.rj.gov.br"
+          ]
+        },
+        {
+          "name": "Secretaria de Fazenda",
+          "extensions": [
+            "3022"
+          ],
+          "emails": [
+            "smf@valenca.rj.gov.br"
+          ]
+        },
+        {
+          "name": "Secretaria de Obras e Planejamento Urbano",
+          "extensions": [
+            "3029"
+          ],
+          "emails": [
+            "smopu@valenca.rj.gov.br"
+          ]
+        },
+        {
+          "name": "Secretaria de Planejamento e Gestão",
+          "extensions": [
+            "3009"
+          ],
+          "emails": [
+            "smpg@valenca.rj.gov.br"
+          ]
+        },
+        {
+          "name": "Secretaria de Desenvolvimento Econômico, Indústria, Comércio e Serviços",
+          "extensions": [
+            "3163"
+          ],
+          "emails": [
+            "smdeics@valenca.rj.gov.br"
+          ]
+        },
+        {
+          "name": "Controle Interno",
+          "extensions": [
+            "3032"
+          ],
+          "emails": [
+            "smci@valenca.rj.gov.br"
+          ]
+        },
+        {
+          "name": "Procuradoria Geral do Município",
+          "extensions": [
+            "3034"
+          ],
+          "emails": [
+            "pgm@valenca.rj.gov.br"
+          ]
+        },
+        {
+          "name": "Assessoria de Comunicação",
+          "extensions": [
+            "3054"
+          ],
+          "emails": [
+            "pmv.asscom@gmail.com"
+          ]
+        },
+        {
+          "name": "Boletim Oficial",
+          "emails": [
+            "boletimpmv@valenca.rj.gov.br"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "secretarias",
+      "title": "Secretarias fora do Centro Administrativo",
+      "intro": "O ramal também é pelo (24) 3524-0050.",
+      "sourceId": "boletim-2171",
+      "entries": [
+        {
+          "name": "Secretaria de Educação",
+          "address": "Av. Nilo Peçanha, 506, Centro",
+          "extensions": [
+            "3108"
+          ],
+          "emails": [
+            "sme@valenca.rj.gov.br"
+          ]
+        },
+        {
+          "name": "Secretaria de Assistência, Esporte e Envelhecimento Saudável",
+          "address": "Rua Comendador Araújo Leite, 373, Centro",
+          "extensions": [
+            "3167"
+          ],
+          "emails": [
+            "smaees@valenca.rj.gov.br"
+          ]
+        },
+        {
+          "name": "Secretaria de Cultura e Turismo",
+          "address": "Rua Cel. Leite Pinto, 105, Centro",
+          "extensions": [
+            "3152"
+          ],
+          "emails": [
+            "smct@valenca.rj.gov.br"
+          ]
+        },
+        {
+          "name": "Secretaria de Ordem Pública, Defesa Civil e Transporte",
+          "address": "Rua 27 de Novembro, 1100, casa 6, Santa Cruz",
+          "extensions": [
+            "3183"
+          ],
+          "emails": [
+            "smop@valenca.rj.gov.br"
+          ]
+        },
+        {
+          "name": "Secretaria de Meio Ambiente",
+          "address": "Rua Dom André Arcoverde, 228, Centro",
+          "extensions": [
+            "3156"
+          ],
+          "emails": [
+            "smma@valenca.rj.gov.br"
+          ]
+        },
+        {
+          "name": "Secretaria de Agricultura, Pesca e Pecuária",
+          "address": "Rua Vito Pentagna, 1012, Benfica",
+          "extensions": [
+            "3154"
+          ],
+          "emails": [
+            "smapp@valenca.rj.gov.br"
+          ]
+        },
+        {
+          "name": "Secretaria de Serviços Públicos",
+          "address": "Rua Vito Pentagna, 1012, Benfica",
+          "extensions": [
+            "3159"
+          ],
+          "emails": [
+            "smsp@valenca.rj.gov.br"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distritos",
+      "title": "Subprefeituras dos distritos",
+      "intro": "Ramal pelo (24) 3524-0050.",
+      "sourceId": "boletim-2171",
+      "entries": [
+        {
+          "name": "Subprefeitura de Barão de Juparanã",
+          "extensions": [
+            "3060"
+          ]
+        },
+        {
+          "name": "Subprefeitura de Conservatória",
+          "extensions": [
+            "3056"
+          ]
+        },
+        {
+          "name": "Subprefeitura de Parapeúna",
+          "extensions": [
+            "3058"
+          ]
+        },
+        {
+          "name": "Subprefeitura de Pentagna",
+          "extensions": [
+            "3057"
+          ]
+        },
+        {
+          "name": "Subprefeitura de Santa Isabel",
+          "extensions": [
+            "3059"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outros",
+      "title": "Guarda, Câmara e Previ",
+      "sourceId": "boletim-2171",
+      "entries": [
+        {
+          "name": "Guarda Municipal",
+          "address": "Rua 27 de Novembro, 1100, Santa Cruz",
+          "phones": [
+            {
+              "number": "153"
+            },
+            {
+              "number": "(24) 3524-0098"
+            }
+          ]
+        },
+        {
+          "name": "Câmara Municipal de Valença",
+          "address": "Praça XV de Novembro, 676, Centro",
+          "phones": [
+            {
+              "number": "(24) 2453-3777"
+            }
+          ]
+        },
+        {
+          "name": "Previ-Valença (previdência dos servidores)",
+          "address": "Travessa Fonseca, 112, Centro",
+          "phones": [
+            {
+              "number": "(24) 2025-2460"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saude",
+      "title": "Postos de saúde (atenção básica)",
+      "intro": "Lista publicada pela Prefeitura em junho de 2024. Telefones e endereços podem ter mudado: ligue antes de ir.",
+      "sourceId": "unidades-saude-2024",
+      "entries": [
+        {
+          "name": "Casa de Saúde da Mulher",
+          "address": "Praça Balbina Fonseca, 162",
+          "phones": [
+            {
+              "number": "(24) 2453-3035"
+            }
+          ]
+        },
+        {
+          "name": "EAP Passagem",
+          "address": "Estrada da Passagem, 2801",
+          "phones": [
+            {
+              "number": "(24) 2452-9076"
+            }
+          ]
+        },
+        {
+          "name": "EAP Canteiro",
+          "address": "Rua Nossa Senhora de Nazaré, s/n",
+          "phones": [
+            {
+              "number": "(24) 2453-5470"
+            }
+          ]
+        },
+        {
+          "name": "EAP Chacrinha",
+          "address": "Rua José Tabet, 177",
+          "phones": [
+            {
+              "number": "(24) 2452-9207"
+            }
+          ]
+        },
+        {
+          "name": "EAP Quirino",
+          "address": "Quirino, 21",
+          "phones": [
+            {
+              "number": "(24) 2452-8803"
+            }
+          ]
+        },
+        {
+          "name": "ESF Centro",
+          "address": "Rua Dr. Figueiredo, 271",
+          "phones": [
+            {
+              "number": "(24) 2452-5528"
+            }
+          ]
+        },
+        {
+          "name": "ESF João Dias",
+          "address": "Rua Pedro Mello Ferreira, 249",
+          "phones": [
+            {
+              "number": "(24) 2452-9087"
+            }
+          ]
+        },
+        {
+          "name": "ESF Spalla II",
+          "address": "Rua das Flores, s/n",
+          "phones": [
+            {
+              "number": "(24) 2452-5145"
+            }
+          ]
+        },
+        {
+          "name": "Subunidade Carambita",
+          "address": "Rua 29 de Setembro, 860",
+          "phones": [
+            {
+              "number": "(24) 2452-9007"
+            }
+          ]
+        },
+        {
+          "name": "ESF Jardim Valença",
+          "address": "Rua América Faria Machado, 13",
+          "phones": [
+            {
+              "number": "(24) 2453-3517"
+            }
+          ]
+        },
+        {
+          "name": "ESF João Bonito",
+          "address": "Rua Dois, 90, acesso António Rocha",
+          "phones": [
+            {
+              "number": "(24) 2452-1498"
+            }
+          ]
+        },
+        {
+          "name": "ESF Osório",
+          "address": "Estrada Velha Valença-Pentagna, 4.995",
+          "phones": [
+            {
+              "number": "(24) 2453-2987"
+            }
+          ]
+        },
+        {
+          "name": "ESF Pentagna",
+          "address": "Praça Simões Correia, s/n",
+          "phones": [
+            {
+              "number": "(24) 2453-8960"
+            }
+          ]
+        },
+        {
+          "name": "ESF Parapeúna",
+          "address": "Rua Benjamim Lelpo, 15",
+          "phones": [
+            {
+              "number": "(24) 2453-9348"
+            }
+          ]
+        },
+        {
+          "name": "ESF Parque Pentagna",
+          "address": "Rua David Alves, 375",
+          "phones": [
+            {
+              "number": "(24) 2453-3664"
+            }
+          ]
+        },
+        {
+          "name": "ESF Biquinha",
+          "address": "Rua Edson Giesta, 90",
+          "phones": [
+            {
+              "number": "(24) 2452-6757"
+            }
+          ]
+        },
+        {
+          "name": "ESF Cambota",
+          "address": "Rua João Caulo, 169",
+          "phones": [
+            {
+              "number": "(24) 2453-0791"
+            }
+          ]
+        },
+        {
+          "name": "ESF Varginha",
+          "address": "Rua G, 485",
+          "phones": [
+            {
+              "number": "(24) 2452-8088"
+            }
+          ]
+        },
+        {
+          "name": "ESF São Francisco",
+          "address": "Rua Dorcino Costa de Oliveira, 167",
+          "phones": [
+            {
+              "number": "(24) 2453-7974"
+            }
+          ]
+        },
+        {
+          "name": "ESF Juparanã CAIC",
+          "address": "Estrada RJ Cento e Vinte, 1060",
+          "note": "Sem telefone na lista oficial."
+        },
+        {
+          "name": "ESF Juparanã Centro",
+          "address": "Rua Pedro Correia de Macedo, 24",
+          "phones": [
+            {
+              "number": "(24) 2471-5136"
+            }
+          ]
+        },
+        {
+          "name": "ESF Conservatória",
+          "address": "Rua Dr. Oswaldo Fonseca, 05",
+          "phones": [
+            {
+              "number": "(24) 2438-1361"
+            }
+          ]
+        },
+        {
+          "name": "ESF Santa Isabel",
+          "address": "Rua Tobias Lenzi, 75",
+          "phones": [
+            {
+              "number": "(24) 2457-1161"
+            }
+          ]
+        },
+        {
+          "name": "ESF Bairro de Fátima",
+          "address": "Rua Dom Rodolfo Pena, 156",
+          "phones": [
+            {
+              "number": "(24) 2453-4174"
+            }
+          ]
+        },
+        {
+          "name": "ESF Hildebrando Lopes",
+          "address": "Rua Dom Rodolfo Pena, s/n",
+          "phones": [
+            {
+              "number": "(24) 2453-4174"
+            }
+          ]
+        },
+        {
+          "name": "ESF São José das Palmeiras",
+          "address": "Rua Antonio Augusto Siqueira, s/n, Praça Arco Íris",
+          "note": "Sem telefone na lista oficial."
+        },
+        {
+          "name": "ESF Barroso",
+          "address": "Travessa Larivoir, 81",
+          "phones": [
+            {
+              "number": "(24) 2453-3043"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

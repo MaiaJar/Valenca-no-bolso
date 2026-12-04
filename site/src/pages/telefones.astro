@@ -1,0 +1,181 @@
+---
+/**
+ * Telefones e endereços (ADR 0018): official contacts of the Prefeitura,
+ * districts, Guarda, Câmara and health units, from data/contacts.json.
+ * Each group says where it came from and when it was checked.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import raw from '../../../data/contacts.json';
+import { ContactsSchema } from '../schemas/contacts';
+import { formatDate } from '../lib/format';
+
+const contacts = ContactsSchema.parse(raw);
+const sources = new Map(contacts.sources.map((s) => [s.id, s]));
+const tel = (n: string) => `tel:${n.replace(/\D/g, '').replace(/^(\d{2})(\d{8,9})$/, '+55$1$2')}`;
+const central = contacts.central;
+---
+<BaseLayout
+  title="Telefones e endereços de Valença"
+  description="Telefones, ramais, e-mails e endereços da Prefeitura de Valença, das subprefeituras, da Guarda, da Câmara e dos postos de saúde, com a fonte oficial."
+>
+  <div class="container phones">
+    <header class="phones__head">
+      <h1>Telefones e endereços</h1>
+      <p class="phones__lead">
+        Para falar com a Prefeitura, as subprefeituras dos distritos, a Guarda, a Câmara e os postos de saúde. Os ramais são
+        pelo telefone central, <a href={tel(central)}>{central}</a>.
+      </p>
+      <nav class="phones__jump" aria-label="Ir para">
+        {contacts.groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+      </nav>
+    </header>
+
+    {
+      contacts.groups.map((group) => {
+        const source = sources.get(group.sourceId)!;
+        return (
+          <section class:list={['phones__group', { 'phones__group--sos': group.id === 'emergencia' }]} aria-labelledby={group.id}>
+            <h2 id={group.id}>{group.title}</h2>
+            {group.intro && <p class="phones__intro">{group.intro}</p>}
+            <ul class="phones__list">
+              {group.entries.map((entry) => (
+                <li>
+                  <p class="phones__name">{entry.name}</p>
+                  {entry.address && <p class="phones__address">{entry.address}</p>}
+                  <p class="phones__ways">
+                    {entry.phones.map((p) => (
+                      <a class="phones__tel" href={tel(p.number)}>
+                        {p.number}
+                      </a>
+                    ))}
+                    {entry.extensions.length > 0 && (
+                      <span class="phones__ext">
+                        {entry.extensions.length > 1 ? 'ramais' : 'ramal'} {entry.extensions.join(' / ')}
+                      </span>
+                    )}
+                    {entry.emails.map((m) => (
+                      <a href={`mailto:${m}`}>{m}</a>
+                    ))}
+                  </p>
+                  {entry.note && <p class="phones__note">{entry.note}</p>}
+                </li>
+              ))}
+            </ul>
+            <p class="phones__source">
+              Fonte:{' '}
+              {source.url ? (
+                <a href={source.url} rel="noopener">
+                  {source.label}
+                </a>
+              ) : (
+                source.label
+              )}
+              {source.documentDate && <>, documento de {formatDate(source.documentDate)}</>}, conferido em{' '}
+              {formatDate(source.checkedAt)}.{source.note && <> {source.note}</>}
+            </p>
+          </section>
+        );
+      })
+    }
+
+    <p class="phones__missing">
+      Ainda sem fonte oficial publicada: CRAS, Conselho Tutelar e farmácias de plantão. Entram aqui quando a Prefeitura
+      publicar.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .phones {
+    display: grid;
+    gap: var(--s-12);
+    padding-block: var(--s-12) var(--s-16);
+  }
+  .phones__head {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .phones__head h1 {
+    font-size: var(--text-3xl);
+  }
+  .phones__lead {
+    font-size: var(--text-md);
+    max-width: var(--measure);
+  }
+  .phones__jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-4);
+    font-weight: 700;
+    font-size: var(--text-sm);
+  }
+  .phones__group {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .phones__group h2 {
+    font-size: var(--text-xl);
+    padding-top: var(--s-3);
+    border-top: var(--rule);
+  }
+  .phones__intro,
+  .phones__source,
+  .phones__missing {
+    max-width: var(--measure);
+  }
+  .phones__source,
+  .phones__missing {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .phones__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 0 var(--s-8);
+  }
+  .phones__list > li {
+    display: grid;
+    gap: 2px;
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .phones__name {
+    font-weight: 700;
+  }
+  .phones__address,
+  .phones__note {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .phones__ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-4);
+    align-items: baseline;
+  }
+  .phones__tel {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .phones__ext {
+    font-variant-numeric: tabular-nums;
+  }
+  .phones__group--sos .phones__list {
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  }
+  .phones__group--sos .phones__list > li {
+    border: 0;
+    padding: var(--s-4);
+    background: var(--color-surface);
+    border-radius: var(--panel-radius);
+  }
+  .phones__group--sos .phones__tel {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    color: var(--color-ochre);
+  }
+</style>

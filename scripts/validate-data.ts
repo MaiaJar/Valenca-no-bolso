@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { existsSync } from 'node:fs';
 import { OpportunitySchema } from '../site/src/schemas/opportunity.ts';
 import { PhotosSchema } from '../site/src/schemas/photo.ts';
+import { ContactsSchema } from '../site/src/schemas/contacts.ts';
 
 const DIR = new URL('../data/opportunities/', import.meta.url).pathname;
 const PHOTOS = new URL('../data/photos.json', import.meta.url).pathname;
@@ -35,6 +36,13 @@ export async function validatePhotos(): Promise<{ errors: string[]; ids: Set<str
     if (!existsSync(join(PHOTO_DIR, p.file))) errors.push(`photos.json: "${p.id}" points to a missing file ${p.file}`);
   }
   return { errors, ids: new Set(result.data.map((p) => p.id)) };
+}
+
+/** Telefones e endereços (ADR 0018). */
+export async function validateContacts(): Promise<string[]> {
+  const file = new URL('../data/contacts.json', import.meta.url).pathname;
+  const result = ContactsSchema.safeParse(JSON.parse(await readFile(file, 'utf8')));
+  return result.success ? [] : result.error.issues.map((i) => `contacts.json: ${i.path.join('.')}: ${i.message}`);
 }
 
 export async function validateOpportunities(dir = DIR): Promise<string[]> {
@@ -77,10 +85,10 @@ export async function validateOpportunities(dir = DIR): Promise<string[]> {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const errors = await validateOpportunities();
+  const errors = [...(await validateOpportunities()), ...(await validateContacts())];
   if (errors.length) {
     console.error(`✗ ${errors.length} problem(s) in data/:\n  ` + errors.join('\n  '));
     process.exit(1);
   }
-  console.log('✓ data/ is valid (opportunities and photos)');
+  console.log('✓ data/ is valid (opportunities, photos and contacts)');
 }
