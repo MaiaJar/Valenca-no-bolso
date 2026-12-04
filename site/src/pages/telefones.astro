@@ -13,6 +13,7 @@ const contacts = ContactsSchema.parse(raw);
 const sources = new Map(contacts.sources.map((s) => [s.id, s]));
 const tel = (n: string) => `tel:${n.replace(/\D/g, '').replace(/^(\d{2})(\d{8,9})$/, '+55$1$2')}`;
 const central = contacts.central;
+import WhatsAppLink from '../components/common/WhatsAppLink.astro';
 ---
 <BaseLayout
   title="Telefones e endereços de Valença"
@@ -28,6 +29,7 @@ const central = contacts.central;
       <nav class="phones__jump" aria-label="Ir para">
         {contacts.groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
       </nav>
+      <WhatsAppLink text={`Telefones e endereços de Valença: ${new URL(Astro.url.pathname, Astro.site).href}`} label="Mandar esta página no WhatsApp" size="small" />
     </header>
 
     {

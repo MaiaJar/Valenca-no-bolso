@@ -1,7 +1,7 @@
 ---
 /** Small inline icon set (stroke icons, 24x24). Decorative by default. */
 interface Props {
-  name: 'copy' | 'check' | 'alert' | 'pin' | 'external' | 'x' | 'arrow' | 'mail' | 'question' | 'instagram' | 'linkedin' | 'github' | 'doc' | 'flag' | 'music' | 'star' | 'calendar' | 'list' | 'search' | 'dots' | 'share' | 'plus-square' | 'wifi-off' | 'phone';
+  name: 'copy' | 'check' | 'alert' | 'pin' | 'external' | 'x' | 'arrow' | 'mail' | 'question' | 'instagram' | 'linkedin' | 'github' | 'doc' | 'flag' | 'music' | 'star' | 'calendar' | 'list' | 'search' | 'dots' | 'share' | 'plus-square' | 'wifi-off' | 'phone' | 'chat';
   size?: number;
   label?: string;
 }
@@ -29,6 +29,7 @@ const paths: Record<Props['name'], string> = {
   share: '<path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/>',
   'plus-square': '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 8v8M8 12h8"/>',
   'wifi-off': '<path d="M3 3l18 18"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 4.2-2.4M19 12.5a10 10 0 0 0-3.3-2.1"/><path d="M2 8.8a15 15 0 0 1 4.6-2.7M22 8.8A15 15 0 0 0 11 5.2"/><path d="M12 20h.01"/>',
+  chat: '<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"/>',
   phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18h2"/>',
   question: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17v.3"/>',
 };
