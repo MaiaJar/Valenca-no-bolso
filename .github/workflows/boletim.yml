@@ -27,7 +27,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [run, summarize, refresh, list, preview, dump]
+        options: [run, summarize, refresh, list, preview, dump, laws-preview]
         default: run
       urls:
         description: PDF URLs separated by spaces (preview and dump)
@@ -72,6 +72,11 @@ jobs:
             # shellcheck disable=SC2086
             uv run python -m boletim.cli "$MODE" $URLS
           fi
+
+      - name: Laws, printed to the log (ADR 0021)
+        if: inputs.mode == 'laws-preview'
+        working-directory: pipelines/boletim
+        run: uv run python -m boletim.cli laws --print
 
       - name: Continue the pending branch, if any
         if: github.event_name == 'schedule' || inputs.mode == 'run' || inputs.mode == 'refresh' || inputs.mode == 'summarize'

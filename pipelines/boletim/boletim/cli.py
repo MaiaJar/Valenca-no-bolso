@@ -12,6 +12,8 @@
         redacted text in reading order, for building tests
     uv run python -m boletim.cli list
         edition URLs on the 2026 page
+    uv run python -m boletim.cli laws [--only SLUG] [--print]
+        splits the city's main laws into articles (data/laws, ADR 0021)
 """
 
 from __future__ import annotations
@@ -24,7 +26,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import acts as acts_mod
-from . import discover, edition, fetch, pdftext
+from . import discover, edition, fetch, laws, pdftext
 from .summarize import SUMMARIZED_KINDS, Gemini, RateLimited
 from .redact import redact
 
@@ -93,6 +95,33 @@ def cmd_dump(args) -> int:
             print(f"===== page {number}")
             for line in lines:
                 print(("** " if line.bold else "   ") + redact(line.text))
+    return 0
+
+
+LAWS_DIR = edition.DATA_DIR.parent / "laws"
+
+
+def cmd_laws(args) -> int:
+    import json
+
+    today = datetime.now(TIMEZONE).date().isoformat()
+    LAWS_DIR.mkdir(parents=True, exist_ok=True)
+    for source in laws.CORPUS:
+        if args.only and source.slug != args.only:
+            continue
+        _, pages = pdftext.read_pdf(fetch.get(source.url), columns=False)
+        articles = laws.split_articles(pages)
+        data = laws.to_json(source, articles, today)
+        numbers = sorted({a.number for a in articles})
+        gaps = [n for n in range(1, numbers[-1] + 1) if n not in numbers] if numbers else []
+        print(f"{source.slug}: {len(data['articles'])} artigos, páginas {len(pages)}, números ausentes {gaps[:20]}")
+        if args.print:
+            print(f"##LAW {source.slug}")
+            print(json.dumps(data, ensure_ascii=False))
+            print("##END")
+        else:
+            path = LAWS_DIR / f"{source.slug}.json"
+            path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return 0
 
 
@@ -290,6 +319,11 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="boletim")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("list").set_defaults(run=cmd_list)
+    law = sub.add_parser("laws")
+    law.add_argument("--only")
+    law.add_argument("--print", action="store_true")
+    law.set_defaults(run=cmd_laws)
+
     dump = sub.add_parser("dump")
     dump.add_argument("urls", nargs="+")
     dump.set_defaults(run=cmd_dump)
