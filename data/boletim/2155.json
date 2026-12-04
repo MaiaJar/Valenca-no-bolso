@@ -5,7 +5,7 @@
   "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_21551.pdf",
   "otherUrls": [],
   "pages": 11,
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-04",
   "acts": [
     {
       "id": "2155-001",
@@ -124,16 +124,16 @@
       "page": 9,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Prefeitura de Valença convoca candidatos aprovados em processo seletivo da Secretaria Municipal de Educação para apresentarem documentos originais e cópias, sob pena de eliminação.",
+      "topic": "educacao"
     },
     {
       "id": "2155-016",
       "page": 11,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS",
-      "summary": "A Prefeitura de Valença convoca candidatos aprovados em processo seletivo da Secretaria Municipal de Educação para apresentarem documentos originais e cópias, sob pena de eliminação.",
-      "topic": "educacao"
+      "section": "PROCESSOS SELETIVOS"
     }
   ]
 }
