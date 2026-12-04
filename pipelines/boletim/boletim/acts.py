@@ -56,6 +56,13 @@ CONTINUATION_STOP = ("PROCESSO", "CAPÍTULO", "SEÇÃO", "TÍTULO", "ANEXO", "CO
 NUMBERED_ACT = re.compile(
     r"^(DECRETO|PORTARIA(?: [A-Z]+)?,?)\b.*?\b(\d{1,4}),?\s+DE\s+(\d{1,2}º?)\s+DE\s+([A-ZÇ]+)\s+DE\s+(\d{4})"
 )
+# "DECRETO Nº." or "CONTRATO Nº" with the number on the next line.
+NUMBER_PENDING = re.compile(r"\bN[º°o]\.?$")
+# A signature of the act above that the two-column layout put between a
+# heading and its number ("Fulano de Tal", "Prefeito Municipal"); dropped.
+STRAY_SIGNATURE = re.compile(
+    r"^(Prefeit[oa] Municipal|Secret[áa]ri[oa]\b.*|[A-ZÀ-Ú][a-zà-ú]+(?: (?:d[aeo]s?|e|[A-ZÀ-Ú][a-zà-ú]+))+)$"
+)
 DATE_TAIL = re.compile(r"^(\d{1,2}º? )?DE [A-ZÇ]+ DE \d{4}\.?$")
 DATE_LINE = re.compile(r"^\d{1,2}º? de [a-zç]+ de \d{4}\.?$", re.IGNORECASE)
 BODY_START = re.compile(
@@ -162,6 +169,12 @@ def split(pages: list[list[Line]]) -> list[Act]:
                     and not CONNECTOR_END.search(" ".join(current.repeat_lines))
                 ):
                     current.title_lines = list(current.repeat_lines)
+            if in_title and NUMBER_PENDING.search(current.title_lines[-1]):
+                if re.match(r"^\d", text):
+                    current.title_lines.append(text)
+                    continue
+                if STRAY_SIGNATURE.match(text):
+                    continue
             if in_title and _is_title_continuation(line, current.title_lines):
                 current.title_lines.append(text)
                 continue
