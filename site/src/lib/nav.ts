@@ -1,0 +1,65 @@
+/**
+ * The site's pages grouped by what people come to do. One list feeds the
+ * header menu and the "O que você procura?" tiles on the home page, so a new
+ * page only needs to be added here to be findable everywhere.
+ */
+export interface NavLink {
+  label: string;
+  path: string;
+  hint?: string;
+}
+export interface NavTheme {
+  id: string;
+  title: string;
+  links: NavLink[];
+}
+
+export const THEMES: NavTheme[] = [
+  {
+    id: 'saude',
+    title: 'Saúde e emergência',
+    links: [
+      { label: 'Farmácia de plantão', path: '/farmacias/', hint: 'qual está aberta à noite' },
+      { label: 'Telefones de emergência e postos', path: '/telefones/#emergencia', hint: '192, 193, 190 e unidades de saúde' },
+    ],
+  },
+  {
+    id: 'transporte',
+    title: 'Ônibus',
+    links: [
+      { label: 'Horários e tarifas', path: '/onibus/', hint: 'para outras cidades e entre os distritos' },
+    ],
+  },
+  {
+    id: 'cidade',
+    title: 'Dia a dia na cidade',
+    links: [
+      { label: 'Coleta de lixo', path: '/coleta/', hint: 'em que dia passa na sua rua' },
+      { label: 'Telefones e endereços', path: '/telefones/', hint: 'secretarias, distritos, Guarda, Câmara' },
+    ],
+  },
+  {
+    id: 'trabalho',
+    title: 'Trabalho e estudo',
+    links: [
+      { label: 'Concursos, cursos e editais', path: '/oportunidades/', hint: 'o que está com inscrição aberta' },
+    ],
+  },
+  {
+    id: 'cultura',
+    title: 'Cultura e lazer',
+    links: [
+      { label: 'Agenda', path: '/agenda/', hint: 'shows e eventos da cidade' },
+      { label: 'Calendário do mês', path: '/agenda/calendario/' },
+    ],
+  },
+  {
+    id: 'prefeitura',
+    title: 'Prefeitura e contas',
+    links: [
+      { label: 'Boletim Oficial explicado', path: '/boletim/', hint: 'o que saiu no diário da Prefeitura' },
+      { label: 'Leis novas', path: '/leis/' },
+      { label: 'Para onde vai o dinheiro', path: '/dinheiro/', hint: 'gastos por área' },
+    ],
+  },
+];

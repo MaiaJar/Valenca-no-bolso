@@ -1,27 +1,90 @@
 ---
+/**
+ * Header: name, a Menu with every page grouped by theme (lib/nav.ts) and
+ * search. Without JavaScript, Menu is a link to the themes on the home page.
+ */
 import { href } from '../../lib/format';
+import { THEMES } from '../../lib/nav';
 import Icon from './Icon.astro';
 const path = Astro.url.pathname;
-const current = (p: string) => (path.startsWith(href(p)) ? 'page' : undefined);
+const current = (p: string) => (path === href(p) ? 'page' : undefined);
 ---
 <header class="site-header" data-theme="base">
   <div class="container--wide site-header__inner">
     <a class="site-header__brand" href={href('/')}>Valença no Bolso</a>
-    <nav aria-label="Principal">
-      <a href={href('/oportunidades/')} aria-current={current('/oportunidades/')}>Oportunidades</a>
-      <a href={href('/agenda/')} aria-current={current('/agenda/')}>Agenda</a>
-      <a href={href('/onibus/')} aria-current={current('/onibus/')}>Ônibus</a>
-      <a href={href('/boletim/')} aria-current={current('/boletim/')}>Boletim</a>
-      <a href={href('/sobre/')} aria-current={current('/sobre/')}>Quem faz</a>
-    </nav>
-    <a class="site-header__search" href={href('/busca/')} aria-current={current('/busca/')}>
-      <Icon name="search" size={20} /><span>Buscar</span>
-    </a>
+    <div class="site-header__actions">
+      <a class="site-header__btn" id="menu-btn" href={href('/#temas')} aria-controls="menu-panel">
+        <Icon name="list" size={20} /><span>Menu</span>
+      </a>
+      <a class="site-header__btn" href={href('/busca/')} aria-current={current('/busca/')}>
+        <Icon name="search" size={20} /><span>Buscar</span>
+      </a>
+    </div>
   </div>
+  <nav class="menu" id="menu-panel" aria-label="Todas as páginas" hidden>
+    <div class="container--wide menu__grid">
+      {
+        THEMES.map((t) => (
+          <section aria-labelledby={`menu-${t.id}`}>
+            <h2 id={`menu-${t.id}`}>{t.title}</h2>
+            <ul>
+              {t.links.map((l) => (
+                <li>
+                  <a href={href(l.path)} aria-current={current(l.path)}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+      <section aria-labelledby="menu-projeto">
+        <h2 id="menu-projeto">Sobre o projeto</h2>
+        <ul>
+          <li><a href={href('/sobre/')} aria-current={current('/sobre/')}>Quem faz</a></li>
+          <li><a href={href('/privacidade/')} aria-current={current('/privacidade/')}>Privacidade</a></li>
+        </ul>
+      </section>
+    </div>
+  </nav>
 </header>
+
+<script>
+  const btn = document.getElementById('menu-btn');
+  const panel = document.getElementById('menu-panel');
+  if (btn && panel) {
+    btn.setAttribute('role', 'button');
+    btn.setAttribute('aria-expanded', 'false');
+    const set = (open: boolean) => {
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+    };
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      set(Boolean(panel.hidden));
+    });
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === ' ') {
+        e.preventDefault();
+        set(Boolean(panel.hidden));
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.hidden) {
+        set(false);
+        btn.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!panel.hidden && !panel.contains(e.target as Node) && !btn.contains(e.target as Node)) set(false);
+    });
+  }
+</script>
 
 <style>
   .site-header {
+    position: relative;
     background: var(--band-bg);
     color: var(--band-ink);
     border-bottom: var(--band-edge);
@@ -40,13 +103,13 @@ const current = (p: string) => (path.startsWith(href(p)) ? 'page' : undefined);
     color: var(--band-ink);
     text-decoration: none;
     letter-spacing: -0.03em;
+    white-space: nowrap;
   }
-  nav {
+  .site-header__actions {
     display: flex;
-    gap: var(--s-4);
-    margin-left: auto;
+    gap: var(--s-2);
   }
-  .site-header__search {
+  .site-header__btn {
     display: inline-flex;
     align-items: center;
     gap: var(--s-1);
@@ -59,41 +122,49 @@ const current = (p: string) => (path.startsWith(href(p)) ? 'page' : undefined);
     font-size: var(--text-sm);
     text-decoration: none;
   }
-  .site-header__brand,
-  nav a {
-    white-space: nowrap;
+  .site-header__btn[aria-expanded='true'] {
+    background: var(--band-ink);
+    color: var(--band-bg);
   }
-  @media (min-width: 30rem) {
-    nav {
-      gap: var(--s-6);
-    }
+  .menu {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    z-index: 20;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    border-bottom: var(--band-edge);
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.12);
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
   }
-  /* Three links do not fit next to the name on phones: the menu goes to its own row. */
-  @media (max-width: 35rem) {
-    .site-header__inner {
-      flex-wrap: wrap;
-      row-gap: 0;
-      padding-block: var(--s-2);
-    }
-    nav {
-      order: 3;
-      width: 100%;
-      margin-left: 0;
-      justify-content: space-between;
-    }
-    .site-header__search {
-      order: 2;
-      min-height: 36px;
-    }
-    nav a {
-      min-height: 40px;
-      display: inline-flex;
-      align-items: center;
-    }
+  .menu__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: var(--s-6) var(--s-8);
+    padding-block: var(--s-6) var(--s-8);
   }
-  nav a {
-    color: var(--band-ink);
-    font-weight: 700;
+  .menu h2 {
     font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-ink-soft);
+    margin-bottom: var(--s-2);
+  }
+  .menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-1);
+  }
+  .menu a {
+    display: inline-block;
+    padding-block: var(--s-1);
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .menu a[aria-current='page'] {
+    color: var(--color-primary);
   }
 </style>
