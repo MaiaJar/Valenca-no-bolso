@@ -131,9 +131,10 @@ class Gemini:
             return None
         return cls(key, os.environ.get("BOLETIM_MODEL") or "gemini-flash-lite-latest")
 
-    def ask(self, text: str) -> str:
+    def ask(self, text: str, system: str | None = None) -> str:
+        instruction = system if system is not None else PROMPT.format(topics=", ".join(TOPICS))
         payload = {
-            "systemInstruction": {"parts": [{"text": PROMPT.format(topics=", ".join(TOPICS))}]},
+            "systemInstruction": {"parts": [{"text": instruction}]},
             "contents": [{"role": "user", "parts": [{"text": text}]}],
             "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"},
         }

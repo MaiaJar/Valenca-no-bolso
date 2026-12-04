@@ -14,6 +14,8 @@
         edition URLs on the 2026 page
     uv run python -m boletim.cli laws [--only SLUG] [--print]
         splits the city's main laws into articles (data/laws, ADR 0021)
+    uv run python -m boletim.cli questions [--redo ID ...]
+        answers the common questions from the articles (data/law-questions.json, ADR 0023; needs GEMINI_API_KEY)
 """
 
 from __future__ import annotations
@@ -26,7 +28,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import acts as acts_mod
-from . import discover, edition, fetch, laws, pdftext
+from . import discover, edition, fetch, laws, pdftext, questions
 from .summarize import SUMMARIZED_KINDS, Gemini, RateLimited
 from .redact import redact
 
@@ -122,6 +124,40 @@ def cmd_laws(args) -> int:
         else:
             path = LAWS_DIR / f"{source.slug}.json"
             path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return 0
+
+
+QUESTIONS_FILE = edition.DATA_DIR.parent / "law-questions.json"
+
+
+def cmd_questions(args) -> int:
+    import json
+
+    client = Gemini.from_env()
+    if client is None:
+        print("GEMINI_API_KEY não configurada.")
+        return 1
+    laws_data = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(LAWS_DIR.glob("*.json"))}
+    docs = questions.load_docs(laws_data)
+    old = json.loads(QUESTIONS_FILE.read_text(encoding="utf-8")) if QUESTIONS_FILE.exists() else {"questions": []}
+    kept = {q["id"]: q for q in old["questions"] if q["id"] not in set(args.redo or [])}
+    out = []
+    for q in questions.QUESTIONS:
+        if q.id in kept:
+            out.append({**kept[q.id], "question": q.question, "topic": q.topic})
+            continue
+        candidates = questions.rank(docs, f"{q.question} {q.keywords}", q.laws, k=10)
+        try:
+            answer = questions.parse(client.ask(questions.question_text(q, candidates), questions.PROMPT), candidates)
+        except RateLimited:
+            print("Limite da API atingido; o resto fica para a próxima rodada.")
+            break
+        if answer is None:
+            print(f"- {q.id}: sem resposta segura, ficou de fora")
+            continue
+        print(f"+ {q.id}: {answer['answer'][:90]}")
+        out.append({"id": q.id, "question": q.question, "topic": q.topic, **answer, "model": client.model, "writtenAt": datetime.now(TIMEZONE).date().isoformat()})
+    QUESTIONS_FILE.write_text(json.dumps({"schemaVersion": 1, "questions": out}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return 0
 
 
@@ -323,6 +359,10 @@ def main(argv=None) -> int:
     law.add_argument("--only")
     law.add_argument("--print", action="store_true")
     law.set_defaults(run=cmd_laws)
+
+    ask = sub.add_parser("questions")
+    ask.add_argument("--redo", nargs="*")
+    ask.set_defaults(run=cmd_questions)
 
     dump = sub.add_parser("dump")
     dump.add_argument("urls", nargs="+")
