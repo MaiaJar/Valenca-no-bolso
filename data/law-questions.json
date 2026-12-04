@@ -5,11 +5,19 @@
       "id": "calcada-quem-conserta",
       "question": "Quem é responsável pela calçada em frente à minha casa?",
       "topic": "Rua e vizinhança",
-      "answer": "Os donos de imóveis com frente para ruas pavimentadas devem fazer o calçamento e cuidar dele.",
+      "answer": "Quem mora ou trabalha no imóvel cuida da conservação e da limpeza da calçada em frente, e a lavagem ou varredura deve ser feita em hora de pouco movimento. Nos imóveis com frente para ruas pavimentadas, o dono também é obrigado a fazer o calçamento. Mexer na pavimentação da calçada pública exige avaliação dos órgãos da Prefeitura.",
       "cites": [
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-16"
+        },
         {
           "law": "codigo-de-obras",
           "article": "art-64"
+        },
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-260"
         }
       ],
       "model": "gemini-flash-lite-latest",
@@ -143,7 +151,7 @@
       "id": "horario-comercio",
       "question": "Existe horário de funcionamento para o comércio?",
       "topic": "Comércio",
-      "answer": "A abertura e o fechamento do comércio funcionam de forma livre, seguindo as leis federais de trabalho e os decretos do Chefe do Poder Executivo. O Poder Executivo também pode definir horários especiais para certos locais por motivo de conveniência pública. Comércios com mais de uma atividade seguem o horário da atividade principal. Além disso, há a obrigatoriedade de plantão de 24 horas por dia de pelo menos uma farmácia em Valença e em cada distrito, conforme rodízio da Municipalidade.",
+      "answer": "A abertura e o fechamento do comércio funcionam de forma livre, seguindo as leis federais de trabalho e os decretos do Chefe do Poder Executivo. O Poder Executivo também pode definir horários especiais para certos locais por motivo de conveniência pública. Comércios com mais de uma atividade seguem o horário da atividade principal.",
       "cites": [
         {
           "law": "codigo-de-posturas",
@@ -237,7 +245,7 @@
       "id": "iptu-distritos",
       "question": "O IPTU é diferente nos distritos?",
       "topic": "Multas e impostos",
-      "answer": "Sim, as alíquotas do IPTU para imóveis edificados residenciais e não-residenciais variam conforme a localização na sede do município ou nos distritos de Barão de Juparanã, Santa Isabel do Rio Preto, Pentagna, Parapeúna e Conservatória.",
+      "answer": "Sim. Para casas (imóveis edificados residenciais), a alíquota é de 0,34% na sede, 0,31% em Conservatória, 0,27% em Barão de Juparanã, 0,26% em Pentagna e em Parapeúna e 0,24% em Santa Isabel do Rio Preto. Para imóveis não residenciais, vai de 0,40% na sede a 0,28% em Santa Isabel do Rio Preto. Terrenos sem construção pagam 0,8% em qualquer lugar.",
       "cites": [
         {
           "law": "codigo-tributario",
