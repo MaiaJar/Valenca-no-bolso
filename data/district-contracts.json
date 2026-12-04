@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "fetchedAt": "2026-12-04",
+  "period": {
+    "from": "2025-01-01",
+    "to": "2026-12-04"
+  },
+  "all": {
+    "count": 426,
+    "value": 252246881.22
+  },
+  "districts": [
+    {
+      "id": "barao-de-juparana",
+      "name": "Barão de Juparanã",
+      "total": 560699.5,
+      "contracts": [
+        {
+          "id": "29076130000190-2-000004/2026",
+          "signedAt": "2026-01-13",
+          "value": 21600,
+          "object": "Locação de imóvel, situado na Rua Barão de Santa Mônica, s/nº, Barão de Juparanã, destinada para atividades de natação e atividades aquáticas para a população local.",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2026/4"
+        },
+        {
+          "id": "29076130000190-2-000005/2026",
+          "signedAt": "2026-01-13",
+          "value": 21600,
+          "object": "Locação de imóvel, situado na Rua Barão de Santa Mônica, s/nº, Barão de Juparanã, destinada para atividades de natação e atividades aquáticas para a população local.",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2026/5"
+        },
+        {
+          "id": "29076130000190-2-000188/2025",
+          "signedAt": "2025-12-16",
+          "value": 1499.5,
+          "object": "Aquisição de carrinhos coletores de lixo de 240 litros, sem pedal com tampa e rodas resistentes, para uso nas atividades operacionais da Subprefeitura de Barão de Juparanã conforme condições, quantidades e exigências estabelecidas.",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2025/188"
+        },
+        {
+          "id": "29076130000190-2-000090/2025",
+          "signedAt": "2025-06-10",
+          "value": 516000,
+          "object": "PROJETO DE MODIFICAÇÃO INTERNA E REVITALIZAÇÃO DE FACHADAS DO GALPÃO EXISTENTE, SITO Á RUA BARÃO DE SANTA MÔNICA, S/N, NO DISTRITO DE BARÃO DE JUPARANÃ, VALENÇA RJ, PARA IMPLANTAÇÃO DE UMA UNIDADE DE SAÚDE, COM FORNECIMENTO DE MATERIAIS.",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2025/90"
+        }
+      ]
+    },
+    {
+      "id": "conservatoria",
+      "name": "Conservatória",
+      "total": 27147.5,
+      "contracts": [
+        {
+          "id": "29076130000190-2-000195/2026",
+          "signedAt": "2026-10-14",
+          "value": 8097.5,
+          "object": "Aquisição de empresa especializada em fornecimento alimentação para o suporte das atividades do Carnaval Antigo em Conservatória, 6º distrito de Valença/RJ que acontecerá nos dias 09 à 31 de outubro, garantindo a alimentação adequada para a equipe de apoio, segurança e demais profissionais envolvidos na organização do evento.",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2026/195"
+        },
+        {
+          "id": "29076130000190-2-000073/2026",
+          "signedAt": "2026-04-22",
+          "value": 2800,
+          "object": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2026/73"
+        },
+        {
+          "id": "29076130000190-2-000119/2025",
+          "signedAt": "2025-03-12",
+          "value": 16250,
+          "object": "Aquisição de uniformes de tamanhos diversos, para beneficiários entre 4 e 16 anos, componentes da Oficina \"Orquestra Harmônicos de Conservatória\" como parte da proposta de realizar atividades culturais voltadas para promoção da cultura popular e tradicional nas localidades de Conservatória e Comunidades Rurais da circunvizinhança em Valença/RJ.",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2025/119"
+        }
+      ]
+    },
+    {
+      "id": "parapeuna",
+      "name": "Parapeúna",
+      "total": 998400,
+      "contracts": [
+        {
+          "id": "29076130000190-2-000130/2026",
+          "signedAt": "2026-07-15",
+          "value": 16260,
+          "object": "Serviços de locação, montagem, manutenção e desmontagem de estruturas destinadas à realização da 2ª Edição do Festival Gastronômico e Cultural de Parapeúna, que ocorrerá nos dias 17, 18 e 19 de Julho de 2026 no Distrito de Parapeúna – Valença/RJ.",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2026/130"
+        },
+        {
+          "id": "29076130000190-2-000160/2025",
+          "signedAt": "2025-10-21",
+          "value": 632000,
+          "object": "Execução de obra da Ponte da Comunidade do Chaves em estrada vicinal entre os Distritos de Pentagna e Parapeúna e execução de obra da Ponte da Comunidade do Paiolinho em estrada vicinal que liga a região ao Distrito de Parapeúna no município de Valença RJ.",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2025/160"
+        },
+        {
+          "id": "29076130000190-2-000094/2025",
+          "signedAt": "2025-06-25",
+          "value": 17040,
+          "object": "Locação de imóvel localizado à Projetada com Benjamim Ielpo, nº 177, Parapeúna, Valença-RJ, destinado a instalação do Centro de Referência em Assistência Social - CRAS Parapeúna,por um período de 12 meses.",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2025/94"
+        },
+        {
+          "id": "29076130000190-2-000083/2025",
+          "signedAt": "2025-04-01",
+          "value": 8100,
+          "object": "Locação de um imóvel (sala) situado na Praça Álvaro de Oliveira, nº 114, distrito de Parapeúna, Valença/RJ, para funcionamento de atividades prestadas pela subprefeitura de Parapeúna.",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2025/83"
+        },
+        {
+          "id": "29076130000190-2-000023/2024",
+          "signedAt": "2024-10-29",
+          "value": 325000,
+          "object": "Construção de um Pórtico de entrada e saída, localizado próximo ao Km 01 na RJ 147 no 5º Distrito - Parapeúna, no município de Valença - RJ, com fornecimento de materiais, sob regime de Empreitada por Preço Global.",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2024/23"
+        }
+      ]
+    },
+    {
+      "id": "pentagna",
+      "name": "Pentagna",
+      "total": 632000,
+      "contracts": [
+        {
+          "id": "29076130000190-2-000160/2025",
+          "signedAt": "2025-10-21",
+          "value": 632000,
+          "object": "Execução de obra da Ponte da Comunidade do Chaves em estrada vicinal entre os Distritos de Pentagna e Parapeúna e execução de obra da Ponte da Comunidade do Paiolinho em estrada vicinal que liga a região ao Distrito de Parapeúna no município de Valença RJ.",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2025/160"
+        }
+      ]
+    },
+    {
+      "id": "santa-isabel",
+      "name": "Santa Isabel do Rio Preto",
+      "total": 95095.72,
+      "contracts": [
+        {
+          "id": "29076130000190-2-000152/2026",
+          "signedAt": "2026-09-09",
+          "value": 2100,
+          "object": "Prestação de serviços de locação, com montagem e adequação da estrutura necessária para a realização da ordenha durante o evento Festa do Leite e Torneio Leiteiro que ocorrerá no distrito de Santa Isabel do Rio Preto, nos dias 10, 11, 12 e 13 de setembro de 2026, evento integrante da programação agropecuária promovida pelo Município.",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2026/152"
+        },
+        {
+          "id": "29076130000190-2-000151/2026",
+          "signedAt": "2026-09-08",
+          "value": 4032,
+          "object": "Aquisição fardos prensados e selados de serragem de madeira limpa e seca, destinada à utilização como material de cama/forração nos espaços destinados à permanência dos bovinos participantes de Torneio Leiteiro promovido/apoiado pelo Município de Valença/RJ, no evento Festa do Leite, que ocorrerá de 09 a 13 de setembro de 2026, no distrito de Santa Isabel do Rio Preto.",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2026/151"
+        },
+        {
+          "id": "29076130000190-2-000153/2026",
+          "signedAt": "2026-09-08",
+          "value": 7000,
+          "object": "Locação de caminhão boiadeiro/gaiola, com apólice de seguro contra sinistros, acidentes ou óbito de animais durante o trajeto, devidamente cadastrado nos órgãos de inspeção, para transporte de animais - carga viva - para eventos agropecuários no Município de Valença/RJ. Em especial o XII Torneio Leiteiro - Santa Isabel e 20ª Exposição Agropecuária de Valença/RJ.",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2026/153"
+        },
+        {
+          "id": "29076130000190-2-000007/2026",
+          "signedAt": "2026-01-28",
+          "value": 13924.92,
+          "object": "Locação de imóvel para funcionamento do Departamento de Policiamento Ostensivo (DPO) no distrito de Santa Isabel do Rio Preto.",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2026/7"
+        },
+        {
+          "id": "29076130000190-2-000095/2025",
+          "signedAt": "2025-06-25",
+          "value": 15959.4,
+          "object": "Locação de imóvel localizado à Rua Cel. Leite Pinto, nº 381, Santa Isabel do Rio Preto, Valença-RJ, destinado a instalação do Centro de Referência em Assistência Social - CRAS Santa Isabel,por um período de 12 meses.",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2025/95"
+        },
+        {
+          "id": "29076130000190-2-000098/2025",
+          "signedAt": "2025-06-23",
+          "value": 19080,
+          "object": "Locação de imóvel situado na Rua Deputado Ismar Tavares, nº 63, loja, distrito de Santa Isabel do Rio Preto, valença/RJ, para funcionamento da Agência de correios.",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2025/98"
+        },
+        {
+          "id": "29076130000190-2-000115/2025",
+          "signedAt": "2025-06-01",
+          "value": 15959.4,
+          "object": "Locação de imóvel localizado à Rua Cel. Leite Pinto, nº 381 em Santa Isabel do Rio Preto, para a instalação do Centro de Referência em Assistência Social, CRAS Santa Isabel, por um período de 12 meses.",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2025/115"
+        },
+        {
+          "id": "29076130000190-2-000113/2025",
+          "signedAt": "2025-05-28",
+          "value": 17040,
+          "object": "Locação de imóvel localizado à Rua Cel. Leite Pinto, nº 381 em Santa Isabel do Rio Preto, para a instalação do Centro de Referência em Assistência Social, CRAS Santa Isabel, por um período de 12 meses.",
+          "url": "https://pncp.gov.br/app/contratos/29076130000190/2025/113"
+        }
+      ]
+    }
+  ]
+}

@@ -7,11 +7,17 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import raw from '../../../data/finances.json';
+import rawDistricts from '../../../data/district-contracts.json';
+import { DistrictContractsSchema } from '../schemas/district-contracts';
 import { FinancesSchema } from '../schemas/finances';
 import { money, perPerson, share, change, periodLabel, FUNCTION_NOTES } from '../lib/finances';
 import { formatDate } from '../lib/format';
 
 const data = FinancesSchema.parse(raw);
+const places = DistrictContractsSchema.parse(rawDistricts);
+// A contract that names two districts is counted once in the share.
+const placesUnique = new Map(places.districts.flatMap((d) => d.contracts).map((c) => [c.id, c.value]));
+const placesShare = share([...placesUnique.values()].reduce((n, v) => n + v, 0), places.all.value);
 const closed = data.years.filter((y) => y.report === 'DCA').sort((a, b) => b.year - a.year);
 const current = data.years.find((y) => y.report === 'RREO');
 const main = closed[0];
@@ -121,6 +127,53 @@ const first3Share = share(first3.reduce((s, f) => s + f.value, 0), main.total);
       )
     }
 
+    <section class="money__year" aria-labelledby="distritos">
+      <h2 id="distritos">Nos distritos</h2>
+      <p class="money__intro">
+        O orçamento da Prefeitura não separa o dinheiro por distrito: a escola de Conservatória entra em Educação, o posto
+        de Santa Isabel entra em Saúde, sem dizer o lugar. Há uma só linha para a manutenção de todas as subprefeituras
+        juntas.
+      </p>
+      <p class="money__intro">
+        O que dá para mostrar são os contratos cujo texto cita o distrito, publicados pela Prefeitura no Portal Nacional
+        de Contratações Públicas (PNCP) desde {formatDate(places.period.from)}. Uma obra entre dois distritos aparece nos dois. Eles somam {placesShare} do valor de
+        todos os {places.all.count.toLocaleString('pt-BR')} contratos do período, então são só uma parte do que é gasto
+        em cada distrito. Pedimos à Prefeitura, pela Lei de Acesso à Informação, o gasto por distrito.
+      </p>
+      <ul class="money__districts">
+        {
+          places.districts.map((d) => (
+            <li>
+              <details>
+                <summary>
+                  <span class="money__name">{d.name}</span>
+                  <span class="money__value">{d.contracts.length ? money(d.total) : 'nenhum'}</span>
+                  <span class="money__meta">
+                    {d.contracts.length === 1 ? '1 contrato cita o distrito' : `${d.contracts.length} contratos citam o distrito`}
+                  </span>
+                </summary>
+                {d.contracts.length > 0 && (
+                  <ul class="money__contracts">
+                    {d.contracts.map((c) => (
+                      <li>
+                        <p>{c.object}</p>
+                        <p class="money__meta">
+                          {money(c.value)}, assinado em {formatDate(c.signedAt)} ·{' '}
+                          <a href={c.url} rel="noopener">
+                            ver no PNCP
+                          </a>
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </details>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
     <section class="money__how" aria-labelledby="como-ler">
       <h2 id="como-ler">Como ler estes números</h2>
       <ul>
@@ -152,7 +205,9 @@ const first3Share = share(first3.reduce((s, f) => s + f.value, 0), main.total);
           </>
         ))
       }. Atualizado em {formatDate(data.fetchedAt)}. População usada no cálculo por habitante: a informada pelo Tesouro
-      ({main.population.toLocaleString('pt-BR')} em {main.year}).
+      ({main.population.toLocaleString('pt-BR')} em {main.year}). Contratos por distrito: Portal Nacional de Contratações
+      Públicas, contratos da Prefeitura de Valença, lidos em {formatDate(places.fetchedAt)}; o texto de cada contrato vai até
+      antes do nome do fornecedor.
     </p>
   </div>
 </BaseLayout>
@@ -299,6 +354,38 @@ const first3Share = share(first3.reduce((s, f) => s + f.value, 0), main.total);
     justify-content: space-between;
     gap: var(--s-4);
     border-bottom: 1px dotted var(--color-border);
+  }
+  .money__districts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+  .money__districts > li {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .money__districts summary {
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px var(--s-4);
+    align-items: baseline;
+    padding-block: var(--s-3);
+    list-style: none;
+  }
+  .money__districts summary::-webkit-details-marker {
+    display: none;
+  }
+  .money__contracts {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 var(--s-4);
+    display: grid;
+    gap: var(--s-3);
+    max-width: var(--measure);
+  }
+  .money__contracts p:first-child {
+    font-size: var(--text-sm);
   }
   .money__subvalue {
     white-space: nowrap;
