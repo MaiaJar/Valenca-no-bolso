@@ -67,7 +67,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 261, DE 9 DE OUTUBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "O decreto abre um crédito adicional suplementar no valor de R$ 707.166,42 para despesas com atenção primária, especializada e cirurgias eletivas. Os recursos são obtidos por meio de anulação de outras dotações do orçamento em vigor.",
+      "topic": "saude"
     },
     {
       "id": "2163-009",
@@ -91,7 +93,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 264, DE 13 DE OUTUBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 100.000,00 para os serviços da dívida interna. O recurso é obtido por meio da anulação de dotação da Secretaria de Fazenda.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2163-012",
@@ -99,7 +103,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 265, DE 13 DE OUTUBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 150.000,00 para a manutenção de frota e atenção especializada em saúde. O valor é obtido por anulação de dotação orçamentária para combustíveis.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2163-013",
@@ -115,7 +121,9 @@
       "kind": "law",
       "title": "LEI N.º 4.048/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Autoriza a abertura de Crédito Adicional Suplementar ao Orçamento vigente e dá outras providências."
+      "subject": "Autoriza a abertura de Crédito Adicional Suplementar ao Orçamento vigente e dá outras providências.",
+      "summary": "A lei autoriza a abertura de crédito adicional suplementar no valor de R$ 850.000,00 para reforçar dotações da Secretaria Municipal de Fazenda. Os recursos são obtidos por meio da anulação de outras dotações orçamentárias.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2163-015",
@@ -123,7 +131,9 @@
       "kind": "law",
       "title": "LEI N.º 4.049/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Autoriza a abertura de Crédito Adicional Suplementar ao Orçamento vigente e dá outras providências."
+      "subject": "Autoriza a abertura de Crédito Adicional Suplementar ao Orçamento vigente e dá outras providências.",
+      "summary": "Esta lei autoriza a abertura de crédito adicional suplementar no valor de R$ 707.166,42 para reforçar programas de atenção primária e especializada, incluindo cirurgias eletivas. Os recursos vêm da anulação de outras dotações orçamentárias.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2163-016",
@@ -131,7 +141,9 @@
       "kind": "law",
       "title": "LEI N.º 4.050/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "TARSO PEREIRA CORRÊA DA SILVA PREFEITO Autoriza a abertura de Crédito Adicional Suplementar ao Orçamento vigente e dá outras providências."
+      "subject": "TARSO PEREIRA CORRÊA DA SILVA PREFEITO Autoriza a abertura de Crédito Adicional Suplementar ao Orçamento vigente e dá outras providências.",
+      "summary": "Esta lei autoriza a abertura de crédito adicional suplementar no valor de R$ 220.000,00 para reforçar o programa de trânsito, tráfego e ronda escolar. Os recursos vêm da anulação de outras dotações do orçamento em vigor.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2163-017",

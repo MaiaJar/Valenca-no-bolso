@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "edition": 2125,
+  "date": "2026-07-29",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2125.pdf",
+  "otherUrls": [],
+  "pages": 11,
+  "readAt": "2026-12-03",
+  "acts": [
+    {
+      "id": "2125-001",
+      "page": 3,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 610, DE 22 DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2125-002",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "PORTARIAS",
+      "subject": "Contratação de seguro total (compreensivo) para os"
+    },
+    {
+      "id": "2125-003",
+      "page": 3,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 611, DE 22 DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2125-004",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 612, DE 23 DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2125-005",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 614, DE 23 DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2125-006",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 616, DE 24 DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2125-007",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 619, DE 24 DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2125-008",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 620, DE 24 DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2125-009",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 621, DE 27 DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2125-010",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 623, DE 27 DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2125-011",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 624, DE 27 DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2125-012",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 625, DE 28 DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2125-013",
+      "page": 8,
+      "kind": "decree",
+      "title": "DECRETO Nº 186, DE 28 DE JULHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2125-014",
+      "page": 9,
+      "kind": "decree",
+      "title": "DECRETO Nº 187, DE 29 DE JULHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2125-015",
+      "page": 9,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2125-016",
+      "page": 11,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    }
+  ]
+}

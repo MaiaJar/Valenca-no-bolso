@@ -97,7 +97,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 260, DE 9 DE OUTUBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a gratuidade do transporte público coletivo de passageiros no dia das eleições, no âmbito do Município, e dá outras providências."
+      "subject": "Dispõe sobre a gratuidade do transporte público coletivo de passageiros no dia das eleições, no âmbito do Município, e dá outras providências.",
+      "summary": "Este decreto garante gratuidade no transporte público coletivo de Valença no dia 25 de outubro de 2026, das 6h00 às 19h00, durante o segundo turno das eleições. A medida vale para todos os passageiros nas linhas municipais regulares.",
+      "topic": "transito-e-transporte"
     },
     {
       "id": "2164-013",
@@ -121,7 +123,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 271, DE 14 DE OUTUBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "O decreto abre um crédito adicional suplementar no valor de 780 reais para cobrir despesas com benefícios eventuais. O recurso é obtido por meio da anulação de outras dotações orçamentárias.",
+      "topic": "financas-e-orcamento"
     }
   ]
 }

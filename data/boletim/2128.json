@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "edition": 2128,
+  "date": "2026-08-05",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_21281.pdf",
+  "otherUrls": [],
+  "pages": 15,
+  "readAt": "2026-12-03",
+  "acts": [
+    {
+      "id": "2128-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição de KITS DE LANCHES, destinados aos participantes do DESFILE CÍVICO DO DIA 07 DE SETEMBRO DE 2026, na modalidade PREGÃO ELETRÔNICO no sistema de REGISTRO DE PREÇOS, cujas especificações mínimas do objeto e demais condições gerais para o fornecimento estão descritas no Termo de Referência,…",
+      "amountBRL": 31160.0
+    },
+    {
+      "id": "2128-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de empresa especializada para a prestação do serviço de coleta, transporte, tratamento e destinação final de resíduos hospitalares do Grupo A, B e E, de acordo com as boas práticas de gerenciamento de resíduos de serviços de saúde, regulamentado pela Resolução da Diretoria Colegiada da…",
+      "amountBRL": 33000.0
+    },
+    {
+      "id": "2128-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DO PRIMEIRO TERMO ADITIVO AO CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ACRÉSCIMO QUANTITATIVO DE 25% (VINTE E CINCO POR CENTO), EXCLUSIVAMENTE DO ITEM GASOLINA C COMUM DO CONTRATO Nº 194/2025, PERMANECENDO INALTERADAS AS QUANTIDADES DO ITEM DIESEL S10 COMUM, BEM COMO OS PREÇOS UNITÁRIOS, ESPECIFICAÇÕES TÉCNICAS E DEMAIS CLÁUSULAS CONTRATUAIS.",
+      "amountBRL": 270254.14
+    },
+    {
+      "id": "2128-004",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE DISTRATO TERMO DE DISTRATO DO TERMO DE CONFISSÃO DE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO O DISTRATO, POR MÚTUO ACORDO ENTRE AS PARTES, DO TERMO DE CONFISSÃO DE DÍVIDA Nº 068/2026, FIRMADO NO ÂMBITO DO PROCESSO ADMINISTRATIVO Nº VLC-020508/000629/2026, TORNANDO-O SEM EFEITO PARA TODOS OS FINS DE DIREITO."
+    },
+    {
+      "id": "2128-005",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO, RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO NA PROPOSTA 36000710529202500, CADASTRADA NO SISTEMA OFICIAL INVESTSUS/MS E APROVADA POR ÁREA…",
+      "amountBRL": 1946.56
+    },
+    {
+      "id": "2128-006",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO, RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO NA PROPOSTA 36000710546202500, CADASTRADA NO SISTEMA OFICIAL INVESTSUS/MS E APROVADA POR ÁREA…",
+      "amountBRL": 6561.39
+    },
+    {
+      "id": "2128-007",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO, RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO NA PROPOSTA 36000707678202500, CADASTRADA NO SISTEMA OFICIAL INVESTSUS/MS E APROVADA POR ÁREA…",
+      "amountBRL": 281962.43
+    },
+    {
+      "id": "2128-008",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Registro de preços para eventual aquisição de Pão Francês para atender às necessidades dos usuários do Centro de Atenção Psicossocial (CAPS II e CAPS AD) e Residências Terapêuticas.",
+      "amountBRL": 21600.0
+    },
+    {
+      "id": "2128-009",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 3200.0
+    },
+    {
+      "id": "2128-010",
+      "page": 5,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de câmaras frias para conservação de imunobiológicos, destinada à Central de Imunização, garantindo a adequada manutenção da Rede de frio."
+    },
+    {
+      "id": "2128-011",
+      "page": 5,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de teste rápido de gravidez, destinadas à Atenção Primária à Saúde da Secretaria Municipal de Saúde."
+    },
+    {
+      "id": "2128-012",
+      "page": 5,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada para realização de procedimentos de otorrinolaringologia."
+    },
+    {
+      "id": "2128-013",
+      "page": 5,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de 01 (uma) Picape cabine dupla para uso na Secretaria de Obras do Município de Valença/RJ."
+    },
+    {
+      "id": "2128-014",
+      "page": 6,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada para fornecimento de medalhas e troféus destinados a premiação das atividades Objeto: Aquisição de materiais para práticas integrativas e esportivas promovidas e apoiadas pela Secretaria Municipal de complementares em saúde (PICS)."
+    },
+    {
+      "id": "2128-015",
+      "page": 6,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 040/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de KITS DE LANCHES, destinados aos participantes do DESFILE CÍVICO DO",
+      "amountBRL": 7.79
+    },
+    {
+      "id": "2128-016",
+      "page": 7,
+      "kind": "procurement",
+      "title": "AVISO DE DISPENSA ELETRÔNICA Nº 177/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "O objeto da presente Dispensa Eletrônica é a contratação de empresa especializada na prestação de serviços técnicos de engenharia de tráfego, visando à elaboração de projeto executivo completo para implantação de sistema semafórico em 04 (quatro) interseções estratégicas do Município de Valença/…"
+    },
+    {
+      "id": "2128-017",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 627, DE 28 DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2128-018",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 629, DE 29 DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2128-019",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 634, DE 4 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2128-020",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 635, DE 4 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2128-021",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 637, DE 4 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2128-022",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 636, DE 4 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2128-023",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 638, DE 4 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2128-024",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 639, DE 4 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2128-025",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 642, DE 4 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2128-026",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 640, DE 4 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2128-027",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 643, DE 5 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2128-028",
+      "page": 10,
+      "kind": "decree",
+      "title": "DECRETO Nº 190, DE 4 DE AGOSTO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2128-029",
+      "page": 10,
+      "kind": "decree",
+      "title": "DECRETO Nº 191, DE 5 DE AGOSTO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2128-030",
+      "page": 11,
+      "kind": "decree",
+      "title": "DECRETO Nº 192, DE 5 DE AGOSTO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2128-031",
+      "page": 12,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2128-032",
+      "page": 13,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2128-033",
+      "page": 14,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2128-034",
+      "page": 14,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2128-035",
+      "page": 14,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2128-036",
+      "page": 15,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
+      "section": "PROCESSOS SELETIVOS"
+    }
+  ]
+}

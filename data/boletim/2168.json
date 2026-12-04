@@ -84,7 +84,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 280, DE 26 DE OUTUBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 527.000,00 para a manutenção da Secretaria de Educação. Os recursos são obtidos por meio da anulação de dotações destinadas a construções, ampliações e reformas de escolas.",
+      "topic": "educacao"
     },
     {
       "id": "2168-012",
@@ -137,5 +139,7 @@
       "title": "PORTARIA Nº 69, DE 23 DE OUTUBRO DE 2026",
       "section": "COMPRAS E LICITAÇÕES"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-03",
+  "summaryModel": "gemini-flash-lite-latest"
 }
