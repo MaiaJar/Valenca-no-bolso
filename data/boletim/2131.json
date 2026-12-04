@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "edition": 2131,
+  "date": "2026-08-11",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2131.pdf",
+  "otherUrls": [],
+  "pages": 4,
+  "readAt": "2026-12-03",
+  "acts": [
+    {
+      "id": "2131-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO ADITIVO EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aditamento ao Contrato nº 199/2025, cujo objeto é o fornecimento de vale-transporte destinado aos servidores municipais, para acréscimo do valor contratual em R$ 12.303,00 (doze mil, trezentos e três reais) , passando o valor total do contrato para R$ 772.879,05 (setecentos e setenta e dois mil,…",
+      "amountBRL": 12303.0
+    },
+    {
+      "id": "2131-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DO ACORDO DE COOPERAÇÃO TÉCNICA Nº",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Estabelecer cooperação técnica entre os partícipes para incentivo, desenvolvimento e fortalecimento das atividades esportivas no Município de Valença, mediante cessão de espaços esportivos, apoio institucional e demais ações previstas no plano de trabalho, sem transferência de recursos financeiros."
+    },
+    {
+      "id": "2131-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE APOSTILAMENTO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE INSTRUMENTO CONTRATUAL TEM COMO OBJETIVO INCLUIR AO PRIMEIRO TERMO ADITIVO AO CONTRATO N° 164/2025, CELEBRADO NO PA 020511/000268/2025, REGISTRADOS E PUBLICADOS POR PARTE DA ADMINISTRAÇÃO, VISANDO À INCLUSÃO DAS FUNCIONAIS PROGRAMÁTICAS CITADAS ABAIXO À CLÁUSULA QUARTA DO TERMO…"
+    },
+    {
+      "id": "2131-004",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE DECISÃO ADMINISTRATIVA",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2131-005",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 650, DE 6 DE AGOSTO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2131-006",
+      "page": 4,
+      "kind": "decree",
+      "title": "DECRETO Nº 194, DE 11 DE AGOSTO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Prorroga, excepcionalmente, os prazos de vencimento de tributos, tarifas, preços públicos, parcelamentos e demais receitas municipais, e dá outras providências."
+    }
+  ]
+}

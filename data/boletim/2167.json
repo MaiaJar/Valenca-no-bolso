@@ -222,7 +222,9 @@
       "page": 11,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Secretaria Municipal de Educação convoca candidatos aprovados no processo seletivo para apresentação de documentos e comprovação de requisitos no dia 27 de outubro de 2026. O não comparecimento na data e horário marcados resultará na eliminação do certame.",
+      "topic": "educacao"
     },
     {
       "id": "2167-027",
@@ -230,7 +232,9 @@
       "kind": "law",
       "title": "LEI N.º 4.060/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Dispõe sobre a extensão dos efeitos financeiros da revisão geral anual concedida pela Lei Municipal nº 3.997, de 18 de agosto de 2026, Art. 5º As despesas decorrentes da execução desta Lei correrão à conta das dotações orçamentárias próprias consignadas no orçamento vigente, suplementadas, se…"
+      "subject": "Dispõe sobre a extensão dos efeitos financeiros da revisão geral anual concedida pela Lei Municipal nº 3.997, de 18 de agosto de 2026,.",
+      "summary": "Esta lei estende os efeitos financeiros da revisão geral anual de 4 por cento aos servidores municipais, com pagamento retroativo a 1 de maio de 2026.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2167-028",
@@ -239,5 +243,7 @@
       "title": "AVISO DE RETIFICAÇÃO DE DISPENSA DE LICITAÇÃO",
       "section": "COMPRAS E LICITAÇÕES"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-03",
+  "summaryModel": "gemini-flash-lite-latest"
 }

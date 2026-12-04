@@ -106,7 +106,9 @@
       "page": 5,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Secretaria Municipal de Educação divulgou o resultado de convocações e novas chamadas para entrega de documentos do processo seletivo. Os candidatos convocados devem comparecer à sede da Secretaria no dia 20 de outubro de 2026, a partir das 14h, levando os documentos exigidos em edital.",
+      "topic": "educacao"
     },
     {
       "id": "2165-013",
@@ -121,7 +123,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 267, DE 13 DE OUTUBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "DISPÕE SOBRE PROIBIÇÃO DA COMERCIALIZAÇÃO E CONSUMO DE BEBIDAS EM GARRAFAS DE VIDRO DURANTE O “EVENTO INTERMED” NO DISTRITO SEDE, BEM COMO, SOBRE A INTERDIÇÃO TEMPORÁRIA DE VIA PÚBLICA, DANDO OUTRAS PROVIDÊNCIAS."
+      "subject": "DISPÕE SOBRE PROIBIÇÃO DA COMERCIALIZAÇÃO E CONSUMO DE BEBIDAS EM GARRAFAS DE VIDRO DURANTE O “EVENTO INTERMED” NO DISTRITO SEDE, BEM COMO, SOBRE A INTERDIÇÃO TEMPORÁRIA DE VIA PÚBLICA, DANDO OUTRAS PROVIDÊNCIAS.",
+      "summary": "O decreto proíbe a venda e o consumo de bebidas em garrafas de vidro durante o evento Intermed no distrito sede. Também determina a interdição temporária de via pública para a realização do evento.",
+      "topic": "cultura-e-turismo"
     },
     {
       "id": "2165-015",
@@ -136,7 +140,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 273, DE 14 DE OUTUBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 79.496,00 para cobrir despesas com benefícios eventuais, utilizando recursos de anulações no orçamento vigente.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2165-017",
@@ -144,7 +150,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 274, DE 14 DE OUTUBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "PRORROGA, PARCIALMENTE, OS EFEITOS DO DECRETO Nº 241, DE 14 DE SETEMBRO DE 2026, EXCLUSIVAMENTE QUANTO À SUSPENSÃO DA EXIGIBILIDADE DAS TAXAS DE VIGILÂNCIA SANITÁRIA E DE ALVARÁ, E DÁ OUTRAS PROVIDÊNCIAS."
+      "subject": "PRORROGA, PARCIALMENTE, OS EFEITOS DO DECRETO Nº 241, DE 14 DE SETEMBRO DE 2026, EXCLUSIVAMENTE QUANTO À SUSPENSÃO DA EXIGIBILIDADE DAS TAXAS DE VIGILÂNCIA SANITÁRIA E DE ALVARÁ, E DÁ OUTRAS PROVIDÊNCIAS.",
+      "summary": "Este decreto prorroga por trinta dias a suspensão do pagamento das taxas de vigilância sanitária e de alvará para revisão dos cálculos. A medida afeta os contribuintes e garante que não incidirão juros ou multas no período.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2165-018",
@@ -154,5 +162,7 @@
       "section": "COMPRAS E LICITAÇÕES",
       "amountBRL": 46875.0
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-03",
+  "summaryModel": "gemini-flash-lite-latest"
 }

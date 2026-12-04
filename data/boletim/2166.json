@@ -158,7 +158,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 275, DE 19 DE OUTUBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "TRANSFERE O PONTO FACULTATIVO ALUSIVO ÀS COMEMORAÇÕES DO DIA DO SERVIDOR PÚBLICO E DÁ OUTRAS PROVIDÊNCIAS."
+      "subject": "TRANSFERE O PONTO FACULTATIVO ALUSIVO ÀS COMEMORAÇÕES DO DIA DO SERVIDOR PÚBLICO E DÁ OUTRAS PROVIDÊNCIAS.",
+      "summary": "Este decreto transfere o ponto facultativo do Dia do Servidor Público para o dia 30 de outubro de 2026, suspendendo o expediente na Prefeitura e no Instituto Previdenciário. Os serviços essenciais e de saúde continuam funcionando normalmente.",
+      "topic": "administracao"
     },
     {
       "id": "2166-021",
@@ -166,7 +168,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 276, DE 20 DE OUTUBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 232.000,00 para a manutenção de secretarias municipais. Os recursos são obtidos por meio da anulação de outras dotações do orçamento vigente.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2166-022",
@@ -174,7 +178,9 @@
       "kind": "decree",
       "title": "DECRETO Nº.",
       "section": "DECRETOS",
-      "subject": "277, DE 21 DE OUTUBRO DE 2026 Ementa: “Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "277, DE 21 DE OUTUBRO DE 2026 Ementa: “Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "O decreto abre um crédito adicional suplementar no valor de R$ 170.000,00 para reformas e manutenção de próprios municipais. Os recursos vêm da anulação de dotações da Secretaria de Serviços Públicos.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2166-023",
@@ -182,7 +188,9 @@
       "kind": "decree",
       "title": "DECRETO Nº.",
       "section": "DECRETOS",
-      "subject": "Tarso Pereira Corrêa da Silva Prefeito Municipal 278, DE 21 DE OUTUBRO DE 2026 Ementa: “Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Tarso Pereira Corrêa da Silva Prefeito Municipal 278, DE 21 DE OUTUBRO DE 2026 Ementa: “Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 1.627.155,11 para despesas com o pagamento de profissionais do ensino fundamental pelo FUNDEB. Os recursos são obtidos por meio da anulação de outras dotações orçamentárias.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2166-024",
@@ -190,7 +198,7 @@
       "kind": "law",
       "title": "LEI N.º 4.055/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Autoriza o Poder Executivo Municipal a celebrar acordo de parcelamento e confissão de débitos referentes a de 0,5% a.m, preservando-se o equilíbrio financeiro e atuarial do RPPS, conforme Artigo 3º. Art. 5º As prestações pagas em atraso estarão sujeitas, além dos encargos previstos no artigo…"
+      "subject": "Autoriza o Poder Executivo Municipal a celebrar acordo de parcelamento e confissão de débitos referentes a de 0,5% a.m, preservando-se o equilíbrio financeiro e atuarial do RPPS, conforme Artigo 3º."
     },
     {
       "id": "2166-025",
@@ -198,14 +206,18 @@
       "kind": "law",
       "title": "LEI N.º 4.056/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Autoriza a abertura de Crédito Adicional Suplementar ao Orçamento vigente e dá outras providências."
+      "subject": "Autoriza a abertura de Crédito Adicional Suplementar ao Orçamento vigente e dá outras providências.",
+      "summary": "Esta lei autoriza a abertura de crédito adicional suplementar no valor de R$ 170.000,00 para reformas e manutenção de próprios municipais. Os recursos vêm da anulação de dotações da Secretaria de Serviços Públicos.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2166-026",
       "page": 10,
       "kind": "law",
       "title": "LEI Nº 4.057/2026",
-      "section": "ATOS DO PODER LEGISLATIVO"
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "summary": "Esta lei autoriza a abertura de crédito adicional suplementar no valor de R$ 1.627.155,11 para o pagamento de profissionais do ensino fundamental, pré-escola e creche do FUNDEB. Os recursos vêm da anulação de outras dotações do orçamento em vigor.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2166-027",
@@ -213,7 +225,11 @@
       "kind": "law",
       "title": "LEI N.º 4.058/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Dispõe sobre a desafetação de área pública situada ao final da Rua Raphael Jannuzzi, e dá outras providências."
+      "subject": "Dispõe sobre a desafetação de área pública situada ao final da Rua Raphael Jannuzzi, e dá outras providências.",
+      "summary": "Esta lei municipal desafeta uma área pública de 187,03 metros quadrados localizada no final da Rua Raphael Jannuzzi. A medida visa viabilizar a regularização, individualização e abertura de matrícula do imóvel no cartório competente.",
+      "topic": "obras-e-urbanismo"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-03",
+  "summaryModel": "gemini-flash-lite-latest"
 }
