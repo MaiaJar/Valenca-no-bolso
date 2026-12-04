@@ -71,3 +71,42 @@ export async function renderOgImage(o: Opportunity, statusText: string): Promise
   });
   return new Resvg(svg).render().asPng();
 }
+
+
+/** Preview for a main page: the illustration, the page title and one line (ADR 0027). */
+export async function renderPageOgImage(title: string, line: string): Promise<Buffer> {
+  // Read from the project, not relative to this file: the build bundles this module elsewhere.
+  const candidates = ['site/src/assets/og/art.png', 'src/assets/og/art.png'];
+  const { existsSync } = await import('node:fs');
+  const artPath = candidates.find((c) => existsSync(c));
+  if (!artPath) throw new Error('og art.png not found');
+  const art = await readFile(artPath);
+  const src = `data:image/png;base64,${art.toString('base64')}`;
+  const p = palettes.base;
+  const tree = h(
+    'div',
+    {
+      width: 1200, height: 630, boxSizing: 'border-box', padding: '36px 250px 44px',
+      background: '#341a0b', color: p.ink, flexDirection: 'column', justifyContent: 'space-between',
+      alignItems: 'center', textAlign: 'center', fontFamily: 'Schibsted Grotesk',
+    },
+    { type: 'img', props: { src, width: 330, height: 309, style: { display: 'flex' } } } as unknown as Node,
+    h(
+      'div',
+      { flexDirection: 'column', alignItems: 'center' },
+      h('div', { fontSize: title.length > 22 ? 54 : 64, fontWeight: 800, lineHeight: 1.05, justifyContent: 'center' }, title),
+      h('div', { fontSize: 26, color: p.soft, marginTop: 14, justifyContent: 'center' }, line),
+      h('div', { fontSize: 22, color: p.hl, fontWeight: 700, marginTop: 18 }, 'Valença no Bolso'),
+    ),
+  );
+  const svg = await satori(tree as never, {
+    width: 1200,
+    height: 630,
+    fonts: [
+      { name: 'Schibsted Grotesk', data: await font('@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-400-normal.woff'), weight: 400 },
+      { name: 'Schibsted Grotesk', data: await font('@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-700-normal.woff'), weight: 700 },
+      { name: 'Schibsted Grotesk', data: await font('@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-800-normal.woff'), weight: 800 },
+    ],
+  });
+  return new Resvg(svg).render().asPng();
+}

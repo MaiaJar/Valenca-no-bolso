@@ -45,6 +45,7 @@ const weekday = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR', { weekday: 'long', timeZone: 'America/Sao_Paulo' });
 const jumpLabel: Record<string, string> = { valenca: 'Valença', 'santa-isabel-do-rio-preto': 'Santa Isabel' };
 const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => outOfOrder(d.times).size > 0);
+import WhatsAppLink from '../components/common/WhatsAppLink.astro';
 ---
 <BaseLayout
   title="Ônibus"
@@ -61,6 +62,7 @@ const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => ou
         {groups.map((g) => <a href={`#${g.area}`}>{jumpLabel[g.area] ?? areaLabel[g.area]}</a>)}
         <a href="#municipais">Distritos e centro</a>
       </nav>
+      <WhatsAppLink text={`Horários de ônibus de Valença: ${new URL(Astro.url.pathname, Astro.site).href}`} label="Mandar esta página no WhatsApp" size="small" />
     </header>
 
 

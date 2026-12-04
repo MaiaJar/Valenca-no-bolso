@@ -12,6 +12,7 @@ import { PharmacyDutySchema } from '../schemas/pharmacy-duty';
 import { dutyOn, pharmacyName, datesFrom, type Duty } from '../lib/pharmacy';
 import { todayInValenca } from '../lib/dates';
 import { formatDate } from '../lib/format';
+import WhatsAppLink from '../components/common/WhatsAppLink.astro';
 
 const data = PharmacyDutySchema.parse(raw);
 const today = todayInValenca();
@@ -34,6 +35,14 @@ const forScript = Object.fromEntries(datesFrom(data, data.period.from).map((d) =
   return [d, [x.kind, x.night.map((i) => pharmacyName(data, i)), x.day.map((i) => pharmacyName(data, i))]];
 }));
 const todayDuty = dutyOn(data, today);
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+// Same wording as the script below, which rebuilds it if the page is opened on a later day.
+const shareText = (when: string, d: typeof todayDuty) =>
+  d.kind === 'night'
+    ? `Farmácia de plantão hoje (${when}) em Valença: ${names(d.night)}, das 21h às 8h.\nPróximos dias: ${pageUrl}`
+    : d.kind === 'sunday'
+      ? `Farmácia de plantão hoje (${when}) em Valença: ${names(d.night)}, aberta 24 horas. Das 8h às 21h também: ${names(d.day)}.\nPróximos dias: ${pageUrl}`
+      : `Farmácia de plantão em Valença: ${pageUrl}`;
 ---
 <BaseLayout
   title="Farmácia de plantão em Valença hoje"
@@ -85,6 +94,7 @@ const todayDuty = dutyOn(data, today);
           <p class="pharmacy__small" data-slot="dawn">
             De madrugada, antes das 8h, vale o plantão da noite anterior.
           </p>
+          <WhatsAppLink text={shareText(label(today), todayDuty)} label="Mandar a farmácia de hoje no WhatsApp" id="wa-today" />
         </section>
       )
     }
@@ -138,7 +148,7 @@ const todayDuty = dutyOn(data, today);
   </div>
 </BaseLayout>
 
-<script is:inline define:vars={{ forScript, WEEKDAYS }}>
+<script is:inline define:vars={{ forScript, WEEKDAYS, pageUrl }}>
   // The page is rebuilt every night; this only matters for a page opened from cache on a later day.
   const box = document.querySelector('[data-today]');
   const now = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
@@ -157,6 +167,12 @@ const todayDuty = dutyOn(data, today);
     else if (d[0] === 'night') p.textContent = `${d[1].join(' e ')}, das 21h de hoje às 8h de amanhã.`;
     else p.textContent = `${d[1].join(' e ')}, aberta 24 horas. Das 8h às 21h também abrem: ${d[2].join(', ').replace(/, ([^,]*)$/, ' e $1')}.`;
     body.append(p);
+    const wa = document.getElementById('wa-today');
+    if (wa && d) {
+      const when = `${WEEKDAYS[new Date(now + 'T12:00:00Z').getUTCDay()]}, ${day}/${m}`;
+      const msg = `Farmácia de plantão hoje (${when}) em Valença: ${p.textContent}\nPróximos dias: ${pageUrl}`;
+      wa.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    }
   }
 </script>
 

@@ -9,10 +9,14 @@ import raw from '../../../data/waste-collection.json';
 import { WasteCollectionSchema } from '../schemas/waste';
 import { byPlace, fold, DAY_LABELS, SHIFT_LABELS } from '../lib/waste';
 import { formatDate, href } from '../lib/format';
+import WhatsAppLink from '../components/common/WhatsAppLink.astro';
 
 const data = WasteCollectionSchema.parse(raw);
 const places = byPlace(data);
 const when = (shifts: string[]) => shifts.map((s) => SHIFT_LABELS[s].toLowerCase()).join(' e ');
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const shareText = (p: (typeof places)[number]) =>
+  `Coleta de lixo em ${p.place} (Valença): ${p.days.map((d) => `${DAY_LABELS[d.day].toLowerCase()} ${when(d.shifts)}`).join('; ')}.\nOutros bairros: ${pageUrl}`;
 ---
 <BaseLayout
   title="Coleta de lixo em Valença"
@@ -44,6 +48,7 @@ const when = (shifts: string[]) => shifts.map((s) => SHIFT_LABELS[s].toLowerCase
                   </span>
                 ))}
               </p>
+              <WhatsAppLink text={shareText(p)} label="Mandar no WhatsApp" size="small" />
             </li>
           ))
         }
