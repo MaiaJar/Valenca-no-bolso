@@ -102,6 +102,27 @@ def cmd_dump(args) -> int:
     return 0
 
 
+def cmd_render(args) -> int:
+    """Pages as PNG (base64) to check a layout by eye: URL#page. Delete the run after."""
+    import base64
+    import io
+
+    import pdfplumber
+
+    for item in args.urls:
+        url, _, page = item.partition("#")
+        with pdfplumber.open(io.BytesIO(fetch.get(url))) as pdf:
+            image = pdf.pages[int(page or 1) - 1].to_image(resolution=110)
+            buffer = io.BytesIO()
+            image.original.save(buffer, format="PNG")
+        print(f"##IMG {item}")
+        data = base64.b64encode(buffer.getvalue()).decode()
+        for i in range(0, len(data), 4000):
+            print("##B64 " + data[i : i + 4000])
+        print("##END")
+    return 0
+
+
 LAWS_DIR = edition.DATA_DIR.parent / "laws"
 
 
@@ -389,6 +410,10 @@ def main(argv=None) -> int:
     ask = sub.add_parser("questions")
     ask.add_argument("--redo", nargs="*")
     ask.set_defaults(run=cmd_questions)
+
+    render = sub.add_parser("render")
+    render.add_argument("urls", nargs="+")
+    render.set_defaults(run=cmd_render)
 
     dump = sub.add_parser("dump")
     dump.add_argument("urls", nargs="+")
