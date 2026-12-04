@@ -12,6 +12,7 @@ import { existsSync } from 'node:fs';
 import { OpportunitySchema } from '../site/src/schemas/opportunity.ts';
 import { PhotosSchema } from '../site/src/schemas/photo.ts';
 import { ContactsSchema } from '../site/src/schemas/contacts.ts';
+import { WasteCollectionSchema } from '../site/src/schemas/waste.ts';
 
 const DIR = new URL('../data/opportunities/', import.meta.url).pathname;
 const PHOTOS = new URL('../data/photos.json', import.meta.url).pathname;
@@ -84,11 +85,17 @@ export async function validateOpportunities(dir = DIR): Promise<string[]> {
   return errors;
 }
 
+export async function validateWaste(): Promise<string[]> {
+  const file = new URL('../data/waste-collection.json', import.meta.url).pathname;
+  const result = WasteCollectionSchema.safeParse(JSON.parse(await readFile(file, 'utf8')));
+  return result.success ? [] : result.error.issues.map((i) => `waste-collection.json: ${i.path.join('.')}: ${i.message}`);
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const errors = [...(await validateOpportunities()), ...(await validateContacts())];
+  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste())];
   if (errors.length) {
     console.error(`✗ ${errors.length} problem(s) in data/:\n  ` + errors.join('\n  '));
     process.exit(1);
   }
-  console.log('✓ data/ is valid (opportunities, photos and contacts)');
+  console.log('✓ data/ is valid (opportunities, photos, contacts and waste collection)');
 }

@@ -1,0 +1,204 @@
+---
+/**
+ * Coleta de lixo (ADR 0019): the weekly schedule published by the Prefeitura
+ * as images, transcribed into data/waste-collection.json. Search by place
+ * first (what people want to know), then the full list by day.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import raw from '../../../data/waste-collection.json';
+import { WasteCollectionSchema } from '../schemas/waste';
+import { byPlace, fold, DAY_LABELS, SHIFT_LABELS } from '../lib/waste';
+import { formatDate, href } from '../lib/format';
+
+const data = WasteCollectionSchema.parse(raw);
+const places = byPlace(data);
+const when = (shifts: string[]) => shifts.map((s) => SHIFT_LABELS[s].toLowerCase()).join(' e ');
+---
+<BaseLayout
+  title="Coleta de lixo em Valença"
+  description="Em que dias e turnos o caminhão de lixo passa em cada bairro e rua de Valença e dos distritos, pela tabela da Prefeitura."
+>
+  <div class="container waste">
+    <header class="waste__head">
+      <h1>Coleta de lixo</h1>
+      <p class="waste__lead">
+        Em que dias e turnos o caminhão passa em cada bairro, rua e distrito. A Prefeitura publica só o turno (manhã,
+        tarde ou noite), sem horário exato; no domingo a coleta começa às 8h.
+      </p>
+    </header>
+
+    <section class="waste__find" aria-labelledby="waste-find">
+      <h2 id="waste-find">Procure seu bairro ou rua</h2>
+      <label class="waste__label" for="waste-q">Nome do bairro, rua ou distrito</label>
+      <input id="waste-q" class="waste__input" type="search" autocomplete="off" placeholder="Ex.: Laranjeiras" />
+      <p class="waste__count" id="waste-count" aria-live="polite">{places.length} lugares na tabela.</p>
+      <ul class="waste__places" id="waste-places">
+        {
+          places.map((p) => (
+            <li data-q={fold(p.place)}>
+              <p class="waste__place">{p.place}</p>
+              <p class="waste__days">
+                {p.days.map((d) => (
+                  <span>
+                    <strong>{DAY_LABELS[d.day]}</strong> {when(d.shifts)}
+                  </span>
+                ))}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="waste__none" id="waste-none" hidden>
+        Esse nome não aparece na tabela da Prefeitura. Tente o nome do bairro em vez da rua, ou veja a lista por dia
+        abaixo.
+      </p>
+    </section>
+
+    <section class="waste__week" aria-labelledby="waste-week">
+      <h2 id="waste-week">A semana inteira</h2>
+      {
+        data.days.map((d) => (
+          <details class="waste__day" id={`dia-${d.day}`}>
+            <summary>{DAY_LABELS[d.day]}</summary>
+            {d.note && <p class="waste__note">{d.note}</p>}
+            {d.shifts.map((s) => (
+              <div class="waste__shift">
+                <h3>{SHIFT_LABELS[s.shift]}</h3>
+                <p>{s.places.join(', ')}.</p>
+              </div>
+            ))}
+          </details>
+        ))
+      }
+    </section>
+
+    <p class="waste__source">
+      Fonte: <a href={data.source.url} rel="noopener">{data.source.label}</a>, conferida em
+      {formatDate(data.source.checkedAt)}. As imagens não trazem data; os nomes estão escritos como a Prefeitura escreveu,
+      só com as abreviações por extenso (R. virou Rua, Jd virou Jardim). Mudou o dia na sua rua? Avise pelo telefone
+      central na página de <a href={href('/telefones/')}>telefones</a>.
+    </p>
+  </div>
+</BaseLayout>
+
+<script>
+  const fold = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  const input = document.getElementById('waste-q') as HTMLInputElement | null;
+  const items = [...document.querySelectorAll<HTMLLIElement>('#waste-places > li')];
+  const count = document.getElementById('waste-count');
+  const none = document.getElementById('waste-none');
+  input?.addEventListener('input', () => {
+    const q = fold(input.value);
+    let shown = 0;
+    for (const li of items) {
+      const hit = !q || (li.dataset.q ?? '').includes(q);
+      li.hidden = !hit;
+      if (hit) shown++;
+    }
+    if (count) count.textContent = q ? `${shown} ${shown === 1 ? 'lugar encontrado' : 'lugares encontrados'}.` : `${items.length} lugares na tabela.`;
+    if (none) none.hidden = shown > 0;
+  });
+  const days = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
+  const today = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short' }).format(new Date());
+  const idx = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(today);
+  const todayDay = document.getElementById(`dia-${days[idx]}`) as HTMLDetailsElement | null;
+  if (todayDay) {
+    todayDay.open = true;
+    const s = todayDay.querySelector('summary');
+    if (s) s.textContent += ' (hoje)';
+  }
+</script>
+
+<style>
+  .waste {
+    display: grid;
+    gap: var(--s-12);
+    padding-block: var(--s-12) var(--s-16);
+  }
+  .waste__head,
+  .waste__find,
+  .waste__week {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .waste__head h1 {
+    font-size: var(--text-3xl);
+  }
+  .waste__lead {
+    font-size: var(--text-md);
+    max-width: var(--measure);
+  }
+  .waste h2 {
+    font-size: var(--text-xl);
+    padding-top: var(--s-3);
+    border-top: var(--rule);
+  }
+  .waste__label {
+    font-weight: 700;
+  }
+  .waste__input {
+    font: inherit;
+    font-size: var(--text-md);
+    max-width: 28rem;
+    padding: var(--s-3) var(--s-4);
+    border: 2px solid var(--color-border);
+    border-radius: var(--panel-radius);
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+  .waste__input:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  .waste__count,
+  .waste__source,
+  .waste__note,
+  .waste__none {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+    max-width: var(--measure);
+  }
+  .waste__places {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 0 var(--s-8);
+  }
+  .waste__places > li {
+    display: grid;
+    gap: 2px;
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .waste__places > li[hidden] {
+    display: none;
+  }
+  .waste__place {
+    font-weight: 700;
+  }
+  .waste__days {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-3);
+    font-size: var(--text-sm);
+  }
+  .waste__day {
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--s-3);
+  }
+  .waste__day summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: var(--text-lg);
+  }
+  .waste__shift {
+    margin-top: var(--s-3);
+    max-width: var(--measure);
+  }
+  .waste__shift h3 {
+    font-size: var(--text-md);
+    color: var(--color-primary);
+  }
+</style>
