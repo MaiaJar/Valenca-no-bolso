@@ -1,0 +1,19 @@
+{
+  "_about": "Titles the text reader cannot get right because the two columns overlap. Each one was checked by eye on the page image (cli render). Applied by edition.build.",
+  "fixes": [
+    {
+      "edition": 2133,
+      "page": 3,
+      "from": "EXTRATO DE TERMO ADITIVO AO CONTRATO N°",
+      "to": "EXTRATO DE TERMO ADITIVO AO CONTRATO Nº 001/2025",
+      "checked": "2026-12-04"
+    },
+    {
+      "edition": 2141,
+      "page": 3,
+      "from": "EXTRATO TERMO DE AUTORIZAÇÃO DE USO DE ESPAÇO PÚBLICO Nº",
+      "to": "EXTRATO TERMO DE AUTORIZAÇÃO DE USO DE ESPAÇO PÚBLICO Nº 018/2026-SMCT",
+      "checked": "2026-12-04"
+    }
+  ]
+}

@@ -300,3 +300,12 @@ def test_number_on_the_line_after_the_heading():
     assert "DECRETO Nº 278, DE 21 DE OUTUBRO DE 2026" in titles
     assert "EXTRATO DE TERMO ADITIVO AO CONTRATO Nº 126/2025" in titles
     assert not any("Fulano" in t for t in titles)
+
+
+def test_title_fixes_file_is_well_formed():
+    from boletim import edition
+
+    fixes = edition.title_fixes()
+    assert fixes, "title_fixes.json has entries"
+    for (number, page, wrong), right in fixes.items():
+        assert number > 2000 and page >= 1 and right.startswith(wrong.rstrip("°º.").rstrip())
