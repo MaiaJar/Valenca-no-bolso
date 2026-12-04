@@ -234,6 +234,9 @@ def _ementa(body: list[Line]) -> str | None:
             before = before.rsplit(" ", 1)[0] + "…"  # the cut fell inside a word
         text = before
     text = text.strip("“”\" .")
+    # Still mixed with article text (lists like "II –", articles): better none than a wrong ementa.
+    if re.search(r"\b[IVX]{1,4}\s*[–-]\s|\bArt\.?\s*\d", text):
+        return None
     text = text + "." if text and not text.endswith("…") else text
     return _clip(text) if text else None
 

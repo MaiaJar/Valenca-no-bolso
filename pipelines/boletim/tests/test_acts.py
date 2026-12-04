@@ -268,3 +268,17 @@ def test_ementa_stops_where_articles_leak_in():
     ]])
     assert acts.subject(found[0]) == "Dispõe sobre a extensão dos efeitos financeiros da revisão geral anual."
     assert acts.subject(found[1]) == "Reconhece a Bíblia Sagrada como…"
+
+
+def test_garbled_ementa_is_dropped():
+    found = acts.split([[
+        B("LEI N.º 3.956/2026"),
+        N("Art. 3º As Praças Sensoriais poderão conter: I – jardins sensoriais; “Dispõe sobre a denominação de via II – pisos táteis"),
+        N("A Câmara Municipal aprovou"),
+    ]])
+    assert acts.subject(found[0]) is None
+
+
+def test_quoted_name_inside_ementa_is_kept():
+    found = acts.split([[B("LEI N.º 3.975/2026"), N("Institui o Programa “Adote uma Árvore” no Município de Valença."), N("A Câmara Municipal aprovou")]])
+    assert acts.subject(found[0]) == "Institui o Programa “Adote uma Árvore” no Município de Valença."
