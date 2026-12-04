@@ -5,7 +5,7 @@
   "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2157.pdf",
   "otherUrls": [],
   "pages": 75,
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-04",
   "acts": [
     {
       "id": "2157-001",
@@ -100,7 +100,11 @@
       "kind": "decree",
       "title": "DECRETO Nº 253, DE 30 DE SETEMBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 10.000,00 para a manutenção da Secretaria de Educação, utilizando recursos de anulação de dotações do próprio orçamento.",
+      "topic": "financas-e-orcamento"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-04",
+  "summaryModel": "gemini-flash-lite-latest"
 }

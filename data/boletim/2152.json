@@ -5,7 +5,7 @@
   "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_21521.pdf",
   "otherUrls": [],
   "pages": 14,
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-04",
   "acts": [
     {
       "id": "2152-001",
@@ -53,14 +53,18 @@
       "page": 6,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital divulga o resultado da pós-convocação para vários cargos do processo seletivo da Secretaria Municipal de Educação. Há candidatos aprovados e desclassificados em funções como professor, monitor e auxiliar.",
+      "topic": "educacao"
     },
     {
       "id": "2152-007",
       "page": 7,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital divulga o resultado de pós-convocação e a convocação para apresentação de documentos do processo seletivo da Secretaria Municipal de Educação. Os candidatos convocados devem comparecer na sede da secretaria no dia 25 de setembro de 2026, com horários específicos conforme o cargo.",
+      "topic": "educacao"
     },
     {
       "id": "2152-008",
@@ -111,7 +115,11 @@
       "kind": "law",
       "title": "LEI N.º 4.030/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Institui o Programa Municipal Rede de Vizinhos Agentes no Município de Valença/RJ e dá outras providências."
+      "subject": "Institui o Programa Municipal Rede de Vizinhos Agentes no Município de Valença/RJ e dá outras providências.",
+      "summary": "A lei cria o Programa Municipal Rede de Vizinhos Agentes para integrar câmeras particulares ao sistema da Guarda Municipal. A adesão dos moradores e estabelecimentos é voluntária para auxiliar na prevenção e segurança pública.",
+      "topic": "seguranca"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-04",
+  "summaryModel": "gemini-flash-lite-latest"
 }

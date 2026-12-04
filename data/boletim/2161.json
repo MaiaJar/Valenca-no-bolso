@@ -5,7 +5,7 @@
   "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2161.pdf",
   "otherUrls": [],
   "pages": 6,
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-04",
   "acts": [
     {
       "id": "2161-001",
@@ -76,7 +76,11 @@
       "kind": "decree",
       "title": "DECRETO Nº 258, DE 8 DE OUTUBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 350.000,00 para financiar programas de alimentação escolar na rede municipal. Os recursos são provenientes de excesso de arrecadação apurado pela Secretaria Municipal de Educação.",
+      "topic": "educacao"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-04",
+  "summaryModel": "gemini-flash-lite-latest"
 }

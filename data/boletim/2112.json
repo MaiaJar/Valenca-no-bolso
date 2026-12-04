@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "edition": 2112,
+  "date": "2026-07-01",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2112.pdf",
+  "otherUrls": [],
+  "pages": 12,
+  "readAt": "2026-12-04",
+  "acts": [
+    {
+      "id": "2112-001",
+      "page": 5,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE RECONHECIMENTO DE DÍVIDA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO O RECONHECIMENTO FORMAL DA DÍVIDA CONTRAÍDA PELO MUNICÍPIO EM RAZÃO DA PRESTAÇÃO DE SERVIÇOS DE ENFERMAGEM DOMICILIAR (HOME CARE) PELO CREDOR, EM FAVOR DA PACIENTE JUDICIAL MARIA APARECIDA ESTEVES DA SILVA CUNHA, DEVIDAMENTE COMPROVADOS MEDIANTE NOTAS FISCAIS…",
+      "amountBRL": 12530.0
+    },
+    {
+      "id": "2112-002",
+      "page": 5,
+      "kind": "contract",
+      "title": "EXTRATO TERMO DE AUTORIZAÇÃO DE USO DE ESPAÇO PÚBLICO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "USO DE ESPAÇO PÚBLICO - PRAÇA VISCONDE DO RIO PRETO, CENTRO, NO MUNICÍPIO DE VALENÇA/RJ, para a realização do “CAFÉ COM PLAN MINAS” , no dia 10 de julho de 2026.",
+      "amountBRL": 582.34
+    },
+    {
+      "id": "2112-003",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 526, DE 29 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2112-004",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 527, DE 1º DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2112-005",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 035, DE 01 DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2112-006",
+      "page": 8,
+      "kind": "correction",
+      "title": "ERRATA LEI N.º 3.920/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Errata para corrigir erro material na Lei nº 3.895/2026, aprovada na Câmara Municipal de Valença, publicada na data de 29/04/2026, Edição 2082, página 13."
+    },
+    {
+      "id": "2112-007",
+      "page": 8,
+      "kind": "law",
+      "title": "LEI N.º 3.895/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Dispõe sobre a criação da nomenclatura da Rua Flavio Kopke da Silva, e dá outras providências."
+    },
+    {
+      "id": "2112-008",
+      "page": 8,
+      "kind": "law",
+      "title": "LEI N.º 3.895/2025",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Dispõe sobre a denominação da Pista de Skate, localizado no bairro Jardim Valença e dá outras providências."
+    },
+    {
+      "id": "2112-009",
+      "page": 9,
+      "kind": "correction",
+      "title": "ERRATA",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Errata para corrigir erro material na Lei nº 3.922/2026, aprovada na Câmara Municipal de Valença, publicada na data de 22/06/2026, Edição 2108, página 07."
+    },
+    {
+      "id": "2112-010",
+      "page": 9,
+      "kind": "law",
+      "title": "LEI N.º 3.922/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Dispõe sobre a denominação de via pública no Município de Valença-RJ e dá outras providências."
+    },
+    {
+      "id": "2112-011",
+      "page": 9,
+      "kind": "law",
+      "title": "LEI N.º 3.922/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Dispõe sobre a denominação de via pública no Município de Valença-RJ e dá outras providências."
+    },
+    {
+      "id": "2112-012",
+      "page": 10,
+      "kind": "law",
+      "title": "LEI N.º 3.927/2026",
+      "section": "ATOS DO PODER LEGISLATIVO"
+    },
+    {
+      "id": "2112-013",
+      "page": 10,
+      "kind": "law",
+      "title": "LEI N.º 3.928/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Institui, no âmbito do Município de Valença/RJ, o Programa Municipal “Luz Já Valença”, destinado ao monitoramento, acompanhamento e articulação institucional voltados à melhoria do fornecimento de energia elétrica no Município, e dá outras providências."
+    },
+    {
+      "id": "2112-014",
+      "page": 11,
+      "kind": "law",
+      "title": "LEI N.º 3.936/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Dispõe sobre a denominação de prédio público no Município de Valença-RJ e dá outras."
+    },
+    {
+      "id": "2112-015",
+      "page": 12,
+      "kind": "law",
+      "title": "LEI N.º 3.953/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Institui diretrizes para a valorização e apoio à maternidade atípica no Município de Valença/RJ, e dá outras providências."
+    },
+    {
+      "id": "2112-016",
+      "page": 12,
+      "kind": "law",
+      "title": "LEI N. 0 3.959/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Dispõe sobre a criação da nomenclatura da Rua Arnoldo Fernandes Pentagna, e dá outras providências."
+    }
+  ]
+}

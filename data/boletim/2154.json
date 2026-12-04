@@ -5,7 +5,7 @@
   "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2154.pdf",
   "otherUrls": [],
   "pages": 4,
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-04",
   "acts": [
     {
       "id": "2154-001",
@@ -43,5 +43,7 @@
       "subject": "Contratação de empresa especializada para realização da revisão periódica programada do veículo oficial",
       "amountBRL": 1035.61
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-04",
+  "summaryModel": "gemini-flash-lite-latest"
 }

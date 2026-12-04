@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "edition": 2113,
+  "date": "2026-07-03",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2113.pdf",
+  "otherUrls": [],
+  "pages": 30,
+  "readAt": "2026-12-04",
+  "acts": [
+    {
+      "id": "2113-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de empresa especializada para prestação de serviços de arbitragem esportiva, incluindo elaboração de súmulas e apoio técnico, para atender às competições e eventos promovidos pela Secretaria Municipal de Assistência, Esporte e Envelhecimento Saudável do Município de Valença/RJ, pelo…",
+      "amountBRL": 147000.0
+    },
+    {
+      "id": "2113-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DO TERMO DE PAGAMENTO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Pagamento por indenização em razão da utilização/ locação de parte de imóvel rural localizado na localidade do Barreado, Município de Rio das Flores/RJ, registrado no INCRA sob a denominação Fazenda Ouro, destinado à extração de material, terra, para recuperação e manutenção de estradas rurais do…",
+      "amountBRL": 9726.0
+    },
+    {
+      "id": "2113-003",
+      "page": 3,
+      "kind": "procurement",
+      "title": "EXTRATO DE DISPENSA ELETRÔNICA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição de cadernetas de vacinação para adultos.",
+      "amountBRL": 12000.0
+    },
+    {
+      "id": "2113-004",
+      "page": 3,
+      "kind": "procurement",
+      "title": "EXTRATO DE DISPENSA ELETRÔNICA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição de receituário controlado tipo talão de cheque B (bloco c/50 folhas) em papel SUP BOND AZUL AP 50g.",
+      "amountBRL": 2240.0
+    },
+    {
+      "id": "2113-005",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO, RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO NA PROPOSTA 36000707678202500, CADASTRADA NO SISTEMA OFICIAL INVESTSUS/MS E APROVADA POR ÁREA…",
+      "amountBRL": 129612.92
+    },
+    {
+      "id": "2113-006",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "CONSTITUI O OBJETO DO PRESENTE CONVÊNIO, ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO, RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO NA PORTARIA GM/MS N° 8.395 DE 13 DE OUTUBRO DE 2025…",
+      "amountBRL": 85072.0
+    },
+    {
+      "id": "2113-007",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "CONSTITUI O OBJETO DO PRESENTE CONVÊNIO, ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO, RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO NA PORTARIA GM/MS N° 8.363 DE 08 DE OUTUBRO DE 2025…",
+      "amountBRL": 36673.12
+    },
+    {
+      "id": "2113-008",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE RECONHECIMENTO DE DÍVIDA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO O RECONHECIMENTO FORMAL DA DÍVIDA CONTRAÍDA PELO MUNICÍPIO EM RAZÃO DA PRESTAÇÃO DE SERVIÇOS DE ENFERMAGEM DOMICILIAR (HOME CARE) PELO CREDOR, EM FAVOR DA PACIENTE JUDICIAL MARIA APARECIDA ESTEVES DA SILVA CUNHA, DEVIDAMENTE COMPROVADOS MEDIANTE NOTAS FISCAIS…",
+      "amountBRL": 26241.5
+    },
+    {
+      "id": "2113-009",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE RECONHECIMENTO DE DÍVIDA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO O RECONHECIMENTO FORMAL DA DÍVIDA CONTRAÍDA PELO MUNICÍPIO EM RAZÃO DA PRESTAÇÃO DE SERVIÇOS DE ENFERMAGEM DOMICILIAR (HOME CARE) PELO CREDOR, EM FAVOR DA PACIENTE JUDICIAL ANGELA MARIA MONTEIRO LIMA, DEVIDAMENTE COMPROVADOS MEDIANTE NOTAS FISCAIS EMITIDAS E DE…",
+      "amountBRL": 29929.27
+    },
+    {
+      "id": "2113-010",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE RECONHECIMENTO DE DÍVIDA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO O RECONHECIMENTO FORMAL DA DÍVIDA CONTRAÍDA PELO MUNICÍPIO EM RAZÃO DA LOCAÇÃO DE IMÓVEL SITO A RUA COMENDADOR ANTONIO JANUZI, N° 115, BAIROR BELO HORIZONTE, CENTRO NESTA CIDADE, DESTINADO AO FUNCIONAMENTO DO ARQUIVO DA SECRETARIA MUNICIPAL DE SAÚDE.",
+      "amountBRL": 20000.0
+    },
+    {
+      "id": "2113-011",
+      "page": 5,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 034/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada para prestação de serviços de arbitragem esportiva, incluindo",
+      "amountBRL": 308.31
+    },
+    {
+      "id": "2113-012",
+      "page": 21,
+      "kind": "decree",
+      "title": "DECRETO Nº 160, DE 2 DE JULHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
+    },
+    {
+      "id": "2113-013",
+      "page": 21,
+      "kind": "decree",
+      "title": "DECRETO Nº 161, DE 2 DE JULHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
+    },
+    {
+      "id": "2113-014",
+      "page": 22,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 491, DE 19 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2113-015",
+      "page": 22,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 501, DE 24 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2113-016",
+      "page": 22,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 517, DE 29 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2113-017",
+      "page": 22,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 518, DE 29 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2113-018",
+      "page": 23,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 519, DE 29 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2113-019",
+      "page": 23,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 521, DE 29 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2113-020",
+      "page": 23,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 522, DE 29 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2113-021",
+      "page": 23,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 520, DE 29 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2113-022",
+      "page": 24,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 533, DE 1º DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2113-023",
+      "page": 25,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 537, DE 2 DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2113-024",
+      "page": 25,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 538, DE 2 DE JULHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2113-025",
+      "page": 25,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2113-026",
+      "page": 27,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2113-027",
+      "page": 29,
+      "kind": "law",
+      "title": "LEI N.º 3.980/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "55 Dispõe sobre abertura de Crédito Especial até o valor de R$ 1.005.021,42 (um milhão, cinco mil, vinte e um reais e quarenta e dois centavos), e dá outras providências."
+    },
+    {
+      "id": "2113-028",
+      "page": 30,
+      "kind": "law",
+      "title": "LEI N.º 3.981/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "RJ Dispõe sobre abertura de Crédito Especial até o valor de R$ 6.682.572,63 (seis milhões, seiscentos e oitenta e dois mil, quinhentos e setenta e dois reais e sessenta e três centavos), e dá outras providências."
+    }
+  ]
+}
