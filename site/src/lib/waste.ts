@@ -30,7 +30,7 @@ export function byPlace(data: WasteCollection): PlaceSchedule[] {
       }
     }
   }
-  const order = data.days.map((d) => d.day);
+  const order: string[] = data.days.map((d) => d.day);
   return [...map.entries()]
     .map(([place, days]) => ({
       place,
