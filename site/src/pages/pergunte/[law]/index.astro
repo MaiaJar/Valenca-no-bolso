@@ -1,0 +1,148 @@
+---
+/**
+ * One law in full, article by article, with a table of contents. Not in the
+ * search index: the search finds the article pages instead (ADR 0021).
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { allLaws } from '../../../lib/laws-data';
+import { contents, paragraphs, pdfAt } from '../../../lib/laws';
+import { href, formatDate } from '../../../lib/format';
+import type { Law } from '../../../schemas/law';
+
+export function getStaticPaths() {
+  return allLaws().map((law) => ({ params: { law: law.slug }, props: { law } }));
+}
+
+const { law } = Astro.props as { law: Law };
+const toc = contents(law);
+let lastPath = '';
+---
+<BaseLayout title={law.title} description={`${law.about} Texto completo, artigo por artigo, com link para o PDF oficial.`} searchable={false}>
+  <div class="container law">
+    <p class="law__back"><a href={href('/pergunte/')}>← Pergunte às leis</a></p>
+    <header class="law__head">
+      <h1>{law.title}</h1>
+      <p class="law__lead">{law.about}</p>
+      <p class="law__meta">
+        {law.articles.length} artigos. <a href={law.source.url} rel="noopener">PDF oficial</a>, publicado pela Prefeitura e
+        conferido em {formatDate(law.source.checkedAt)}.{law.note && <> {law.note}</>}
+      </p>
+    </header>
+
+    {
+      toc.length > 1 && (
+        <details class="law__toc">
+          <summary>Índice ({toc.length} partes)</summary>
+          <ol>
+            {toc.map((t) => (
+              <li>
+                <a href={`#${t.firstId}`}>{t.heading}</a> <span>({t.count})</span>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )
+    }
+
+    <div class="law__body">
+      {
+        law.articles.map((a) => {
+          const path = a.path.join(' · ');
+          const show = path && path !== lastPath;
+          lastPath = path;
+          return (
+            <>
+              {show && <p class="law__path">{path}</p>}
+              <article class="law__art" id={a.id}>
+                <h2>
+                  <a href={href(`/pergunte/${law.slug}/${a.id}/`)}>{a.label}</a>
+                </h2>
+                {paragraphs(a).map((p) => (
+                  <p>{p}</p>
+                ))}
+                <p class="law__pdf">
+                  <a href={pdfAt(law, a)} rel="noopener">
+                    Ver na página {a.page} do PDF
+                  </a>
+                </p>
+              </article>
+            </>
+          );
+        })
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .law {
+    display: grid;
+    gap: var(--s-6);
+    padding-block: var(--s-8) var(--s-16);
+  }
+  .law__back {
+    font-weight: 700;
+  }
+  .law__head {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .law h1 {
+    font-size: var(--text-2xl);
+  }
+  .law__lead {
+    font-size: var(--text-md);
+    max-width: var(--measure);
+  }
+  .law__meta,
+  .law__pdf,
+  .law__toc span {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+    max-width: var(--measure);
+  }
+  .law__toc {
+    padding: var(--s-3) var(--s-4);
+    background: var(--color-surface);
+    border-radius: var(--panel-radius);
+    max-width: var(--measure);
+  }
+  .law__toc summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .law__toc ol {
+    margin: var(--s-3) 0 0;
+    padding-left: 1.2em;
+    display: grid;
+    gap: var(--s-1);
+  }
+  .law__body {
+    display: grid;
+    gap: var(--s-6);
+    max-width: var(--measure);
+  }
+  .law__path {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-primary);
+    padding-top: var(--s-3);
+    border-top: var(--rule);
+  }
+  .law__art {
+    display: grid;
+    gap: var(--s-2);
+    scroll-margin-top: var(--s-4);
+  }
+  .law__art h2 {
+    font-size: var(--text-md);
+  }
+  .law__art h2 a {
+    color: var(--color-ink);
+  }
+  .law__art:target {
+    outline: 3px solid var(--color-ochre);
+    outline-offset: var(--s-2);
+    border-radius: var(--radius-sm);
+  }
+</style>

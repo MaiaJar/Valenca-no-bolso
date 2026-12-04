@@ -10,7 +10,7 @@ Independent civic tech project that explains public information from Valença (R
 - [ ] Phase 2: more opportunities, search
 - [ ] Later: city calendar with colored period bars ([idea](docs/ideas/agenda-calendar.md))
 - [ ] Phase 3: Boletim Oficial explained (collection, extraction, AI summaries reviewed by a human)
-- [ ] Phase 4: Pergunte às leis
+- [x] Phase 4: Pergunte às leis (busca; chat depois)
 - [ ] Phase 5: Para onde vai o dinheiro
 
 ## How it works

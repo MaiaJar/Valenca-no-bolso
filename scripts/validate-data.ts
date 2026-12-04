@@ -14,6 +14,7 @@ import { PhotosSchema } from '../site/src/schemas/photo.ts';
 import { ContactsSchema } from '../site/src/schemas/contacts.ts';
 import { WasteCollectionSchema } from '../site/src/schemas/waste.ts';
 import { FinancesSchema } from '../site/src/schemas/finances.ts';
+import { LawSchema } from '../site/src/schemas/law.ts';
 
 const DIR = new URL('../data/opportunities/', import.meta.url).pathname;
 const PHOTOS = new URL('../data/photos.json', import.meta.url).pathname;
@@ -98,11 +99,22 @@ export async function validateFinances(): Promise<string[]> {
   return result.success ? [] : result.error.issues.map((i) => `finances.json: ${i.path.join('.')}: ${i.message}`);
 }
 
+export async function validateLaws(): Promise<string[]> {
+  const dir = new URL('../data/laws/', import.meta.url).pathname;
+  const errors: string[] = [];
+  for (const name of (await readdir(dir)).filter((f) => f.endsWith('.json'))) {
+    const result = LawSchema.safeParse(JSON.parse(await readFile(join(dir, name), 'utf8')));
+    if (!result.success) errors.push(...result.error.issues.map((i) => `laws/${name}: ${i.path.join('.')}: ${i.message}`));
+    else if (`${result.data.slug}.json` !== name) errors.push(`laws/${name}: slug "${result.data.slug}" does not match the file name`);
+  }
+  return errors;
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste()), ...(await validateFinances())];
+  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste()), ...(await validateFinances()), ...(await validateLaws())];
   if (errors.length) {
     console.error(`✗ ${errors.length} problem(s) in data/:\n  ` + errors.join('\n  '));
     process.exit(1);
   }
-  console.log('✓ data/ is valid (opportunities, photos, contacts, waste collection and finances)');
+  console.log('✓ data/ is valid (opportunities, photos, contacts, waste collection, finances and laws)');
 }

@@ -1,0 +1,105 @@
+---
+/**
+ * One article, on its own page so the search can find and link it, with
+ * where it sits in the law, the official PDF page and the articles around it.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { allLaws } from '../../../lib/laws-data';
+import { citation, paragraphs, pdfAt } from '../../../lib/laws';
+import { href, formatDate } from '../../../lib/format';
+import type { Law, LawArticle } from '../../../schemas/law';
+
+export function getStaticPaths() {
+  return allLaws().flatMap((law) =>
+    law.articles.map((article, i) => ({
+      params: { law: law.slug, article: article.id },
+      props: { law, article, prev: law.articles[i - 1], next: law.articles[i + 1] },
+    })),
+  );
+}
+
+const { law, article, prev, next } = Astro.props as {
+  law: Law;
+  article: LawArticle;
+  prev?: LawArticle;
+  next?: LawArticle;
+};
+const title = citation(law, article);
+const where = [law.shortTitle, ...article.path].join(' · ');
+const first = paragraphs(article)[0];
+---
+<BaseLayout title={title} description={first.length > 150 ? `${first.slice(0, 147)}...` : first}>
+  <div class="container art" data-pagefind-filter="secao:Pergunte às leis">
+    <p class="art__back" data-pagefind-ignore><a href={href('/pergunte/')}>← Pergunte às leis</a></p>
+    <span data-pagefind-meta={`where:${where}`} hidden></span>
+    <span data-pagefind-meta={`title:${title}`} hidden></span>
+    <header data-pagefind-ignore>
+      <p class="art__where" data-pagefind-ignore>{where}</p>
+      <h1>{title}</h1>
+    </header>
+    <div class="art__text">
+      {paragraphs(article).map((p) => <p>{p}</p>)}
+    </div>
+    <div class="art__links" data-pagefind-ignore>
+      <p>
+        <a href={pdfAt(law, article)} rel="noopener">Conferir na página {article.page} do PDF oficial</a>
+      </p>
+      <p>
+        <a href={href(`/pergunte/${law.slug}/#${article.id}`)}>Ler este artigo dentro da lei inteira</a>
+      </p>
+      {law.note && <p class="art__note">{law.note}</p>}
+      <p class="art__note">
+        Texto tirado do PDF publicado pela Prefeitura, conferido em {formatDate(law.source.checkedAt)}. Isto não é
+        orientação jurídica.
+      </p>
+    </div>
+    <nav class="art__nav" aria-label="Artigos vizinhos" data-pagefind-ignore>
+      {prev ? <a href={href(`/pergunte/${law.slug}/${prev.id}/`)}>← {prev.label}</a> : <span />}
+      {next && <a href={href(`/pergunte/${law.slug}/${next.id}/`)}>{next.label} →</a>}
+    </nav>
+  </div>
+</BaseLayout>
+
+<style>
+  .art {
+    display: grid;
+    gap: var(--s-6);
+    padding-block: var(--s-8) var(--s-16);
+    max-width: calc(var(--measure) + 2 * var(--s-4));
+  }
+  .art__back {
+    font-weight: 700;
+  }
+  .art__where {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--s-2);
+  }
+  .art h1 {
+    font-size: var(--text-2xl);
+  }
+  .art__text {
+    display: grid;
+    gap: var(--s-2);
+    font-size: var(--text-md);
+  }
+  .art__links {
+    display: grid;
+    gap: var(--s-2);
+    padding-top: var(--s-4);
+    border-top: var(--rule);
+  }
+  .art__links a {
+    font-weight: 700;
+  }
+  .art__note {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .art__nav {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+  }
+</style>

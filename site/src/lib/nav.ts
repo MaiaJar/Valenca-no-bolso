@@ -58,7 +58,8 @@ export const THEMES: NavTheme[] = [
     title: 'Prefeitura e contas',
     links: [
       { label: 'Boletim Oficial explicado', path: '/boletim/', hint: 'o que saiu no diário da Prefeitura' },
-      { label: 'Leis novas', path: '/leis/' },
+      { label: 'Pergunte às leis', path: '/pergunte/', hint: 'o que as leis da cidade dizem' },
+      { label: 'Leis novas', path: '/leis/', hint: 'as que saíram no Boletim' },
       { label: 'Para onde vai o dinheiro', path: '/dinheiro/', hint: 'gastos por área' },
     ],
   },

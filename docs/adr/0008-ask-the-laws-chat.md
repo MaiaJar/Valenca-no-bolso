@@ -1,6 +1,6 @@
 # 0008. Chat for "Pergunte às leis"
 
-- Status: open
+- Status: decided in ADR 0021 (search first, chat later)
 
 ## Context
 A chat answers questions at request time, so it needs a language model call with a secret key. A static site cannot hold that key safely.

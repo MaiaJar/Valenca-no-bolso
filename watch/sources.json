@@ -49,6 +49,22 @@
       "mode": "text",
       "textPattern": "[Pp]ara o per[íi]odo de \\d{2}/\\d{2}/\\d{4} a \\d{2}/\\d{2}/\\d{4}",
       "related": null
+    },
+    {
+      "id": "prefeitura-codigos",
+      "name": "Prefeitura: Códigos (Posturas, Tributário, Ambiental, Obras)",
+      "url": "https://valenca.rj.gov.br/page/1b105051-4061-4155-9189-706b7c872d5d/codigos",
+      "mode": "static",
+      "linkPattern": "^https://gestor\\.valenca\\.rj\\.gov\\.br/uploads/.+\\.pdf$",
+      "related": "pergunte-as-leis"
+    },
+    {
+      "id": "prefeitura-lei-organica",
+      "name": "Prefeitura: Lei Orgânica e emendas",
+      "url": "https://valenca.rj.gov.br/page/641eebbd-c9ee-4c75-b2e8-249798e23e2f/leis",
+      "mode": "static",
+      "linkPattern": "^https://gestor\\.valenca\\.rj\\.gov\\.br/uploads/.*(?i:organica).*\\.pdf$",
+      "related": "pergunte-as-leis"
     }
   ]
 }
