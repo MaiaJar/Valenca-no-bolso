@@ -13,17 +13,27 @@ from .redact import redact
 
 DATA_DIR = Path(__file__).resolve().parents[3] / "data" / "boletim"
 SCHEMA_VERSION = 1
+TITLE_FIXES = Path(__file__).resolve().parents[1] / "title_fixes.json"
+
+
+def title_fixes() -> dict[tuple[int, int, str], str]:
+    """(edition, page, title read) -> title checked on the page image."""
+    if not TITLE_FIXES.exists():
+        return {}
+    fixes = json.loads(TITLE_FIXES.read_text(encoding="utf-8"))["fixes"]
+    return {(f["edition"], f["page"], f["from"]): f["to"] for f in fixes}
 
 
 def build(head: Masthead, url: str, pages: list[list[Line]], read_at: date) -> dict:
     found = acts_mod.split(pages)
+    fixes = title_fixes()
     items = []
     for number, act in enumerate(found, start=1):
         item = {
             "id": f"{head.edition}-{number:03d}",
             "page": act.page,
             "kind": act.kind,
-            "title": redact(act.title),
+            "title": redact(fixes.get((head.edition, act.page, act.title), act.title)),
         }
         if act.section:
             item["section"] = act.section

@@ -18,6 +18,7 @@
 #   list     prints the edition PDFs on the Prefeitura's 2026 page
 #   preview  prints the acts that would be stored for the given PDFs
 #   dump     prints their text (CPF and RG masked), to build tests.
+#   render   prints pages as PNG (urls as URL#page), to check a layout by eye.
 #            The text still has people's names: delete that run when done.
 name: Boletim Oficial
 on:
@@ -27,7 +28,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [run, summarize, refresh, list, preview, dump, laws-preview, laws, questions]
+        options: [run, summarize, refresh, list, preview, dump, render, laws-preview, laws, questions]
         default: run
       urls:
         description: PDF URLs separated by spaces (preview and dump)
@@ -60,7 +61,7 @@ jobs:
         run: uv sync --locked && uv run pytest -q
 
       - name: Inspect
-        if: inputs.mode == 'list' || inputs.mode == 'preview' || inputs.mode == 'dump'
+        if: inputs.mode == 'list' || inputs.mode == 'preview' || inputs.mode == 'dump' || inputs.mode == 'render'
         working-directory: pipelines/boletim
         env:
           MODE: ${{ inputs.mode }}
