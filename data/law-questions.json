@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "calcada-quem-conserta",
+      "question": "Quem é responsável pela calçada em frente à minha casa?",
+      "topic": "Rua e vizinhança",
+      "answer": "Os donos de imóveis com frente para ruas pavimentadas devem fazer o calçamento e cuidar dele.",
+      "cites": [
+        {
+          "law": "codigo-de-obras",
+          "article": "art-64"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "barulho-som-alto",
+      "question": "Som alto e barulho: o que a lei da cidade permite?",
+      "topic": "Rua e vizinhança",
+      "answer": "A lei proíbe perturbar o sossego público com sons excessivos e emissão de ruídos acima dos limites da ABNT ou que causem incômodo à vizinhança. A instalação de aparelhos sonoros e a propaganda exigem licença prévia da Prefeitura. O descumprimento das regras de som gera multa e apreensão dos aparelhos.",
+      "cites": [
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-62"
+        },
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-61"
+        },
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-65"
+        },
+        {
+          "law": "codigo-ambiental",
+          "article": "art-113"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "terreno-baldio-mato",
+      "question": "O dono de um terreno vazio é obrigado a mantê-lo limpo?",
+      "topic": "Rua e vizinhança",
+      "answer": "O dono de um terreno é obrigado a mantê-lo em perfeito estado de limpeza, livre de mato, águas estagnadas e lixo. A falta de limpeza acarreta multa de 07 UFIVAS.",
+      "cites": [
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-22"
+        },
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-23"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "lixo-fora-do-dia",
+      "question": "Posso colocar o lixo na rua fora do dia da coleta?",
+      "topic": "Rua e vizinhança",
+      "answer": "Não é permitido fazer a disposição final do lixo doméstico fora dos dias de coleta, inclusive em horário de véspera e sem o devido acondicionamento. A infração sujeita o infrator a uma multa de 07 (sete) UFIVAS.",
+      "cites": [
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-18"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "muro-cerca-terreno",
+      "question": "Preciso construir muro ou cerca no meu terreno?",
+      "topic": "Rua e vizinhança",
+      "answer": "Os terrenos com frente para a via pública devem ter muros de alvenaria, gradil metálico ou cerca viva. Os terrenos baldios em ruas pavimentadas também devem ser fechados por muros de alvenaria. Além disso, se uma construção ficar paralisada por mais de 60 dias, o terreno precisa ser fechado com muro ou tapume.",
+      "cites": [
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-279"
+        },
+        {
+          "law": "codigo-de-obras",
+          "article": "art-157"
+        },
+        {
+          "law": "codigo-de-obras",
+          "article": "art-61"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "mesas-na-calcada",
+      "question": "Bar ou restaurante pode colocar mesas na calçada?",
+      "topic": "Comércio",
+      "answer": "O poder executivo pode autorizar bares e restaurantes a colocar mesas e cadeiras nas calçadas em locais onde não atrapalhem o tráfego, desde que haja espaço livre e seguro para pedestres e pessoas com deficiência. Na Rua dos Mineiros as mesas não podem ficar na calçada, e nas demais localidades comerciais é preciso deixar uma faixa livre de no mínimo 2 metros no passeio. Em Conservatória, é permitido o uso de parte da calçada a partir de 1,50 metro do meio fio para dentro, com equipamentos padronizados e removíveis.",
+      "cites": [
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-114"
+        },
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-104"
+        },
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-113"
+        },
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-260"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "vender-na-rua",
+      "question": "Preciso de licença para vender na rua como ambulante?",
+      "topic": "Comércio",
+      "answer": "Nenhuma atividade de comércio ambulante é permitida sem a prévia inscrição e licença junto ao Município. O vendedor ambulante não licenciado fica sujeito à apreensão e multa da mercadoria.",
+      "cites": [
+        {
+          "law": "codigo-tributario",
+          "article": "art-262"
+        },
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-159"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "horario-comercio",
+      "question": "Existe horário de funcionamento para o comércio?",
+      "topic": "Comércio",
+      "answer": "A abertura e o fechamento do comércio funcionam de forma livre, seguindo as leis federais de trabalho e os decretos do Chefe do Poder Executivo. O Poder Executivo também pode definir horários especiais para certos locais por motivo de conveniência pública. Comércios com mais de uma atividade seguem o horário da atividade principal. Além disso, há a obrigatoriedade de plantão de 24 horas por dia de pelo menos uma farmácia em Valença e em cada distrito, conforme rodízio da Municipalidade.",
+      "cites": [
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-150"
+        },
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-151"
+        },
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-153"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "faixas-e-propaganda",
+      "question": "Posso colocar faixa, cartaz ou propaganda na rua?",
+      "topic": "Comércio",
+      "answer": "A colocação de cartazes, faixas e anúncios em elementos da arborização pública é proibida sem a autorização da Prefeitura Municipal, conforme o código de posturas. Também é proibida a instalação de anúncios em vias ou logradouros públicos e postes que impeçam a visão de bens tombados ou áreas protegidas. O uso de material impresso e cartazes exige pedido de licença prévia mencionando a quantidade, os locais, a natureza do material, as dimensões e o período de campanha.",
+      "cites": [
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-18"
+        },
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-191"
+        },
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-280"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "multa-posturas-valor",
+      "question": "Como são calculadas as multas do Código de Posturas?",
+      "topic": "Multas e impostos",
+      "answer": "O valor da multa é definido com base na gravidade da infração e na existência de fatores que aumentam ou diminuem a pena. As multas têm valores fixos definidos em UFIVAs. Em caso de reincidência em 12 meses, a multa dobra, e se for cometida em finais de semana, feriados ou à noite, ela aumenta em 1/3.",
+      "cites": [
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-237"
+        },
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-240"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "iptu-quem-paga",
+      "question": "Quem precisa pagar o IPTU?",
+      "topic": "Multas e impostos",
+      "answer": "O contribuinte do IPTU é o proprietário do imóvel, o titular do seu domínio útil ou o seu possuidor a qualquer título. O proprietário e o possuidor também são solidariamente responsáveis pelo imóvel até a lavratura da escritura pública.",
+      "cites": [
+        {
+          "law": "codigo-tributario",
+          "article": "art-46"
+        },
+        {
+          "law": "codigo-tributario",
+          "article": "art-10"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "iptu-isencao",
+      "question": "Quem tem direito a isenção de IPTU?",
+      "topic": "Multas e impostos",
+      "answer": "Tem direito à isenção do IPTU o imóvel declarado de utilidade pública para desapropriação, o imóvel de até 60 metros quadrados de moradia de quem tem renda de até um salário mínimo, e o de integrantes da Força Expedicionária Brasileira para moradia. Também têm direito os imóveis de proprietários residentes diagnosticados com neoplasia maligna e os clubes recreativos ou desportivos sem fins lucrativos que cumprem requisitos específicos.",
+      "cites": [
+        {
+          "law": "codigo-tributario",
+          "article": "art-57"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "iptu-distritos",
+      "question": "O IPTU é diferente nos distritos?",
+      "topic": "Multas e impostos",
+      "answer": "Sim, as alíquotas do IPTU para imóveis edificados residenciais e não-residenciais variam conforme a localização na sede do município ou nos distritos de Barão de Juparanã, Santa Isabel do Rio Preto, Pentagna, Parapeúna e Conservatória.",
+      "cites": [
+        {
+          "law": "codigo-tributario",
+          "article": "art-24"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "itbi-compra-imovel",
+      "question": "Comprei um imóvel: preciso pagar ITBI?",
+      "topic": "Multas e impostos",
+      "answer": "Sim, você precisa pagar o ITBI ao comprar um imóvel, pois a compra e venda gera a obrigação de pagar este imposto. Quem deve pagar o imposto é a pessoa que comprou o bem. A alíquota correspondente do ITBI é de 2% sobre o valor venal do imóvel.",
+      "cites": [
+        {
+          "law": "codigo-tributario",
+          "article": "art-60"
+        },
+        {
+          "law": "codigo-tributario",
+          "article": "art-61"
+        },
+        {
+          "law": "codigo-tributario",
+          "article": "art-65"
+        },
+        {
+          "law": "codigo-tributario",
+          "article": "art-68"
+        },
+        {
+          "law": "codigo-tributario",
+          "article": "art-69"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "iss-autonomo",
+      "question": "Quem presta serviço como autônomo paga ISS?",
+      "topic": "Multas e impostos",
+      "answer": "O prestador do serviço é o contribuinte do Imposto Sobre Serviços de Qualquer Natureza, e a base de cálculo para o profissional autônomo é determinada pelo preço do serviço. Quando o autônomo não tem inscrição fiscal e não paga o tributo no prazo, ele é notificado para pagar o débito em 30 dias.",
+      "cites": [
+        {
+          "law": "codigo-tributario",
+          "article": "art-94"
+        },
+        {
+          "law": "codigo-tributario",
+          "article": "art-165"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "taxa-de-lixo",
+      "question": "Existe taxa de coleta de lixo?",
+      "topic": "Multas e impostos",
+      "answer": "Sim, existe a Taxa de Serviço de Coleta e de Remoção de Lixo, que é cobrada com base na utilização efetiva ou potencial desse serviço público. O valor da taxa pode ser calculado multiplicando o valor do IPTU por 0,2.",
+      "cites": [
+        {
+          "law": "codigo-tributario",
+          "article": "art-309"
+        },
+        {
+          "law": "codigo-tributario",
+          "article": "art-314"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "parcelar-divida",
+      "question": "Posso parcelar uma dívida com a Prefeitura?",
+      "topic": "Multas e impostos",
+      "answer": "Sim, a Prefeitura pode conceder o parcelamento de débitos tributários ou não tributários em até 60 vezes, ou em até 120 vezes mediante requerimento ao Prefeito. Cada parcela não pode ter valor inferior a 0,25 UF. Sobre os débitos parcelados incidem juros de 1% ao mês.",
+      "cites": [
+        {
+          "law": "codigo-tributario",
+          "article": "art-686"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "cortar-arvore",
+      "question": "Posso cortar uma árvore no meu quintal?",
+      "topic": "Meio ambiente",
+      "answer": "O corte de árvores em propriedade particular depende de autorização prévia da prefeitura. O pedido deve ser feito com planta do local e pagamento de taxa, sendo permitido apenas em situações específicas como risco de queda ou danos comprovados.",
+      "cites": [
+        {
+          "law": "codigo-ambiental",
+          "article": "art-132"
+        },
+        {
+          "law": "codigo-ambiental",
+          "article": "art-133"
+        },
+        {
+          "law": "codigo-ambiental",
+          "article": "art-143"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "queimada",
+      "question": "Pode fazer queimada ou queimar lixo no quintal?",
+      "topic": "Meio ambiente",
+      "answer": "É terminantemente proibido queimar ou incinerar lixo nos próprios quintais em quantidade capaz de molestar a vizinhança e causar danos ao meio ambiente. Também é vedado na zona urbana queimar lixos e restos vegetais em áreas públicas ou particulares de modo a provocar fumaça cinza ou fuligem que comprometam a comodidade pública.",
+      "cites": [
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-18"
+        },
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-74"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "esgoto-na-rua",
+      "question": "Pode jogar esgoto ou água suja na rua ou no rio?",
+      "topic": "Meio ambiente",
+      "answer": "É proibido o escoamento de águas servidas das residências para a rua, sob pena de multa de 03 UFIVAS, aplicada em dobro em caso de reincidência. Além disso, os parcelamentos urbanos devem adotar medidas para o tratamento de esgotos sanitários antes do lançamento nos cursos d'água.",
+      "cites": [
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-21"
+        },
+        {
+          "law": "codigo-ambiental",
+          "article": "art-30"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "licenca-obra",
+      "question": "Preciso de licença para construir ou reformar?",
+      "topic": "Obras",
+      "answer": "Sim, é preciso de aprovação de projeto e concessão de licença da Prefeitura para construir, reformar, reconstruir ou ampliar o imóvel. Obras feitas sem essa licença serão embargadas.",
+      "cites": [
+        {
+          "law": "codigo-de-obras",
+          "article": "art-2"
+        },
+        {
+          "law": "codigo-de-obras",
+          "article": "art-3"
+        },
+        {
+          "law": "codigo-de-obras",
+          "article": "art-19"
+        },
+        {
+          "law": "codigo-de-obras",
+          "article": "art-22"
+        },
+        {
+          "law": "codigo-de-obras",
+          "article": "art-173"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "habite-se",
+      "question": "O que é o habite-se e quando é preciso?",
+      "topic": "Obras",
+      "answer": "O habite-se, também chamado de Carta de Habitação, é o documento emitido pela Prefeitura após vistoria para confirmar que a obra seguiu o projeto aprovado. Nenhuma edificação pode ser ocupada sem que a Prefeitura faça a vistoria e expida essa carta de habitação.",
+      "cites": [
+        {
+          "law": "codigo-de-obras",
+          "article": "art-32"
+        },
+        {
+          "law": "codigo-de-obras",
+          "article": "art-36"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "cidadao-propor-lei",
+      "question": "Um morador pode propor um projeto de lei?",
+      "topic": "Direitos e Câmara",
+      "answer": "O eleitorado pode propor projetos de lei complementares e ordinárias. A iniciativa popular deve ser assinada por no mínimo cinco por cento do total de eleitores do Município.",
+      "cites": [
+        {
+          "law": "lei-organica",
+          "article": "art-47"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "contas-a-disposicao",
+      "question": "Posso ver as contas da Prefeitura?",
+      "topic": "Direitos e Câmara",
+      "answer": "As contas do Município ficam disponíveis para exame de qualquer contribuinte durante sessenta dias todos os anos. O contribuinte também pode questionar a legitimidade dessas contas.",
+      "cites": [
+        {
+          "law": "lei-organica",
+          "article": "art-58"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "sessoes-camara",
+      "question": "As sessões da Câmara são abertas ao público?",
+      "topic": "Direitos e Câmara",
+      "answer": "As sessões da Câmara são públicas. Elas só deixam de ser públicas se dois terços dos vereadores decidirem o contrário por um motivo relevante.",
+      "cites": [
+        {
+          "law": "lei-organica",
+          "article": "art-23"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-04"
+    }
+  ]
+}

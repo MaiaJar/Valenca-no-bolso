@@ -27,3 +27,8 @@ def test_parse_keeps_only_answers_that_cite_given_articles():
     assert parse(json.dumps({"covered": False}), DOCS) is None
     assert parse(json.dumps({"covered": True, "answer": "x", "cites": []}), DOCS) is None
     assert parse("não é json", DOCS) is None
+
+
+def test_parse_drops_sentences_that_only_name_ids():
+    raw = json.dumps({"covered": True, "answer": "O dono cuida da calçada. O artigo que diz isso é o codigo-de-posturas/art-62.", "cites": ["codigo-de-posturas/art-62"]})
+    assert parse(raw, DOCS)["answer"] == "O dono cuida da calçada."

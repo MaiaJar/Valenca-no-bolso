@@ -55,7 +55,7 @@ QUESTIONS: list[Question] = [
     Question("iss-autonomo", "Quem presta serviço como autônomo paga ISS?", "Multas e impostos", "ISS serviços profissional autônomo contribuinte prestador", ("codigo-tributario",)),
     Question("taxa-de-lixo", "Existe taxa de coleta de lixo?", "Multas e impostos", "taxa coleta lixo resíduos sólidos remoção", ("codigo-tributario",)),
     Question("parcelar-divida", "Posso parcelar uma dívida com a Prefeitura?", "Multas e impostos", "parcelamento débitos dívida ativa parcelas", ("codigo-tributario",)),
-    Question("atraso-imposto", "O que acontece se eu pagar um imposto atrasado?", "Multas e impostos", "multa mora juros atraso pagamento acréscimos correção", ("codigo-tributario",)),
+    Question("atraso-imposto", "O que acontece se eu pagar um imposto atrasado?", "Multas e impostos", "pagamento após vencimento tributos multa de mora juros acréscimos IPTU ISS", ("codigo-tributario",)),
     Question("cortar-arvore", "Posso cortar uma árvore no meu quintal?", "Meio ambiente", "corte poda árvore supressão vegetação autorização", ("codigo-ambiental", "codigo-de-posturas")),
     Question("queimada", "Pode fazer queimada ou queimar lixo no quintal?", "Meio ambiente", "queimada queimar fogo lixo incinerar quintais", ("codigo-ambiental", "codigo-de-posturas")),
     Question("esgoto-na-rua", "Pode jogar esgoto ou água suja na rua ou no rio?", "Meio ambiente", "esgoto águas servidas lançamento rios cursos poluição", ("codigo-ambiental", "codigo-de-posturas")),
@@ -135,7 +135,7 @@ PROMPT = """Você explica as leis de Valença (RJ) para moradores, em português
 Responda à pergunta usando SOMENTE os artigos fornecidos. Regras:
 - Responda em 2 a 4 frases curtas, diretas, sem jargão. Não use travessão.
 - Diga o que a lei diz, sem opinar e sem aconselhar ("procure um advogado" não é necessário).
-- Cite só os artigos que sustentam a resposta, pelo id exato (ex.: "codigo-de-posturas/art-18").
+- Cite só os artigos que sustentam a resposta, pelo id exato (ex.: "codigo-de-posturas/art-18"), no campo "cites". Não escreva ids nem números de artigo no texto da resposta.
 - Se valores de multa ou alíquotas aparecerem nos artigos, use os números exatos.
 - Se os artigos não respondem à pergunta, responda {"covered": false}.
 Responda só com JSON: {"covered": true, "answer": "...", "cites": ["lei/art-n", ...]}"""
@@ -151,6 +151,9 @@ def question_text(question: Question, candidates: list[Doc]) -> str:
     return "\n".join(parts)
 
 
+ID_IN_TEXT = re.compile(r"\b[a-z]+(-[a-z0-9]+)*/art-\d+")
+
+
 def parse(answer: str, candidates: list[Doc]) -> dict | None:
     try:
         data = json.loads(answer)
@@ -159,6 +162,8 @@ def parse(answer: str, candidates: list[Doc]) -> dict | None:
     if not isinstance(data, dict) or not data.get("covered"):
         return None
     text = re.sub(r"\s*[—–]\s*", ", ", re.sub(r"\s+", " ", str(data.get("answer", "")))).strip()
+    # Sentences that only point to ids ("O artigo que diz isso é o codigo-de-obras/art-64.") are dropped.
+    text = " ".join(x for x in re.split(r"(?<=[.!?])\s+", text) if not ID_IN_TEXT.search(x)).strip()
     allowed = {f"{d.law}/{d.id}" for d in candidates}
     cites = [c for c in data.get("cites", []) if isinstance(c, str)]
     if not text or len(text) > 700 or not cites or any(c not in allowed for c in cites):
