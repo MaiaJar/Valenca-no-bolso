@@ -5,6 +5,7 @@
  *   tsx scripts/build-sw.ts [distDir]
  */
 import { createHash } from 'node:crypto';
+import { gunzipSync } from 'node:zlib';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -21,6 +22,7 @@ export const ESSENTIAL_PAGES = [
   'dinheiro/',
   'pergunte/',
   'leis/',
+  'busca/',
   'instalar/',
   'offline/',
   'sobre/',
@@ -33,6 +35,35 @@ export function precacheList(files: string[]): string[] {
   const extra = ['manifest.webmanifest', 'favicon.svg', 'header-art.webp', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
   const pages = ESSENTIAL_PAGES.filter((p) => files.includes(`${p}index.html`));
   return [...pages, ...extra.filter((f) => files.includes(f)), ...assets.sort()];
+}
+
+/** Law articles: about 1,800 small pages, saved only when they come up in a search online. */
+export const isLawArticle = (url: string) => /\/pergunte\/[^/]+\/art-[^/]+\/?$/.test(url);
+
+/**
+ * The search files kept on the phone (ADR 0030): Pagefind's script, its
+ * language module, the index and filters, and the excerpts of every page
+ * except the law articles. `fragmentUrl` says which page an excerpt file
+ * belongs to.
+ */
+export function searchPrecache(files: string[], fragmentUrl: (file: string) => string): string[] {
+  const core = files.filter(
+    (f) =>
+      f === 'pagefind/pagefind.js' ||
+      f === 'pagefind/pagefind-worker.js' ||
+      /^pagefind\/[\w.-]+\.pf_meta$/.test(f) ||
+      f === 'pagefind/pagefind-entry.json' ||
+      /^pagefind\/wasm\.(?!unknown)[\w-]+\.pagefind$/.test(f) ||
+      /^pagefind\/(index|filter)\//.test(f),
+  );
+  const excerpts = files.filter((f) => f.startsWith('pagefind/fragment/') && !isLawArticle(fragmentUrl(f)));
+  return [...core.sort(), ...excerpts.sort()];
+}
+
+/** Reads the page URL inside a Pagefind excerpt file (gzip with a short signature before the JSON). */
+async function readFragmentUrl(dist: string, file: string): Promise<string> {
+  const text = gunzipSync(await readFile(join(dist, file))).toString('utf8');
+  return JSON.parse(text.slice(text.indexOf('{'))).url as string;
 }
 
 async function walk(dir: string, root = dir): Promise<string[]> {
@@ -49,7 +80,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const dist = process.argv[2] ?? new URL('../site/dist', import.meta.url).pathname;
   if (!existsSync(dist)) throw new Error(`${dist} not found: build the site first`);
   const files = await walk(dist);
-  const list = precacheList(files);
+  const urls = new Map<string, string>();
+  for (const f of files.filter((f) => f.startsWith('pagefind/fragment/'))) urls.set(f, await readFragmentUrl(dist, f));
+  const list = [...precacheList(files), ...searchPrecache(files, (f) => urls.get(f) ?? '')];
   const missing = ESSENTIAL_PAGES.filter((p) => !list.includes(p));
   if (missing.length) throw new Error(`essential pages missing from the build: ${missing.join(', ')}`);
   const hash = createHash('sha256');

@@ -9,7 +9,9 @@ const PRECACHE = __PRECACHE__;
 const CORE = `vnb-core-${VERSION}`;
 const PAGES = 'vnb-pages';
 const ASSETS = 'vnb-assets';
+const SEARCH = 'vnb-search';
 const MAX_PAGES = 150;
+const MAX_SEARCH = 400;
 const scope = self.registration.scope;
 const url = (path) => new URL(path, scope).href;
 
@@ -62,6 +64,37 @@ async function immutable(request) {
   return response;
 }
 
+// Search (ADR 0030). The entry file names the current index, so it comes
+// from the network when there is one and from the phone when not; Pagefind
+// adds ?ts= to it, hence ignoreSearch. Index and excerpt files have a hash in
+// their names, so a saved copy is always right; law excerpts not kept at
+// install are saved as they come up in searches made online.
+async function searchEntry(request) {
+  try {
+    const response = await fetch(request);
+    if (response.ok) {
+      const copy = response.clone();
+      caches.open(SEARCH).then((cache) => cache.put(url('pagefind/pagefind-entry.json'), copy));
+    }
+    return response;
+  } catch {
+    const saved = await caches.match(url('pagefind/pagefind-entry.json'), { ignoreSearch: true });
+    if (saved) return saved;
+    throw new Error('offline');
+  }
+}
+
+async function searchFile(request) {
+  const saved = await caches.match(request, { ignoreSearch: true });
+  if (saved) return saved;
+  const response = await fetch(request);
+  if (response.ok) {
+    const copy = response.clone();
+    caches.open(SEARCH).then((cache) => cache.put(request, copy).then(() => trim(SEARCH, MAX_SEARCH)));
+  }
+  return response;
+}
+
 // Anything else: the saved copy at once, refreshed in the background.
 async function staleWhileRevalidate(request) {
   const saved = await caches.match(request);
@@ -81,8 +114,11 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || !request.url.startsWith(scope)) return;
   const path = request.url.slice(scope.length);
-  if (path.startsWith('pagefind/') || path === 'sw.js') return; // search needs the internet
-  if (request.mode === 'navigate') event.respondWith(page(request));
+  if (path === 'sw.js') return;
+  if (path.startsWith('pagefind/pagefind-entry.json')) event.respondWith(searchEntry(request));
+  else if (/^pagefind\/(index|fragment|filter)\//.test(path) || path.endsWith('.pf_meta')) event.respondWith(searchFile(request));
+  else if (path.startsWith('pagefind/')) event.respondWith(staleWhileRevalidate(request));
+  else if (request.mode === 'navigate') event.respondWith(page(request));
   else if (path.startsWith('_astro/')) event.respondWith(immutable(request));
   else event.respondWith(staleWhileRevalidate(request));
 });
