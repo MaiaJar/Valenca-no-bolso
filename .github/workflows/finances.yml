@@ -1,11 +1,16 @@
-# Para onde vai o dinheiro (ADR 0020): reads the SICONFI API once a month and,
-# when the Prefeitura delivered a new report, commits data/finances.json to a
-# review branch and opens or updates a "financas" issue with a link to the PR.
+# Para onde vai o dinheiro (ADR 0020, 0022): reads the SICONFI API and the PNCP
+# contracts once a month and, when something changed, commits data/finances.json
+# and data/district-contracts.json to a review branch and opens or updates a
+# "financas" issue with a link to the PR. dry_run prints the data instead.
 name: Finanças
 on:
   schedule:
     - cron: '23 11 5 * *'
   workflow_dispatch:
+    inputs:
+      dry_run:
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -28,21 +33,26 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$BRANCH" origin/main
+          git checkout -B "$BRANCH"
           npx tsx scripts/fetch-finances.ts | tee "$RUNNER_TEMP/report.txt"
-          npm run validate && npx tsx --test tests/finances.test.ts
+          npx tsx scripts/fetch-contracts.ts | tee -a "$RUNNER_TEMP/report.txt"
+          npm run validate && npx tsx --test tests/finances.test.ts tests/district-contracts.test.ts
+      - name: Print (dry run)
+        if: inputs.dry_run
+        run: cat data/district-contracts.json
       - name: Commit and open the review issue
+        if: ${{ !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # fetchedAt changes every run; only a change in the numbers is news.
-          if git diff --quiet -I '"fetchedAt"' -- data/finances.json; then echo "Nenhum relatório novo."; exit 0; fi
-          git add data/finances.json
-          git commit -q -m "Finanças: novo relatório no SICONFI"
+          git add data/finances.json data/district-contracts.json
+          if git diff --cached --quiet -I '"fetchedAt"' -I '"to":'; then echo "Nada novo."; exit 0; fi
+          git commit -q -m "Finanças: dados novos do SICONFI e do PNCP"
           git push --force origin "$BRANCH"
           gh label create financas --color 1d76db --description "Novos dados de gastos para revisar" 2>/dev/null || true
           compare="https://github.com/$GITHUB_REPOSITORY/compare/main...$BRANCH?quick_pull=1&title=Finan%C3%A7as%3A+novo+relat%C3%B3rio"
-          { echo "A Prefeitura entregou um relatório novo ao Tesouro."; echo; echo '```'; cat "$RUNNER_TEMP/report.txt"; echo '```'; echo; echo "Confira e [abra o pull request]($compare) para publicar."; } > "$RUNNER_TEMP/body.md"
+          { echo "Dados novos de gastos (SICONFI) ou contratos (PNCP)."; echo; echo '```'; cat "$RUNNER_TEMP/report.txt"; echo '```'; echo; echo "Confira e [abra o pull request]($compare) para publicar."; } > "$RUNNER_TEMP/body.md"
           number=$(gh issue list --label financas --state open --json number -q '.[0].number')
           if [ -n "$number" ]; then gh issue comment "$number" --body-file "$RUNNER_TEMP/body.md"
           else gh issue create --label financas --title "Finanças: novo relatório para revisar" --body-file "$RUNNER_TEMP/body.md"; fi

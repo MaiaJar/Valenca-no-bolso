@@ -1,0 +1,304 @@
+{
+ "data": [
+  {
+   "anoContrato": 2024,
+   "sequencialContrato": 23,
+   "numeroControlePNCP": "29076130000190-2-000023/2024",
+   "dataAssinatura": "2024-10-29",
+   "valorGlobal": 325000.0,
+   "objetoContrato": "Construção de um Pórtico de entrada e saída, localizado próximo ao Km 01 na RJ 147 no 5º Distrito - Parapeúna, no município de Valença - RJ, com fornecimento de materiais, sob regime de Empreitada por Preço Global.",
+   "tipoPessoa": "PJ",
+   "nomeRazaoSocialFornecedor": "LARIBA CONSTRUCOES LTDA",
+   "orgaoEntidade": {
+    "cnpj": "29076130000190",
+    "esferaId": "M",
+    "poderId": "N",
+    "razaoSocial": "MUNICIPIO DE VALENCA"
+   },
+   "tipoContrato": {
+    "id": 1,
+    "nome": "Contrato (termo inicial)"
+   }
+  },
+  {
+   "anoContrato": 2025,
+   "sequencialContrato": 83,
+   "numeroControlePNCP": "29076130000190-2-000083/2025",
+   "dataAssinatura": "2025-04-01",
+   "valorGlobal": 8100.0,
+   "objetoContrato": "Locação de um imóvel (sala) situado na Praça Álvaro de Oliveira, nº 114, distrito de Parapeúna, Valença/RJ, para funcionamento de atividades prestadas pela subprefeitura de Parapeúna.",
+   "tipoPessoa": "PF",
+   "nomeRazaoSocialFornecedor": "RICARDO PEREIRA SIMÕES",
+   "orgaoEntidade": {
+    "cnpj": "29076130000190",
+    "esferaId": "M",
+    "poderId": "N",
+    "razaoSocial": "MUNICIPIO DE VALENCA"
+   },
+   "tipoContrato": {
+    "id": 1,
+    "nome": "Contrato (termo inicial)"
+   }
+  },
+  {
+   "anoContrato": 2025,
+   "sequencialContrato": 90,
+   "numeroControlePNCP": "29076130000190-2-000090/2025",
+   "dataAssinatura": "2025-06-10",
+   "valorGlobal": 516000.0,
+   "objetoContrato": "PROJETO DE MODIFICAÇÃO INTERNA E REVITALIZAÇÃO DE FACHADAS DO GALPÃO EXISTENTE, SITO Á RUA BARÃO DE SANTA MÔNICA, S/N, NO DISTRITO DE BARÃO DE JUPARANÃ, VALENÇA RJ, PARA IMPLANTAÇÃO DE UMA UNIDADE DE SAÚDE, COM FORNECIMENTO DE MATERIAIS.",
+   "tipoPessoa": "PJ",
+   "nomeRazaoSocialFornecedor": "CONSTRUTORA RJL2 EPP",
+   "orgaoEntidade": {
+    "cnpj": "29076130000190",
+    "esferaId": "M",
+    "poderId": "N",
+    "razaoSocial": "MUNICIPIO DE VALENCA"
+   },
+   "tipoContrato": {
+    "id": 1,
+    "nome": "Contrato (termo inicial)"
+   }
+  },
+  {
+   "anoContrato": 2025,
+   "sequencialContrato": 94,
+   "numeroControlePNCP": "29076130000190-2-000094/2025",
+   "dataAssinatura": "2025-06-25",
+   "valorGlobal": 17040.0,
+   "objetoContrato": "Locação de imóvel localizado à Projetada com Benjamim Ielpo, nº 177, Parapeúna, Valença-RJ, destinado a instalação do Centro de Referência em Assistência Social - CRAS Parapeúna,por um período de 12 meses.",
+   "tipoPessoa": "PF",
+   "nomeRazaoSocialFornecedor": "BARBARA PINTO DE CARVALHO",
+   "orgaoEntidade": {
+    "cnpj": "29076130000190",
+    "esferaId": "M",
+    "poderId": "N",
+    "razaoSocial": "MUNICIPIO DE VALENCA"
+   },
+   "tipoContrato": {
+    "id": 1,
+    "nome": "Contrato (termo inicial)"
+   }
+  },
+  {
+   "anoContrato": 2025,
+   "sequencialContrato": 95,
+   "numeroControlePNCP": "29076130000190-2-000095/2025",
+   "dataAssinatura": "2025-06-25",
+   "valorGlobal": 15959.4,
+   "objetoContrato": "Locação de imóvel localizado à Rua Cel. Leite Pinto, nº 381, Santa Isabel do Rio Preto, Valença-RJ, destinado a instalação do Centro de Referência em Assistência Social - CRAS Santa Isabel,por um período de 12 meses.",
+   "tipoPessoa": "PF",
+   "nomeRazaoSocialFornecedor": "RICARDO PEREIRA SIMÕES",
+   "orgaoEntidade": {
+    "cnpj": "29076130000190",
+    "esferaId": "M",
+    "poderId": "N",
+    "razaoSocial": "MUNICIPIO DE VALENCA"
+   },
+   "tipoContrato": {
+    "id": 1,
+    "nome": "Contrato (termo inicial)"
+   }
+  },
+  {
+   "anoContrato": 2025,
+   "sequencialContrato": 98,
+   "numeroControlePNCP": "29076130000190-2-000098/2025",
+   "dataAssinatura": "2025-06-23",
+   "valorGlobal": 19080.0,
+   "objetoContrato": "Locação de imóvel situado na Rua Deputado Ismar Tavares, nº 63, loja, distrito de Santa Isabel do Rio Preto, valença/RJ, para funcionamento da Agência de correios.",
+   "tipoPessoa": "PF",
+   "nomeRazaoSocialFornecedor": "ALBERTO LEITE DE AZEVEDO",
+   "orgaoEntidade": {
+    "cnpj": "29076130000190",
+    "esferaId": "M",
+    "poderId": "N",
+    "razaoSocial": "MUNICIPIO DE VALENCA"
+   },
+   "tipoContrato": {
+    "id": 1,
+    "nome": "Contrato (termo inicial)"
+   }
+  },
+  {
+   "anoContrato": 2025,
+   "sequencialContrato": 113,
+   "numeroControlePNCP": "29076130000190-2-000113/2025",
+   "dataAssinatura": "2025-05-28",
+   "valorGlobal": 17040.0,
+   "objetoContrato": "Locação de imóvel localizado à Rua Cel. Leite Pinto, nº 381 em Santa Isabel do Rio Preto, para a instalação do Centro de Referência em Assistência Social, CRAS Santa Isabel, por um período de 12 meses.",
+   "tipoPessoa": "PF",
+   "nomeRazaoSocialFornecedor": "BARBARA PINTO DE CARVALHO",
+   "orgaoEntidade": {
+    "cnpj": "29076130000190",
+    "esferaId": "M",
+    "poderId": "N",
+    "razaoSocial": "MUNICIPIO DE VALENCA"
+   },
+   "tipoContrato": {
+    "id": 1,
+    "nome": "Contrato (termo inicial)"
+   }
+  },
+  {
+   "anoContrato": 2025,
+   "sequencialContrato": 115,
+   "numeroControlePNCP": "29076130000190-2-000115/2025",
+   "dataAssinatura": "2025-06-01",
+   "valorGlobal": 15959.4,
+   "objetoContrato": "Locação de imóvel localizado à Rua Cel. Leite Pinto, nº 381 em Santa Isabel do Rio Preto, para a instalação do Centro de Referência em Assistência Social, CRAS Santa Isabel, por um período de 12 meses.",
+   "tipoPessoa": "PF",
+   "nomeRazaoSocialFornecedor": "DAURA BARROS DUQUE NEUSTADT",
+   "orgaoEntidade": {
+    "cnpj": "29076130000190",
+    "esferaId": "M",
+    "poderId": "N",
+    "razaoSocial": "MUNICIPIO DE VALENCA"
+   },
+   "tipoContrato": {
+    "id": 1,
+    "nome": "Contrato (termo inicial)"
+   }
+  },
+  {
+   "anoContrato": 2025,
+   "sequencialContrato": 119,
+   "numeroControlePNCP": "29076130000190-2-000119/2025",
+   "dataAssinatura": "2025-03-12",
+   "valorGlobal": 16250.0,
+   "objetoContrato": "Aquisição de uniformes de tamanhos diversos, para beneficiários entre 4 e 16 anos, componentes da Oficina ?Orquestra Harmônicos de Conservatória? como parte da proposta de realizar atividades culturais voltadas para promoção da cultura popular e tradicional nas localidades de Conservatória e Comunidades Rurais da circunvizinhança em Valença/RJ.",
+   "tipoPessoa": "PJ",
+   "nomeRazaoSocialFornecedor": "STAMP COR INDUSTRIA E COMERCIO LTDA.",
+   "orgaoEntidade": {
+    "cnpj": "29076130000190",
+    "esferaId": "M",
+    "poderId": "N",
+    "razaoSocial": "MUNICIPIO DE VALENCA"
+   },
+   "tipoContrato": {
+    "id": 1,
+    "nome": "Contrato (termo inicial)"
+   }
+  },
+  {
+   "anoContrato": 2026,
+   "sequencialContrato": 73,
+   "numeroControlePNCP": "29076130000190-2-000073/2026",
+   "dataAssinatura": "2026-04-22",
+   "valorGlobal": 2800.0,
+   "objetoContrato": "Contratação de empresa especializada em agenciamento de profissionais para atividades\nartísticas e culturais, denominada 54.387.560 LORENA APARECIDA CORREA DA COSTA\n- CNPJ nº 54.387.560/0001-70, representando a LORENA APARECIDA CORREA DA\nCOSTA para “FESTIVAL CONSERVA BOSSA” que acontecerá no Distrito de Conservatória\nem Valença.",
+   "tipoPessoa": "PJ",
+   "nomeRazaoSocialFornecedor": "54.387.560 LORENA APARECIDA CORREIA DA COSTA",
+   "orgaoEntidade": {
+    "cnpj": "29076130000190",
+    "esferaId": "M",
+    "poderId": "N",
+    "razaoSocial": "MUNICIPIO DE VALENCA"
+   },
+   "tipoContrato": {
+    "id": 1,
+    "nome": "Contrato (termo inicial)"
+   }
+  },
+  {
+   "anoContrato": 2024,
+   "sequencialContrato": 20,
+   "numeroControlePNCP": "29076130000190-2-000020/2024",
+   "dataAssinatura": "2025-01-01",
+   "valorGlobal": 7315.0,
+   "objetoContrato": "Aquisição de materiais de expediente para recomposição de estoque do Almoxarifado da Secretaria Municipal de Administração, para atendimento junto ao Almoxarifado Central.",
+   "tipoPessoa": "PJ",
+   "nomeRazaoSocialFornecedor": "COMERCIAL CAETANO VIEIRA LTDA",
+   "orgaoEntidade": {
+    "cnpj": "29076130000190",
+    "esferaId": "M",
+    "poderId": "N",
+    "razaoSocial": "MUNICIPIO DE VALENCA"
+   },
+   "tipoContrato": {
+    "id": 1,
+    "nome": "Contrato (termo inicial)"
+   }
+  },
+  {
+   "anoContrato": 2025,
+   "sequencialContrato": 1,
+   "numeroControlePNCP": "29076130000190-2-000001/2025",
+   "dataAssinatura": "2025-01-02",
+   "valorGlobal": 10600.0,
+   "objetoContrato": "Prestação de serviços de Sonorização e Iluminação, incluindo Montagem e Desmontagem, para realização de eventos, destinados a atender as necessidades da Secretaria de Municipal de Cultura e Turismo vinculada a Prefeitura Municipal de Valença/RJ.",
+   "tipoPessoa": "PJ",
+   "nomeRazaoSocialFornecedor": "S. M. FONTES SONORIZAÇÃO - ME",
+   "orgaoEntidade": {
+    "cnpj": "29076130000190",
+    "esferaId": "M",
+    "poderId": "N",
+    "razaoSocial": "MUNICIPIO DE VALENCA"
+   },
+   "tipoContrato": {
+    "id": 1,
+    "nome": "Contrato (termo inicial)"
+   }
+  },
+  {
+   "anoContrato": 2025,
+   "sequencialContrato": 2,
+   "numeroControlePNCP": "29076130000190-2-000002/2025",
+   "dataAssinatura": "2025-01-02",
+   "valorGlobal": 3600.0,
+   "objetoContrato": "Prestação de serviços de Sonorização e Iluminação, incluindo Montagem e Desmontagem, para realização de eventos, destinados a atender as necessidades da Secretaria de Municipal de Cultura e Turismo vinculada a Prefeitura Municipal de Valença/RJ.",
+   "tipoPessoa": "PJ",
+   "nomeRazaoSocialFornecedor": "S. M. FONTES SONORIZAÇÃO - ME",
+   "orgaoEntidade": {
+    "cnpj": "29076130000190",
+    "esferaId": "M",
+    "poderId": "N",
+    "razaoSocial": "MUNICIPIO DE VALENCA"
+   },
+   "tipoContrato": {
+    "id": 1,
+    "nome": "Contrato (termo inicial)"
+   }
+  },
+  {
+   "anoContrato": 2024,
+   "sequencialContrato": 21,
+   "numeroControlePNCP": "29076130000190-2-000021/2024",
+   "dataAssinatura": "2024-12-02",
+   "valorGlobal": 137020.12,
+   "objetoContrato": "Contratação de serviços de empreitada global em construção civil e fornecimento e implantação de equipamentos de academia ao ar livre, nos termos da Planilha Orçamentária, conforme condições e exigências estabelecidas neste instrumento, com fornecimento de materiais.",
+   "tipoPessoa": "PJ",
+   "nomeRazaoSocialFornecedor": "SENA ENGENHARIA LTDA",
+   "orgaoEntidade": {
+    "cnpj": "29076130000190",
+    "esferaId": "M",
+    "poderId": "N",
+    "razaoSocial": "MUNICIPIO DE VALENCA"
+   },
+   "tipoContrato": {
+    "id": 1,
+    "nome": "Contrato (termo inicial)"
+   }
+  },
+  {
+   "anoContrato": 2024,
+   "sequencialContrato": 22,
+   "numeroControlePNCP": "29076130000190-2-000022/2024",
+   "dataAssinatura": "2024-10-23",
+   "valorGlobal": 442300.11,
+   "objetoContrato": "Construção de um Pórtico de entrada e saída, localizado na Rodovia Benjamin Ielpo, s/n, Aparecida (RJ 145) na Cidade de Valença/RJ.",
+   "tipoPessoa": "PJ",
+   "nomeRazaoSocialFornecedor": "PROJETE CONSTRUÇÃO & REFORMAS LIMITADA",
+   "orgaoEntidade": {
+    "cnpj": "29076130000190",
+    "esferaId": "M",
+    "poderId": "N",
+    "razaoSocial": "MUNICIPIO DE VALENCA"
+   },
+   "tipoContrato": {
+    "id": 1,
+    "nome": "Contrato (termo inicial)"
+   }
+  }
+ ]
+}
