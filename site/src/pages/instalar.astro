@@ -1,128 +1,239 @@
 ---
 /**
- * How to install the site as an app and what works without internet (ADR 0025).
+ * Usar sem internet (ADR 0025): one simple path to install the app, chosen by
+ * the phone the person is using, and plain lists of what works without
+ * internet and what does not. Written for people who rarely install things.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
 import { href } from '../lib/format';
 
-const offline = [
+const works = [
   ['Telefones e endereços', '/telefones/'],
-  ['Farmácia de plantão', '/farmacias/'],
-  ['Coleta de lixo', '/coleta/'],
+  ['Farmácia de plantão de hoje', '/farmacias/'],
+  ['Dia da coleta de lixo', '/coleta/'],
   ['Horários de ônibus', '/onibus/'],
-  ['Oportunidades e agenda', '/oportunidades/'],
-  ['Para onde vai o dinheiro', '/dinheiro/'],
+  ['Concursos, cursos e agenda', '/oportunidades/'],
+  ['Perguntas comuns sobre as leis', '/pergunte/'],
 ] as const;
+const siteUrl = new URL(import.meta.env.BASE_URL, Astro.site).href;
 ---
 <BaseLayout
-  title="Instalar no celular"
-  description="Como instalar o Valença no Bolso no celular como um aplicativo e usar telefones, farmácia de plantão, coleta e ônibus mesmo sem internet."
+  title="Usar sem internet"
+  description="Instale o Valença no Bolso no celular, de graça e sem cadastro, e veja telefones, farmácia de plantão, coleta e ônibus mesmo sem internet."
 >
-  <div class="container install">
-    <header class="install__head">
-      <h1>Instalar no celular</h1>
-      <p class="install__lead">
-        O Valença no Bolso pode ficar na tela do seu celular como um aplicativo, sem loja e sem cadastro. Depois de
-        instalado, as páginas principais abrem mesmo sem internet.
+  <div class="container off">
+    <header class="off__head">
+      <p class="off__tag"><Icon name="wifi-off" size={18} /> Funciona sem sinal</p>
+      <h1>Use sem internet</h1>
+      <p class="off__lead">
+        Coloque o Valença no Bolso na tela do seu celular, como um aplicativo. É de graça, não precisa de cadastro e
+        ocupa menos espaço que uma foto. Depois, os telefones, a farmácia de plantão e os horários abrem mesmo sem sinal.
       </p>
     </header>
 
-    <div class="install__action">
-      <p class="install__done" data-installed hidden>Você já está usando o Valença no Bolso como aplicativo.</p>
-      <button type="button" class="install__button" data-install hidden>Instalar agora</button>
-      <p class="install__small" data-install-help>
-        Se o botão não aparecer, siga o passo a passo do seu celular abaixo.
+    <section class="off__steps" aria-labelledby="como">
+      <h2 id="como">Como instalar</h2>
+
+      <div class="off__card" data-case="installed" hidden>
+        <p class="off__ok"><Icon name="check" size={22} /> Pronto! O aplicativo já está instalado neste celular.</p>
+      </div>
+
+      <div class="off__card" data-case="button" hidden>
+        <p>É só um toque:</p>
+        <button type="button" class="off__button" data-install>
+          <Icon name="plus-square" size={22} /> Instalar no celular
+        </button>
+        <p class="off__small">Depois, confirme em "Instalar". O ícone aparece na tela do celular.</p>
+      </div>
+
+      <div class="off__card" data-case="android">
+        <h3><Icon name="phone" size={20} /> No Android</h3>
+        <ol class="off__list">
+          <li>Abra este site no <strong>Chrome</strong>.</li>
+          <li>Toque nos <strong>três pontinhos</strong> <span class="off__key"><Icon name="dots" size={18} /></span>, no canto de cima.</li>
+          <li>Toque em <strong>Instalar app</strong>. Se não aparecer, toque em <strong>Adicionar à tela inicial</strong> e depois em <strong>Instalar</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="off__card" data-case="iphone">
+        <h3><Icon name="phone" size={20} /> No iPhone</h3>
+        <ol class="off__list">
+          <li>Abra este site no <strong>Safari</strong> (a bússola azul).</li>
+          <li>Toque no botão de <strong>compartilhar</strong> <span class="off__key"><Icon name="share" size={18} /></span>, embaixo da tela.</li>
+          <li>Role e toque em <strong>Adicionar à Tela de Início</strong> <span class="off__key"><Icon name="plus-square" size={18} /></span>, depois em <strong>Adicionar</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="off__card" data-case="computer" hidden>
+        <h3>Está no computador?</h3>
+        <p>Abra este endereço no celular:</p>
+        <p class="off__url">{siteUrl}instalar/</p>
+      </div>
+
+      <p class="off__small" data-case="badge">
+        Se o ícone ficou com uma bolinha do Chrome no canto, ele virou só um atalho. Apague o ícone e instale de novo pelo
+        botão ou pelo passo a passo acima.
       </p>
-    </div>
-
-    <section class="install__section" aria-labelledby="android">
-      <h2 id="android">Android (Chrome)</h2>
-      <ol>
-        <li>Abra este site no Chrome.</li>
-        <li>Toque nos três pontinhos, no canto de cima.</li>
-        <li>Toque em <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.</li>
-      </ol>
     </section>
 
-    <section class="install__section" aria-labelledby="iphone">
-      <h2 id="iphone">iPhone (Safari)</h2>
-      <ol>
-        <li>Abra este site no Safari.</li>
-        <li>Toque no botão de compartilhar (o quadrado com a seta para cima).</li>
-        <li>Toque em <strong>Adicionar à Tela de Início</strong>.</li>
-      </ol>
+    <section class="off__section" aria-labelledby="funciona">
+      <h2 id="funciona">O que abre sem internet</h2>
+      <ul class="off__checks">
+        {
+          works.map(([label, path]) => (
+            <li>
+              <Icon name="check" size={20} /> <a href={href(path)}>{label}</a>
+            </li>
+          ))
+        }
+        <li><Icon name="check" size={20} /> Qualquer página que você já tenha aberto antes</li>
+      </ul>
     </section>
 
-    <section class="install__section" aria-labelledby="sem-internet">
-      <h2 id="sem-internet">O que funciona sem internet</h2>
-      <ul>
-        {offline.map(([label, path]) => <li><a href={href(path)}>{label}</a></li>)}
-        <li>E qualquer outra página que você já tenha aberto no celular.</li>
+    <section class="off__section" aria-labelledby="precisa">
+      <h2 id="precisa">O que precisa de internet</h2>
+      <ul class="off__checks off__checks--no">
+        <li><Icon name="x" size={20} /> A busca</li>
+        <li><Icon name="x" size={20} /> Páginas que você nunca abriu</li>
+        <li><Icon name="x" size={20} /> As novidades publicadas depois da última vez que você abriu com internet</li>
       </ul>
       <p>
-        Sem internet, o aplicativo mostra a última versão salva e avisa no topo da tela de quando ela é. A busca precisa de
-        internet. Quando a internet voltar, é só abrir o aplicativo que ele se atualiza sozinho.
+        Sem internet, aparece uma faixa amarela no topo dizendo de quando é a versão salva. Quando a internet voltar, é só
+        abrir o aplicativo que ele se atualiza sozinho.
       </p>
-      <p class="install__small">
-        Tudo fica guardado só no seu celular. O site não pede cadastro e não recebe nenhum dado seu. Para apagar, desinstale
-        o aplicativo ou limpe os dados do site no navegador.
-      </p>
+    </section>
+
+    <section class="off__section" aria-labelledby="duvidas">
+      <h2 id="duvidas">Dúvidas</h2>
+      <details>
+        <summary>Precisa baixar na loja de aplicativos?</summary>
+        <p>Não. Ele se instala direto por este site, sem Play Store ou App Store.</p>
+      </details>
+      <details>
+        <summary>Pede meus dados ou permissões?</summary>
+        <p>Não pede cadastro, localização, contatos nem nada. Tudo fica guardado só no seu celular.</p>
+      </details>
+      <details>
+        <summary>Ocupa muito espaço?</summary>
+        <p>Menos de 1 MB, menos que uma foto.</p>
+      </details>
+      <details>
+        <summary>Como desinstalar?</summary>
+        <p>Segure o dedo no ícone e escolha "Desinstalar" ou "Remover", como qualquer aplicativo.</p>
+      </details>
+      <details>
+        <summary>A farmácia de plantão fica certa sem internet?</summary>
+        <p>
+          Sim. O aplicativo guarda a escala inteira e mostra a farmácia do dia pelo relógio do celular, enquanto a escala
+          salva cobrir aquela data.
+        </p>
+      </details>
     </section>
   </div>
 </BaseLayout>
 
 <script is:inline>
+  const show = (name, on = true) => document.querySelectorAll(`[data-case="${name}"]`).forEach((el) => (el.hidden = !on));
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const android = /Android/.test(ua);
   const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   if (standalone) {
-    document.querySelector('[data-installed]').hidden = false;
-    document.querySelector('[data-install-help]').hidden = true;
+    ['button', 'android', 'iphone', 'computer', 'badge'].forEach((c) => show(c, false));
+    show('installed');
+  } else if (ios) {
+    show('android', false);
+  } else if (android) {
+    show('iphone', false);
+  } else {
+    ['android', 'iphone', 'badge'].forEach((c) => show(c, false));
+    show('computer');
   }
   let deferred;
-  const button = document.querySelector('[data-install]');
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
     deferred = event;
-    button.hidden = false;
+    show('button');
+    show('android', false);
   });
-  button.addEventListener('click', async () => {
+  document.querySelector('[data-install]').addEventListener('click', async () => {
     if (!deferred) return;
     deferred.prompt();
-    await deferred.userChoice;
+    const choice = await deferred.userChoice;
     deferred = undefined;
-    button.hidden = true;
+    if (choice.outcome === 'accepted') {
+      show('button', false);
+      show('installed');
+    }
   });
   window.addEventListener('appinstalled', () => {
-    button.hidden = true;
-    document.querySelector('[data-installed]').hidden = false;
+    ['button', 'android', 'iphone', 'badge'].forEach((c) => show(c, false));
+    show('installed');
   });
 </script>
 
 <style>
-  .install {
+  .off {
     display: grid;
     gap: var(--s-8);
-    padding-block: var(--s-12) var(--s-16);
+    padding-block: var(--s-8) var(--s-16);
     max-width: calc(var(--measure) + 2 * var(--s-4));
   }
-  .install__head {
+  .off__head {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .off__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+  .off h1 {
+    font-size: var(--text-3xl);
+  }
+  .off__lead {
+    font-size: var(--text-md);
+  }
+  .off__steps,
+  .off__section {
     display: grid;
     gap: var(--s-4);
   }
-  .install h1 {
-    font-size: var(--text-3xl);
+  .off h2 {
+    font-size: var(--text-xl);
+    padding-top: var(--s-3);
+    border-top: var(--rule);
   }
-  .install__lead {
-    font-size: var(--text-md);
-  }
-  .install__action {
+  .off__card {
     display: grid;
-    gap: var(--s-2);
-    justify-items: start;
+    gap: var(--s-3);
+    padding: var(--s-6);
+    background: var(--color-surface);
+    border-radius: var(--panel-radius);
   }
-  .install__button {
-    min-height: 48px;
-    padding-inline: var(--s-6);
+  .off__card[hidden],
+  [data-case][hidden] {
+    display: none;
+  }
+  .off__card h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-size: var(--text-lg);
+  }
+  .off__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    min-height: 56px;
+    width: 100%;
+    max-width: 22rem;
     font: inherit;
+    font-size: var(--text-md);
     font-weight: 700;
     color: var(--color-on-primary);
     background: var(--color-primary);
@@ -130,27 +241,68 @@ const offline = [
     border-radius: var(--radius-sm);
     cursor: pointer;
   }
-  .install__done {
+  .off__ok {
+    display: flex;
+    gap: var(--s-2);
+    align-items: center;
     font-weight: 700;
+    font-size: var(--text-md);
     color: var(--color-primary);
   }
-  .install__section {
+  .off__list {
+    display: grid;
+    gap: var(--s-3);
+    margin: 0;
+    padding-left: 1.4em;
+    font-size: var(--text-md);
+  }
+  .off__key {
+    display: inline-flex;
+    vertical-align: middle;
+    padding: 2px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-bg);
+  }
+  .off__url {
+    font-weight: 700;
+    word-break: break-all;
+  }
+  .off__checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: grid;
     gap: var(--s-3);
   }
-  .install__section h2 {
-    font-size: var(--text-xl);
-    padding-top: var(--s-3);
-    border-top: var(--rule);
-  }
-  .install__section ol,
-  .install__section ul {
-    display: grid;
+  .off__checks li {
+    display: flex;
     gap: var(--s-2);
-    padding-left: 1.4em;
-    margin: 0;
+    align-items: center;
+    font-weight: 700;
   }
-  .install__small {
+  .off__checks li :global(svg) {
+    flex-shrink: 0;
+    color: var(--color-primary);
+  }
+  .off__checks--no li {
+    font-weight: 400;
+  }
+  .off__checks--no li :global(svg) {
+    color: var(--color-ochre);
+  }
+  .off details {
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--s-3);
+  }
+  .off summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .off details p {
+    margin-top: var(--s-2);
+  }
+  .off__small {
     font-size: var(--text-sm);
     color: var(--color-ink-soft);
   }

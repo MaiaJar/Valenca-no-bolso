@@ -17,6 +17,7 @@ import { HOME_PHOTO } from '../config';
 import { dayParts, splitSessions, timeLabel } from '../lib/agenda';
 import { href } from '../lib/format';
 import { THEMES } from '../lib/nav';
+import Icon from '../components/common/Icon.astro';
 
 const today = todayInValenca();
 const all = (await getCollection('opportunities', ({ data }) => data.status !== 'draft')).map((e) => e.data);
@@ -58,7 +59,17 @@ const nextShows = [...week, ...later].slice(0, 3);
         ))
       }
     </ul>
+    <a class="themes__offline" href={href('/instalar/')} data-offline-cta>
+      <Icon name="wifi-off" size={22} />
+      <span><strong>Use sem internet.</strong> Instale no celular e veja telefones, farmácia e ônibus mesmo sem sinal.</span>
+      <Icon name="arrow" size={20} />
+    </a>
   </section>
+  <script is:inline>
+    if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) {
+      document.querySelector('[data-offline-cta]')?.setAttribute('hidden', '');
+    }
+  </script>
 
   <div class="container--wide home">
     <div class="home__main">
@@ -176,6 +187,25 @@ const nextShows = [...week, ...later].slice(0, 3);
   }
   .themes__tile li {
     display: grid;
+  }
+  .themes__offline {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: var(--s-4);
+    border-radius: var(--panel-radius);
+    background: var(--band-bg);
+    color: var(--band-ink);
+    text-decoration: none;
+  }
+  .themes__offline[hidden] {
+    display: none;
+  }
+  .themes__offline span {
+    flex: 1;
+  }
+  .themes__offline :global(svg) {
+    flex-shrink: 0;
   }
   .themes__tile a {
     font-weight: 700;
