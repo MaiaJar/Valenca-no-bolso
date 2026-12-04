@@ -125,6 +125,11 @@ const nextShows = [...week, ...later].slice(0, 3);
         <p class="home__bus">Em que dias e turnos o caminhão passa no seu bairro, rua ou distrito.</p>
         <p class="home__more"><a href={href('/coleta/')}>Ver dias da coleta</a></p>
       </section>
+      <section aria-labelledby="home-dinheiro">
+        <h2 id="home-dinheiro">Para onde vai o dinheiro</h2>
+        <p class="home__bus">Quanto a Prefeitura gastou em saúde, educação e cada outra área, pelos relatórios entregues ao Tesouro Nacional.</p>
+        <p class="home__more"><a href={href('/dinheiro/')}>Ver os gastos</a></p>
+      </section>
     </aside>
   </div>
 </BaseLayout>

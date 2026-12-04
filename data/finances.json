@@ -1,0 +1,676 @@
+{
+  "schemaVersion": 1,
+  "entity": {
+    "name": "Prefeitura Municipal de Valença - RJ",
+    "ibge": 3306107
+  },
+  "fetchedAt": "2026-12-03",
+  "years": [
+    {
+      "year": 2026,
+      "report": "RREO",
+      "bimester": 4,
+      "population": 71449,
+      "total": 326173622.36,
+      "source": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2026&nr_periodo=4&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=3306107",
+      "functions": [
+        {
+          "name": "Saúde",
+          "value": 127598286.87,
+          "subfunctions": [
+            {
+              "name": "Assistência Hospitalar e Ambulatorial",
+              "value": 77644161.19
+            },
+            {
+              "name": "Atenção Básica",
+              "value": 28286072.62
+            },
+            {
+              "name": "Administração Geral",
+              "value": 16040949.21
+            },
+            {
+              "name": "Suporte Profilático e Terapêutico",
+              "value": 3792461.2
+            },
+            {
+              "name": "Vigilância Epidemiológica",
+              "value": 1834642.65
+            }
+          ]
+        },
+        {
+          "name": "Educação",
+          "value": 81873093.5,
+          "subfunctions": [
+            {
+              "name": "Ensino Fundamental",
+              "value": 55020379.63
+            },
+            {
+              "name": "Educação Infantil",
+              "value": 26275806.69
+            },
+            {
+              "name": "Educação de Jovens e Adultos",
+              "value": 300100.87
+            },
+            {
+              "name": "Educação Especial",
+              "value": 276806.31
+            }
+          ]
+        },
+        {
+          "name": "Administração",
+          "value": 44610566.61,
+          "subfunctions": [
+            {
+              "name": "Administração Geral",
+              "value": 44409362.02
+            },
+            {
+              "name": "Comunicação Social",
+              "value": 138422
+            },
+            {
+              "name": "Demais subfunções",
+              "value": 59744.07
+            },
+            {
+              "name": "Tecnologia da Informação",
+              "value": 3038.52
+            }
+          ]
+        },
+        {
+          "name": "Previdência Social",
+          "value": 27060902.49,
+          "subfunctions": [
+            {
+              "name": "Previdência do Regime Estatutário",
+              "value": 21921106.19
+            },
+            {
+              "name": "Previdência Básica",
+              "value": 5139796.3
+            }
+          ]
+        },
+        {
+          "name": "Urbanismo",
+          "value": 26955592.96,
+          "subfunctions": [
+            {
+              "name": "Serviços Urbanos",
+              "value": 18330136.43
+            },
+            {
+              "name": "Infra-Estrutura Urbana",
+              "value": 8625456.53
+            }
+          ]
+        },
+        {
+          "name": "Assistência Social",
+          "value": 7855436.36,
+          "subfunctions": [
+            {
+              "name": "Administração Geral",
+              "value": 4614959.65
+            },
+            {
+              "name": "Assistência à Criança e ao Adolescente",
+              "value": 1797932.25
+            },
+            {
+              "name": "Assistência Comunitária",
+              "value": 1435316.29
+            },
+            {
+              "name": "Demais subfunções",
+              "value": 7228.17
+            }
+          ]
+        },
+        {
+          "name": "Encargos Especiais",
+          "value": 7638537.14,
+          "subfunctions": [
+            {
+              "name": "Serviço da Dívida Interna",
+              "value": 3796300.05
+            },
+            {
+              "name": "Outros Encargos Especiais",
+              "value": 2984472.52
+            },
+            {
+              "name": "Refinanciamento da Dívida Interna",
+              "value": 857764.57
+            }
+          ]
+        },
+        {
+          "name": "Legislativa",
+          "value": 1248000,
+          "subfunctions": [
+            {
+              "name": "Ação Legislativa",
+              "value": 1248000
+            }
+          ]
+        },
+        {
+          "name": "Comércio e Serviços",
+          "value": 1057894.04,
+          "subfunctions": [
+            {
+              "name": "Turismo",
+              "value": 1057894.04
+            }
+          ]
+        },
+        {
+          "name": "Segurança Pública",
+          "value": 172579.75,
+          "subfunctions": [
+            {
+              "name": "Policiamento",
+              "value": 172579.75
+            }
+          ]
+        },
+        {
+          "name": "Desporto e Lazer",
+          "value": 47068.59,
+          "subfunctions": [
+            {
+              "name": "Desporto Comunitário",
+              "value": 47068.59
+            }
+          ]
+        },
+        {
+          "name": "Agricultura",
+          "value": 34597.67,
+          "subfunctions": [
+            {
+              "name": "Extensão Rural",
+              "value": 34597.67
+            }
+          ]
+        },
+        {
+          "name": "Saneamento",
+          "value": 10213.43,
+          "subfunctions": [
+            {
+              "name": "Saneamento Básico Urbano",
+              "value": 10213.43
+            }
+          ]
+        },
+        {
+          "name": "Gestão Ambiental",
+          "value": 8818.11,
+          "subfunctions": [
+            {
+              "name": "Recursos Hídricos",
+              "value": 4504.36
+            },
+            {
+              "name": "Preservação e Conservação Ambiental",
+              "value": 3832
+            },
+            {
+              "name": "Controle Ambiental",
+              "value": 481.75
+            }
+          ]
+        },
+        {
+          "name": "Trabalho",
+          "value": 2034.84,
+          "subfunctions": [
+            {
+              "name": "Fomento ao Trabalho",
+              "value": 2034.84
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "report": "DCA",
+      "population": 72264,
+      "total": 394990967.06,
+      "source": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2025&no_anexo=DCA-Anexo%20I-E&id_ente=3306107",
+      "functions": [
+        {
+          "name": "Saúde",
+          "value": 131214611.35,
+          "subfunctions": [
+            {
+              "name": "Assistência Hospitalar e Ambulatorial",
+              "value": 86760312.14
+            },
+            {
+              "name": "Atenção Básica",
+              "value": 37129232.2
+            },
+            {
+              "name": "Suporte Profilático e Terapêutico",
+              "value": 6942230.35
+            },
+            {
+              "name": "Vigilância Sanitária",
+              "value": 230109.77
+            },
+            {
+              "name": "Administração Geral",
+              "value": 152726.89
+            }
+          ]
+        },
+        {
+          "name": "Educação",
+          "value": 96363820.9,
+          "subfunctions": [
+            {
+              "name": "Ensino Fundamental",
+              "value": 84974255.59
+            },
+            {
+              "name": "Educação Infantil",
+              "value": 11107155.31
+            },
+            {
+              "name": "Educação Especial",
+              "value": 204081.16
+            },
+            {
+              "name": "Educação de Jovens e Adultos",
+              "value": 78328.84
+            }
+          ]
+        },
+        {
+          "name": "Administração",
+          "value": 83243039.62,
+          "subfunctions": [
+            {
+              "name": "Administração Geral",
+              "value": 83008488.91
+            },
+            {
+              "name": "Comunicação Social",
+              "value": 232785.94
+            },
+            {
+              "name": "Planejamento e Orçamento",
+              "value": 1764.77
+            }
+          ]
+        },
+        {
+          "name": "Previdência Social",
+          "value": 34831708.11,
+          "subfunctions": [
+            {
+              "name": "Previdência do Regime Estatutário",
+              "value": 31447844.74
+            },
+            {
+              "name": "Previdência Básica",
+              "value": 3383863.37
+            }
+          ]
+        },
+        {
+          "name": "Urbanismo",
+          "value": 24384053.8,
+          "subfunctions": [
+            {
+              "name": "Serviços Urbanos",
+              "value": 22788148.92
+            },
+            {
+              "name": "Infraestrutura Urbana",
+              "value": 1595904.88
+            }
+          ]
+        },
+        {
+          "name": "Encargos Especiais",
+          "value": 14249211.68,
+          "subfunctions": [
+            {
+              "name": "Serviço da Dívida Interna",
+              "value": 7330657.21
+            },
+            {
+              "name": "Outros Encargos Especiais",
+              "value": 4533857.3
+            },
+            {
+              "name": "Refinanciamento da Dívida Interna",
+              "value": 2384697.17
+            }
+          ]
+        },
+        {
+          "name": "Assistência Social",
+          "value": 8269538.42,
+          "subfunctions": [
+            {
+              "name": "Administração Geral",
+              "value": 4406491.31
+            },
+            {
+              "name": "Assistência à Criança e ao Adolescente",
+              "value": 1987788.6
+            },
+            {
+              "name": "Assistência Comunitária",
+              "value": 1854814.84
+            },
+            {
+              "name": "Demais subfunções",
+              "value": 20443.67
+            }
+          ]
+        },
+        {
+          "name": "Legislativa",
+          "value": 1865500.01,
+          "subfunctions": [
+            {
+              "name": "Ação Legislativa",
+              "value": 1865500.01
+            }
+          ]
+        },
+        {
+          "name": "Cultura",
+          "value": 412841.53,
+          "subfunctions": [
+            {
+              "name": "Difusão Cultural",
+              "value": 412841.53
+            }
+          ]
+        },
+        {
+          "name": "Gestão Ambiental",
+          "value": 66085.79,
+          "subfunctions": [
+            {
+              "name": "Preservação e Conservação Ambiental",
+              "value": 61539.94
+            },
+            {
+              "name": "Recursos Hídricos",
+              "value": 4455.46
+            },
+            {
+              "name": "Controle Ambiental",
+              "value": 90.39
+            }
+          ]
+        },
+        {
+          "name": "Segurança Pública",
+          "value": 43318.3,
+          "subfunctions": [
+            {
+              "name": "Policiamento",
+              "value": 31629.39
+            },
+            {
+              "name": "Defesa Civil",
+              "value": 11688.91
+            }
+          ]
+        },
+        {
+          "name": "Transporte",
+          "value": 27677.62,
+          "subfunctions": [
+            {
+              "name": "Transporte Rodoviário",
+              "value": 27677.62
+            }
+          ]
+        },
+        {
+          "name": "Comércio e Serviços",
+          "value": 9838.96,
+          "subfunctions": [
+            {
+              "name": "Turismo",
+              "value": 9838.96
+            }
+          ]
+        },
+        {
+          "name": "Saneamento",
+          "value": 9720.97,
+          "subfunctions": [
+            {
+              "name": "Saneamento Básico Urbano",
+              "value": 9720.97
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "report": "DCA",
+      "population": 72264,
+      "total": 380088076.59,
+      "source": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2024&no_anexo=DCA-Anexo%20I-E&id_ente=3306107",
+      "functions": [
+        {
+          "name": "Educação",
+          "value": 111775523.74,
+          "subfunctions": [
+            {
+              "name": "Ensino Fundamental",
+              "value": 95803321.37
+            },
+            {
+              "name": "Educação Infantil",
+              "value": 15681120.84
+            },
+            {
+              "name": "Educação Especial",
+              "value": 195390.6
+            },
+            {
+              "name": "Educação de Jovens e Adultos",
+              "value": 95690.93
+            }
+          ]
+        },
+        {
+          "name": "Saúde",
+          "value": 110867797.55,
+          "subfunctions": [
+            {
+              "name": "Assistência Hospitalar e Ambulatorial",
+              "value": 67652903.59
+            },
+            {
+              "name": "Atenção Básica",
+              "value": 36868034.37
+            },
+            {
+              "name": "Vigilância Sanitária",
+              "value": 3500059.17
+            },
+            {
+              "name": "Administração Geral",
+              "value": 1516149.47
+            },
+            {
+              "name": "Suporte Profilático e Terapêutico",
+              "value": 1320430.95
+            },
+            {
+              "name": "Alimentação e Nutrição",
+              "value": 10220
+            }
+          ]
+        },
+        {
+          "name": "Administração",
+          "value": 77836489.12,
+          "subfunctions": [
+            {
+              "name": "Administração Geral",
+              "value": 77682586.44
+            },
+            {
+              "name": "Comunicação Social",
+              "value": 152062.8
+            },
+            {
+              "name": "Tecnologia da Informação",
+              "value": 1127.81
+            },
+            {
+              "name": "Planejamento e Orçamento",
+              "value": 712.07
+            }
+          ]
+        },
+        {
+          "name": "Previdência Social",
+          "value": 30658736.97,
+          "subfunctions": [
+            {
+              "name": "Previdência do Regime Estatutário",
+              "value": 27434424.85
+            },
+            {
+              "name": "Previdência Básica",
+              "value": 3224312.12
+            }
+          ]
+        },
+        {
+          "name": "Urbanismo",
+          "value": 25120368.39,
+          "subfunctions": [
+            {
+              "name": "Serviços Urbanos",
+              "value": 24031725.56
+            },
+            {
+              "name": "Infraestrutura Urbana",
+              "value": 1088642.83
+            }
+          ]
+        },
+        {
+          "name": "Encargos Especiais",
+          "value": 13565688.23,
+          "subfunctions": [
+            {
+              "name": "Serviço da Dívida Interna",
+              "value": 10573511.29
+            },
+            {
+              "name": "Outros Encargos Especiais",
+              "value": 2597266.19
+            },
+            {
+              "name": "Refinanciamento da Dívida Interna",
+              "value": 394910.75
+            }
+          ]
+        },
+        {
+          "name": "Assistência Social",
+          "value": 8242352.57,
+          "subfunctions": [
+            {
+              "name": "Administração Geral",
+              "value": 4639806.17
+            },
+            {
+              "name": "Assistência à Criança e ao Adolescente",
+              "value": 2132238.82
+            },
+            {
+              "name": "Assistência Comunitária",
+              "value": 1470307.58
+            }
+          ]
+        },
+        {
+          "name": "Legislativa",
+          "value": 1809840.98,
+          "subfunctions": [
+            {
+              "name": "Ação Legislativa",
+              "value": 1809840.98
+            }
+          ]
+        },
+        {
+          "name": "Desporto e Lazer",
+          "value": 108923.22,
+          "subfunctions": [
+            {
+              "name": "Desporto Comunitário",
+              "value": 108923.22
+            }
+          ]
+        },
+        {
+          "name": "Segurança Pública",
+          "value": 53322.77,
+          "subfunctions": [
+            {
+              "name": "Policiamento",
+              "value": 52433.86
+            },
+            {
+              "name": "Defesa Civil",
+              "value": 888.91
+            }
+          ]
+        },
+        {
+          "name": "Gestão Ambiental",
+          "value": 39187.28,
+          "subfunctions": [
+            {
+              "name": "Preservação e Conservação Ambiental",
+              "value": 38935.75
+            },
+            {
+              "name": "Controle Ambiental",
+              "value": 251.53
+            }
+          ]
+        },
+        {
+          "name": "Comércio e Serviços",
+          "value": 9845.77,
+          "subfunctions": [
+            {
+              "name": "Turismo",
+              "value": 9845.77
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
