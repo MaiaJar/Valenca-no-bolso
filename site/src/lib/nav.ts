@@ -61,6 +61,7 @@ export const THEMES: NavTheme[] = [
       { label: 'Pergunte às leis', path: '/pergunte/', hint: 'o que as leis da cidade dizem' },
       { label: 'Leis novas', path: '/leis/', hint: 'as que saíram no Boletim' },
       { label: 'Para onde vai o dinheiro', path: '/dinheiro/', hint: 'gastos por área' },
+      { label: 'Pedir informação à Prefeitura', path: '/pedir-informacao/', hint: 'o passo a passo e um modelo pronto' },
     ],
   },
 ];

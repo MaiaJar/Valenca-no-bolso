@@ -1,0 +1,283 @@
+---
+/**
+ * Como pedir informação à Prefeitura (ADR 0029): a plain guide to the Lei de
+ * Acesso à Informação for Valença, with the two official channels, the legal
+ * deadlines and a request text people can copy. Facts come from the law and
+ * from the Prefeitura's Portal da Transparência; each one links to it.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
+import { href } from '../lib/format';
+
+const ESIC = 'https://portaltransparencia.valenca.rj.gov.br/?serv=28';
+const PORTAL = 'https://portaltransparencia.valenca.rj.gov.br/';
+const LAW = 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm';
+const CHECKED = '04/12/2026';
+
+const template = `Com base na Lei de Acesso à Informação (Lei Federal nº 12.527/2011), peço:
+
+[Escreva aqui o que você quer saber, com o período e o lugar. Exemplo: o quadro de horários das linhas de ônibus municipais entre Conservatória e o Centro, em vigor em 2026.]
+
+Peço que a resposta venha em arquivo digital (planilha ou PDF), pelo próprio sistema.`;
+---
+<BaseLayout
+  title="Como pedir informação à Prefeitura"
+  description="Qualquer pessoa pode pedir informação pública à Prefeitura de Valença, de graça e sem explicar o motivo. Veja onde pedir, os prazos e um modelo pronto."
+>
+  <div class="container lai">
+    <header class="lai__head">
+      <p class="lai__tag"><Icon name="question" size={18} /> Lei de Acesso à Informação</p>
+      <h1>Como pedir informação à Prefeitura</h1>
+      <p class="lai__lead">
+        Quer saber algo que a Prefeitura não publicou, como um horário, um contrato ou quanto custou uma obra? Qualquer
+        pessoa pode pedir. É de graça e você não precisa explicar por que quer saber.
+      </p>
+    </header>
+
+    <section class="lai__section" aria-labelledby="antes">
+      <h2 id="antes">1. Veja se já está publicado</h2>
+      <p>
+        Muita coisa já está na internet e chega na hora. Procure antes no{' '}
+        <a href={PORTAL} rel="noopener">Portal da Transparência</a> (contratos, licitações, folha, receitas e despesas),
+        no <a href={href('/boletim/')}>Boletim Oficial explicado</a> e na <a href={href('/busca/')}>busca deste site</a>.
+      </p>
+    </section>
+
+    <section class="lai__section" aria-labelledby="onde">
+      <h2 id="onde">2. Escolha onde pedir</h2>
+      <div class="lai__cards">
+        <div class="lai__card">
+          <h3><Icon name="phone" size={20} /> Pela internet</h3>
+          <p>
+            No <strong>e-SIC</strong>, o sistema de pedidos do Portal da Transparência da Prefeitura. Ao terminar, você
+            recebe um <strong>número de protocolo</strong>: guarde, é com ele que você acompanha o pedido.
+          </p>
+          <a class="lai__button" href={ESIC} rel="noopener">
+            Abrir o e-SIC <Icon name="external" size={18} />
+          </a>
+        </div>
+        <div class="lai__card">
+          <h3><Icon name="pin" size={20} /> Pessoalmente</h3>
+          <p>
+            Na <strong>Ouvidoria da Prefeitura</strong>, Rua Dr. Figueiredo, 320, Centro.
+            De segunda a sexta, das 8h às 17h.
+          </p>
+          <p>
+            E-mail da Ouvidoria: <a href="mailto:ouvidoria@valenca.rj.gov.br">ouvidoria@valenca.rj.gov.br</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lai__section" aria-labelledby="modelo">
+      <h2 id="modelo">3. Escreva o pedido</h2>
+      <p>Pode usar este texto. Troque a parte entre colchetes pelo que você quer saber.</p>
+      <div class="lai__template">
+        <pre id="lai-texto">{template}</pre>
+        <div class="lai__copy">
+          <button type="button" class="lai__button lai__button--ghost" data-copy-template>
+            <Icon name="copy" size={18} /> <span data-label>Copiar o texto</span>
+          </button>
+          <span class="visually-hidden" role="status" data-status></span>
+        </div>
+      </div>
+      <ul class="lai__tips">
+        <li><strong>Seja específico.</strong> Diga o período, o lugar ou o nome do documento. "Os contratos de 2026 da merenda escolar" é respondido mais rápido que "os gastos da educação".</li>
+        <li><strong>Um assunto por pedido.</strong> Se forem vários assuntos, faça vários pedidos.</li>
+        <li><strong>Peça o formato.</strong> Planilha ou PDF facilita usar a informação depois.</li>
+        <li><strong>Não escreva dados pessoais no texto</strong> (CPF, endereço, saúde), a não ser que sejam necessários para a resposta.</li>
+        <li>O e-SIC pergunta se o pedido pode ficar <strong>público</strong> no Portal. Só marque essa opção se o texto não tiver informação pessoal sua ou de outra pessoa.</li>
+      </ul>
+    </section>
+
+    <section class="lai__section" aria-labelledby="prazos">
+      <h2 id="prazos">4. Prazos e o que a lei garante</h2>
+      <dl class="lai__facts">
+        <div>
+          <dt>Prazo para responder</dt>
+          <dd>até <strong>20 dias</strong>, que podem virar mais <strong>10 dias</strong> se a Prefeitura justificar (art. 11).</dd>
+        </div>
+        <div>
+          <dt>Custo</dt>
+          <dd>de graça. Só pode ser cobrado o custo de copiar ou enviar documentos em papel ou mídia (art. 12).</dd>
+        </div>
+        <div>
+          <dt>Motivo</dt>
+          <dd>a Prefeitura não pode exigir que você diga por que quer a informação (art. 10).</dd>
+        </div>
+        <div>
+          <dt>Se negarem</dt>
+          <dd>
+            a resposta precisa dizer o motivo. Você pode recorrer em até <strong>10 dias</strong> depois de receber a
+            negativa; o recurso vai para a autoridade acima de quem negou (arts. 11 e 15).
+          </dd>
+        </div>
+      </dl>
+      <p>
+        Se o prazo passar sem resposta, use o número do protocolo para cobrar no próprio e-SIC ou na Ouvidoria.
+      </p>
+    </section>
+
+    <section class="lai__section" aria-labelledby="nos">
+      <h2 id="nos">A gente também pede</h2>
+      <p>
+        Os horários das linhas municipais de ônibus não estão na internet, então o Valença no Bolso pediu o quadro oficial
+        à Prefeitura por esse caminho. Veja em <a href={href('/onibus/#municipais')}>Ônibus</a>.
+      </p>
+    </section>
+
+    <footer class="lai__sources">
+      <p>
+        Fontes: <a href={LAW} rel="noopener">Lei Federal nº 12.527/2011 (Lei de Acesso à Informação)</a> e a página
+        de contato do <a href={PORTAL} rel="noopener">Portal da Transparência da Prefeitura de Valença</a>{' '}
+        (endereço, horário e e-SIC), conferidos em {CHECKED}.
+      </p>
+    </footer>
+  </div>
+</BaseLayout>
+
+<script>
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy-template]')) {
+    const label = btn.querySelector('[data-label]')!;
+    const status = btn.parentElement!.querySelector('[data-status]')!;
+    const text = document.getElementById('lai-texto')!.textContent ?? '';
+    btn.addEventListener('click', async () => {
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch {
+        const area = Object.assign(document.createElement('textarea'), { value: text });
+        document.body.append(area);
+        area.select();
+        ok = document.execCommand('copy');
+        area.remove();
+      }
+      const message = ok ? 'Texto copiado' : 'Não deu para copiar. Selecione o texto e copie.';
+      label.textContent = message;
+      status.textContent = message;
+      setTimeout(() => {
+        label.textContent = 'Copiar o texto';
+        status.textContent = '';
+      }, 2500);
+    });
+  }
+</script>
+
+<style>
+  .lai {
+    display: grid;
+    gap: var(--s-8);
+    padding-block: var(--s-8) var(--s-16);
+    max-width: calc(var(--measure) + 2 * var(--s-4));
+  }
+  .lai__head,
+  .lai__section {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .lai__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+  .lai h1 {
+    font-size: var(--text-3xl);
+  }
+  .lai__lead {
+    font-size: var(--text-md);
+  }
+  .lai h2 {
+    font-size: var(--text-xl);
+    padding-top: var(--s-3);
+    border-top: var(--rule);
+  }
+  .lai__cards {
+    display: grid;
+    gap: var(--s-4);
+  }
+  @media (min-width: 40rem) {
+    .lai__cards {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .lai__card {
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
+    padding: var(--s-6);
+    background: var(--color-surface);
+    border-radius: var(--panel-radius);
+  }
+  .lai__card h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-size: var(--text-lg);
+  }
+  .lai__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    min-height: 48px;
+    padding-inline: var(--s-4);
+    font: inherit;
+    font-weight: 700;
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+    border: 0;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    cursor: pointer;
+    justify-self: start;
+  }
+  .lai__button--ghost {
+    color: var(--color-primary);
+    background: transparent;
+    border: 2px solid var(--color-primary);
+  }
+  .lai__template {
+    display: grid;
+    gap: var(--s-3);
+    padding: var(--s-5, var(--s-4));
+    background: var(--color-surface);
+    border-radius: var(--panel-radius);
+  }
+  .lai__template pre {
+    margin: 0;
+    white-space: pre-wrap;
+    font-family: inherit;
+    font-size: var(--text-md);
+    line-height: 1.5;
+  }
+  .lai__tips {
+    display: grid;
+    gap: var(--s-3);
+    margin: 0;
+    padding-left: 1.2em;
+  }
+  .lai__facts {
+    display: grid;
+    gap: var(--s-3);
+    margin: 0;
+  }
+  .lai__facts div {
+    padding: var(--s-4);
+    background: var(--color-surface);
+    border-radius: var(--radius-sm);
+  }
+  .lai__facts dt {
+    font-weight: 700;
+  }
+  .lai__facts dd {
+    margin: var(--s-1, 4px) 0 0;
+  }
+  .lai__sources {
+    font-size: var(--text-sm);
+    padding-top: var(--s-4);
+    border-top: var(--rule);
+  }
+</style>
