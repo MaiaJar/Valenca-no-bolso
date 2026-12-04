@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "label": "Página \"Coleta de Lixo\" da Prefeitura, com uma imagem de horários para cada dia da semana",
+    "url": "https://valenca.rj.gov.br/page/e011fe42-f19b-46dc-83e3-5c804330ad5a/coleta-de-lixo",
+    "checkedAt": "2026-12-03"
+  },
+  "days": [
+    {
+      "day": "segunda",
+      "shifts": [
+        {
+          "shift": "manha",
+          "places": [
+            "Rua Vitor Pentagna",
+            "Rua Sabino Dantas",
+            "Loteamento Vitinho",
+            "Biquinha",
+            "Vadinho Fonseca",
+            "Santa Rosa 2",
+            "Cambota",
+            "Cidade de Deus",
+            "São Bento",
+            "Paraíso",
+            "Santa Maria",
+            "Carambita",
+            "Spalla 2",
+            "Machados",
+            "João Bonito",
+            "Horto das Oliveiras",
+            "Santa Luzia e BNH",
+            "Ponte Funda",
+            "Osório",
+            "Spalla 1",
+            "Av. Nilo Peçanha",
+            "Rua Silva Jardim",
+            "Rua Com. José Fonseca",
+            "Rua Domingos Mariano",
+            "Catedral e adjacências",
+            "Rua D. André Arcoverde",
+            "Hospital Escola",
+            "Hospital Maternidade",
+            "Av. Araújo Leite",
+            "Av. Getúlio Vargas",
+            "Cruzeiro",
+            "Rod. Pref. Clóvis Corrêa",
+            "Quirino",
+            "Rua Padre Luna",
+            "São Cristóvão",
+            "Alicácio",
+            "Barroso",
+            "Jardim de Cima e adjacentes",
+            "Novo Horizonte",
+            "Dudu Lopes",
+            "Hildebrando Lopes",
+            "Monte D'Ouro"
+          ]
+        },
+        {
+          "shift": "tarde",
+          "places": [
+            "Jardim Valença",
+            "Parque da Água Fria",
+            "Água Fria",
+            "São José das Palmeiras",
+            "Avenida Silvino Silva",
+            "Av. Geraldo de L. Bastos",
+            "Passagem",
+            "Bairro de Fátima",
+            "Belo Horizonte"
+          ]
+        },
+        {
+          "shift": "noite",
+          "places": [
+            "Rua Tanguara",
+            "Laranjeiras",
+            "Rua Com. José Fonseca",
+            "Rua Domingos Mariano",
+            "Catedral e adjacências",
+            "Rua D. André Arcoverde",
+            "Hospital Escola",
+            "Hospital Maternidade",
+            "Rua Vitor Pentagna",
+            "Floresta",
+            "Caçamba P. Pentagna",
+            "Av. Nilo Peçanha",
+            "Venturão",
+            "Jardim de Cima e adjacentes",
+            "Barroso",
+            "Esplanada do Cruzeiro",
+            "Casa do Arroz",
+            "Rua da Aparecida",
+            "Bramil",
+            "Rua Padre Luna"
+          ]
+        },
+        {
+          "shift": "distritos",
+          "places": [
+            "Conservatória",
+            "Santa Isabel e São Bento",
+            "Barão de Juparanã"
+          ]
+        }
+      ]
+    },
+    {
+      "day": "terca",
+      "shifts": [
+        {
+          "shift": "manha",
+          "places": [
+            "Rua Padre Luna",
+            "Rua Vitor Pentagna",
+            "Benfica",
+            "Unimed",
+            "Serra da Glória",
+            "Parque Pentagna",
+            "Torres Homem",
+            "Vila Progresso",
+            "Chácara Pentagna",
+            "Dona Angelina",
+            "Hospitais",
+            "Hotel dos Engenheiros",
+            "Chacrinha",
+            "Morada do Sol",
+            "Varginha",
+            "Campo Belo",
+            "Canteiro",
+            "Beco do Fórum",
+            "Rua do Barroso",
+            "Estr. Valença x Rio Preto",
+            "Santa Inácia",
+            "Santa Cruz",
+            "Laranjeiras",
+            "Rua D. André Arcoverde",
+            "Serra dos Mascates",
+            "Catedral e adjacências",
+            "Jardim de Cima e adjacentes",
+            "Beco do Tatu",
+            "Esplanada do Cruzeiro",
+            "Aparecida"
+          ]
+        },
+        {
+          "shift": "tarde",
+          "places": [
+            "Vale Verde 1",
+            "Vale Verde 2",
+            "Chica Cobra",
+            "Marquesão",
+            "São Francisco",
+            "Fábricas",
+            "Vale do Sabiá",
+            "Recanto das Maritacas",
+            "Pica Pau",
+            "João Dias",
+            "Monte Belo",
+            "Rod. Pref. Clóvis Corrêa"
+          ]
+        },
+        {
+          "shift": "noite",
+          "places": [
+            "Rua Tanguara",
+            "Laranjeiras",
+            "Rua Com. José Fonseca",
+            "Rua Domingos Mariano",
+            "Catedral e adjacências",
+            "Rua D. André Arcoverde",
+            "Hospital Escola",
+            "Hospital Maternidade",
+            "Rua Vitor Pentagna",
+            "Floresta",
+            "Caçamba P. Pentagna",
+            "Av. Nilo Peçanha",
+            "Venturão",
+            "Jardim de Cima e adjacentes",
+            "Barroso",
+            "Esplanada do Cruzeiro",
+            "Casa do Arroz",
+            "Rua da Aparecida",
+            "Bramil",
+            "Rua Padre Luna"
+          ]
+        },
+        {
+          "shift": "distritos",
+          "places": [
+            "Coroas",
+            "Parapeúna",
+            "Pentagna"
+          ]
+        }
+      ]
+    },
+    {
+      "day": "quarta",
+      "shifts": [
+        {
+          "shift": "manha",
+          "places": [
+            "Rua Vitor Pentagna",
+            "Rua Sabino Dantas",
+            "Loteamento Vitinho",
+            "Biquinha",
+            "Vadinho Fonseca",
+            "Santa Rosa 2",
+            "Cambota",
+            "Cidade de Deus",
+            "Carambita",
+            "Spalla 2",
+            "Machados",
+            "João Bonito",
+            "Horto das Oliveiras",
+            "Santa Luzia e BNH",
+            "Ponte Funda",
+            "Osório",
+            "Spalla 1",
+            "São José das Palmeiras",
+            "Avenida Silvino Silva",
+            "Av. Geraldo de L. Bastos",
+            "Av. Nilo Peçanha",
+            "Rua Silva Jardim",
+            "Rua Com. José Fonseca",
+            "Rua Domingos Mariano",
+            "Catedral e adjacências",
+            "Rua D. André Arcoverde",
+            "Hospital Escola",
+            "Hospital Maternidade",
+            "Av. Araújo Leite",
+            "Av. Getúlio Vargas",
+            "Cruzeiro",
+            "Rod. Pref. Clóvis Corrêa",
+            "Quirino",
+            "Rua Padre Luna",
+            "São Cristóvão",
+            "Alicácio",
+            "Barroso",
+            "Jardim de Cima e adjacentes",
+            "Novo Horizonte",
+            "Dudu Lopes",
+            "Hildebrando Lopes",
+            "Monte D'Ouro",
+            "Bairro de Fátima",
+            "Belo Horizonte",
+            "Santa Terezinha",
+            "Rancho Novo",
+            "Loteamento"
+          ]
+        },
+        {
+          "shift": "tarde",
+          "places": [
+            "Jardim Valença",
+            "Parque da Água Fria",
+            "Água Fria"
+          ]
+        },
+        {
+          "shift": "noite",
+          "places": [
+            "Rua Tanguara",
+            "Laranjeiras",
+            "Rua Com. José Fonseca",
+            "Rua Domingos Mariano",
+            "Catedral e adjacências",
+            "Rua D. André Arcoverde",
+            "Hospital Escola",
+            "Hospital Maternidade",
+            "Rua Vitor Pentagna",
+            "Floresta",
+            "Caçamba P. Pentagna",
+            "Av. Nilo Peçanha",
+            "Venturão",
+            "Jardim de Cima e adjacentes",
+            "Barroso",
+            "Esplanada do Cruzeiro",
+            "Casa do Arroz",
+            "Rua da Aparecida",
+            "Bramil",
+            "Rua Padre Luna"
+          ]
+        },
+        {
+          "shift": "distritos",
+          "places": [
+            "Conservatória",
+            "Barão de Juparanã"
+          ]
+        }
+      ]
+    },
+    {
+      "day": "quinta",
+      "shifts": [
+        {
+          "shift": "manha",
+          "places": [
+            "Rua Padre Luna",
+            "Rua Vitor Pentagna",
+            "Parque Pentagna",
+            "Torres Homem",
+            "Chácara Pentagna",
+            "Hotel dos Engenheiros",
+            "Rod. Pref. Clóvis Corrêa",
+            "Dona Angelina",
+            "Hospitais",
+            "Vila Progresso",
+            "Serra da Glória",
+            "Unimed",
+            "Benfica",
+            "Chacrinha",
+            "Morada do Sol",
+            "Varginha",
+            "Campo Belo",
+            "Canteiro",
+            "Vale Verde 1",
+            "Vale Verde 2",
+            "Chica Cobra",
+            "Marquesão",
+            "Hospital Veterinário",
+            "São Francisco",
+            "Pica Pau",
+            "Beco do Fórum",
+            "Barroso",
+            "Estr. Valença x Rio Preto",
+            "Santa Inácia",
+            "Santa Cruz",
+            "Laranjeiras",
+            "Beco do Tatu",
+            "Aparecida",
+            "João Dias",
+            "Monte Belo",
+            "Catedral e adjacências",
+            "Jardim de Cima e adjacentes",
+            "Rua D. André Arcoverde",
+            "Serra dos Mascates",
+            "Esplanada do Cruzeiro"
+          ]
+        }
+      ]
+    },
+    {
+      "day": "sexta",
+      "shifts": [
+        {
+          "shift": "manha",
+          "places": [
+            "Rua Vitor Pentagna",
+            "Rua Sabino Dantas",
+            "Loteamento Vitinho",
+            "Biquinha",
+            "Vadinho Fonseca",
+            "Santa Rosa 2",
+            "Cambota",
+            "Cidade de Deus",
+            "São Bento",
+            "Paraíso",
+            "Santa Maria",
+            "Carambita",
+            "Spalla 2",
+            "Machados",
+            "João Bonito",
+            "Horto das Oliveiras",
+            "Santa Luzia e BNH",
+            "Ponte Funda",
+            "Osório",
+            "Spalla 1",
+            "São José das Palmeiras",
+            "Av. Nilo Peçanha",
+            "Rua Silva Jardim",
+            "Rua Com. José Fonseca",
+            "Rua Domingos Mariano",
+            "Catedral e adjacências",
+            "Rua D. André Arcoverde",
+            "Hospital Escola",
+            "Hospital Maternidade",
+            "Av. Araújo Leite",
+            "Av. Getúlio Vargas",
+            "Cruzeiro",
+            "Rod. Pref. Clóvis Corrêa",
+            "Quirino",
+            "Rua Padre Luna",
+            "São Cristóvão",
+            "Alicácio",
+            "Barroso",
+            "Jardim de Cima e adjacentes",
+            "Novo Horizonte",
+            "Dudu Lopes",
+            "Hildebrando Lopes",
+            "Monte D'Ouro"
+          ]
+        },
+        {
+          "shift": "tarde",
+          "places": [
+            "Jardim Valença",
+            "Parque da Água Fria",
+            "Água Fria",
+            "Avenida Silvino Silva",
+            "Av. Geraldo de L. Bastos",
+            "Passagem",
+            "Bairro de Fátima",
+            "Belo Horizonte"
+          ]
+        },
+        {
+          "shift": "noite",
+          "places": [
+            "Rua Tanguara",
+            "Laranjeiras",
+            "Rua Com. José Fonseca",
+            "Rua Domingos Mariano",
+            "Catedral e adjacências",
+            "Rua D. André Arcoverde",
+            "Hospital Escola",
+            "Hospital Maternidade",
+            "Rua Vitor Pentagna",
+            "Floresta",
+            "Caçamba P. Pentagna",
+            "Av. Nilo Peçanha",
+            "Venturão",
+            "Jardim de Cima e adjacentes",
+            "Barroso",
+            "Esplanada do Cruzeiro",
+            "Casa do Arroz",
+            "Rua da Aparecida",
+            "Bramil",
+            "Rua Padre Luna"
+          ]
+        },
+        {
+          "shift": "distritos",
+          "places": [
+            "Conservatória",
+            "Santa Isabel",
+            "Barão de Juparanã"
+          ]
+        }
+      ]
+    },
+    {
+      "day": "sabado",
+      "shifts": [
+        {
+          "shift": "manha",
+          "places": [
+            "Rua Padre Luna",
+            "Rua Vitor Pentagna",
+            "Benfica",
+            "Unimed",
+            "Serra da Glória",
+            "Parque Pentagna",
+            "Torres Homem",
+            "Vila Progresso",
+            "Chácara Pentagna",
+            "Dona Angelina",
+            "Hospitais",
+            "Hotel dos Engenheiros",
+            "Chacrinha",
+            "Morada do Sol",
+            "Varginha",
+            "Campo Belo",
+            "Canteiro",
+            "Vale Verde 1",
+            "São Francisco",
+            "RJ 145",
+            "Beco do Fórum",
+            "Rua do Barroso",
+            "Estr. Valença x Pentagna",
+            "Santa Cruz",
+            "Laranjeiras",
+            "Rua D. André Arcoverde",
+            "Serra dos Mascates",
+            "Catedral e adjacências",
+            "Jardim de Cima e adjacentes",
+            "Beco do Tatu",
+            "Esplanada do Cruzeiro",
+            "Aparecida",
+            "João Dias",
+            "Monte Belo",
+            "Santa Terezinha",
+            "Rancho Novo",
+            "Loteamento",
+            "Barroso"
+          ]
+        },
+        {
+          "shift": "tarde",
+          "places": [
+            "Av. Geraldo de L. Bastos",
+            "Casa do Arroz",
+            "Avenida Borba",
+            "Esplanada do Cruzeiro",
+            "Bramil",
+            "Rua da Aparecida",
+            "Av. Silvina B. Graciosa",
+            "Laranjeiras",
+            "Rua Com. José Fonseca",
+            "Rua Domingos Mariano",
+            "Rua D. André Arcoverde",
+            "Catedral e adjacências",
+            "Rua Vitor Pentagna",
+            "Floresta",
+            "Av. Nilo Peçanha",
+            "Jardim de Cima e adjacentes",
+            "Venturão",
+            "Centro"
+          ]
+        },
+        {
+          "shift": "distritos",
+          "places": [
+            "Conservatória",
+            "Parapeúna",
+            "Pentagna"
+          ]
+        }
+      ]
+    },
+    {
+      "day": "domingo",
+      "note": "A partir das 8h.",
+      "shifts": [
+        {
+          "shift": "dia",
+          "places": [
+            "Rua Tanguara",
+            "Laranjeiras",
+            "Rua Com. José Fonseca",
+            "Rua Domingos Mariano",
+            "Catedral e adjacências",
+            "Rua D. André Arcoverde",
+            "Hospital Escola",
+            "Hospital Maternidade",
+            "Rua Vitor Pentagna",
+            "Caçamba P. Pentagna",
+            "Floresta",
+            "Av. Nilo Peçanha",
+            "Venturão",
+            "Jardim de Cima e adjacentes",
+            "Barroso",
+            "Jardim Valença",
+            "Hildebrando Lopes",
+            "Rua Antônio Stivanin",
+            "Carambita",
+            "Av. Geraldo de L. Bastos",
+            "Esplanada do Cruzeiro",
+            "Casa do Arroz",
+            "Rua da Aparecida",
+            "Bramil",
+            "Rua Padre Luna"
+          ]
+        }
+      ]
+    }
+  ]
+}

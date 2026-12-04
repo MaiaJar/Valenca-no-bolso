@@ -120,6 +120,11 @@ const nextShows = [...week, ...later].slice(0, 3);
         <p class="home__bus">Secretarias, subprefeituras, Guarda, Câmara e postos de saúde, com a fonte oficial.</p>
         <p class="home__more"><a href={href('/telefones/')}>Ver telefones</a></p>
       </section>
+      <section aria-labelledby="home-coleta">
+        <h2 id="home-coleta">Coleta de lixo</h2>
+        <p class="home__bus">Em que dias e turnos o caminhão passa no seu bairro, rua ou distrito.</p>
+        <p class="home__more"><a href={href('/coleta/')}>Ver dias da coleta</a></p>
+      </section>
     </aside>
   </div>
 </BaseLayout>
