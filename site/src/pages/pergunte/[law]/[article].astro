@@ -4,7 +4,7 @@
  * where it sits in the law, the official PDF page and the articles around it.
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { allLaws } from '../../../lib/laws-data';
+import { allLaws, lawQuestions } from '../../../lib/laws-data';
 import { citation, paragraphs, pdfAt } from '../../../lib/laws';
 import { href, formatDate } from '../../../lib/format';
 import type { Law, LawArticle } from '../../../schemas/law';
@@ -27,6 +27,7 @@ const { law, article, prev, next } = Astro.props as {
 const title = citation(law, article);
 const where = [law.shortTitle, ...article.path].join(' · ');
 const first = paragraphs(article)[0];
+const asked = lawQuestions().filter((q) => q.cites.some((c) => c.law === law.slug && c.article === article.id));
 ---
 <BaseLayout title={title} description={first.length > 150 ? `${first.slice(0, 147)}...` : first}>
   <div class="container art" data-pagefind-filter="secao:Pergunte às leis">
@@ -47,6 +48,11 @@ const first = paragraphs(article)[0];
       <p>
         <a href={href(`/pergunte/${law.slug}/#${article.id}`)}>Ler este artigo dentro da lei inteira</a>
       </p>
+      {asked.map((q) => (
+        <p>
+          <a href={href(`/pergunte/#${q.id}`)}>Pergunta comum: {q.question}</a>
+        </p>
+      ))}
       {law.note && <p class="art__note">{law.note}</p>}
       <p class="art__note">
         Texto tirado do PDF publicado pela Prefeitura, conferido em {formatDate(law.source.checkedAt)}. Isto não é

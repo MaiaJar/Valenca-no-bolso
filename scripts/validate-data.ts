@@ -15,6 +15,7 @@ import { ContactsSchema } from '../site/src/schemas/contacts.ts';
 import { WasteCollectionSchema } from '../site/src/schemas/waste.ts';
 import { FinancesSchema } from '../site/src/schemas/finances.ts';
 import { LawSchema } from '../site/src/schemas/law.ts';
+import { LawQuestionsSchema } from '../site/src/schemas/law-questions.ts';
 
 const DIR = new URL('../data/opportunities/', import.meta.url).pathname;
 const PHOTOS = new URL('../data/photos.json', import.meta.url).pathname;
@@ -110,8 +111,25 @@ export async function validateLaws(): Promise<string[]> {
   return errors;
 }
 
+/** Every question cites articles that exist in data/laws. */
+export async function validateLawQuestions(): Promise<string[]> {
+  const file = new URL('../data/law-questions.json', import.meta.url).pathname;
+  if (!existsSync(file)) return [];
+  const result = LawQuestionsSchema.safeParse(JSON.parse(await readFile(file, 'utf8')));
+  if (!result.success) return result.error.issues.map((i) => `law-questions.json: ${i.path.join('.')}: ${i.message}`);
+  const dir = new URL('../data/laws/', import.meta.url).pathname;
+  const known = new Set<string>();
+  for (const name of (await readdir(dir)).filter((f) => f.endsWith('.json'))) {
+    const law = JSON.parse(await readFile(join(dir, name), 'utf8'));
+    for (const a of law.articles) known.add(`${law.slug}/${a.id}`);
+  }
+  return result.data.questions.flatMap((q) =>
+    q.cites.filter((c) => !known.has(`${c.law}/${c.article}`)).map((c) => `law-questions.json: ${q.id} cites ${c.law}/${c.article}, which does not exist`),
+  );
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste()), ...(await validateFinances()), ...(await validateLaws())];
+  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste()), ...(await validateFinances()), ...(await validateLaws()), ...(await validateLawQuestions())];
   if (errors.length) {
     console.error(`✗ ${errors.length} problem(s) in data/:\n  ` + errors.join('\n  '));
     process.exit(1);

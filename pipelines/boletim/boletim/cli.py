@@ -21,6 +21,7 @@
 from __future__ import annotations
 
 import argparse
+import time
 import sys
 
 from datetime import datetime
@@ -147,10 +148,22 @@ def cmd_questions(args) -> int:
             out.append({**kept[q.id], "question": q.question, "topic": q.topic})
             continue
         candidates = questions.rank(docs, f"{q.question} {q.keywords}", q.laws, k=10)
-        try:
-            answer = questions.parse(client.ask(questions.question_text(q, candidates), questions.PROMPT), candidates)
-        except RateLimited:
-            print("Limite da API atingido; o resto fica para a próxima rodada.")
+        answer, stop = None, False
+        for attempt in range(3):
+            try:
+                answer = questions.parse(client.ask(questions.question_text(q, candidates), questions.PROMPT), candidates)
+                break
+            except RateLimited:
+                print("Limite da API atingido; o resto fica para a próxima rodada.")
+                stop = True
+                break
+            except RuntimeError as error:  # 503 "high demand" is common on the free tier
+                print(f"  {q.id}: {str(error)[:80]}; tentando de novo")
+                time.sleep(20 * (attempt + 1))
+        else:
+            print("A API não respondeu; o resto fica para a próxima rodada.")
+            stop = True
+        if stop:
             break
         if answer is None:
             print(f"- {q.id}: sem resposta segura, ficou de fora")

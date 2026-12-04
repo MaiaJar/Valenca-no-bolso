@@ -6,13 +6,22 @@
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/common/Icon.astro';
-import { allLaws } from '../../lib/laws-data';
+import { allLaws, lawQuestions } from '../../lib/laws-data';
+import { citation } from '../../lib/laws';
 import { href, formatDate } from '../../lib/format';
 
 const laws = allLaws();
 const total = laws.reduce((n, l) => n + l.articles.length, 0);
 const base = import.meta.env.BASE_URL;
 const examples = ['calçada', 'barulho', 'IPTU', 'árvore', 'alvará', 'animais'];
+const questions = lawQuestions();
+const bySlug = new Map(laws.map((l) => [l.slug, l]));
+const topics = [...new Set(questions.map((q) => q.topic))];
+const cite = (law: string, article: string) => {
+  const l = bySlug.get(law)!;
+  const a = l.articles.find((x) => x.id === article)!;
+  return { label: citation(l, a), url: href(`/pergunte/${law}/${article}/`) };
+};
 ---
 <BaseLayout
   title="Pergunte às leis de Valença"
@@ -47,6 +56,43 @@ const examples = ['calçada', 'barulho', 'IPTU', 'árvore', 'alvará', 'animais'
       As leis mudam e um artigo pode depender de outros. Isto não é orientação jurídica: para um caso concreto, procure a
       Prefeitura, a Defensoria Pública ou um advogado.
     </p>
+
+    {
+      questions.length > 0 && (
+        <section class="ask__faq" aria-labelledby="perguntas">
+          <h2 id="perguntas">Perguntas comuns</h2>
+          <p class="ask__intro">
+            Respostas curtas escritas com ajuda de inteligência artificial a partir dos artigos citados, e revisadas antes
+            de entrar no site. O que vale é o texto da lei: confira sempre os artigos.
+          </p>
+          {topics.map((topic) => (
+            <div class="ask__topic">
+              <h3>{topic}</h3>
+              {questions
+                .filter((q) => q.topic === topic)
+                .map((q) => (
+                  <details id={q.id}>
+                    <summary>{q.question}</summary>
+                    <p>{q.answer}</p>
+                    <p class="ask__cites">
+                      {q.cites.length === 1 ? 'Artigo citado: ' : 'Artigos citados: '}
+                      {q.cites.map((c, i) => {
+                        const x = cite(c.law, c.article);
+                        return (
+                          <>
+                            {i > 0 && ', '}
+                            <a href={x.url}>{x.label}</a>
+                          </>
+                        );
+                      })}
+                    </p>
+                  </details>
+                ))}
+            </div>
+          ))}
+        </section>
+      )
+    }
 
     <section class="ask__laws" aria-labelledby="as-leis">
       <h2 id="as-leis">As leis que estão aqui</h2>
@@ -260,6 +306,36 @@ const examples = ['calçada', 'barulho', 'IPTU', 'árvore', 'alvará', 'animais'
     color: inherit;
     font-weight: 700;
     padding-inline: 2px;
+  }
+  .ask__faq {
+    display: grid;
+    gap: var(--s-4);
+    max-width: var(--measure);
+  }
+  .ask__faq h2,
+  .ask__topic h3 {
+    font-size: var(--text-md);
+    color: var(--color-primary);
+    margin-bottom: var(--s-1);
+  }
+  .ask__faq details {
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--s-3);
+  }
+  .ask__faq summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .ask__faq details p {
+    margin-top: var(--s-2);
+  }
+  .ask__faq details:target {
+    outline: 3px solid var(--color-ochre);
+    outline-offset: var(--s-1);
+  }
+  .ask__cites {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
   }
   .ask__laws {
     display: grid;
