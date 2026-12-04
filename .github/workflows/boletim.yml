@@ -27,7 +27,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [run, summarize, refresh, list, preview, dump, laws-preview, laws]
+        options: [run, summarize, refresh, list, preview, dump, laws-preview, laws, questions]
         default: run
       urls:
         description: PDF URLs separated by spaces (preview and dump)
@@ -92,6 +92,21 @@ jobs:
           git commit -q -m "Pergunte às leis: textos relidos dos PDFs oficiais"
           git push --force origin leis/atualizacao
           echo "Abra o PR: https://github.com/$GITHUB_REPOSITORY/compare/main...leis/atualizacao?quick_pull=1" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Common questions about the laws, into a review branch (ADR 0023)
+        if: inputs.mode == 'questions'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BOLETIM_MODEL: ${{ vars.BOLETIM_MODEL }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B leis/perguntas
+          (cd pipelines/boletim && uv run python -m boletim.cli questions | tee "$GITHUB_STEP_SUMMARY")
+          git add data/law-questions.json
+          if git diff --cached --quiet; then echo "Nenhuma resposta nova."; exit 0; fi
+          git commit -q -m "Pergunte às leis: respostas às perguntas comuns, para revisar"
+          git push --force origin leis/perguntas
 
       - name: Continue the pending branch, if any
         if: github.event_name == 'schedule' || inputs.mode == 'run' || inputs.mode == 'refresh' || inputs.mode == 'summarize'
