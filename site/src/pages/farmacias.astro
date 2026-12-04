@@ -1,67 +1,164 @@
 ---
 /**
- * Farmácia de plantão. The Prefeitura publishes the night duty roster on its
- * portal, but the latest table ended on 31/12/2025. Until a current table is
- * published, this page says so, shows what the law requires and links to the
- * official page. The watcher follows that page (watch/sources.json) and the
- * table will be added from the official source only.
+ * Farmácia de plantão (ADR 0024): the roster signed by the Prefeitura for
+ * 01/05/2026 to 31/12/2026, transcribed into data/pharmacy-duty.json. The
+ * site rebuilds every night, so "hoje" is right at build time; a small script
+ * moves it to the visitor's date if the page is older than that.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/common/Icon.astro';
+import raw from '../../../data/pharmacy-duty.json';
+import { PharmacyDutySchema } from '../schemas/pharmacy-duty';
+import { dutyOn, pharmacyName, datesFrom, type Duty } from '../lib/pharmacy';
+import { todayInValenca } from '../lib/dates';
+import { formatDate } from '../lib/format';
 
-const OFFICIAL = 'https://valenca.rj.gov.br/page/9c098eba-55ff-44e5-a867-e067113cace9/plantao-das-farmacias';
-const POSTURAS = 'https://valenca.rj.gov.br/wp-content/uploads/2024/12/lei-complementar-280-Codigo-de-Posturas.pdf';
-const CHECKED = '03/12/2026';
-const REQUESTED = '03/12/2026';
+const data = PharmacyDutySchema.parse(raw);
+const today = todayInValenca();
+const ended = today > data.period.to;
+const WEEKDAYS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+const MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const weekday = (iso: string) => WEEKDAYS[new Date(`${iso}T12:00:00Z`).getUTCDay()];
+const label = (iso: string) => `${weekday(iso)}, ${formatDate(iso).slice(0, 5)}`;
+const names = (ids: string[]) => ids.map((i) => pharmacyName(data, i)).join(', ').replace(/, ([^,]*)$/, ' e $1');
+const upcoming = datesFrom(data, today).map((d) => dutyOn(data, d));
+const byMonth = new Map<string, Duty[]>();
+for (const d of upcoming) {
+  const key = d.date.slice(0, 7);
+  byMonth.set(key, [...(byMonth.get(key) ?? []), d]);
+}
+const POSTURAS = 'https://gestor.valenca.rj.gov.br/uploads/uploads/2024/12/lei-complementar-280-Codigo-de-Posturas.pdf';
+// Compact copy for the script: date -> [kind, night ids, day ids].
+const forScript = Object.fromEntries(datesFrom(data, data.period.from).map((d) => {
+  const x = dutyOn(data, d);
+  return [d, [x.kind, x.night.map((i) => pharmacyName(data, i)), x.day.map((i) => pharmacyName(data, i))]];
+}));
+const todayDuty = dutyOn(data, today);
 ---
 <BaseLayout
-  title="Farmácia de plantão em Valença"
-  description="Onde está a escala de plantão das farmácias de Valença, o que a lei manda e como achar a farmácia aberta à noite."
+  title="Farmácia de plantão em Valença hoje"
+  description="Qual farmácia está de plantão hoje à noite em Valença, nos domingos e feriados, pela tabela oficial da Prefeitura."
 >
   <div class="container pharmacy">
     <header class="pharmacy__head">
       <h1>Farmácia de plantão</h1>
       <p class="pharmacy__lead">
-        À noite, das 21h às 8h, as farmácias de Valença se revezam num plantão definido pela Prefeitura.
+        Nos dias de semana, uma farmácia fica aberta das 21h às 8h do dia seguinte. Nos domingos e feriados, algumas abrem
+        das 8h às 21h e uma fica aberta 24 horas.
       </p>
     </header>
 
-    <aside class="pharmacy__notice" aria-labelledby="sem-escala">
-      <h2 id="sem-escala"><Icon name="alert" size={20} /> A escala de 2026 ainda não foi publicada</h2>
-      <p>
-        A última tabela no <a href={OFFICIAL} rel="noopener">portal da Prefeitura</a> vale de 01/05/2025 a 31/12/2025
-        (conferido em {CHECKED}). Pedimos a escala atual à Secretaria Municipal de Saúde em {REQUESTED}. Quando ela for
-        publicada, a tabela aparece aqui com o dia de hoje em destaque.
-      </p>
-      <p>Não montamos a escala por conta própria: se o site errar, alguém pode ir de madrugada a uma farmácia fechada.</p>
-    </aside>
+    {
+      ended ? (
+        <aside class="pharmacy__notice" aria-labelledby="sem-escala">
+          <h2 id="sem-escala">
+            <Icon name="alert" size={20} /> A tabela publicada terminou em {formatDate(data.period.to)}
+          </h2>
+          <p>
+            A Prefeitura ainda não publicou a escala nova no <a href={data.source.url} rel="noopener">portal</a>. Olhe a
+            placa na porta de qualquer farmácia fechada: ela diz qual está de plantão.
+          </p>
+        </aside>
+      ) : (
+        <section class="pharmacy__today" aria-labelledby="hoje" data-today={today}>
+          <h2 id="hoje">
+            Hoje, <span data-slot="date">{label(today)}</span>
+          </h2>
+          <div data-slot="body">
+            {todayDuty.kind === 'night' && (
+              <p class="pharmacy__big">
+                <strong>{names(todayDuty.night)}</strong>
+                <span>das 21h de hoje às 8h de amanhã</span>
+              </p>
+            )}
+            {todayDuty.kind === 'sunday' && (
+              <>
+                <p class="pharmacy__big">
+                  <strong>{names(todayDuty.night)}</strong>
+                  <span>aberta 24 horas</span>
+                </p>
+                <p>Das 8h às 21h também abrem: {names(todayDuty.day)}.</p>
+              </>
+            )}
+            {todayDuty.kind === 'none' && <p>A tabela da Prefeitura não traz plantão para hoje.</p>}
+          </div>
+          <p class="pharmacy__small" data-slot="dawn">
+            De madrugada, antes das 8h, vale o plantão da noite anterior.
+          </p>
+        </section>
+      )
+    }
 
-    <section aria-labelledby="enquanto-isso" class="pharmacy__section">
-      <h2 id="enquanto-isso">Enquanto isso</h2>
+    {
+      !ended && (
+        <section aria-labelledby="proximos" class="pharmacy__section">
+          <h2 id="proximos">Próximos dias</h2>
+          {[...byMonth.entries()].map(([month, days], i) => (
+            <details open={i === 0}>
+              <summary>{MONTHS[Number(month.slice(5)) - 1].replace(/^./, (c) => c.toUpperCase())} de {month.slice(0, 4)}</summary>
+              <ul class="pharmacy__days">
+                {days.map((d) => (
+                  <li data-date={d.date} class={d.kind === 'sunday' ? 'is-sunday' : undefined}>
+                    <span class="pharmacy__date">{label(d.date)}</span>
+                    {d.kind === 'night' && <span>{names(d.night)}, das 21h às 8h</span>}
+                    {d.kind === 'sunday' && (
+                      <span>
+                        <strong>{names(d.night)}, 24 horas.</strong> Das 8h às 21h: {names(d.day)}.
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+          <p class="pharmacy__small">
+            A tabela publicada vai até {formatDate(data.period.to)}. Domingos e feriados aparecem destacados.
+          </p>
+        </section>
+      )
+    }
+
+    <section aria-labelledby="dicas" class="pharmacy__section">
+      <h2 id="dicas">Antes de sair de casa</h2>
       <ul class="pharmacy__list">
+        <li><strong>Ligue antes</strong> para confirmar que a farmácia está de plantão naquela noite.</li>
         <li>
           <strong>Olhe a porta da farmácia fechada.</strong> O Código de Posturas manda a farmácia fechada colocar uma
-          placa na porta dizendo qual farmácia está de plantão (art. 150, § 2º).
+          placa dizendo qual está de plantão (art. 150, § 2º).
         </li>
-        <li>
-          <strong>Sempre há uma aberta.</strong> A mesma lei obriga pelo menos uma farmácia de plantão 24 horas por dia,
-          em rodízio definido pelo município, na cidade e em cada distrito (art. 150, § 1º).
-        </li>
-        <li>
-          <strong>Ligue antes de sair</strong> para confirmar que a farmácia está de plantão naquela noite.
-        </li>
-        <li>
-          <strong>Em emergência, ligue 192 (SAMU).</strong>
-        </li>
+        <li><strong>Em emergência, ligue 192 (SAMU).</strong></li>
       </ul>
     </section>
 
     <p class="pharmacy__sources">
-      Fontes: <a href={POSTURAS} rel="noopener">Código de Posturas de Valença (Lei Complementar nº 280/2024), art. 150</a>;
-      <a href={OFFICIAL} rel="noopener">página "Plantão das Farmácias" da Prefeitura</a>.
+      Fonte: <a href={data.source.url} rel="noopener">{data.source.label}</a>, assinada em {formatDate(data.signedAt)} e
+      conferida em {formatDate(data.source.checkedAt)}; <a href={POSTURAS} rel="noopener">Código de Posturas, art. 150</a>.
+      {data.sourceIssues.map((issue) => <> {issue}</>)}
     </p>
   </div>
 </BaseLayout>
+
+<script is:inline define:vars={{ forScript, WEEKDAYS }}>
+  // The page is rebuilt every night; this only matters for a page opened from cache on a later day.
+  const box = document.querySelector('[data-today]');
+  const now = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+  document.querySelectorAll('[data-date]').forEach((li) => {
+    if (li.dataset.date < now) li.hidden = true;
+    if (li.dataset.date === now) li.classList.add('is-today');
+  });
+  if (box && box.dataset.today !== now) {
+    const d = forScript[now];
+    const [, m, day] = now.split('-');
+    box.querySelector('[data-slot="date"]').textContent = `${WEEKDAYS[new Date(now + 'T12:00:00Z').getUTCDay()]}, ${day}/${m}`;
+    const body = box.querySelector('[data-slot="body"]');
+    body.replaceChildren();
+    const p = document.createElement('p');
+    if (!d) p.textContent = 'A tabela publicada não cobre o dia de hoje.';
+    else if (d[0] === 'night') p.textContent = `${d[1].join(' e ')}, das 21h de hoje às 8h de amanhã.`;
+    else p.textContent = `${d[1].join(' e ')}, aberta 24 horas. Das 8h às 21h também abrem: ${d[2].join(', ').replace(/, ([^,]*)$/, ' e $1')}.`;
+    body.append(p);
+  }
+</script>
 
 <style>
   .pharmacy {
@@ -117,6 +214,72 @@ const REQUESTED = '03/12/2026';
     padding-left: var(--s-6);
     margin: 0;
     max-width: var(--measure);
+  }
+  .pharmacy__today {
+    display: grid;
+    gap: var(--s-3);
+    padding: var(--s-6);
+    background: var(--color-surface);
+    border-radius: var(--panel-radius);
+    border-left: 6px solid var(--color-primary);
+    max-width: var(--measure);
+  }
+  .pharmacy__today h2 {
+    font-size: var(--text-lg);
+  }
+  .pharmacy__big {
+    display: grid;
+    gap: var(--s-1);
+  }
+  .pharmacy__big strong {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    line-height: 1.15;
+  }
+  .pharmacy__small {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+    max-width: var(--measure);
+  }
+  .pharmacy details {
+    max-width: var(--measure);
+  }
+  .pharmacy summary {
+    cursor: pointer;
+    font-weight: 700;
+    padding-block: var(--s-2);
+  }
+  .pharmacy__days {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+  .pharmacy__days li {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: var(--s-3);
+    padding: var(--s-2) var(--s-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .pharmacy__days li[hidden] {
+    display: none;
+  }
+  .pharmacy__days li.is-sunday {
+    background: var(--color-surface);
+  }
+  .pharmacy__days li.is-today {
+    outline: 3px solid var(--color-ochre);
+    outline-offset: -3px;
+  }
+  .pharmacy__date {
+    font-weight: 700;
+  }
+  @media (max-width: 30rem) {
+    .pharmacy__days li {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
   }
   .pharmacy__sources {
     font-size: var(--text-sm);

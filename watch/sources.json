@@ -43,9 +43,9 @@
       "related": null
     },
     {
-      "id": "prefeitura-plantao-farmacias",
+      "id": "prefeitura-tabela-plantao-farmacias",
       "name": "Prefeitura: plantão das farmácias",
-      "url": "https://valenca.rj.gov.br/page/9c098eba-55ff-44e5-a867-e067113cace9/plantao-das-farmacias",
+      "url": "https://valenca.rj.gov.br/page/66f2d5de-65a3-4876-a058-8abd4de3e4b7/informe-asscom-tabela-de-plantao-das-farmacias",
       "mode": "text",
       "textPattern": "[Pp]ara o per[íi]odo de \\d{2}/\\d{2}/\\d{4} a \\d{2}/\\d{2}/\\d{4}",
       "related": null
