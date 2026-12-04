@@ -16,6 +16,7 @@ import { getPhoto } from '../lib/photos';
 import { HOME_PHOTO } from '../config';
 import { dayParts, splitSessions, timeLabel } from '../lib/agenda';
 import { href } from '../lib/format';
+import { THEMES } from '../lib/nav';
 
 const today = todayInValenca();
 const all = (await getCollection('opportunities', ({ data }) => data.status !== 'draft')).map((e) => e.data);
@@ -36,6 +37,27 @@ const nextShows = [...week, ...later].slice(0, 3);
       <h1 id="titulo">O que está aberto em Valença</h1>
       <p>Cursos, concursos e editais da cidade explicados em linguagem simples, com prazo e link da fonte oficial.</p>
     </div>
+  </section>
+
+  <section class="container--wide themes" id="temas" aria-labelledby="temas-titulo">
+    <h2 id="temas-titulo">O que você procura?</h2>
+    <ul class="themes__grid">
+      {
+        THEMES.map((t) => (
+          <li class={`themes__tile themes__tile--${t.id}`}>
+            <h3>{t.title}</h3>
+            <ul>
+              {t.links.map((l) => (
+                <li>
+                  <a href={href(l.path)}>{l.label}</a>
+                  {l.hint && <span>{l.hint}</span>}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <div class="container--wide home">
@@ -99,42 +121,72 @@ const nextShows = [...week, ...later].slice(0, 3);
           </section>
         )
       }
-      <section aria-labelledby="home-onibus">
-        <h2 id="home-onibus">Ônibus</h2>
-        <p class="home__bus">
-          Horários e tarifas das linhas que ligam Valença e os distritos a outras cidades, do DETRO-RJ, e da linha
-          Parapeúna x Valença, pelo quadro da rodoviária.
-        </p>
-        <p class="home__more"><a href={href('/onibus/')}>Ver horários</a></p>
-      </section>
-      <section aria-labelledby="home-farmacias">
-        <h2 id="home-farmacias">Farmácia de plantão</h2>
-        <p class="home__bus">
-          A escala de 2026 ainda não foi publicada pela Prefeitura. Veja o que a lei garante e como achar a farmácia
-          aberta à noite.
-        </p>
-        <p class="home__more"><a href={href('/farmacias/')}>Ver plantão</a></p>
-      </section>
-      <section aria-labelledby="home-telefones">
-        <h2 id="home-telefones">Telefones e endereços</h2>
-        <p class="home__bus">Secretarias, subprefeituras, Guarda, Câmara e postos de saúde, com a fonte oficial.</p>
-        <p class="home__more"><a href={href('/telefones/')}>Ver telefones</a></p>
-      </section>
-      <section aria-labelledby="home-coleta">
-        <h2 id="home-coleta">Coleta de lixo</h2>
-        <p class="home__bus">Em que dias e turnos o caminhão passa no seu bairro, rua ou distrito.</p>
-        <p class="home__more"><a href={href('/coleta/')}>Ver dias da coleta</a></p>
-      </section>
-      <section aria-labelledby="home-dinheiro">
-        <h2 id="home-dinheiro">Para onde vai o dinheiro</h2>
-        <p class="home__bus">Quanto a Prefeitura gastou em saúde, educação e cada outra área, pelos relatórios entregues ao Tesouro Nacional.</p>
-        <p class="home__more"><a href={href('/dinheiro/')}>Ver os gastos</a></p>
-      </section>
     </aside>
   </div>
 </BaseLayout>
 
 <style>
+  .themes {
+    display: grid;
+    gap: var(--s-4);
+    padding-block: var(--s-8) 0;
+  }
+  .themes > h2 {
+    font-size: var(--text-xl);
+  }
+  .themes__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--s-4);
+  }
+  .themes__tile {
+    display: grid;
+    align-content: start;
+    gap: var(--s-3);
+    padding: var(--s-4) var(--s-4) var(--s-4);
+    background: var(--color-surface);
+    border-radius: var(--panel-radius);
+    --tile-accent: var(--color-primary);
+  }
+  .themes__tile--saude,
+  .themes__tile--cultura {
+    --tile-accent: var(--color-ochre);
+  }
+  .themes__tile h3 {
+    font-size: var(--text-lg);
+  }
+  .themes__tile h3::before {
+    content: '';
+    display: block;
+    inline-size: 2.5rem;
+    block-size: 4px;
+    margin-bottom: var(--s-2);
+    border-radius: 2px;
+    background: var(--tile-accent);
+  }
+  .themes__tile ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .themes__tile li {
+    display: grid;
+  }
+  .themes__tile a {
+    font-weight: 700;
+  }
+  .themes__tile a::after {
+    content: ' →';
+  }
+  .themes__tile span {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
   .hero {
     position: relative;
     min-height: clamp(22rem, 62vh, 40rem);
@@ -248,8 +300,7 @@ const nextShows = [...week, ...later].slice(0, 3);
     font-weight: 700;
     color: var(--color-ink);
   }
-  .shows__meta,
-  .home__bus {
+  .shows__meta {
     font-size: var(--text-sm);
     color: var(--color-ink-soft);
   }
