@@ -30,7 +30,7 @@ export const ESSENTIAL_PAGES = [
 /** Styles, scripts and fonts the pages need; photos are saved when seen. */
 export function precacheList(files: string[]): string[] {
   const assets = files.filter((f) => f.startsWith('_astro/') && /\.(css|js|woff2)$/.test(f));
-  const extra = ['manifest.webmanifest', 'favicon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
+  const extra = ['manifest.webmanifest', 'favicon.svg', 'header-art.webp', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
   const pages = ESSENTIAL_PAGES.filter((p) => files.includes(`${p}index.html`));
   return [...pages, ...extra.filter((f) => files.includes(f)), ...assets.sort()];
 }
