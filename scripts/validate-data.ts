@@ -15,6 +15,7 @@ import { ContactsSchema } from '../site/src/schemas/contacts.ts';
 import { WasteCollectionSchema } from '../site/src/schemas/waste.ts';
 import { FinancesSchema } from '../site/src/schemas/finances.ts';
 import { LawSchema } from '../site/src/schemas/law.ts';
+import { PharmacyDutySchema } from '../site/src/schemas/pharmacy-duty.ts';
 import { LawQuestionsSchema } from '../site/src/schemas/law-questions.ts';
 
 const DIR = new URL('../data/opportunities/', import.meta.url).pathname;
@@ -111,6 +112,12 @@ export async function validateLaws(): Promise<string[]> {
   return errors;
 }
 
+export async function validatePharmacyDuty(): Promise<string[]> {
+  const file = new URL('../data/pharmacy-duty.json', import.meta.url).pathname;
+  const result = PharmacyDutySchema.safeParse(JSON.parse(await readFile(file, 'utf8')));
+  return result.success ? [] : result.error.issues.map((i) => `pharmacy-duty.json: ${i.path.join('.')}: ${i.message}`);
+}
+
 /** Every question cites articles that exist in data/laws. */
 export async function validateLawQuestions(): Promise<string[]> {
   const file = new URL('../data/law-questions.json', import.meta.url).pathname;
@@ -129,7 +136,7 @@ export async function validateLawQuestions(): Promise<string[]> {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste()), ...(await validateFinances()), ...(await validateLaws()), ...(await validateLawQuestions())];
+  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste()), ...(await validateFinances()), ...(await validateLaws()), ...(await validateLawQuestions()), ...(await validatePharmacyDuty())];
   if (errors.length) {
     console.error(`✗ ${errors.length} problem(s) in data/:\n  ` + errors.join('\n  '));
     process.exit(1);
