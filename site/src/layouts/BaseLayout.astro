@@ -7,6 +7,7 @@ import '../styles/themes/gamer.css';
 import '../styles/global.css';
 import SiteHeader from '../components/common/SiteHeader.astro';
 import SiteFooter from '../components/common/SiteFooter.astro';
+import ReportError from '../components/common/ReportError.astro';
 
 import { GOATCOUNTER_CODE, SITE_NAME } from '../config';
 import { previewKey } from '../lib/og-pages';
@@ -78,6 +79,7 @@ const builtAt = new Date().toISOString();
     <p class="offline-note" id="offline-note" role="status" hidden></p>
     <main id="conteudo" data-pagefind-body={searchable ? '' : undefined}>
       <slot />
+      {!redirectTo && searchable && <ReportError title={title} />}
     </main>
     <SiteFooter />
     <script is:inline define:vars={{ base }}>
