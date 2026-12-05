@@ -14,6 +14,7 @@ import { join, relative } from 'node:path';
 export const ESSENTIAL_PAGES = [
   '',
   'telefones/',
+  'chuva/',
   'farmacias/',
   'coleta/',
   'onibus/',

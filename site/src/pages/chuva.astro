@@ -1,0 +1,208 @@
+---
+/**
+ * "Chuva forte: o que fazer" (ADR 0036): the INMET alert in force, how to get
+ * the Defesa Civil's alerts by SMS, the emergency numbers and the national
+ * Defesa Civil's guidance for before, during and after heavy rain. Kept on the
+ * phone by the app, since it is most needed when the network is down.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
+import WeatherAlerts from '../components/home/WeatherAlerts.astro';
+import { href } from '../lib/format';
+
+const SMS = 'https://www.gov.br/pt-br/servicos/solicitar-cadastro-para-recebimento-de-avisos-e-alertas-de-desastres';
+const GUIDE = 'https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/informacoes-uteis/centro-nacional-de-gerenciamento-de-riscos-e-desastres-cenad/chuvasintensas.pdf';
+const INMET = 'https://alertas2.inmet.gov.br';
+const CHECKED = '05/12/2026';
+---
+<BaseLayout
+  title="Chuva forte: o que fazer"
+  description="Avisos de chuva para Valença, como receber os alertas da Defesa Civil no celular, os telefones de emergência e o que fazer antes, durante e depois de um temporal."
+>
+  <div class="container rain rain--top">
+    <header class="rain__head">
+      <h1>Chuva forte: o que fazer</h1>
+      <p class="rain__lead">
+        Em temporal, a primeira coisa é proteger as pessoas, não as coisas. Esta página fica guardada no celular de
+        quem instalou o aplicativo, então abre mesmo se a internet cair.
+      </p>
+    </header>
+  </div>
+
+  <WeatherAlerts />
+
+  <div class="container rain rain--body">
+    <section class="rain__phones" aria-labelledby="ligue">
+      <h2 id="ligue">Em perigo, ligue</h2>
+      <ul>
+        <li><a href="tel:199"><strong>199</strong> Defesa Civil</a></li>
+        <li><a href="tel:193"><strong>193</strong> Bombeiros</a></li>
+        <li><a href="tel:192"><strong>192</strong> SAMU</a></li>
+      </ul>
+      <p>As ligações são gratuitas, de qualquer telefone.</p>
+    </section>
+
+    <section class="rain__section" aria-labelledby="sms">
+      <h2 id="sms">Receba os alertas da Defesa Civil no celular</h2>
+      <ol class="rain__steps">
+        <li>Abra as <strong>mensagens (SMS)</strong> do celular.</li>
+        <li>Mande para o número <strong>40199</strong> uma mensagem só com o <strong>CEP</strong> da sua casa.</li>
+        <li>Pronto: quando houver risco na sua área, a Defesa Civil manda o alerta por SMS. Não custa nada.</li>
+      </ol>
+      <p>
+        Dá para cadastrar mais de um CEP, como o do trabalho ou da casa de um parente, mandando uma mensagem para cada um.{' '}
+        <a href={SMS} rel="noopener">Serviço da Defesa Civil Nacional no gov.br</a>.
+      </p>
+      <p>
+        Os avisos do INMET para Valença também aparecem no topo da <a href={href('/')}>página inicial</a> deste site.
+        Para todo o país: <a href={INMET} rel="noopener">avisos do INMET</a>.
+      </p>
+    </section>
+
+    <section class="rain__section" aria-labelledby="fazer">
+      <h2 id="fazer">Antes, durante e depois</h2>
+      <div class="rain__cards">
+        <div class="rain__card">
+          <h3><Icon name="calendar" size={20} /> Antes</h3>
+          <ul>
+            <li>Guarde documentos e coisas de valor em sacos plásticos bem fechados.</li>
+            <li>Se a água costuma entrar na sua casa, suba móveis e objetos para o lugar mais alto.</li>
+            <li>Desligue os aparelhos e a chave geral de energia, e feche o registro de água.</li>
+            <li>Feche bem portas e janelas.</li>
+            <li>Em área de morro, observe rachaduras no chão e nas paredes.</li>
+            <li>Se a Defesa Civil mandar sair, vá para o abrigo ou ponto seguro indicado.</li>
+          </ul>
+        </div>
+        <div class="rain__card">
+          <h3><Icon name="alert" size={20} /> Durante</h3>
+          <ul>
+            <li>Salve primeiro as vidas: a sua, da sua família e dos vizinhos.</li>
+            <li>Evite contato com a água da enchente: ela pode estar contaminada e causar doenças.</li>
+            <li>Se perceber o chão se mexendo, saia logo para um lugar seguro e ligue 199.</li>
+          </ul>
+        </div>
+        <div class="rain__card">
+          <h3><Icon name="check" size={20} /> Depois</h3>
+          <ul>
+            <li>Antes de entrar, veja se a casa corre risco de desabar.</li>
+            <li>Volte para casa durante o dia.</li>
+            <li>Tire a lama e lave e desinfete tudo que a água tocou.</li>
+            <li>Não use água de nascente ou de poço depois da enchente: ela pode estar contaminada.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="rain__sources">
+      <p>
+        Fontes: <a href={GUIDE} rel="noopener">cartilha "Chuvas Intensas" da Defesa Civil Nacional</a>,{' '}
+        <a href={SMS} rel="noopener">serviço de alertas por SMS no gov.br</a> e{' '}
+        <a href={INMET} rel="noopener">avisos do INMET</a>, conferidos em {CHECKED}. Outros telefones da cidade em{' '}
+        <a href={href('/telefones/')}>Telefones e endereços</a>.
+      </p>
+    </footer>
+  </div>
+</BaseLayout>
+
+<style>
+  .rain {
+    display: grid;
+    gap: var(--s-8);
+    max-width: calc(var(--measure) + 2 * var(--s-4));
+  }
+  .rain--top {
+    padding-top: var(--s-8);
+  }
+  .rain--body {
+    padding-block: var(--s-8) var(--s-16);
+  }
+  .rain__head,
+  .rain__section {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .rain h1 {
+    font-size: var(--text-3xl);
+  }
+  .rain__lead {
+    font-size: var(--text-md);
+  }
+  .rain h2 {
+    font-size: var(--text-xl);
+  }
+  .rain__phones {
+    display: grid;
+    gap: var(--s-3);
+    padding: var(--s-5, var(--s-4));
+    background: var(--color-surface);
+    border-radius: var(--panel-radius);
+  }
+  .rain__phones ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  @media (min-width: 40rem) {
+    .rain__phones ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .rain__phones a {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-3);
+    min-height: 56px;
+    padding: var(--s-3) var(--s-4);
+    font-size: var(--text-md);
+    font-weight: 600;
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+  }
+  .rain__phones strong {
+    font-size: var(--text-2xl);
+  }
+  .rain__phones p {
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+  .rain__steps {
+    display: grid;
+    gap: var(--s-2);
+    margin: 0;
+    padding-left: 1.4em;
+    font-size: var(--text-md);
+  }
+  .rain__cards {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .rain__card {
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
+    padding: var(--s-5, var(--s-4));
+    background: var(--color-surface);
+    border-radius: var(--panel-radius);
+  }
+  .rain__card h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-size: var(--text-lg);
+  }
+  .rain__card ul {
+    display: grid;
+    gap: var(--s-2);
+    margin: 0;
+    padding-left: 1.2em;
+  }
+  .rain__sources {
+    font-size: var(--text-sm);
+    padding-top: var(--s-4);
+    border-top: var(--rule);
+  }
+</style>
