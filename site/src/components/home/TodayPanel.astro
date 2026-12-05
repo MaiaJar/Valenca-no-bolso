@@ -1,0 +1,327 @@
+---
+/**
+ * "Hoje em Valença" (ADR 0031): the three things people check every day, at
+ * the top of the home page. Pharmacy on duty and the next show come from the
+ * build (rebuilt every night) and a small script moves them to the visitor's
+ * date if the page is older. Waste collection depends on the place, so the
+ * visitor picks a neighbourhood or street; the choice is kept only in this
+ * browser's localStorage (never sent anywhere) and the coleta page reads it too.
+ */
+import Icon from '../common/Icon.astro';
+import pharmacyRaw from '../../../../data/pharmacy-duty.json';
+import wasteRaw from '../../../../data/waste-collection.json';
+import { PharmacyDutySchema } from '../../schemas/pharmacy-duty';
+import { WasteCollectionSchema } from '../../schemas/waste';
+import { dutyOn, pharmacyName } from '../../lib/pharmacy';
+import { byPlace } from '../../lib/waste';
+import { addDays, dayParts, timeLabel } from '../../lib/agenda';
+import { href } from '../../lib/format';
+
+interface Show {
+  date: string;
+  time: string;
+  title: string;
+  url: string;
+  free: boolean;
+}
+interface Props {
+  today: string;
+  shows: Show[];
+}
+const { today, shows } = Astro.props;
+
+const WEEKDAYS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+const dayLabel = (iso: string) => `${WEEKDAYS[new Date(`${iso}T12:00:00Z`).getUTCDay()]}, ${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+
+const pharmacy = PharmacyDutySchema.parse(pharmacyRaw);
+const and = (xs: string[]) => xs.join(', ').replace(/, ([^,]*)$/, ' e $1');
+/** One sentence per date, for the next 45 days: the script swaps it in if the page is old. */
+const pharmacyText = (date: string) => {
+  const d = dutyOn(pharmacy, date);
+  const names = (ids: string[]) => and(ids.map((i) => pharmacyName(pharmacy, i)));
+  if (d.kind === 'night') return `${names(d.night)}, das 21h às 8h.`;
+  if (d.kind === 'sunday') return `${names(d.night)}, aberta 24 horas.`;
+  if (d.kind === 'none') return 'A tabela da Prefeitura não traz plantão para hoje.';
+  return 'A tabela publicada pela Prefeitura não cobre o dia de hoje.';
+};
+const pharmacyDays = Object.fromEntries(
+  Array.from({ length: 45 }, (_, i) => addDays(today, i)).map((d) => [d, pharmacyText(d)]),
+);
+
+const waste = WasteCollectionSchema.parse(wasteRaw);
+/** How each shift reads in a sentence: "passa de manhã e à noite". */
+const SHIFT_PHRASE: Record<string, string> = {
+  manha: 'de manhã', tarde: 'à tarde', noite: 'à noite', dia: 'durante o dia', distritos: 'na rota dos distritos',
+};
+/** place -> { "segunda": "de manhã e à noite", ... } */
+const wastePlaces = Object.fromEntries(
+  byPlace(waste).map((p) => [
+    p.place,
+    Object.fromEntries(p.days.map((d) => [d.day, and(d.shifts.map((s) => SHIFT_PHRASE[s] ?? s))])),
+  ]),
+);
+const placeNames = Object.keys(wastePlaces);
+
+const nextShows = shows.slice(0, 6);
+---
+<section class="today container--wide" aria-labelledby="hoje-titulo" data-home-today={today}>
+  <h2 id="hoje-titulo">Hoje em Valença <span class="today__date" data-slot="date">{dayLabel(today)}</span></h2>
+  <ul class="today__grid">
+    <li class="today__card">
+      <h3><Icon name="plus-square" size={22} /> Farmácia de plantão</h3>
+      <p class="today__main" data-slot="pharmacy">{pharmacyDays[today]}</p>
+      <a href={href('/farmacias/')}>Próximos dias e domingos</a>
+    </li>
+
+    <li class="today__card">
+      <h3><Icon name="calendar" size={22} /> Coleta de lixo</h3>
+      <div data-waste-result hidden>
+        <p class="today__main" data-slot="waste"></p>
+        <button type="button" class="today__link" data-waste-change>Trocar o bairro</button>
+      </div>
+      <form class="today__form" data-waste-form>
+        <label for="hoje-bairro">Seu bairro ou rua</label>
+        <div class="today__row">
+          <input id="hoje-bairro" list="hoje-bairros" autocomplete="off" placeholder="Ex.: Cambota" required />
+          <button type="submit">Ver</button>
+        </div>
+        <datalist id="hoje-bairros">{placeNames.map((p) => <option value={p} />)}</datalist>
+        <p class="today__note" data-waste-msg role="status">Fica guardado só neste aparelho.</p>
+      </form>
+      <a href={href('/coleta/')}>Tabela completa da semana</a>
+    </li>
+
+    <li class="today__card">
+      <h3><Icon name="music" size={22} /> Na agenda</h3>
+      {
+        nextShows.length > 0 ? (
+          <ul class="today__shows">
+            {nextShows.map((s, i) => {
+              const d = dayParts(s.date);
+              return (
+                <li data-show-date={s.date} hidden={i > 1}>
+                  <span class="today__when">
+                    {s.date === today ? 'Hoje' : `${d.weekday} ${d.day}/${s.date.slice(5, 7)}`}, {timeLabel(s.time)}
+                  </span>
+                  <a class="today__main" href={s.url} target="_blank" rel="noopener">{s.title}</a>
+                  {s.free && <span class="today__note">Grátis</span>}
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p class="today__main">Nenhuma sessão marcada no teatro por enquanto.</p>
+        )
+      }
+      <a href={href('/agenda/')}>Agenda completa</a>
+    </li>
+  </ul>
+</section>
+
+<script is:inline define:vars={{ pharmacyDays, wastePlaces, WEEKDAYS }}>
+  (() => {
+    const box = document.querySelector('[data-home-today]');
+    if (!box) return;
+    const now = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+    const weekday = (iso) => new Date(iso + 'T12:00:00Z').getUTCDay();
+    const label = (iso) => `${WEEKDAYS[weekday(iso)]}, ${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+
+    // Page opened from cache on a later day: move the date and the pharmacy.
+    if (box.dataset.homeToday !== now) {
+      box.querySelector('[data-slot="date"]').textContent = label(now);
+      box.querySelector('[data-slot="pharmacy"]').textContent =
+        pharmacyDays[now] ?? 'Veja a escala na página das farmácias.';
+    }
+    // The next two shows from today on.
+    const shows = [...box.querySelectorAll('[data-show-date]')];
+    const next = shows.filter((li) => li.dataset.showDate >= now).slice(0, 2);
+    shows.forEach((li) => (li.hidden = !next.includes(li)));
+
+    // Waste collection for the chosen place.
+    const KEY = 'vnb:bairro';
+    const KEYS = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
+    const NAMES = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+    const form = box.querySelector('[data-waste-form]');
+    const input = form.querySelector('input');
+    const msg = box.querySelector('[data-waste-msg]');
+    const result = box.querySelector('[data-waste-result]');
+    const fold = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+    const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+    const save = (v) => { try { localStorage.setItem(KEY, v); } catch {} };
+
+    const describe = (place) => {
+      const days = wastePlaces[place];
+      const today = KEYS[weekday(now)];
+      if (days[today]) return `${place}: hoje o caminhão passa ${days[today]}.`;
+      for (let i = 1; i <= 7; i++) {
+        const k = (weekday(now) + i) % 7;
+        if (days[KEYS[k]]) {
+          const when = i === 1 ? 'amanhã' : `${NAMES[k]}${k === 0 || k === 6 ? '' : '-feira'}`;
+          return `${place}: hoje não passa. Próxima coleta ${when}, ${days[KEYS[k]]}.`;
+        }
+      }
+      return `${place}: a tabela não traz dia de coleta.`;
+    };
+    const show = (place) => {
+      result.querySelector('[data-slot="waste"]').textContent = describe(place);
+      result.hidden = false;
+      form.hidden = true;
+    };
+    const saved = read();
+    if (saved && wastePlaces[saved]) show(saved);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = fold(input.value);
+      const names = Object.keys(wastePlaces);
+      const place = names.find((n) => fold(n) === q) ?? names.filter((n) => fold(n).includes(q))[0];
+      if (!place) {
+        msg.textContent = 'Não achei esse lugar na tabela. Tente outro nome ou veja a tabela completa.';
+        return;
+      }
+      save(place);
+      show(place);
+    });
+    box.querySelector('[data-waste-change]').addEventListener('click', () => {
+      result.hidden = true;
+      form.hidden = false;
+      input.value = '';
+      msg.textContent = 'Fica guardado só neste aparelho.';
+      input.focus();
+    });
+  })();
+</script>
+
+<style>
+  .today {
+    display: grid;
+    gap: var(--s-4);
+    padding-block: var(--s-8) 0;
+  }
+  .today > h2 {
+    font-size: var(--text-xl);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s-1, 4px) var(--s-3);
+  }
+  .today__date {
+    font-size: var(--text-md);
+    font-weight: 600;
+    color: var(--color-ochre);
+  }
+  .today__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-4);
+  }
+  @media (min-width: 52rem) {
+    .today__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .today__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    padding: var(--s-5, var(--s-4));
+    background: var(--color-surface);
+    border-radius: var(--panel-radius);
+  }
+  .today__card h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-size: var(--text-md);
+    color: var(--color-primary);
+  }
+  .today__card > a {
+    margin-top: auto;
+    font-weight: 600;
+  }
+  .today__main {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0;
+  }
+  a.today__main {
+    color: inherit;
+  }
+  .today__note,
+  .today__when {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+    margin: 0;
+  }
+  .today__when {
+    display: block;
+    font-weight: 600;
+    color: var(--color-ochre);
+  }
+  .today__shows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .today__shows {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .today__shows li {
+    display: grid;
+    gap: var(--s-1, 4px);
+  }
+  .today__shows li[hidden] {
+    display: none;
+  }
+  .today__form {
+    display: grid;
+    gap: var(--s-2);
+  }
+  .today__form[hidden] {
+    display: none;
+  }
+  .today__form label {
+    font-weight: 600;
+  }
+  .today__row {
+    display: flex;
+    gap: var(--s-2);
+  }
+  .today__row input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: var(--s-3);
+    font: inherit;
+    color: var(--color-ink);
+    background: var(--color-bg);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+  .today__row button {
+    min-height: 44px;
+    padding-inline: var(--s-4);
+    font: inherit;
+    font-weight: 700;
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .today__link {
+    padding: 0;
+    margin-top: var(--s-2);
+    min-height: 44px;
+    font: inherit;
+    color: var(--color-primary);
+    text-decoration: underline;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+</style>
