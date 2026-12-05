@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-complementar-293-2026",
+  "title": "Lei Complementar nº 293/2026",
+  "shortTitle": "Lei Complementar 293/2026",
+  "about": "Altera o Novo Código Tributário Municipal, Lei Complementar n. 279, de 12 de dezembro de 2024.",
+  "law": {
+    "kind": "complementar",
+    "number": 293,
+    "year": 2026,
+    "date": "2026-02-20"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_COMPLEMENTAR_293.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/40b484ae-b0fa-4132-8142-6451c97aa806/leis-complementares-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "O §2º do art. 80 da Lei Complementar nº 279, de 12 de dezembro de 2024 passa a vigorar com nova redação, bem como, acrescido do §3º e §4º: “Art. 80 (...) (...)\n§2º – Cada membro da Comissão de ITBI poderá fazer jus, como meio de contraprestação pelos serviços adicionais prestados e desde que comprovadamente realizadas as avaliações mercadológicas, à gratificação correspondente ao valor fixo mensal de R$ 1.500,00 (mil e quinhentos reais).\n§3º – Para fazer jus à gratificação prevista no parágrafo anterior, os membros deverão apresentar à Secretaria Municipal de Fazenda relatório semanal das avaliações e alterações que couberem, sob pena de perda da gratificação referente ao respectivo mês. As diferenças encontradas pela Comissão deverão ser encaminhadas, de forma imediata, por meio de processo administrativo, ao DCCA, para notificação do requerente e consequente atualização do cadastro imobiliário.\n§4º – O valor fixado no parágrafo 2º a ser pago aos membros da Comissão de ITBI, não incorpora e nem integra os vencimentos dos integrantes da Comissão para nenhum efeito.”"
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [],
+      "text": "Esta Lei entra em vigor na data de sua publicação."
+    }
+  ]
+}

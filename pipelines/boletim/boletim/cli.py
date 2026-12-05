@@ -14,6 +14,8 @@
         edition URLs on the 2026 page
     uv run python -m boletim.cli laws [--only SLUG] [--print]
         splits the city's main laws into articles (data/laws, ADR 0021)
+    uv run python -m boletim.cli laws-new [--limit 40] [--print] [--report FILE]
+        reads the laws of the year pages not yet in data/laws (ADR 0033)
     uv run python -m boletim.cli questions [--redo ID ...]
         answers the common questions from the articles (data/law-questions.json, ADR 0023; needs GEMINI_API_KEY)
 """
@@ -30,7 +32,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import acts as acts_mod
-from . import discover, edition, fetch, laws, pdftext, questions
+from . import discover, edition, fetch, laws, pdftext, questions, year_laws
 from .summarize import SUMMARIZED_KINDS, Gemini, RateLimited
 from .redact import redact
 
@@ -147,6 +149,57 @@ def cmd_laws(args) -> int:
         else:
             path = LAWS_DIR / f"{source.slug}.json"
             path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return 0
+
+
+SKIPS_FILE = edition.DATA_DIR.parent / "law-skips.json"
+
+
+def cmd_laws_new(args) -> int:
+    """New laws from the year pages (ADR 0033): only those not yet in data/laws or in the skip list."""
+    import json
+
+    today = datetime.now(TIMEZONE).date().isoformat()
+    LAWS_DIR.mkdir(parents=True, exist_ok=True)
+    skips = json.loads(SKIPS_FILE.read_text(encoding="utf-8")) if SKIPS_FILE.exists() else {"skipped": {}}
+    have = {p.stem for p in LAWS_DIR.glob("*.json")} | set(skips["skipped"])
+    listed: list[year_laws.Listed] = []
+    for kind, year, url in year_laws.year_pages(fetch.get(laws.LEIS_PAGE).decode("utf-8", "replace")):
+        found = year_laws.listed_laws(fetch.get(url).decode("utf-8", "replace"), kind, year, url)
+        print(f"{url}: {len(found)} leis listadas")
+        listed += found
+    todo = [l for l in listed if l.slug not in have]
+    print(f"{len(todo)} leis novas; lendo até {args.limit}.")
+    report = []
+    for item in todo[: args.limit]:
+        try:
+            _, pages = pdftext.read_pdf(fetch.get(item.url), columns=False)
+            result, reason = year_laws.read(item, pages)
+        except Exception as error:  # one bad PDF should not stop the others
+            print(f"{item.slug}: erro {error}")
+            continue
+        if result is None:
+            print(f"{item.slug}: deixada de fora ({reason})")
+            skips["skipped"][item.slug] = {"reason": reason, "url": item.url}
+            continue
+        source, articles, extra = result
+        data = laws.to_json(source, articles, today, extra)
+        line = f"{source.title}: {len(data['articles'])} artigos. {source.about}"
+        print(line)
+        report.append(f"- {line}")
+        if args.print:
+            print(f"##LAW {source.slug}")
+            print(json.dumps(data, ensure_ascii=False))
+            print("##END")
+        else:
+            (LAWS_DIR / f"{source.slug}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            time.sleep(1)  # be gentle with the Prefeitura's server
+    if not args.print:
+        skips["skipped"] = dict(sorted(skips["skipped"].items()))
+        SKIPS_FILE.write_text(json.dumps(skips, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if args.report and report:
+        with open(args.report, "a", encoding="utf-8") as out:
+            out.write("\n".join(report) + "\n")
     return 0
 
 
@@ -406,6 +459,11 @@ def main(argv=None) -> int:
     law.add_argument("--only")
     law.add_argument("--print", action="store_true")
     law.set_defaults(run=cmd_laws)
+    new_laws = sub.add_parser("laws-new")
+    new_laws.add_argument("--limit", type=int, default=40)
+    new_laws.add_argument("--print", action="store_true")
+    new_laws.add_argument("--report")
+    new_laws.set_defaults(run=cmd_laws_new)
 
     ask = sub.add_parser("questions")
     ask.add_argument("--redo", nargs="*")

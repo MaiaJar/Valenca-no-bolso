@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-3921-2026",
+  "title": "Lei nº 3.921/2026",
+  "shortTitle": "Lei 3.921/2026",
+  "about": "Dispõe sobre a vedação à nomeação, no âmbito dos Poderes Executivo e Legislativo do Município de Valença, de pessoas condenadas por crimes de violência doméstica, familiar e contra crianças e adolescentes, e dá outras providências.",
+  "law": {
+    "kind": "ordinaria",
+    "number": 3921,
+    "year": 2026,
+    "date": "2026-05-19"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_N%C2%BA_3921.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "Fica vedada, no âmbito da Administração Pública Direta e Indireta dos Poderes Executivo e Legislativo do Município de Valença, a nomeação para cargos em comissão, funções de confiança ou funções gratificadas de pessoas que tenham sido condenadas, com trânsito em julgado, por crimes:\nI – previstos na Lei no 11.340/2006 (Lei Maria da Penha);\nII – previstos na Lei no 8.069/1990 (Estatuto da Criança e do Adolescente);\nIII – contra a dignidade sexual;\nIV – praticados com violência doméstica ou familiar."
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [],
+      "text": "A vedação prevista nesta Lei aplica-se:\nI – aos órgãos da Administração Pública Direta;\nII – às entidades da Administração Pública Indireta, inclusive autarquias, fundações, empresas públicas e sociedades de economia mista;\nIII – aos gabinetes, comissões e demais estruturas administrativas do Poder Legislativo Municipal."
+    },
+    {
+      "id": "art-3",
+      "label": "Art. 3º",
+      "page": 1,
+      "path": [],
+      "text": "A comprovação do cumprimento dos requisitos previstos nesta Lei será realizada na forma estabelecida pela Administração Pública, observada a legislação vigente."
+    },
+    {
+      "id": "art-4",
+      "label": "Art. 4º",
+      "page": 1,
+      "path": [],
+      "text": "A vedação prevista nesta Lei perdurará:\nI – enquanto durarem os efeitos da condenação; ou\nII – pelo prazo de 8 (oito) anos após o cumprimento integral da pena."
+    },
+    {
+      "id": "art-5",
+      "label": "Art. 5º",
+      "page": 1,
+      "path": [],
+      "text": "A nomeação realizada em desacordo com esta Lei será nula de pleno direito, implicando:\nI – a imediata exoneração do agente nomeado;\nII – a apuração de responsabilidade da autoridade nomeante, nos termos da legislação vigente."
+    },
+    {
+      "id": "art-6",
+      "label": "Art. 6º",
+      "page": 2,
+      "path": [],
+      "text": "Esta Lei entra em vigor na data de sua publicação."
+    }
+  ]
+}

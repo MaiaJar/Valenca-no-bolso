@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-3971-2026",
+  "title": "Lei nº 3.971/2026",
+  "shortTitle": "Lei 3.971/2026",
+  "about": "Dispõe sobre o pagamento das diferenças remuneratórias retroativas decorrentes da revisão geral anual de que trata a Lei Delegada nº 31/2025 aos servidores efetivos do Município de Valença e dá outras providências.",
+  "law": {
+    "kind": "ordinaria",
+    "number": 3971,
+    "year": 2026,
+    "date": "2026-06-23"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_N%C2%BA_3971.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "Fica autorizado o pagamento das diferenças remuneratórias retroativas decorrentes da revisão geral anual concedida pela Lei Delegada nº 31/2025, cujos efeitos financeiros passaram a vigorar a partir de janeiro de 2026.\n§ 1º. As diferenças remuneratórias referidas no caput correspondem ao período de maio a dezembro de 2025 e são devidas aos servidores efetivos do Município de Valença, estendendo-se aos empregados públicos, aposentados e pensionistas que façam jus à paridade e integralidade.\n§ 2º. O disposto nesta Lei não se aplica aos ocupantes exclusivamente de cargos em comissão."
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [],
+      "text": "Ficam reiterados e mantidos todos os termos, critérios de cálculo e percentuais fixados pela Lei Delegada nº 31, de dezembro de 2025, para fins de apuração dos valores retroativos devidos aos servidores e beneficiários de que trata esta Lei."
+    },
+    {
+      "id": "art-3",
+      "label": "Art. 3º",
+      "page": 1,
+      "path": [],
+      "text": "O pagamento do passivo financeiro acumulado no período mencionado no § 1º do art. 1º será realizado em 02 (duas) parcelas sucessivas, sendo a primeira na folha de pagamento do mês de junho de 2026 e a segunda na folha de pagamento do mês de julho de 2026."
+    },
+    {
+      "id": "art-4",
+      "label": "Art. 4º",
+      "page": 1,
+      "path": [],
+      "text": "As despesas decorrentes da execução desta Lei correrão à conta das dotações orçamentárias próprias consignadas no orçamento vigente, suplementadas, se necessário, observadas as disposições da Lei Complementar Federal nº 101, de 4 de maio de 2000."
+    },
+    {
+      "id": "art-5",
+      "label": "Art. 5º",
+      "page": 1,
+      "path": [],
+      "text": "Esta Lei entra em vigor na data de sua publicação."
+    }
+  ]
+}

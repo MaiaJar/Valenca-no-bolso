@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-3920-2026",
+  "title": "Lei nº 3.920/2026",
+  "shortTitle": "Lei 3.920/2026",
+  "about": "Institui diretrizes para a implantação do Programa Bueiro Inteligente no Município de Valença/RJ, como instrumento de prevenção a alagamentos e enchentes, e dá outras providências.",
+  "law": {
+    "kind": "ordinaria",
+    "number": 3920,
+    "year": 2026,
+    "date": "2026-05-19"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_N%C2%BA_3920.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [
+        "Capítulo I, Disposições gerais"
+      ],
+      "text": "Ficam instituídas, no âmbito do Município de Valença/RJ, diretrizes para a implantação do Programa Bueiro Inteligente, com a finalidade de contribuir para a prevenção de alagamentos, enchentes e demais eventos relacionados ao entupimento de galerias de águas pluviais."
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [
+        "Capítulo I, Disposições gerais"
+      ],
+      "text": "Para os fins desta Lei, considera-se Bueiro Inteligente o sistema composto por:\nI – dispositivo ou caixa coletora instalada no interior de bueiros, bocas de lobo ou estruturas equivalentes, destinada à retenção de resíduos sólidos que obstruam o escoamento das águas pluviais;\nII – mecanismo de monitoramento, preferencialmente eletrônico, apto a indicar a necessidade de limpeza ou manutenção.\n§ 1º O sistema tem por finalidade facilitar a manutenção preventiva da rede de drenagem urbana.\n§ 2º A adoção de tecnologia de monitoramento observará critérios de viabilidade técnica e econômica."
+    },
+    {
+      "id": "art-3",
+      "label": "Art. 3º",
+      "page": 1,
+      "path": [
+        "Capítulo II, Diretrizes de implementação"
+      ],
+      "text": "A implementação do Programa observará as seguintes diretrizes:\nI – priorização de áreas historicamente afetadas por alagamentos;\nII – integração com as políticas municipais de saneamento básico, infraestrutura urbana e defesa civil;\nIII – planejamento técnico prévio, com base em estudos de viabilidade;\nIV – observância das normas ambientais e de engenharia aplicáveis;\nV – utilização racional de recursos públicos."
+    },
+    {
+      "id": "art-4",
+      "label": "Art. 4º",
+      "page": 2,
+      "path": [
+        "Capítulo II, Diretrizes de implementação"
+      ],
+      "text": "A execução do Programa poderá ocorrer conforme disponibilidade orçamentária e planejamento do Poder Executivo.\n§ 1º O Município poderá celebrar parcerias, convênios ou instrumentos congêneres com órgãos públicos, instituições de pesquisa ou iniciativa privada, observada a legislação vigente.\n§ 2º A adoção do sistema não substitui as rotinas regulares de limpeza e manutenção da rede pluvial."
+    },
+    {
+      "id": "art-5",
+      "label": "Art. 5º",
+      "page": 2,
+      "path": [
+        "Capítulo III, Competências e regulamentação"
+      ],
+      "text": "Compete ao Poder Executivo:\nI – regulamentar a presente Lei, definindo critérios técnicos e operacionais para implantação;\nII – estabelecer os órgãos responsáveis pela coordenação e fiscalização do Programa;\nIII – avaliar periodicamente os resultados obtidos, podendo promover ajustes necessários."
+    },
+    {
+      "id": "art-6",
+      "label": "Art. 6º",
+      "page": 2,
+      "path": [
+        "Capítulo IV, Disposições finais"
+      ],
+      "text": "Esta Lei:\nI – não cria cargos, funções ou estruturas administrativas;\nII – não impõe obrigação imediata de execução, ficando sua implementação condicionada à conveniência administrativa e à disponibilidade orçamentária;\nIII – não interfere na organização interna do Poder Executivo."
+    },
+    {
+      "id": "art-7",
+      "label": "Art. 7º",
+      "page": 2,
+      "path": [
+        "Capítulo IV, Disposições finais"
+      ],
+      "text": "As despesas decorrentes da execução desta Lei correrão por conta de dotações orçamentárias próprias, suplementadas se necessário, observadas as normas da Lei de Responsabilidade Fiscal."
+    },
+    {
+      "id": "art-8",
+      "label": "Art. 8º",
+      "page": 3,
+      "path": [
+        "Capítulo IV, Disposições finais"
+      ],
+      "text": "Esta Lei entra em vigor na data de sua publicação."
+    }
+  ]
+}

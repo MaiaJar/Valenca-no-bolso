@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-3932-2026",
+  "title": "Lei nº 3.932/2026",
+  "shortTitle": "Lei 3.932/2026",
+  "about": "Dispõe sobre a natureza pessoal das obrigações decorrentes dos serviços públicos de abastecimento de água e esgotamento sanitário no Município de Valença, veda práticas abusivas e dá outras providências.",
+  "law": {
+    "kind": "ordinaria",
+    "number": 3932,
+    "year": 2026,
+    "date": "2026-06-02"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_N%C2%BA_3932.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "As obrigações decorrentes da prestação dos serviços públicos de abastecimento de água e esgotamento sanitário no Município de Valença possuem natureza pessoal, sendo de responsabilidade exclusiva do consumidor, pessoa física ou jurídica, que efetivamente utilizou o serviço."
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [],
+      "text": "A prestadora do serviço deverá manter cadastro individualizado dos usuários, com identificação vinculada ao número de inscrição no Cadastro de Pessoas Físicas (CPF) ou no Cadastro Nacional da Pessoa Jurídica (CNPJ), para fins de responsabilização pelo débito."
+    },
+    {
+      "id": "art-3",
+      "label": "Art. 3º",
+      "page": 1,
+      "path": [],
+      "text": "É vedado à concessionária ou prestadora do serviço:\nI- vincular o débito à unidade imobiliária;\nII- condicionar a ligação, religação ou alteração de titularidade do serviço ao pagamento de débitos contraídos por terceiros;\nIII- impedir o acesso ao serviço essencial em razão de inadimplência atribuída a usuário anterior."
+    },
+    {
+      "id": "art-4",
+      "label": "Art. 4º",
+      "page": 1,
+      "path": [],
+      "text": "A prestadora do serviço deverá manter cadastro individualizado de usuários, apto a identificar o responsável pelo consumo à época do fato gerador, assegurando que:\nI – a cobrança recaia exclusivamente sobre o usuário responsável pelo débito;\nII – o novo ocupante do imóvel, a qualquer título, possa requerer a prestação do serviço independentemente de débitos pretéritos de terceiro;\nParágrafo Único – Sempre que solicitado pelo interessado, a concessionária ou prestadora de serviços públicos deverá emitir, de forma gratuita e no prazo máximo de 5 (cinco) dias úteis, declaração de inexistência de débitos de responsabilidade do requerente, vinculados ao respectivo CPF ou CNPJ, abrangendo contratos ativos e inativos."
+    },
+    {
+      "id": "art-5",
+      "label": "Art. 5º",
+      "page": 2,
+      "path": [],
+      "text": "É vedada a suspensão ou interrupção do fornecimento de água ao usuário atual em razão de débitos pretéritos atribuídos a usuário diverso, devendo a prestadora adotar os meios administrativos e judiciais cabíveis para a cobrança do devedor originário."
+    },
+    {
+      "id": "art-6",
+      "label": "Art. 6º",
+      "page": 2,
+      "path": [],
+      "text": "O disposto nesta Lei não implica remissão de débitos nem interfere no equilíbrio econômico-financeiro dos contratos de concessão, limitando-se a disciplinar a identificação do sujeito responsável pela obrigação e a forma de cobrança."
+    },
+    {
+      "id": "art-7",
+      "label": "Art. 7º",
+      "page": 2,
+      "path": [],
+      "text": "O descumprimento do disposto nesta Lei sujeitará a prestadora às sanções administrativas previstas na legislação municipal aplicável, inclusive advertência e multa, a serem regulamentadas pelo Poder Executivo, sem prejuízo da aplicação das penalidades previstas na legislação estadual, no Código de Defesa do Consumidor e da responsabilização civil cabível."
+    },
+    {
+      "id": "art-8",
+      "label": "Art. 8º",
+      "page": 2,
+      "path": [],
+      "text": "Esta Lei entra em vigor na data de sua publicação."
+    }
+  ]
+}

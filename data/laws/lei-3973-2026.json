@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-3973-2026",
+  "title": "Lei nº 3.973/2026",
+  "shortTitle": "Lei 3.973/2026",
+  "about": "Autoriza o Poder Executivo a implementar mecanismos de transparência e acompanhamento das filas de espera para consultas, exames, cirurgias e demais procedimentos da rede pública municipal de saúde no Município de Valença, e dá outras providências.",
+  "law": {
+    "kind": "ordinaria",
+    "number": 3973,
+    "year": 2026,
+    "date": "2026-06-25"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/Lei_N%C2%BA_3973.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "Fica o Poder Executivo autorizado a implementar mecanismos de transparência e acompanhamento das filas de espera para consultas médicas, exames, cirurgias eletivas e demais procedimentos realizados pela rede pública municipal de saúde."
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [],
+      "text": "Os mecanismos de transparência poderão disponibilizar, preferencialmente por meio eletrônico:\nI – número aproximado de pacientes aguardando atendimento;\nII – posição estimada do paciente na fila;\nIII – data da solicitação do procedimento;\nIV – especialidade ou procedimento solicitado;\nV – tempo médio estimado de espera;\nVI – quantidade de atendimentos realizados."
+    },
+    {
+      "id": "art-3",
+      "label": "Art. 3º",
+      "page": 1,
+      "path": [],
+      "text": "A divulgação das informações observará as disposições da Lei Geral de Proteção de Dados Pessoais – LGPD, preservando os dados pessoais e informações sensíveis dos pacientes."
+    },
+    {
+      "id": "art-4",
+      "label": "Art. 4º",
+      "page": 1,
+      "path": [],
+      "text": "O acesso às informações poderá ocorrer por meio de:\nI – portal eletrônico oficial do Município;\nII – aplicativo oficial da Prefeitura, caso disponível;\nIII – canais oficiais de atendimento;\nIV – unidades municipais de saúde."
+    },
+    {
+      "id": "art-5",
+      "label": "Art. 5º",
+      "page": 2,
+      "path": [],
+      "text": "O Poder Executivo poderá regulamentar a presente Lei, conforme critérios de conveniência e oportunidade administrativa."
+    },
+    {
+      "id": "art-6",
+      "label": "Art. 6º",
+      "page": 2,
+      "path": [],
+      "text": "Esta Lei entra em vigor na data de sua publicação."
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+# New laws for "Pergunte às leis" (ADR 0033).
+#
+# Every Monday at 19:23 in Brasília it reads the Prefeitura's year pages of
+# ordinary and complementary laws (from 2026 on), splits the laws that are not
+# yet in data/laws into articles, commits them to the branch leis/novas and
+# keeps one open issue (label "leis") with what was read and a link to open the
+# pull request. Nothing reaches the site until a person merges it.
+#
+# On demand (Actions > Leis novas > Run workflow):
+#   run      same as the weekly run, with `limit` laws per run
+#   preview  prints what it would store, without committing
+name: Leis novas
+on:
+  schedule:
+    - cron: '23 22 * * 1'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [run, preview]
+        default: run
+      limit:
+        description: Laws to read in this run
+        default: '40'
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: leis
+  cancel-in-progress: false
+
+env:
+  BRANCH: leis/novas
+
+jobs:
+  leis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: astral-sh/setup-uv@v6
+      - name: Tests
+        working-directory: pipelines/boletim
+        run: uv run pytest -q
+
+      - name: Preview
+        if: inputs.mode == 'preview'
+        working-directory: pipelines/boletim
+        env:
+          LIMIT: ${{ inputs.limit || '40' }}
+        run: uv run python -m boletim.cli laws-new --print --limit "$LIMIT"
+
+      - name: Continue the pending branch, if any
+        if: github.event_name == 'schedule' || inputs.mode == 'run'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            git checkout -B "$BRANCH" "origin/$BRANCH"
+            git rebase origin/main
+          else
+            git checkout -B "$BRANCH" origin/main
+          fi
+
+      - name: Read new laws
+        if: github.event_name == 'schedule' || inputs.mode == 'run'
+        working-directory: pipelines/boletim
+        env:
+          LIMIT: ${{ inputs.limit || '40' }}
+        run: uv run python -m boletim.cli laws-new --limit "$LIMIT" --report "$RUNNER_TEMP/report.md"
+
+      # Pushes made with the job token do not start CI, so the data contract is checked here.
+      - uses: actions/setup-node@v4
+        if: github.event_name == 'schedule' || inputs.mode == 'run'
+        with: { node-version-file: .nvmrc, cache: npm }
+      - name: Check the data contract
+        if: github.event_name == 'schedule' || inputs.mode == 'run'
+        run: npm ci && npm run validate
+
+      - name: Commit and keep the review issue up to date
+        if: github.event_name == 'schedule' || inputs.mode == 'run'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git add data/laws data/law-skips.json
+          if git diff --cached --quiet; then
+            echo "Nenhuma lei nova."
+            git push --force-with-lease origin "$BRANCH" 2>/dev/null || true
+            exit 0
+          fi
+          count=$(git diff --cached --name-only -- data/laws | wc -l)
+          git commit -q -m "Pergunte às leis: $count leis novas"
+          git push --force-with-lease origin "$BRANCH"
+
+          gh label create leis --color 1d76db --description "Leis novas para revisar" 2>/dev/null || true
+          compare="https://github.com/$GITHUB_REPOSITORY/compare/main...$BRANCH?quick_pull=1&title=Pergunte+%C3%A0s+leis%3A+leis+novas"
+          {
+            echo "Leis novas lidas das páginas da Prefeitura:"
+            echo
+            cat "$RUNNER_TEMP/report.md" 2>/dev/null
+            echo
+            echo "Confira algumas no PDF e [abra o pull request]($compare) para publicar, ou atualize o que já está aberto."
+          } | head -c 60000 > "$RUNNER_TEMP/body.md"
+          number=$(gh issue list --label leis --state open --json number -q '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --label leis --title "Pergunte às leis: leis novas para revisar" --body-file "$RUNNER_TEMP/body.md"
+          fi

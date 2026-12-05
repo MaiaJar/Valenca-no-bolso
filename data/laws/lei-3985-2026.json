@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-3985-2026",
+  "title": "Lei nº 3.985/2026",
+  "shortTitle": "Lei 3.985/2026",
+  "about": "Dispõe sobre diretrizes para a utilização de QR Code em placas de identificação de obras públicas municipais, para divulgação de informações de interesse público, e dá outras providências.",
+  "law": {
+    "kind": "ordinaria",
+    "number": 3985,
+    "year": 2026,
+    "date": "2026-08-06"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_N%C2%BA_3985.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "Esta Lei estabelece, no âmbito do Município de Valença, diretrizes para a utilização de código de barras bidimensional — QR Code — em placas de identificação de obras públicas municipais, com a finalidade de ampliar a transparência, fortalecer o controle social e facilitar o acesso da população a informações de interesse público sobre obras públicas."
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [],
+      "text": "O QR Code poderá ser utilizado nas placas de identificação de obras públicas municipais, observados os critérios de conveniência administrativa, viabilidade técnica, economicidade, planejamento do Poder Executivo e disponibilidade orçamentária."
+    },
+    {
+      "id": "art-3",
+      "label": "Art. 3º",
+      "page": 1,
+      "path": [],
+      "text": "Quando adotado, o QR Code poderá direcionar o cidadão a ambiente eletrônico oficial mantido pelo Poder Público, inclusive portal de transparência, página institucional, sistema de acompanhamento de obras, portal de contratações públicas ou outro meio digital de acesso público."
+    },
+    {
+      "id": "art-4",
+      "label": "Art. 4º",
+      "page": 1,
+      "path": [],
+      "text": "As informações disponibilizadas por meio do QR Code poderão abranger, quando disponíveis, preferencialmente:\nI – identificação da obra;\nII – localização;\nIII – objeto contratado;\nIV – número do contrato ou instrumento equivalente;\nV – valor contratado;\nVI – prazo estimado de execução;\nVII – empresa responsável, quando houver;\nVIII – fonte dos recursos públicos;\nIX – situação geral da execução."
+    },
+    {
+      "id": "art-5",
+      "label": "Art. 5º",
+      "page": 2,
+      "path": [],
+      "text": "A aplicação desta Lei deverá observar a legislação federal sobre acesso à informação, transparência pública, proteção de dados pessoais e contratações públicas, vedada a divulgação de informações sigilosas, sensíveis ou incompatíveis com a segurança da obra, do contrato ou da Administração Pública."
+    },
+    {
+      "id": "art-6",
+      "label": "Art. 6º",
+      "page": 2,
+      "path": [],
+      "text": "Esta Lei não cria órgão, cargo, função, comissão ou unidade administrativa, nem impõe obrigação de contratar bens, serviços ou sistemas, criação de sistema informatizado próprio, base de dados autônoma, canal eletrônico de denúncias, penalidade administrativa ou nova atribuição obrigatória a órgão do Poder Executivo."
+    },
+    {
+      "id": "art-7",
+      "label": "Art. 7º",
+      "page": 2,
+      "path": [],
+      "text": "A implementação das diretrizes previstas nesta Lei poderá ocorrer de forma gradual, mediante aproveitamento de sistemas, portais, bases de dados, sítios eletrônicos, placas padronizadas e estruturas administrativas já existentes."
+    },
+    {
+      "id": "art-8",
+      "label": "Art. 8º",
+      "page": 2,
+      "path": [],
+      "text": "O Poder Executivo poderá regulamentar esta Lei, no que couber, observada sua competência administrativa própria."
+    },
+    {
+      "id": "art-9",
+      "label": "Art. 9º",
+      "page": 2,
+      "path": [],
+      "text": "Esta Lei entra em vigor na data de sua publicação"
+    }
+  ]
+}

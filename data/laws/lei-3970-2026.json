@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-3970-2026",
+  "title": "Lei nº 3.970/2026",
+  "shortTitle": "Lei 3.970/2026",
+  "about": "Dispõe sobre a aprovação da revisão do Plano Municipal de Saneamento Básico do Município de Valença e dá outras providências",
+  "law": {
+    "kind": "ordinaria",
+    "number": 3970,
+    "year": 2026,
+    "date": "2026-06-23"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_N%C2%BA_3970_rzXV0Kc.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "Fica aprovada a revisão do Plano Municipal de Saneamento Básico do Município de Valença — PMSB, elaborada em conformidade com a Lei Federal nº 11.445, de 5 de janeiro de 2007, alterada pela Lei Federal nº 14.026, de 15 de julho de 2020 (Marco Legal do Saneamento Básico), com a Política Nacional de Resíduos Sólidos instituída pela Lei Federal nº 12.305, de 2 de agosto de 2010, e em cumprimento ao Termo de Ajustamento de Conduta firmado entre o Município de Valença e o Ministério Público do Estado do Rio de Janeiro em 11 de dezembro de 2025.\nParágrafo único . A revisão de que trata o caput atualiza o Plano Municipal de Saneamento Básico instituído pela Lei Municipal nº 2.395, de 30 de junho de 2008."
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [],
+      "text": "A revisão do Plano Municipal de Saneamento Básico observou processo participativo, informado e transparente, nos termos do art. 19, caput , § 4º e § 5º, da Lei Federal nº 11.445, de 2007, do art. 26, caput e § 1º, do Decreto Federal nº 7.217, de 2010, e do\nParágrafo Segundo da Cláusula Terceira do Termo de Ajustamento de Conduta firmado com o Ministério Público do Estado do Rio de Janeiro em 11 de dezembro de 2025.\n§ 1º Em cumprimento à exigência de realização de, no mínimo, duas audiências públicas, foram realizadas 2 (duas) Audiências Públicas, convocadas pelo Edital nº 01/2026/SMPG, com ampla divulgação prévia e com transmissão ao vivo e de acesso livre e gratuito pelo canal oficial da Prefeitura Municipal de Valença, observados os seguintes dados:\nI – 1ª Audiência Pública, realizada em 20 de maio de 2026;\nII – 2ª Audiência Pública, realizada em 28 de maio de 2026.\n§ 2º A realização das audiências em formato virtual, com pontos de apoio presencial assistido, observou os princípios da publicidade, da participação social e da eficiência administrativa que regem a legislação de saneamento básico, bem como as disposições da Lei Orgânica do Município de Valença, assegurados a ampla acessibilidade e o registro audiovisual integral das sessões para fins de transparência e controle social.\n§ 3º Para garantia de ampla acessibilidade e da participação de munícipes que não dispusessem de acesso à internet ou a dispositivos eletrônicos, inclusive os residentes em áreas rurais e nos distritos, foram disponibilizados Pontos de Apoio Presencial Assistido, com servidores designados, nas localidades de Santa Isabel do Rio Preto, Barão de Juparanã, Conservatória, Parapeúna, Pentagna e na Sede (Centro), assegurada prioridade de atendimento a pessoas idosas, com deficiência, gestantes e pessoas com mobilidade reduzida, nos termos da Lei Federal nº 10.048, de 2000, e da Lei Federal nº 13.146, de 2015.\n§ 4º Foram assegurados aos interessados os canais de manifestação escrita e de manifestação oral, mediante credenciamento eletrônico prévio, com a versão revisada do PMSB e a documentação correlata disponibilizadas previamente em meio eletrônico de fácil acesso no sítio oficial da Prefeitura, observados os princípios da publicidade, da participação social e da isonomia no tratamento das contribuições."
+    },
+    {
+      "id": "art-3",
+      "label": "Art. 3º",
+      "page": 2,
+      "path": [],
+      "text": "O Plano Municipal de Saneamento Básico constitui o instrumento de planejamento e gestão dos serviços públicos de saneamento básico do Município, de observância obrigatória pela Administração Pública municipal e pelos prestadores dos serviços, abrangendo:\nI – abastecimento de água potável;\nII – esgotamento sanitário;\nIII – limpeza urbana e manejo de resíduos sólidos;\nIV – drenagem e manejo das águas pluviais urbanas."
+    },
+    {
+      "id": "art-4",
+      "label": "Art. 4º",
+      "page": 2,
+      "path": [],
+      "text": "Integra esta Lei, como Anexo Único, o documento técnico do Plano Municipal de Saneamento Básico, contendo o diagnóstico da situação dos serviços, os objetivos e metas de curto, médio e longo prazos para a universalização do acesso, os programas, projetos e ações necessários ao seu alcance, as respectivas fontes de financiamento, os indicadores de desempenho e os mecanismos de avaliação e de controle social."
+    },
+    {
+      "id": "art-5",
+      "label": "Art. 5º",
+      "page": 2,
+      "path": [],
+      "text": "O Plano Municipal de Saneamento Básico tem por objetivo a universalização do acesso aos serviços de saneamento básico, observadas as metas de atendimento estabelecidas na legislação federal e no Anexo Único desta Lei, em especial o atendimento de 99% (noventa e nove por cento) da população com abastecimento de água potável e de 90% (noventa por cento) com coleta e tratamento de esgoto sanitário até 31 de dezembro de 2033."
+    },
+    {
+      "id": "art-6",
+      "label": "Art. 6º",
+      "page": 2,
+      "path": [],
+      "text": "A implementação, o acompanhamento, o monitoramento e a avaliação das ações previstas no Plano Municipal de Saneamento Básico competem ao Poder Executivo, por meio dos órgãos e entidades responsáveis, observadas as respectivas atribuições legais e os indicadores de desempenho definidos no Anexo Único."
+    },
+    {
+      "id": "art-7",
+      "label": "Art. 7º",
+      "page": 2,
+      "path": [],
+      "text": "As ações, os programas, os projetos e os investimentos relacionados aos serviços públicos de saneamento básico deverão observar as diretrizes, as metas e as prioridades estabelecidas no Plano Municipal de Saneamento Básico, bem como guardar compatibilidade com o Plano Plurianual, com a Lei de Diretrizes Orçamentárias e com a Lei Orçamentária Anual do Município."
+    },
+    {
+      "id": "art-8",
+      "label": "Art. 8º",
+      "page": 3,
+      "path": [],
+      "text": "Fica assegurada a sustentabilidade econômico-financeira dos serviços públicos de saneamento básico, na forma do art. 29 da Lei Federal nº 11.445, de 2007, observadas a capacidade de pagamento dos usuários e a adoção de mecanismos de subsídios e de tarifa social às famílias em situação de vulnerabilidade, nos termos da legislação aplicável."
+    },
+    {
+      "id": "art-9",
+      "label": "Art. 9º",
+      "page": 3,
+      "path": [],
+      "text": "O Plano Municipal de Saneamento Básico será revisado periodicamente, em prazo não superior a 10 (dez) anos, assegurada, em todas as etapas do processo de revisão, a ampla publicidade e a participação da sociedade civil por meio de mecanismos de controle social, na forma da legislação federal vigente."
+    },
+    {
+      "id": "art-10",
+      "label": "Art. 10",
+      "page": 3,
+      "path": [],
+      "text": "O Poder Executivo poderá expedir os atos normativos complementares necessários à fiel execução desta Lei."
+    },
+    {
+      "id": "art-11",
+      "label": "Art. 11",
+      "page": 3,
+      "path": [],
+      "text": "As despesas decorrentes da execução desta Lei correrão à conta das dotações orçamentárias próprias, suplementadas se necessário."
+    },
+    {
+      "id": "art-12",
+      "label": "Art. 12",
+      "page": 3,
+      "path": [],
+      "text": "Esta Lei entra em vigor na data de sua publicação."
+    }
+  ]
+}

@@ -14,7 +14,15 @@ export const LAW_ORDER = [
 
 export function sortLaws(laws: Law[]): Law[] {
   const rank = (slug: string) => (LAW_ORDER.includes(slug) ? LAW_ORDER.indexOf(slug) : LAW_ORDER.length);
-  return [...laws].sort((a, b) => rank(a.slug) - rank(b.slug));
+  // Then the laws of each year (ADR 0033): newest year first, highest number first.
+  const recent = (l: Law) => (l.law ? l.law.year * 100000 + l.law.number : 0);
+  return [...laws].sort((a, b) => rank(a.slug) - rank(b.slug) || recent(b) - recent(a));
+}
+
+/** Laws of the year pages, grouped by year, newest first. */
+export function lawsByYear(laws: Law[]): { year: number; laws: Law[] }[] {
+  const years = [...new Set(laws.filter((l) => l.law).map((l) => l.law!.year))].sort((a, b) => b - a);
+  return years.map((year) => ({ year, laws: sortLaws(laws.filter((l) => l.law?.year === year)) }));
 }
 
 /** The PDF opened at the page where the article starts. */

@@ -28,3 +28,12 @@ test('citations, PDF pages and paragraphs', () => {
   assert.ok(contents(organica).length > 5);
   assert.equal(sortLaws(laws)[0].slug, 'lei-organica');
 });
+
+test('laws of the year pages come after the codes, newest first, grouped by year', async () => {
+  const { lawsByYear } = await import('../site/src/lib/laws.ts');
+  const make = (slug: string, law?: { number: number; year: number }) =>
+    ({ slug, title: slug, shortTitle: slug, about: 'x', source: {}, articles: [], ...(law ? { law: { kind: 'ordinaria', ...law } } : {}) }) as unknown as Law;
+  const list = [make('lei-3900-2026', { number: 3900, year: 2026 }), make('codigo-de-obras'), make('lei-4060-2026', { number: 4060, year: 2026 }), make('lei-organica'), make('lei-10-2027', { number: 10, year: 2027 })];
+  assert.deepEqual(sortLaws(list).map((l) => l.slug), ['lei-organica', 'codigo-de-obras', 'lei-10-2027', 'lei-4060-2026', 'lei-3900-2026']);
+  assert.deepEqual(lawsByYear(list).map((g) => [g.year, g.laws.map((l) => l.slug)]), [[2027, ['lei-10-2027']], [2026, ['lei-4060-2026', 'lei-3900-2026']]]);
+});

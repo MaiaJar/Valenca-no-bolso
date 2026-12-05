@@ -7,10 +7,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/common/Icon.astro';
 import { allLaws, lawQuestions } from '../../lib/laws-data';
-import { citation } from '../../lib/laws';
+import { citation, lawsByYear } from '../../lib/laws';
 import { href, formatDate } from '../../lib/format';
 
 const laws = allLaws();
+const codes = laws.filter((l) => !l.law);
+const years = lawsByYear(laws);
 const total = laws.reduce((n, l) => n + l.articles.length, 0);
 const base = import.meta.env.BASE_URL;
 const examples = ['calçada', 'barulho', 'IPTU', 'árvore', 'alvará', 'animais'];
@@ -25,7 +27,7 @@ const cite = (law: string, article: string) => {
 ---
 <BaseLayout
   title="Pergunte às leis de Valença"
-  description="Busque nas leis da cidade de Valença (Lei Orgânica, Código de Posturas, Código Tributário, Código Ambiental e Código de Obras) e leia o artigo com o link para o texto oficial."
+  description="Busque nas leis da cidade de Valença (Lei Orgânica, códigos e as leis aprovadas em 2026) e leia o artigo com o link para o texto oficial."
   searchable={false}
 >
   <div class="container ask">
@@ -99,7 +101,7 @@ const cite = (law: string, article: string) => {
       <p class="ask__intro">{laws.length} textos, {total.toLocaleString('pt-BR')} artigos.</p>
       <ul>
         {
-          laws.map((law) => (
+          codes.map((law) => (
             <li>
               <a href={href(`/pergunte/${law.slug}/`)}>{law.title}</a>
               <span>{law.about}</span>
@@ -111,6 +113,35 @@ const cite = (law: string, article: string) => {
           ))
         }
       </ul>
+      {
+        years.map(({ year, laws: list }, i) => (
+          <details class="ask__year" open={i === 0 && list.length <= 30}>
+            <summary>
+              Leis aprovadas em {year} <span>({list.length})</span>
+            </summary>
+            <ul>
+              {list.map((law) => (
+                <li>
+                  <a href={href(`/pergunte/${law.slug}/`)}>{law.title}</a>
+                  <span>{law.about}</span>
+                  <span class="ask__meta">
+                    {law.law?.date && <>{formatDate(law.law.date)} · </>}
+                    {law.articles.length} {law.articles.length === 1 ? 'artigo' : 'artigos'}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))
+      }
+      {
+        years.length > 0 && (
+          <p class="ask__intro">
+            As leis de cada ano entram sozinhas toda semana, lidas da página de Leis da Prefeitura. Ficam de fora as que só
+            abrem crédito no orçamento, porque são tabelas de números.
+          </p>
+        )
+      }
       <p class="ask__source">
         Textos tirados dos PDFs oficiais das páginas de Legislação da Prefeitura, conferidos em
         {formatDate(laws[0].source.checkedAt)}. Se algum artigo parecer cortado ou estranho, vale conferir no PDF: o link
@@ -362,5 +393,21 @@ const cite = (law: string, article: string) => {
   }
   .ask__laws li > a {
     font-weight: 700;
+  }
+  .ask__year {
+    margin-top: var(--s-4);
+  }
+  .ask__year > summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ask__year > summary span {
+    font-weight: 400;
+    color: var(--color-ink-soft);
   }
 </style>

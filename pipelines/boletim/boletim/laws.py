@@ -147,7 +147,14 @@ def join_lines(lines: list[str]) -> str:
     return "\n".join(re.sub(r"\s{2,}", " ", l).strip() for l in out).strip()
 
 
-def split_articles(pages: list[list[Line]]) -> list[Article]:
+def split_articles(
+    pages: list[list[Line]],
+    max_jump: int = MAX_JUMP,
+    noise: re.Pattern[str] | None = None,
+    end: re.Pattern[str] | None = None,
+) -> list[Article]:
+    """`max_jump` 1 keeps only articles in sequence (short laws that quote other laws' articles);
+    `noise` and `end` add patterns for header lines to drop and closing lines."""
     skip = furniture(pages)
     articles: list[Article] = []
     path: dict[int, str] = {}
@@ -156,9 +163,9 @@ def split_articles(pages: list[list[Line]]) -> list[Article]:
     for number, page in enumerate(pages, start=1):
         for line in page:
             text = line.text.strip()
-            if not text or text in skip or NOISE.match(text):
+            if not text or text in skip or NOISE.match(text) or (noise and noise.match(text)):
                 continue
-            if END.match(text) and articles:
+            if (END.match(text) or (end and end.match(text))) and articles:
                 return articles
             heading = HEADING.match(text)
             if heading and (line.bold or text.isupper()):
@@ -176,7 +183,7 @@ def split_articles(pages: list[list[Line]]) -> list[Article]:
             match = ARTICLE.match(text)
             if match:
                 key = (int(match.group(1)), match.group(2) or "")
-                if last < key and key[0] <= last[0] + MAX_JUMP:
+                if last < key and key[0] <= last[0] + max_jump:
                     article = Article(key[0], key[1], number, [nice(p) for _, p in sorted(path.items())])
                     if match.group(3):
                         article.lines.append(match.group(3))
@@ -188,13 +195,14 @@ def split_articles(pages: list[list[Line]]) -> list[Article]:
     return articles
 
 
-def to_json(source: Source, articles: list[Article], checked_at: str) -> dict:
+def to_json(source: Source, articles: list[Article], checked_at: str, extra: dict | None = None) -> dict:
     return {
         "schemaVersion": 1,
         "slug": source.slug,
         "title": source.title,
         "shortTitle": source.short_title,
         "about": source.about,
+        **(extra or {}),
         "source": {"url": source.url, "listedOn": source.listed_on, "checkedAt": checked_at},
         **({"note": source.note} if source.note else {}),
         "articles": [

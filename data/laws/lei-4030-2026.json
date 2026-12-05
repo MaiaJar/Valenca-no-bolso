@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-4030-2026",
+  "title": "Lei nº 4.030/2026",
+  "shortTitle": "Lei 4.030/2026",
+  "about": "Institui o Programa Municipal Rede de Vizinhos Agentes no Município de Valença/RJ e dá outras providências.",
+  "law": {
+    "kind": "ordinaria",
+    "number": 4030,
+    "year": 2026,
+    "date": "2026-09-15"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_N%C2%BA_4030.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "Fica instituído, no âmbito do Município de Valença/RJ, o Programa Municipal Rede de Vizinhos Agentes, destinado a promover a participação voluntária dos moradores na prevenção e no auxílio às ações de segurança pública, por meio da integração de câmeras particulares de videomonitoramento ao sistema utilizado pela Guarda Municipal."
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [],
+      "text": "A adesão ao Programa será voluntária e poderá ser realizada por qualquer cidadão ou estabelecimento possuidor de câmera de videomonitoramento.\nParágrafo único . A adesão dependerá de autorização expressa do proprietário ou responsável pelo equipamento."
+    },
+    {
+      "id": "art-3",
+      "label": "Art. 3º",
+      "page": 1,
+      "path": [],
+      "text": "As câmeras aderidas ao Programa poderão ser vinculadas ao sistema, plataforma ou aplicativo utilizado pela Guarda Municipal ou outro sistema de segurança do Município, desde que tecnicamente compatíveis.\nParágrafo único . A integração permitirá à Guarda Municipal acessar e utilizar as imagens disponibilizadas, quando necessário, para fins de prevenção, monitoramento, verificação e atendimento de ocorrências."
+    },
+    {
+      "id": "art-4",
+      "label": "Art. 4º",
+      "page": 1,
+      "path": [],
+      "text": "Os participantes do Programa poderão manter canal de comunicação com a Guarda Municipal para informar situações suspeitas, ocorrências ou fatos relacionados à segurança na área abrangida pelas câmeras disponibilizadas."
+    },
+    {
+      "id": "art-5",
+      "label": "Art. 5º",
+      "page": 1,
+      "path": [],
+      "text": "O Programa poderá incentivar a organização voluntária de moradores de uma mesma rua, bairro ou comunidade, fortalecendo a comunicação entre a população e a Guarda Municipal e ampliando a capacidade de monitoramento preventivo das áreas participantes."
+    },
+    {
+      "id": "art-6",
+      "label": "Art. 6º",
+      "page": 1,
+      "path": [],
+      "text": "O Programa poderá ser integrado a outros sistemas públicos de videomonitoramento e segurança do Município."
+    },
+    {
+      "id": "art-7",
+      "label": "Art. 7º",
+      "page": 2,
+      "path": [],
+      "text": "Os imóveis, estabelecimentos ou locais participantes poderão receber identificação visual própria do Programa, na forma definida pelo Poder Executivo."
+    },
+    {
+      "id": "art-8",
+      "label": "Art. 8º",
+      "page": 2,
+      "path": [],
+      "text": "A adesão ao Programa não transfere ao participante qualquer atribuição própria dos órgãos de segurança pública e não gera obrigação de aquisição de equipamentos ou realização de adaptações."
+    },
+    {
+      "id": "art-9",
+      "label": "Art. 9º",
+      "page": 2,
+      "path": [],
+      "text": "A implementação do Programa observará a disponibilidade técnica, administrativa e orçamentária do Município, cabendo ao Poder Executivo definir os meios necessários à sua execução."
+    },
+    {
+      "id": "art-10",
+      "label": "Art. 10",
+      "page": 2,
+      "path": [],
+      "text": "O Poder Executivo poderá regulamentar esta Lei no que couber."
+    },
+    {
+      "id": "art-11",
+      "label": "Art. 11",
+      "page": 2,
+      "path": [],
+      "text": "Esta Lei entra em vigor na data de sua publicação."
+    }
+  ]
+}

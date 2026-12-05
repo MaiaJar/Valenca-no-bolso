@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-4055-2026",
+  "title": "Lei nº 4.055/2026",
+  "shortTitle": "Lei 4.055/2026",
+  "about": "Autoriza o Poder Executivo Municipal a celebrar acordo de parcelamento e confissão de débitos referentes a Outros Critérios (Aportes Devidos) perante o PREVI VALENÇA, relativos às competências de setembro a dezembro de 2025, acrescidos dos encargos legais, e dá outras providências.",
+  "law": {
+    "kind": "ordinaria",
+    "number": 4055,
+    "year": 2026,
+    "date": "2026-10-20"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_N%C2%BA_4055.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "Fica o Poder Executivo Municipal autorizado a celebrar, com o PREVI VALENÇA, Termo de Acordo de Parcelamento e Confissão de Débitos referentes exclusivamente a Outros Critérios (Aportes Devidos) das competências de setembro a dezembro de 2025, acrescidos dos encargos legais.\nParágrafo único. Ficam excluídos do parcelamento as contribuições descontadas dos segurados ou beneficiários e não repassadas, débitos de natureza não contributiva e quaisquer valores referentes a competências diversas das previstas no caput."
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [],
+      "text": "Os débitos poderão ser parcelados em até 60 (sessenta) prestações mensais, iguais e sucessivas, observada a legislação federal e municipal aplicável, especialmente o art. 195, § 11, da Constituição Federal, a Emenda Constitucional nº 103/2019, a Lei Federal nº 9.717/1998, a Portaria MTP nº 1.467/2022 e a Lei Complementar Municipal nº 241/2021.\n§ 1º O número de parcelas será definido no Termo de Acordo, conforme a capacidade orçamentária e financeira do Município.\n§ 2º A primeira parcela vencerá, no máximo, até o último dia útil do mês subsequente à assinatura do acordo."
+    },
+    {
+      "id": "art-3",
+      "label": "Art. 3º",
+      "page": 1,
+      "path": [],
+      "text": "Para a apuração do montante consolidado a ser parcelado, os valores originais de cada débito serão atualizados pela variação do Índice Nacional de Preços ao Consumidor – INPC/IBGE, acrescidos de juros simples à taxa mensal correspondente a 0,5% a.m, de acordo com o Artigo 38, § 2º, cc Artigo 41, II , da Lei Complementar Municipal nº 241/2021.\nParágrafo único. É vedada a concessão de remissão, anistia, desconto ou redução do principal ou dos encargos legalmente incidentes."
+    },
+    {
+      "id": "art-4",
+      "label": "Art. 4º",
+      "page": 1,
+      "path": [],
+      "text": "Após a consolidação, as prestações serão atualizadas mensalmente pelo INPC/IBGE e pelos juros simples de 0,5% a.m, preservando-se o equilíbrio financeiro e atuarial do RPPS, conforme Artigo 3º."
+    },
+    {
+      "id": "art-5",
+      "label": "Art. 5º",
+      "page": 2,
+      "path": [],
+      "text": "As prestações pagas em atraso estarão sujeitas, além dos encargos previstos no artigo anterior, à multa moratória de 0,0083% (oitenta e três décimos de milésimo por cento) por dia de atraso, limitada a 0,25% (vinte e cinco centésimos por cento) ao mês."
+    },
+    {
+      "id": "art-6",
+      "label": "Art. 6º",
+      "page": 2,
+      "path": [],
+      "text": "O Termo de Acordo deverá discriminar os débitos por competência, indicar o valor consolidado, as parcelas e os encargos, identificar os responsáveis e ser formalizado e cadastrado no CADPREV, observada a regulamentação do Ministério da Previdência Social."
+    },
+    {
+      "id": "art-7",
+      "label": "Art. 7º",
+      "page": 2,
+      "path": [],
+      "text": "A formalização do parcelamento dependerá da comprovação do débito, da exclusão de contribuições descontadas dos segurados, da adequação dos encargos, da regularidade orçamentária e financeira e das manifestações dos órgãos municipais competentes."
+    },
+    {
+      "id": "art-8",
+      "label": "Art. 8º",
+      "page": 2,
+      "path": [],
+      "text": "As despesas decorrentes desta Lei correrão por conta das dotações orçamentárias próprias, observada a legislação orçamentária e financeira vigente."
+    },
+    {
+      "id": "art-9",
+      "label": "Art. 9º",
+      "page": 2,
+      "path": [],
+      "text": "O Município deverá manter regularmente adimplidas as contribuições previdenciárias correntes posteriores às competências abrangidas por esta Lei."
+    },
+    {
+      "id": "art-10",
+      "label": "Art. 10",
+      "page": 2,
+      "path": [],
+      "text": "É vedada a quitação das prestações mediante dação em pagamento de bens, direitos ou ativos, devendo ser observada a legislação federal aplicável."
+    },
+    {
+      "id": "art-11",
+      "label": "Art. 11",
+      "page": 2,
+      "path": [],
+      "text": "O Poder Executivo e o PREVI VALENÇA adotarão as providências necessárias ao registro, acompanhamento, escrituração e informação do parcelamento nos sistemas oficiais, inclusive no CADPREV."
+    },
+    {
+      "id": "art-12",
+      "label": "Art. 12",
+      "page": 2,
+      "path": [],
+      "text": "Esta Lei entra em vigor na data de sua publicação."
+    }
+  ]
+}
