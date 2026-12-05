@@ -1,5 +1,8 @@
 {
   "skipped": {
+    "lei-3893-2026": {
+      "reason": "crédito orçamentário"
+    },
     "lei-3904-2026": {
       "reason": "crédito orçamentário"
     },
@@ -8,6 +11,9 @@
     },
     "lei-3917-2026": {
       "reason": "crédito orçamentário"
+    },
+    "lei-3924-2026": {
+      "reason": "PDF sem texto (imagem escaneada)"
     },
     "lei-3937-2026": {
       "reason": "crédito orçamentário"
@@ -51,6 +57,12 @@
     "lei-3955-2026": {
       "reason": "crédito orçamentário"
     },
+    "lei-3957-2026": {
+      "reason": "sem ementa"
+    },
+    "lei-3958-2026": {
+      "reason": "sem ementa"
+    },
     "lei-3960-2026": {
       "reason": "crédito orçamentário"
     },
@@ -59,6 +71,48 @@
     },
     "lei-3962-2026": {
       "reason": "crédito orçamentário"
+    },
+    "lei-3963-2026": {
+      "reason": "PDF sem texto (imagem escaneada)"
+    },
+    "lei-3965-2026": {
+      "reason": "PDF sem texto (imagem escaneada)"
+    },
+    "lei-3966-2026": {
+      "reason": "sem ementa"
+    },
+    "lei-3967-2026": {
+      "reason": "PDF sem texto (imagem escaneada)"
+    },
+    "lei-3968-2026": {
+      "reason": "sem ementa"
+    },
+    "lei-3969-2026": {
+      "reason": "PDF sem texto (imagem escaneada)"
+    },
+    "lei-3972-2026": {
+      "reason": "PDF sem texto (imagem escaneada)"
+    },
+    "lei-3974-2026": {
+      "reason": "sem ementa"
+    },
+    "lei-3975-2026": {
+      "reason": "PDF sem texto (imagem escaneada)"
+    },
+    "lei-3976-2026": {
+      "reason": "PDF sem texto (imagem escaneada)"
+    },
+    "lei-3977-2026": {
+      "reason": "PDF sem texto (imagem escaneada)"
+    },
+    "lei-3978-2026": {
+      "reason": "PDF sem texto (imagem escaneada)"
+    },
+    "lei-3979-2026": {
+      "reason": "PDF sem texto (imagem escaneada)"
+    },
+    "lei-3980-2026": {
+      "reason": "sem ementa"
     },
     "lei-3981-2026": {
       "reason": "crédito orçamentário"

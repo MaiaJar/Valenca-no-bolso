@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-4045-2026",
+  "title": "Lei nº 4.045/2026",
+  "shortTitle": "Lei 4.045/2026",
+  "about": "Dispõe sobre a criação da nomenclatura da Rua Dr. Paulo Monteiro de Carvalho, e dá outras providências.",
+  "law": {
+    "kind": "ordinaria",
+    "number": 4045,
+    "year": 2026,
+    "date": "2026-09-24"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_N%C2%BA_4045.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "Fica denominada Rua Dr. Paulo Monteiro de Carvalho , localizada na Rua 7 do Loteamento Campo Bello situado na Avenida dos Esportes Deputado Dario Dias Ferreira, município de Valença/RJ. Art. 20 - As despesas decorrentes da aplicação desta Lei correrão por conta de dotações orçamentárias próprias, suplementadas se necessário. Art. 30 - A Câmara Municipal de Valença comunicará aos órgãos competentes, especialmente ao setor de Cadastro Técnico Municipal e aos Correios, sobre a alteração de que trata esta Lei. Art. 40 - Esta Lei entrará em vigor na data de sua publicação, revogadas as disposições em contrário."
+    }
+  ]
+}

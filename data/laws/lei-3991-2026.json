@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-3991-2026",
+  "title": "Lei nº 3.991/2026",
+  "shortTitle": "Lei 3.991/2026",
+  "about": "Insere o parágrafo segundo no artigo quarto da lei n03.902/2026, que dispõe sobre a proibição do uso de escapamentos de motocicletas em desacordo com as normas vigentes, estabelece sanções administrativas por poluição sonora e dá outras providências no Município de Valença",
+  "law": {
+    "kind": "ordinaria",
+    "number": 3991,
+    "year": 2026,
+    "date": "2026-08-06"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/Lei_N%C2%BA_3991.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "Acrescenta o Parágrafo Segundo, no artigo 40 da Lei no 3902 de 17 de março de 2026, que proíbe no âmbito do Município de Valença, a emissão de ruído excessivo por escapamentos de motocicletas, motonetas e ciclomotores, decorrente de adulteração, substituição por dispositivos que não possuam silenciador, ou que tenham tido o abafador interno removido. Art40\n§20 A pessoa jurídica contratante somente poderá ser responsabilizada solidariamente pelas multas previstas nos incisos I e II deste artigo quando comprovado, no processo administrativo, que tenha concorrido direta ou indiretamente para a prática da infração, mediante determinação, tolerância ou benefício decorrente da utilização de veículo em desacordo com esta Lei, assegurados o contraditório e a ampla defesa. Art. 20 Esta Lei entra em vigor na data de sua publicação."
+    }
+  ]
+}
