@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-4016-2026",
+  "title": "Lei nº 4.016/2026",
+  "shortTitle": "Lei 4.016/2026",
+  "about": "Estabelece diretrizes para o uso institucional de aeronaves não tripuladas, denominadas drones, em atividades administrativas de interesse local no Município de Valença/RJ.",
+  "law": {
+    "kind": "ordinaria",
+    "number": 4016,
+    "year": 2026,
+    "date": "2026-09-03"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_N%C2%BA_4016.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "Esta Lei estabelece diretrizes para o eventual uso institucional de aeronaves não tripuladas, denominadas drones, pelo Poder Público Municipal, como instrumento auxiliar em atividades administrativas de interesse local, observadas a legislação federal e as normas técnicas aplicáveis.\nParágrafo único. A aplicação desta Lei terá natureza orientadora e facultativa, respeitadas a conveniência administrativa, a capacidade técnica e a disponibilidade orçamentária do Município."
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [],
+      "text": "Para os fins desta Lei, considera-se:\nI. drone: aeronave não tripulada, controlada remotamente por operador humano, destinada a fins civis e institucionais;\nII. operação institucional: utilização vinculada a atividade administrativa municipal legítima, previamente definida e realizada por agente autorizado;\nIII. dado coletado: imagem, vídeo, registro georreferenciado ou outra informação obtida durante a operação."
+    },
+    {
+      "id": "art-3",
+      "label": "Art. 3º",
+      "page": 1,
+      "path": [],
+      "text": "O uso institucional de drones poderá orientar-se pelas seguintes finalidades:\nI. apoio ao levantamento e ao acompanhamento das condições de vias, estradas rurais, pontes, encostas, cursos d’água, redes de drenagem e demais estruturas de interesse municipal;\nII. auxílio às ações de proteção e defesa civil, inclusive na avaliação de áreas de risco, ocorrências climáticas, incêndios, alagamentos, deslizamentos e outras situações de emergência;\nIII. apoio ao monitoramento e à preservação de bens, equipamentos, áreas públicas, patrimônio histórico, cultural, ambiental e paisagístico do Município;\nIV. produção de imagens técnicas para planejamento urbano, fiscalização administrativa, acompanhamento de obras e serviços públicos, respeitadas as competências legais de cada órgão;\nV. apoio à organização de eventos públicos, ao controle de fluxos em espaços municipais e à identificação de situações que exijam atuação dos órgãos competentes;\nVI. registro institucional de ações, projetos, atividades turísticas, culturais, esportivas, rurais e de interesse público;\nVII. apoio a estudos, mapeamentos e diagnósticos destinados à formulação e à avaliação de políticas públicas municipais."
+    },
+    {
+      "id": "art-4",
+      "label": "Art. 4º",
+      "page": 2,
+      "path": [],
+      "text": "Constituem princípios e diretrizes para as operações:\nI - legalidade, finalidade pública, necessidade, adequação e proporcionalidade;\nII - preservação da intimidade, da vida privada, da honra, da imagem e dos demais direitos fundamentais;\nIII - controle humano direto durante toda a operação, vedada a autonomia decisória do equipamento;\nIV - observância das normas da Agência Nacional de Aviação Civil, do Departamento de Controle do Espaço Aéreo, da Agência Nacional de Telecomunicações e dos demais órgãos competentes;\nV - operação por pessoa habilitada ou capacitada, conforme as exigências aplicáveis;\nVI - adoção de medidas de segurança operacional, rastreabilidade e prevenção de acidentes;\nVII - limitação da coleta de dados ao estritamente necessário para a finalidade administrativa declarada."
+    },
+    {
+      "id": "art-5",
+      "label": "Art. 5º",
+      "page": 2,
+      "path": [],
+      "text": "É vedado, no âmbito das atividades disciplinadas por esta Lei:\nI - utilizar drones dotados de armamento ou de dispositivos destinados a causar lesão, intimidação ou constrangimento;\nII - captar imagens ou dados no interior de imóveis privados, salvo consentimento válido, situação de emergência devidamente justificada ou autorização judicial;\nIII - realizar perseguição política, ideológica, pessoal, religiosa, partidária ou discriminatória;\nIV - utilizar imagens ou dados para finalidade distinta daquela que justificou a coleta, sem fundamento legal;\nV - divulgar, compartilhar ou armazenar indevidamente imagens, vídeos ou dados obtidos;\nVI - empregar o equipamento em atividade de investigação criminal, policiamento ostensivo ou exercício de poder coercitivo que não integre as competências constitucionais e legais do Município."
+    },
+    {
+      "id": "art-6",
+      "label": "Art. 6º",
+      "page": 2,
+      "path": [],
+      "text": "O tratamento dos dados coletados deverá observar a legislação de proteção de dados pessoais, o direito de acesso à informação, as normas de transparência pública e as regras de segurança da informação.\n§ 1º O acesso aos dados será restrito aos agentes públicos que necessitem utilizá-los para o cumprimento da finalidade administrativa que motivou a operação.\n§ 2º Os registros deverão ser eliminados após o encerramento de sua finalidade, ressalvadas as hipóteses de guarda obrigatória, interesse público devidamente motivado, exercício regular de direitos ou preservação de prova.\n§ 3º A divulgação pública de imagens observará a anonimização ou outra medida adequada de proteção das pessoas identificadas ou identificáveis, quando necessária."
+    },
+    {
+      "id": "art-7",
+      "label": "Art. 7º",
+      "page": 3,
+      "path": [],
+      "text": "As diretrizes desta Lei poderão ser aplicadas de forma integrada às ações municipais de proteção e defesa civil, fiscalização administrativa, planejamento urbano, meio ambiente, agricultura, turismo, cultura, obras, serviços públicos, mobilidade e segurança patrimonial.\nParágrafo único . A integração prevista no caput não altera competências, não cria atribuições para órgãos ou servidores e não autoriza atuação fora dos limites constitucionais e legais do Município."
+    },
+    {
+      "id": "art-8",
+      "label": "Art. 8º",
+      "page": 3,
+      "path": [],
+      "text": "Esta Lei não cria órgão, cargo, função, estrutura administrativa, despesa obrigatória, dever de aquisição de equipamentos ou obrigação de execução imediata pelo Poder Executivo.\nParágrafo único. Eventuais medidas de implementação dependerão de decisão administrativa própria, observância da legislação de licitações e contratos, existência de pessoal capacitado e disponibilidade orçamentária e financeira."
+    },
+    {
+      "id": "art-9",
+      "label": "Art. 9º",
+      "page": 3,
+      "path": [],
+      "text": "O Poder Executivo poderá regulamentar esta Lei, no que couber, para disciplinar procedimentos operacionais, responsabilidades, controle de acesso, armazenamento de dados e mecanismos de fiscalização."
+    },
+    {
+      "id": "art-10",
+      "label": "Art. 10",
+      "page": 3,
+      "path": [],
+      "text": "Esta Lei entra em vigor na data de sua publicação."
+    }
+  ]
+}

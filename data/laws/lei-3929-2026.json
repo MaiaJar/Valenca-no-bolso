@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-3929-2026",
+  "title": "Lei nº 3.929/2026",
+  "shortTitle": "Lei 3.929/2026",
+  "about": "Dispõe sobre a preferência de vagas para mulheres em situação de violência doméstica e familiar em cursos gratuitos de qualificação técnica e profissional ofertados pelo Município e dá outras providências.",
+  "law": {
+    "kind": "ordinaria",
+    "number": 3929,
+    "year": 2026,
+    "date": "2026-06-02"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_N%C2%BA_3929.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "Fica assegurada preferência de vagas às mulheres em situação de violência doméstica e familiar, nos termos da Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha), nos cursos gratuitos de qualificação técnica e profissional ofertados ou apoiados pelo Município, inclusive em parceria com outras instituições.\n§ 1º Para fins desta Lei, considera-se mulher em situação de violência doméstica e familiar aquela que esteja:\nI – amparada por medida protetiva; ou\nII – em atendimento ou encaminhada pela rede municipal de atendimento à mulher em situação de violência, resguardado o sigilo, por:\na) unidade de saúde;\nb) autoridade policial; ou\nc) órgão do sistema de justiça.\n§ 2º O procedimento de comprovação e habilitação para fins de preferência deverá ser simplificado, sigiloso e não revitimizante, observadas as diretrizes de proteção à mulher em situação de violência e conforme regulamentação do Poder Executivo."
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [
+        "Capítulo II, Objetivos e diretrizes"
+      ],
+      "text": "A preferência de vagas prevista nesta Lei tem por objetivos:\nI – promover a autonomia econômica e a inclusão produtiva;\nII – contribuir para o rompimento do ciclo de dependência econômica e violência;\nIII – ampliar o acesso a cursos compatíveis com os interesses e as aptidões das beneficiárias;\nIV – estimular as parcerias e a divulgação de oportunidades de qualificação voltadas ao público-alvo."
+    },
+    {
+      "id": "art-3",
+      "label": "Art. 3º",
+      "page": 2,
+      "path": [
+        "Capítulo II, Objetivos e diretrizes"
+      ],
+      "text": "A organização, a oferta e a seleção dos cursos observarão as políticas públicas definidas pelo Poder Executivo, admitida a articulação com órgãos e entidades públicas e privadas, instituições de ensino e organizações da sociedade civil, observada a legislação aplicável."
+    },
+    {
+      "id": "art-4",
+      "label": "Art. 4º",
+      "page": 2,
+      "path": [
+        "Capítulo III, Implementação e parcerias"
+      ],
+      "text": "O Poder Executivo poderá celebrar convênios, termos de cooperação, protocolos e parcerias com entidades públicas e privadas para viabilizar e ampliar cursos de qualificação técnica e profissional voltados ao público-alvo desta Lei."
+    },
+    {
+      "id": "art-5",
+      "label": "Art. 5º",
+      "page": 2,
+      "path": [
+        "Capítulo III, Implementação e parcerias"
+      ],
+      "text": "Na regulamentação desta Lei, o Poder Executivo poderá adotar mecanismos de efetivação da preferência de vagas, como prioridade em lista de espera, reserva de vagas ou critérios de seleção, desde que observados:\nI – critérios objetivos e impessoais;\nII – proteção de dados e preservação do sigilo;\nIII – vedação à exposição indevida da beneficiária."
+    },
+    {
+      "id": "art-6",
+      "label": "Art. 6º",
+      "page": 2,
+      "path": [
+        "Capítulo IV, Disposições finais"
+      ],
+      "text": "A execução desta Lei observará a disponibilidade orçamentária e financeira do Município, bem como a organização administrativa definida pelo Poder Executivo, não implicando criação de cargos, órgãos ou novas despesas obrigatórias."
+    },
+    {
+      "id": "art-7",
+      "label": "Art. 7º",
+      "page": 2,
+      "path": [
+        "Capítulo IV, Disposições finais"
+      ],
+      "text": "Esta Lei poderá ser regulamentada pelo Poder Executivo no que couber."
+    },
+    {
+      "id": "art-8",
+      "label": "Art. 8º",
+      "page": 2,
+      "path": [
+        "Capítulo IV, Disposições finais"
+      ],
+      "text": "Esta Lei entra em vigor na data de sua publicação."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-4058-2026",
+  "title": "Lei nº 4.058/2026",
+  "shortTitle": "Lei 4.058/2026",
+  "about": "Dispõe sobre a desafetação de área pública situada ao final da Rua Raphael Jannuzzi, e dá outras providências.",
+  "law": {
+    "kind": "ordinaria",
+    "number": 4058,
+    "year": 2026,
+    "date": "2026-10-20"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_N%C2%BA_4058.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "Fica desafetada da destinação ao uso comum do povo a área pública situada ao final da Rua Raphael Jannuzzi, neste Município, com área de 187,03 m² (cento e oitenta e sete metros quadrados e três decímetros quadrados), conforme planta integrante desta Lei, que contém os elementos necessários à sua caracterização e identificação."
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [],
+      "text": "Em decorrência da desafetação de que trata esta Lei, a área descrita no art. 1º passa a integrar a categoria dos bens públicos dominicais do Município, observadas as disposições legais aplicáveis."
+    },
+    {
+      "id": "art-3",
+      "label": "Art. 3º",
+      "page": 1,
+      "path": [],
+      "text": "A desafetação prevista nesta Lei tem por finalidade viabilizar a regularização e a individualização registral da área, permitindo a adoção das providências administrativas e registrais necessárias à abertura da respectiva matrícula perante o Registro Geral de Imóveis competente."
+    },
+    {
+      "id": "art-4",
+      "label": "Art. 4º",
+      "page": 1,
+      "path": [],
+      "text": "Fica o Poder Executivo autorizado a promover os atos e procedimentos administrativos necessários ao cumprimento desta Lei, inclusive a elaboração e aprovação das peças técnicas, a individualização da área e a adoção das medidas necessárias perante o Cartório de Registro de Imóveis competente."
+    },
+    {
+      "id": "art-5",
+      "label": "Art. 5º",
+      "page": 1,
+      "path": [],
+      "text": "Esta Lei entra em vigor na data de sua publicação."
+    }
+  ]
+}

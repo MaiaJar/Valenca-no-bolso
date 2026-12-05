@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-4032-2026",
+  "title": "Lei nº 4.032/2026",
+  "shortTitle": "Lei 4.032/2026",
+  "about": "Dispõe sobre a instituição do Programa Municipal de Incentivo à Residência em Saúde na Atenção Primária no Município de Valença/RJ, autoriza a concessão de Bolsa-Incentivo custeada com recursos federais repassados pelo Ministério da Saúde e dá outras providências",
+  "law": {
+    "kind": "ordinaria",
+    "number": 4032,
+    "year": 2026,
+    "date": "2026-09-17"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_N%C2%BA_4032.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [
+        "Capítulo I, Das disposições preliminares"
+      ],
+      "text": "Fica instituído no âmbito da Secretaria Municipal de Saúde de Valença/RJ, o Programa Municipal de Incentivo à Integração Ensino-Serviço na Atenção Primária à Saúde (APS) , em consonância com as diretrizes das Portarias de Consolidação GM/MS Nº 2/2017, Nº 6/2017 e da Portaria GM/MS nº 10.193/2026."
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [
+        "Capítulo I, Das disposições preliminares"
+      ],
+      "text": "O Programa tem como objetivos:\nI - Atrair, fixar e qualificar médicos e profissionais de saúde na rede de Atenção Primária do Município;\nII - Fortalecer o Sistema Único de Saúde (SUS) local mediante a consolidação de cenários de prática de ensino em serviço;\nIII - Captar e aplicar de forma transparente os incentivos financeiros federais destinados às equipes de APS integradas a Programas de Residência Médica e Multiprofissional."
+    },
+    {
+      "id": "art-3",
+      "label": "Art. 3º",
+      "page": 1,
+      "path": [
+        "Capítulo II, Da bolsa-incentivo municipal de residência em saúde"
+      ],
+      "text": "Fica o Poder Executivo Municipal autorizado a a conceder Bolsa-Incentivo Municipal de Residência em Saúde na Atenção Primária , aos profissionais residentes regularmente matriculados em Programas de Residência em Saúde reconhecidos pelo Ministério da Saúde e atuantes nas equipes da APS do Município.\n§ 1º O repasse de que trata o caput , fica estritamente condicionado ao efetivo recebimento, pelo Fundo Municipal de Saúde (FMS), dos recursos financeiros federais de que trata a Portaria GM/MS nº 10.193/2026.\n§ 2º O repasse de que trata o caput, possui natureza pecuniária indenizatória/incentivo de ensinoserviço, não constituindo vínculo empregatício ou estatutário com o Município, nem se incorporando aos vencimentos para nenhum efeito legal, tampouco incidindo sobre ele encargos trabalhistas ou previdenciários.\n§ 3º O valor do repasse individual observará estritamente o montante transferido pelo Fundo Nacional de Saúde (FNS) ao Fundo Municipal de Saúde (FMS) sob a rubrica do incentivo previsto na Portaria GM/MS nº 10.193/2026, montante este que será distribuído entre os residentes que cumpram os requisitos apresentados."
+    },
+    {
+      "id": "art-4",
+      "label": "Art. 4º",
+      "page": 2,
+      "path": [
+        "Capítulo III, Dos requisitos e compromissos"
+      ],
+      "text": "Para fazer jus ao recebimento da bolsa-incentivo de que trata o artigo 1º, o profissional residente deverá atender, cumulativamente, aos seguintes requisitos:\nI – Estar regularmente matriculado em programa de residência em saúde credenciado pela Comissão Nacional de Residência Médica (CNRM) ou Comissão Nacional de Residência em Área Profissional da Saúde (CNRAPS);\nII – Estar cadastrado no Sistema de Cadastro Nacional de Estabelecimentos de Saúde (SCNES) do Município com as especificações \"código 05 - Residência\" e \"01 - Residente\" e vinculado ao Identificador Nacional de Equipe (INE) correspondente;\nIII – Cumprir a carga horária mínima presencial e cumulativa de 40 (quarenta) horas semanais no âmbito das equipes homologadas da Atenção Primária à Saúde do Município;\nIV – Registrar regularmente sua produção e atendimentos nos sistemas oficiais do Ministério da Saúde (PEC/CDS) adotados pelo município."
+    },
+    {
+      "id": "art-5",
+      "label": "Art. 5º",
+      "page": 2,
+      "path": [
+        "Capítulo III, Dos requisitos e compromissos"
+      ],
+      "text": "O pagamento da bolsa-incentivo de que trata o artigo 1º, será efetuado mensalmente, mediante transferência bancária direta para a conta corrente de titularidade do profissional residente, após a atestação da assiduidade e cumprimento do Plano de Atividades pela Coordenação Municipal da APS ou Comissão de Residência Médica/Multiprofissional."
+    },
+    {
+      "id": "art-6",
+      "label": "Art. 6º",
+      "page": 2,
+      "path": [
+        "Capítulo IV, Da suspensão e cessação do pagamento"
+      ],
+      "text": "O pagamento da bolsa-incentivo de que trata o artigo 1º, será imediatamente suspenso nas seguintes hipóteses:\nI – Trancamento, desligamento ou conclusão do curso de residência;\nII – Descumprimento não justificado da carga horária semanal ou das atribuições no âmbito da APS;\nIII – Suspensa ou cancelada a transferência do incentivo financeiro pelo Ministério da Saúde ao Fundo Municipal de Saúde, conforme regramento da Portaria GM/MS nº 10.193/2026."
+    },
+    {
+      "id": "art-7",
+      "label": "Art. 7º",
+      "page": 3,
+      "path": [
+        "Capítulo V, Das disposições financeiras e finais"
+      ],
+      "text": "As despesas decorrentes da execução desta Lei correrão por conta das dotações orçamentárias próprias da Secretaria Municipal de Saúde, vinculadas aos repasses federais do Piso de Atenção Primária à Saúde, Bloco de Custeio da Manutenção das Ações e Serviços Públicos de Saúde, ficando condicionado o pagamento, ao efetivo ingresso dos recursos federais nos cofres municipais."
+    },
+    {
+      "id": "art-8",
+      "label": "Art. 8º",
+      "page": 3,
+      "path": [
+        "Capítulo V, Das disposições financeiras e finais"
+      ],
+      "text": "O Poder Executivo Municipal regulamentará esta Lei por Decreto no prazo de até 30 (trinta) dias contados de sua publicação, estabelecendo os fluxos operacionais de atestação de frequência e cadastramento bancário."
+    },
+    {
+      "id": "art-9",
+      "label": "Art. 9º",
+      "page": 3,
+      "path": [
+        "Capítulo V, Das disposições financeiras e finais"
+      ],
+      "text": "Esta Lei entra em vigor na data de sua publicação."
+    }
+  ]
+}

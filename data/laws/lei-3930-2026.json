@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-3930-2026",
+  "title": "Lei nº 3.930/2026",
+  "shortTitle": "Lei 3.930/2026",
+  "about": "Insere no Calendário Oficial do Município a Semana Municipal de Qualidade de Vida da Mulher no Climatério e dá outras providências.",
+  "law": {
+    "kind": "ordinaria",
+    "number": 3930,
+    "year": 2026,
+    "date": "2026-06-02"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_N%C2%BA_3930.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [
+        "Capítulo I, Disposições gerais"
+      ],
+      "text": "Fica instituída no Calendário Oficial do Município a Semana Municipal de Qualidade de Vida da Mulher no Climatério, a ser realizada, anualmente, na semana do dia 18 de março."
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [
+        "Capítulo I, Disposições gerais"
+      ],
+      "text": "A Semana de que trata esta Lei tem por finalidade promover orientação, conscientização e educação em saúde sobre o climatério, incluindo a menopausa, com vistas à promoção da qualidade de vida, à prevenção de agravos e ao incentivo a hábitos saudáveis."
+    },
+    {
+      "id": "art-3",
+      "label": "Art. 3º",
+      "page": 1,
+      "path": [
+        "Capítulo II, Dos objetivos"
+      ],
+      "text": "Constituem objetivos da Semana, entre outros:\nI – divulgar informações sobre o climatério, suas fases e sintomas, bem como medidas de autocuidado;\nII – incentivar hábitos saudáveis, como alimentação equilibrada, atividade física regular e cessação do tabagismo;\nIII – orientar quanto à busca de atendimento e acompanhamento na rede de saúde, conforme avaliação clínica individual;\nIV – estimular ações de educação em saúde e acolhimento, com abordagem humanizada e baseada em evidências;\nV – promover atividades educativas em equipamentos públicos e espaços comunitários, respeitadas as competências de cada órgão."
+    },
+    {
+      "id": "art-4",
+      "label": "Art. 4º",
+      "page": 1,
+      "path": [
+        "Capítulo II, Dos objetivos"
+      ],
+      "text": "As ações alusivas à Semana poderão incluir:\nI – palestras;\nII – rodas de conversa;\nIII – campanhas educativas;\nIV – atividades físicas orientadas;\nV – distribuição de material informativo;\nVI – divulgação de serviços disponíveis na rede municipal, observadas as diretrizes do Sistema Único de Saúde – SUS e a autonomia técnica dos profissionais de saúde."
+    },
+    {
+      "id": "art-5",
+      "label": "Art. 5º",
+      "page": 2,
+      "path": [
+        "Capítulo III, Implementação"
+      ],
+      "text": "A execução das ações previstas nesta Lei ocorrerá preferencialmente mediante o aproveitamento de estruturas, programas e equipes já existentes, podendo o Poder Executivo firmar parcerias com instituições de ensino, conselhos profissionais, sociedades científicas e organizações da sociedade civil."
+    },
+    {
+      "id": "art-6",
+      "label": "Art. 6º",
+      "page": 2,
+      "path": [
+        "Capítulo III, Implementação"
+      ],
+      "text": "Esta Lei não cria cargos, órgãos ou estruturas administrativas, nem impõe a realização de despesas obrigatórias, cabendo ao Poder Executivo, conforme conveniência administrativa e disponibilidade orçamentária, definir a programação anual das ações."
+    },
+    {
+      "id": "art-7",
+      "label": "Art. 7º",
+      "page": 2,
+      "path": [
+        "Capítulo IV, Disposições finais"
+      ],
+      "text": "Esta Lei entra em vigor na data de sua publicação."
+    }
+  ]
+}

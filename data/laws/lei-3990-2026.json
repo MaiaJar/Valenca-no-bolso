@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-3990-2026",
+  "title": "Lei nº 3.990/2026",
+  "shortTitle": "Lei 3.990/2026",
+  "about": "Altera a lei municipal nº 3.260 de 2021, que estabelece as atividades religiosas realizadas nas igrejas e nos templos de qualquer culto como atividade essencial no município de Valença/RJ, e dá outras providências",
+  "law": {
+    "kind": "ordinaria",
+    "number": 3990,
+    "year": 2026,
+    "date": "2026-08-06"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_N%C2%BA_3990.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "A ementa da Lei Municipal nº 3.260, de 2021, passa a vigorar com a seguinte redação: “Estabelece as atividades religiosas realizadas nas igrejas, templos e demais instituições religiosas de qualquer culto como atividade essencial no Município de Valença/RJ, especialmente em situações de emergência, calamidade pública, epidemias, pandemias, desastres naturais ou outras situações excepcionais, e dá outras providências.”"
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [],
+      "text": "O art. 1º da Lei Municipal nº 3.260/2021 passa a vigorar com a seguinte redação: “Art. 1º Ficam reconhecidas como atividades essenciais, no âmbito do Município de Valença/RJ, as atividades religiosas realizadas por igrejas, templos e instituições religiosas de qualquer culto, bem como suas ações de assistência espiritual, social, humanitária e comunitária. 1º - O disposto nesta Lei aplica-se especialmente durante períodos de:\nI – emergência em saúde pública;\nII – epidemias e pandemias;\nIII – estado de calamidade pública;\nIV – desastres naturais ou climáticos;\nV – emergências humanitárias;\nVI – outras situações excepcionais reconhecidas pelo Poder Público. 2º - O reconhecimento da essencialidade compreende, entre outras, as seguintes atividades:\nI – celebrações, cultos, missas e reuniões religiosas;\nII – atendimento e aconselhamento espiritual;\nIII – assistência religiosa em hospitais, instituições de longa permanência, abrigos, unidades prisionais e congêneres, observadas as normas aplicáveis;\nIV – ações de assistência social e humanitária;\nV – recebimento, armazenamento e distribuição de doações;\nVI – atividades educacionais, culturais e comunitárias promovidas pelas instituições religiosas;\nVII – transmissões digitais, atividades remotas e demais meios tecnológicos de assistência religiosa.”"
+    },
+    {
+      "id": "art-3",
+      "label": "Art. 3º",
+      "page": 2,
+      "path": [],
+      "text": "Fica acrescido o art. 1º-A à Lei Municipal nº 3.260/2021: “Art. 1º-A As instituições religiosas poderão colaborar com o Poder Público, mediante cooperação voluntária, na execução de ações de interesse social, humanitário e comunitário em situações de emergência ou calamidade pública.\nParágrafo único. A colaboração poderá incluir:\nI – arrecadação e distribuição de alimentos, roupas, medicamentos e itens essenciais;\nII – acolhimento temporário de pessoas em situação de vulnerabilidade;\nIII – apoio psicossocial e espiritual;\nIV – utilização de espaços físicos para ações emergenciais, respeitada a autonomia das instituições religiosas.”"
+    },
+    {
+      "id": "art-4",
+      "label": "Art. 4º",
+      "page": 2,
+      "path": [],
+      "text": "O art. 2º da Lei Municipal nº 3.260/2021 passa a vigorar com a seguinte redação: “Art. 2º O funcionamento das atividades religiosas poderá observar medidas sanitárias, de segurança ou de proteção civil determinadas pelas autoridades competentes. 1º - Eventuais limitações deverão:\nI – ser fundamentadas em critérios técnicos e científicos;\nII – observar os princípios da razoabilidade e proporcionalidade;\nIII – possuir prazo determinado ou passível de revisão periódica;\nIV – preservar o exercício mínimo e contínuo das atividades religiosas essenciais. 2º - É vedada a determinação de fechamento total dos templos, igrejas e instituições religiosas, bem como a suspensão integral de suas atividades essenciais, salvo nas hipóteses excepcionais previstas na Constituição Federal e mediante decisão fundamentada da autoridade competente. 3º - As atividades religiosas não poderão receber tratamento mais restritivo do que aquele aplicado a atividades essenciais de natureza semelhante.”"
+    },
+    {
+      "id": "art-5",
+      "label": "Art. 5º",
+      "page": 3,
+      "path": [],
+      "text": "Fica acrescido o art. 2º-A à Lei Municipal nº 3.260/2021: “Art. 2º-A O Poder Público Municipal poderá promover diálogo institucional com representantes das diversas confissões religiosas sempre que medidas restritivas impactarem diretamente o funcionamento das atividades religiosas.”"
+    },
+    {
+      "id": "art-6",
+      "label": "Art. 6º",
+      "page": 3,
+      "path": [],
+      "text": "Esta Lei entra em vigor na data de sua publicação."
+    }
+  ]
+}

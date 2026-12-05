@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-complementar-291-2026",
+  "title": "Lei Complementar nº 291/2026",
+  "shortTitle": "Lei Complementar 291/2026",
+  "about": "Concede revisão geral anual aos servidores da Câmara Municipal de Valença, com fundamento na Constituição Federal art. 37, inciso X, e dá outras providências.",
+  "law": {
+    "kind": "complementar",
+    "number": 291,
+    "year": 2026,
+    "date": "2026-02-10"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_COMPLEMENTAR_291.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/40b484ae-b0fa-4132-8142-6451c97aa806/leis-complementares-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "Fica concedido a revisão salarial no percentual de 6% (seis por cento) a título de recomposição inflacionaria, nas remunerações e demais vantagens dos Servidores da Mesa Diretora, Contratados, Pensionista, Aposentados e Efetivos, Função de Confiança."
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [],
+      "text": "As despesas decorrentes desta Lei correrão por conta das dotações orçamentarias próprias."
+    },
+    {
+      "id": "art-3",
+      "label": "Art. 3º",
+      "page": 1,
+      "path": [],
+      "text": "Esta Lei Complementar entra em vigor na data de sua publicação, produzindo efeitos a partir de 1º de janeiro de 2026. Revogam-se as disposições em contrário."
+    }
+  ]
+}

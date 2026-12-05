@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-3886-2026",
+  "title": "Lei nº 3.886/2026",
+  "shortTitle": "Lei 3.886/2026",
+  "about": "Altera à lei nº. 1.849, de 16 de março de 2000, que dispõe sobre adiantamento para despesas miúdas e de pronto pagamento, e dá outras providências",
+  "law": {
+    "kind": "ordinaria",
+    "number": 3886,
+    "year": 2026,
+    "date": "2026-02-20"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_N%C2%BA_3886_nSvOa4S.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "Fica alterada à Lei nº. 1.849, de 16 de março de 2000, que passa a viger com a seguinte redação: Art. 6º. Os adiantamentos serão efetuados por meio de depósito em conta bancária específica do servidor credenciado, aberta em agência bancária designada pela Prefeitura de Valença. (NR)\n§1º. Revogado. (NR)\n§2º. Revogado. (NR) Art. 10. Revogado. (NR) Art. 19. Cada prestação de contas, se aceita como válida pelo Departamento de Contabilidade, deverá observar o trâmite dos processos de adiantamentos, conforme discriminado em decreto do Prefeito. (NR)"
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [],
+      "text": "Esta Lei entrará em vigor na data de sua publicação."
+    }
+  ]
+}

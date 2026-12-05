@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-3898-2026",
+  "title": "Lei nº 3.898/2026",
+  "shortTitle": "Lei 3.898/2026",
+  "about": "Institui o Dia Municipal da Cavalgada no Município de Valença/RJ.",
+  "law": {
+    "kind": "ordinaria",
+    "number": 3898,
+    "year": 2026,
+    "date": "2026-03-12"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_N%C2%BA_3898.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "Institui-se, no âmbito do Município de Valença/RJ, o Dia Municipal da Cavalgada, a ser celebrado anualmente no dia 23 de abril, integrando o Calendário Oficial de Eventos do Município."
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [],
+      "text": "A data instituída por esta Lei tem por finalidade reconhecer e valorizar a tradição rural, promover o turismo e a participação comunitária, fortalecendo a identidade cultural do povo valenciano e incentivando manifestações da cultura popular e da vida rural."
+    },
+    {
+      "id": "art-3",
+      "label": "Art. 3º",
+      "page": 1,
+      "path": [],
+      "text": "O evento alusivo ao Dia Municipal da Cavalgada poderá, a critério do Poder Executivo, integrar:\nI – O Programa Estadual de Incentivo a Eventos de Pequeno Porte da Cultura Popular, previsto na Lei Estadual nº 9.944, de 2022; e\nII – O Sistema Estadual de Fomento e Incentivo à Cultura (SEFIC), vinculado à Secretaria de Estado de Cultura e Economia Criativa (SECEC), por meio do programa Desenvolve Cultura."
+    },
+    {
+      "id": "art-4",
+      "label": "Art. 4º",
+      "page": 1,
+      "path": [],
+      "text": "O Poder Executivo poderá celebrar parcerias com entidades e organizações para viabilizar a realização do evento alusivo ao Dia Municipal da Cavalgada, entre outras:\nI – Entidades rurais;\nII – Associações;\nIII – Produtores culturais; e\nIV – Organizações da sociedade civil."
+    },
+    {
+      "id": "art-5",
+      "label": "Art. 5º",
+      "page": 1,
+      "path": [],
+      "text": "As despesas decorrentes da execução desta Lei correrão por conta das dotações orçamentárias próprias consignadas na Lei Orçamentária Anual (LOA), podendo ser suplementadas, se necessário, conforme autorização legal"
+    },
+    {
+      "id": "art-6",
+      "label": "Art. 6º",
+      "page": 1,
+      "path": [],
+      "text": "Esta Lei entra em vigor na data de sua publicação."
+    }
+  ]
+}

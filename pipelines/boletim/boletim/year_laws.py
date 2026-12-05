@@ -32,7 +32,10 @@ NUMBER = re.compile(r"(\d[\d.]*)\s*$")
 
 MONTHS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
 DATE = re.compile(r"^(\d{1,2})º?\s+de\s+(" + "|".join(MONTHS) + r")\s+de\s+(\d{4})$", re.I)
-TITLE_LINE = re.compile(r"^LEI\b.*N\.?\s*[º°o]", re.I)
+# "LEI N.º 4.060/2026", "LEI N 0 4.045/2026" (º read as 0), "LEI COMPLEMENTAR Nº 298/2026"
+TITLE_LINE = re.compile(r"^LEI\b.*\d\s*/\s*\d{4}", re.I)
+# "Art. 1 0 -": the º of the first articles read as a separate 0.
+LOOSE_ORDINAL = re.compile(r"^(Art\.?\s*\d)\s+0(?=\s*[-–.:]|\s+[A-ZÀ-Ú])")
 BODY_START = re.compile(r"^(A C[âa]mara Municipal|O PREFEITO|Art\.?\s*1)", re.I)
 # Header and footer of the Câmara's letterhead, on every page.
 LETTERHEAD = re.compile(
@@ -130,11 +133,17 @@ def is_budget_credit(ementa: str) -> bool:
     return bool(CREDIT.search(ementa))
 
 
+def tidy(pages: list[list[Line]]) -> list[list[Line]]:
+    return [[Line(LOOSE_ORDINAL.sub(r"\1º", l.text.strip()), l.bold) for l in page] for page in pages]
+
+
 def read(listed: Listed, pages: list[list[Line]]):
     """(Source, articles, extra) for a law, or a reason to skip it."""
+    pages = tidy(pages)
     date, ementa = header(pages)
     if not ementa:
-        return None, "sem ementa"
+        scanned = sum(len(l.text) for page in pages for l in page) < 200
+        return None, "PDF sem texto (imagem escaneada)" if scanned else "sem ementa"
     if is_budget_credit(ementa):
         return None, "crédito orçamentário"
     articles = split_articles(pages, max_jump=1, noise=LETTERHEAD, end=CLOSING)

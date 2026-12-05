@@ -92,3 +92,18 @@ def test_ementa_label_and_leftover_header_words_are_dropped():
     assert header(pages)[1] == "Altera o Novo Código Tributário Municipal."
     pages = [page("** LEI COMPLEMENTAR N.º 292/2026", "Ementa: “ introduz alterações na Lei Complementar nº 187..", "A Câmara Municipal aprovou")]
     assert header(pages)[1] == "Introduz alterações na Lei Complementar nº 187."
+
+
+def test_ordinal_read_as_zero():
+    pages = [page("** LEI N 0 4.045/2026", "** 24 de setembro de 2026", "Dispõe sobre a criação da nomenclatura da Rua", "Dr. Paulo, e dá outras",
+                  "providências.", "A Câmara Municipal de Vereadores de Valença-RJ aprovou e o Prefeito Municipal",
+                  "Art. 1 0 - Fica denominada Rua Dr. Paulo a Rua 7 do Loteamento Campo Bello.", "Art. 2 0 - Esta Lei entra em vigor na data de sua publicação.")]
+    (source, articles, extra), _ = read(Listed("ordinaria", 4045, 2026, "u", "p"), pages)
+    assert source.about == "Dispõe sobre a criação da nomenclatura da Rua Dr. Paulo, e dá outras providências."
+    assert [a.label for a in articles] == ["Art. 1º", "Art. 2º"]
+    assert articles[0].text.startswith("Fica denominada")
+    assert extra["law"]["date"] == "2026-09-24"
+
+
+def test_scanned_pdf_is_left_out():
+    assert read(Listed("ordinaria", 3975, 2026, "u", "p"), [page("Publicada no Boletim Oficial nº 2119 – 17/07/2026")]) == (None, "PDF sem texto (imagem escaneada)")

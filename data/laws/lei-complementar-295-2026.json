@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-complementar-295-2026",
+  "title": "Lei Complementar nº 295/2026",
+  "shortTitle": "Lei Complementar 295/2026",
+  "about": "Acrescenta a Seção VI ao Capítulo III da Lei Complementar nº 226, de 19 de dezembro de 2019, para dispor sobre a utilização de imóveis públicos no âmbito de convênios e consórcios públicos.",
+  "law": {
+    "kind": "complementar",
+    "number": 295,
+    "year": 2026,
+    "date": "2026-02-24"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_COMPLEMENTAR_295.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/40b484ae-b0fa-4132-8142-6451c97aa806/leis-complementares-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "Fica acrescida a Seção VI – Da Utilização de Imóveis Públicos no Âmbito de Convênios e Consórcios Públicos, ao Capítulo III – Da Utilização por Terceiros, da Lei Complementar nº 226, de 19 de dezembro de 2019, com a inclusão dos arts. 35-A, 35-B e 35-C, nos seguintes termos: Da Utilização de Imóveis Públicos no Âmbito de Convênios e Consórcios Públicos Art. 35-A. Os imóveis públicos poderão ser utilizados no âmbito de convênios, consórcios públicos e demais atos multilaterais firmados pela Administração Pública direta e indireta, mediante autorização expressa do Prefeito, observadas, no que couber, as disposições desta Lei Complementar. Art. 35-B. A utilização de imóveis públicos no âmbito de consórcios públicos e de convênios destinados à gestão associada de serviços públicos, regidos pela Lei Federal nº 11.107, de 6 de abril de 2005, observará as normas gerais nela estabelecidas. Art. 35-C. A utilização de imóveis públicos no âmbito de convênios e demais atos multilaterais, excluídas as hipóteses previstas no art. 35-B desta Lei Complementar, observará:\nI – o regime de permissão ou cessão de uso, no caso de utilização por particular;\nII – o regime de cessão de uso, no caso de utilização por órgão ou entidade da Administração Pública, de qualquer esfera de poder.\n§ 1º. A permissão ou cessão de que tratam o inciso I do caput deste artigo somente se darão a título precário e oneroso ou com encargo.\n§ 2º . O prazo máximo da outorga de uso de imóvel público ficará vinculado ao prazo fixado no convênio, respeitando-se, em qualquer hipótese, os limites temporais estabelecidos nesta Lei Complementar para fins de permissão de uso e cessão de uso."
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 2,
+      "path": [
+        "Capítulo III, Da utilização por terceiros (...)",
+        "Seção VI"
+      ],
+      "text": "Esta Lei Complementar entra em vigor na data de sua publicação."
+    }
+  ]
+}

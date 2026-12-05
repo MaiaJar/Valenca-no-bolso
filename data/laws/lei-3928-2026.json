@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-3928-2026",
+  "title": "Lei nº 3.928/2026",
+  "shortTitle": "Lei 3.928/2026",
+  "about": "Institui, no âmbito do Município de Valença/RJ, o Programa Municipal “Luz Já Valença”, destinado ao monitoramento, acompanhamento e articulação institucional voltados à melhoria do fornecimento de energia elétrica no Município, e dá outras providências",
+  "law": {
+    "kind": "ordinaria",
+    "number": 3928,
+    "year": 2026,
+    "date": "2026-06-02"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_N%C2%BA_3928.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [],
+      "text": "Fica instituído, no âmbito do Município de Valença/RJ, o Programa Municipal “Luz Já Valença”, com o objetivo de monitorar, acompanhar e articular ações voltadas à melhoria do fornecimento de energia elétrica no território municipal, em cooperação com a concessionária responsável e órgãos reguladores competentes."
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [],
+      "text": "O Programa terá como diretrizes:\nI – o levantamento e mapeamento dos bairros, distritos e comunidades mais afetados por interrupções frequentes ou prolongadas no fornecimento de energia;\nII – o registro e acompanhamento das reclamações formalizadas pela população junto aos canais oficiais do Município;\nIII – a articulação institucional entre o Município, a concessionária responsável pelo serviço e a Agência Nacional de Energia Elétrica – ANEEL, para encaminhamento de demandas e solicitação de providências;\nIV – a divulgação periódica, pelos meios oficiais do Município, de informações relativas às demandas registradas e às respostas obtidas."
+    },
+    {
+      "id": "art-3",
+      "label": "Art. 3º",
+      "page": 1,
+      "path": [],
+      "text": "O Programa possui caráter orientativo e de articulação institucional, não implicando:\nI – criação de cargos, funções ou estruturas administrativas;\nII – aumento de despesas obrigatórias;\nIII – imposição de obrigações diretas à concessionária de energia elétrica;\nIV – interferência na competência regulatória da União ou da ANEEL."
+    },
+    {
+      "id": "art-4",
+      "label": "Art. 4º",
+      "page": 1,
+      "path": [],
+      "text": "O Poder Executivo poderá, observada a legislação vigente, celebrar convênios, termos de cooperação ou parcerias com órgãos públicos ou privados, para viabilizar as ações previstas nesta Lei."
+    },
+    {
+      "id": "art-5",
+      "label": "Art. 5º",
+      "page": 2,
+      "path": [],
+      "text": "A implementação das ações previstas nesta Lei ocorrerá dentro das atribuições já existentes nos órgãos da Administração Municipal, respeitada a disponibilidade orçamentária e financeira."
+    },
+    {
+      "id": "art-6",
+      "label": "Art. 6º",
+      "page": 2,
+      "path": [],
+      "text": "Esta Lei entra em vigor na data de sua publicação."
+    }
+  ]
+}

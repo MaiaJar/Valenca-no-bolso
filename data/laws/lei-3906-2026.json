@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "slug": "lei-3906-2026",
+  "title": "Lei nº 3.906/2026",
+  "shortTitle": "Lei 3.906/2026",
+  "about": "Institui o programa municipal de proteção aos animais comunitários, dispões sobre a obrigatoriedade da instalação de bebedouros e comedouros públicos para cães e gatos em situação de rua, no município de Valença/RJ.",
+  "law": {
+    "kind": "ordinaria",
+    "number": 3906,
+    "year": 2026,
+    "date": "2026-03-26"
+  },
+  "source": {
+    "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/LEI_N%C2%BA_3906.pdf",
+    "listedOn": "https://valenca.rj.gov.br/page/f77e9f17-b1fc-44eb-ad42-60a92c753c13/leis-ordinarias-2026",
+    "checkedAt": "2026-12-05"
+  },
+  "articles": [
+    {
+      "id": "art-1",
+      "label": "Art. 1º",
+      "page": 1,
+      "path": [
+        "Capítulo I, Do programa municipal de proteção aos animais comunitários"
+      ],
+      "text": "Fica instituído o Programa Municipal de Proteção aos Animais Comunitários no âmbito do Município de Valença/RJ."
+    },
+    {
+      "id": "art-2",
+      "label": "Art. 2º",
+      "page": 1,
+      "path": [
+        "Capítulo I, Do programa municipal de proteção aos animais comunitários"
+      ],
+      "text": "Para os fins desta Lei, considera-se animal comunitário aquele cão ou gato que, mesmo não possuindo tutor definido, estabelece vínculo com a comunidade local, sendo cuidado por moradores da região."
+    },
+    {
+      "id": "art-3",
+      "label": "Art. 3º",
+      "page": 1,
+      "path": [
+        "Capítulo II, Dos bebedouros e comedouros públicos"
+      ],
+      "text": "Fica o Poder Executivo Municipal obrigado a instalar e manter bebedouros e comedouros públicos destinados a cães e gatos em situação de rua."
+    },
+    {
+      "id": "art-4",
+      "label": "Art. 4º",
+      "page": 1,
+      "path": [
+        "Capítulo II, Dos bebedouros e comedouros públicos"
+      ],
+      "text": "Os equipamentos deverão ser instalados prioritariamente:\nI – em praças públicas;\nII – em parques e áreas de lazer;\nIII – próximos a prédios públicos;\nIV – em áreas com maior concentração de animais comunitários;\nV – conforme estudo técnico da Secretaria Municipal competente."
+    },
+    {
+      "id": "art-5",
+      "label": "Art. 5º",
+      "page": 1,
+      "path": [
+        "Capítulo II, Dos bebedouros e comedouros públicos"
+      ],
+      "text": "Os bebedouros e comedouros deverão:\nI – ser confeccionados em material resistente e de fácil higienização;\nII – possuir sistema que evite acúmulo de água parada;\nIII – ser fixados de forma segura;\nIV – conter identificação informando tratar-se de equipamento público destinado ao bem-estar animal. AS RESPONSABILIDADES"
+    },
+    {
+      "id": "art-6",
+      "label": "Art. 6º",
+      "page": 2,
+      "path": [
+        "Capítulo III, D"
+      ],
+      "text": "Compete ao Poder Executivo:\nI – garantir a manutenção e higienização periódica dos equipamentos;\nII – assegurar o abastecimento de água potável;\nIII – promover campanhas educativas sobre guarda responsável e combate ao abandono;\nIV – estimular parcerias com ONGs, protetores independentes e iniciativa privada."
+    },
+    {
+      "id": "art-7",
+      "label": "Art. 7º",
+      "page": 2,
+      "path": [
+        "Capítulo IV, Das penalidades"
+      ],
+      "text": "Fica proibida a danificação, destruição ou retirada indevida dos bebedouros e comedouros públicos.\nParágrafo único. O infrator estará sujeito:\nI – à multa administrativa a ser regulamentada pelo Poder Executivo;\nII – à obrigação de reparar o dano causado;\nIII – às sanções previstas na legislação federal aplicável, especialmente na Lei Federal nº 9.605/1998 (Lei de Crimes Ambientais), quando couber."
+    },
+    {
+      "id": "art-8",
+      "label": "Art. 8º",
+      "page": 2,
+      "path": [
+        "Capítulo V, Das disposições finais"
+      ],
+      "text": "As despesas decorrentes desta Lei correrão por conta de dotações orçamentárias próprias, podendo ser suplementadas se necessário."
+    },
+    {
+      "id": "art-9",
+      "label": "Art. 9º",
+      "page": 2,
+      "path": [
+        "Capítulo V, Das disposições finais"
+      ],
+      "text": "O Poder Executivo regulamentará esta Lei no prazo de 90 (noventa) dias."
+    },
+    {
+      "id": "art-10",
+      "label": "Art. 10",
+      "page": 2,
+      "path": [
+        "Capítulo V, Das disposições finais"
+      ],
+      "text": "Esta Lei entra em vigor na data de sua publicação."
+    }
+  ]
+}
