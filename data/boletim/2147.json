@@ -47,7 +47,9 @@
       "page": 11,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital convoca candidatos aprovados em processo seletivo para os cargos de monitor de creche, auxiliar de serviços educacionais e professor de inglês na Secretaria Municipal de Educação.",
+      "topic": "educacao"
     },
     {
       "id": "2147-006",
@@ -117,7 +119,9 @@
       "page": 15,
       "kind": "decree",
       "title": "DECRETO Nº 227, DE 31 DE AGOSTO DE 2026",
-      "section": "DECRETOS"
+      "section": "DECRETOS",
+      "summary": "Este decreto regulamenta a Lei Municipal número 3.790 de 2025 para simplificar os procedimentos de classificação de risco e licenciamento de atividades econômicas em Valença. A medida estabelece as normas para alvarás, licenças sanitárias e prévias, além de definir regras para a fiscalização municipal.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2147-016",
@@ -125,7 +129,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 237, DE 3 DE SETEMBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "DESIGNA SERVIDOR EM SUBSTITUIÇÃO PARA CARGO DE SECRETÁRIO."
+      "subject": "DESIGNA SERVIDOR EM SUBSTITUIÇÃO PARA CARGO DE SECRETÁRIO.",
+      "summary": "Este decreto designa um servidor para responder pela Secretaria Municipal de Meio Ambiente durante as férias do titular. A substituição ocorre no período de 8 de setembro a 7 de outubro de 2026.",
+      "topic": "administracao"
     },
     {
       "id": "2147-017",
@@ -133,7 +139,11 @@
       "kind": "law",
       "title": "LEI N.º 4.014/2026",
       "section": "DECRETOS",
-      "subject": "Institui diretrizes para o Programa Patrulha da Pessoa Idosa no Município de Valença."
+      "subject": "Institui diretrizes para o Programa Patrulha da Pessoa Idosa no Município de Valença.",
+      "summary": "Esta lei institui diretrizes para o Programa Patrulha da Pessoa Idosa, voltado à proteção, segurança e bem-estar de moradores com 60 anos ou mais. A iniciativa promove ações de prevenção à violência, visitas domiciliares e articulação com a rede de proteção municipal.",
+      "topic": "assistencia-social"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-05",
+  "summaryModel": "gemini-flash-lite-latest"
 }

@@ -155,5 +155,7 @@
       "title": "PORTARIA PMV Nº 730, DE 4 DE SETEMBRO DE 2026",
       "section": "PORTARIAS"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-05",
+  "summaryModel": "gemini-flash-lite-latest"
 }

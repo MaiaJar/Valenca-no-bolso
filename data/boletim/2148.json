@@ -84,7 +84,9 @@
       "page": 8,
       "kind": "selection",
       "title": "EDITAL COMPLEMENTAR DE CONVOCAÇÃO PARA ELEIÇÃO DE VAGAS REMANESCENTES DOS REPRESENTANTES DA SOCIEDADE CIVIL NO CONSELHO MUNICIPAL DE CULTURA DE VALENÇA/RJ",
-      "section": "RESOLUÇÕES"
+      "section": "RESOLUÇÕES",
+      "summary": "Este edital convoca para o processo eleitoral de vagas remanescentes da sociedade civil no Conselho Municipal de Cultura para o biênio 2026-2028. As inscrições ocorrem de 15 a 18 de setembro de 2026 por meio de formulário eletrônico.",
+      "topic": "cultura-e-turismo"
     },
     {
       "id": "2148-011",
@@ -134,5 +136,7 @@
       "section": "CONTRATOS E CONVÊNIOS",
       "subject": "Técnico de Informática"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-05",
+  "summaryModel": "gemini-flash-lite-latest"
 }

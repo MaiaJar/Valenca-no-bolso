@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "edition": 2109,
+  "date": "2026-06-24",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_21091.pdf",
+  "otherUrls": [],
+  "pages": 43,
+  "readAt": "2026-12-05",
+  "acts": [
+    {
+      "id": "2109-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DO TERMO DE AUTORIZAÇÃO DE USO DE",
+      "section": "ATOS DO PODER EXECUTIVO"
+    },
+    {
+      "id": "2109-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE APOSTILAMENTO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE INSTRUMENTO CONTRATUAL TEM COMO OBJETIVO INCLUIR AO TERMO DE CONVÊNIO N° 044/2026, CELEBRADO NO PA 020508/000882/2026, REGISTRADOS E PUBLICADOS POR PARTE DA ADMINISTRAÇÃO, VISANDO À INCLUSÃO DAS FUNCIONAIS PROGRAMÁTICAS CITADAS ABAIXO À CLÁUSULA NONA DO TERMO SUPRAMENCIONADO"
+    },
+    {
+      "id": "2109-003",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Instituição de operação especial de transporte público coletivo urbano com gratuidade tarifária durante a realização da ExpoCristã a ser realizada no distrito sede do Município de Valença/RJ, incluindo a disponibilização de linhas especiais para atendimento da demanda do evento.",
+      "amountBRL": 5400.0
+    },
+    {
+      "id": "2109-004",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO, RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO EM PROPOSTAS, CADASTRADAS NO SISTEMA OFICIAL INVESTSUS/MS E APROVADAS POR ÁREAS TÉCNICAS…",
+      "amountBRL": 800000.0
+    },
+    {
+      "id": "2109-005",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO ADITIVO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "PROMOVER ALTERAÇÕES NO CONVÊNIO Nº 041/2025/SMS, CELEBRADO ENTRE O MUNICÍPIO DE VALENÇA E A ASSOCIAÇÃO DA CASA DE CARIDADE DE CONSERVATÓRIA – HOSPITAL GUSTAVO MONTEIRO JÚNIOR, VISANDO ADEQUAÇÃO DA VIGÊNCIA DO INSTRUMENTO; ALTERAÇÃO DA CLÁUSULA QUINTA DO CONVÊNIO ORIGINÁRIO, REFERENTE AOS RECURSOS…",
+      "amountBRL": 62654.53
+    },
+    {
+      "id": "2109-006",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "amountBRL": 10540.0
+    },
+    {
+      "id": "2109-007",
+      "page": 5,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO DE CONFISSÃO DE DÍVIDA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "OBRIGAÇÃO INDENIZATÓRIA DECORRENTE DA UTILIZAÇÃO DO IMÓVEL RURAL PELO MUNICÍPIO DE VALENÇA, DESTINADO AO FUNCIONAMENTO DO PROJETO DE TRATAMENTO E DISPOSIÇÃO DE RESÍDUOS NÃO PERIGOSOS (BOTA-FORA), LOCALIZADO NO SÍTIO BOA VISTA, ESTRADA VALENÇA X PENTAGNA, SANTA INÁCIA, 4º DISTRITO DESTE MUNICÍPIO,…",
+      "amountBRL": 30000.0
+    },
+    {
+      "id": "2109-008",
+      "page": 5,
+      "kind": "contract",
+      "title": "EXTRATO DE CONCESSÃO DE BENEFÍCIO EVENTUAL – ALUGUEL SOCIAL",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Concessão de Benefício Eventual na modalidade Aluguel Social, nos termos da Lei Municipal nº 3.515/2023.",
+      "amountBRL": 600.0
+    },
+    {
+      "id": "2109-009",
+      "page": 5,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Registro de preços para eventual aquisição de Pão Francês para atender às necessidades dos usuários do Centro de Atenção Psicossocial (CAPS II e CAPS AD) e Residências Terapêuticas."
+    },
+    {
+      "id": "2109-010",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 4000.0
+    },
+    {
+      "id": "2109-011",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 2000.0
+    },
+    {
+      "id": "2109-012",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 2590.0
+    },
+    {
+      "id": "2109-013",
+      "page": 6,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 2000.0
+    },
+    {
+      "id": "2109-014",
+      "page": 6,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 150000.0
+    },
+    {
+      "id": "2109-015",
+      "page": 6,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 1700.0
+    },
+    {
+      "id": "2109-016",
+      "page": 6,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 2000.0
+    },
+    {
+      "id": "2109-017",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 031, DE 23 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2109-018",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 032, DE 23 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2109-019",
+      "page": 7,
+      "kind": "correction",
+      "title": "ERRATA",
+      "section": "PORTARIAS",
+      "subject": "Errata para corrigir erro material, na Portaria nº. 473, de 18 de junho de 2026, publicada no Boletim Oficial Edição Nº. 2107, datado de 19/06/2026, página 8. ONDE SE LÊ: “Art. 2º. Será concedido aos membros da"
+    },
+    {
+      "id": "2109-020",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 473, DE 18 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2109-021",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 033, DE 23 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2109-022",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 485, DE 18 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2109-023",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 489, DE 19 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2109-024",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 486, DE 18 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2109-025",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 493, DE 22 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2109-026",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 494, DE 22 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2109-027",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 496, DE 22 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2109-028",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 495, DE 22 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2109-029",
+      "page": 9,
+      "kind": "decree",
+      "title": "DECRETO Nº 145, DE 18 DE JUNHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a alteração do sentido de circulação de vias públicas no Município de Valença e dá outras providências."
+    },
+    {
+      "id": "2109-030",
+      "page": 10,
+      "kind": "decree",
+      "title": "DECRETO Nº 150, DE 23 DE JUNHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Estabelece normas, diretrizes e procedimentos para atualização cadastral, comprovação, conferência, saneamento e elucidação administrativa dos créditos inscritos em Restos a Pagar Processados do Município de Valença/RJ, relativos ao período de janeiro de 2010 a dezembro de 2020, e dá outras…"
+    },
+    {
+      "id": "2109-031",
+      "page": 12,
+      "kind": "decree",
+      "title": "DECRETO Nº 151, DE 23 DE JUNHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando providências correlatas."
+    },
+    {
+      "id": "2109-032",
+      "page": 12,
+      "kind": "decree",
+      "title": "DECRETO Nº 152, DE 23 DE JUNHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2109-033",
+      "page": 13,
+      "kind": "decree",
+      "title": "DECRETO Nº 154, DE 24 DE JUNHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
+    },
+    {
+      "id": "2109-034",
+      "page": 13,
+      "kind": "decree",
+      "title": "DECRETO Nº 155, DE 24 DE JUNHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
+    },
+    {
+      "id": "2109-035",
+      "page": 14,
+      "kind": "decree",
+      "title": "DECRETO Nº 156, DE 24 DE JUNHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
+    },
+    {
+      "id": "2109-036",
+      "page": 14,
+      "kind": "selection",
+      "title": "EDITAL DE CONVOCAÇÃO Nº 001/2026",
+      "section": "EDITAIS"
+    },
+    {
+      "id": "2109-037",
+      "page": 37,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2109-038",
+      "page": 37,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2109-039",
+      "page": 38,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2109-040",
+      "page": 40,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO ADITIVO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Prorrogação excepcional da vigência do Contrato Administrativo nº 2960623/2021, cujo objeto consiste na prestação de serviços de assistência médico-hospitalar, ambulatorial, diagnóstico e terapia aos servidores efetivos da Câmara Municipal de Valença/RJ, bem como aplicação do reajuste contratual…",
+      "amountBRL": 11913.58
+    },
+    {
+      "id": "2109-041",
+      "page": 40,
+      "kind": "law",
+      "title": "LEI N.º 3.960/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 500.000,00 (quinhentos mil reais), e dá outras providências."
+    },
+    {
+      "id": "2109-042",
+      "page": 41,
+      "kind": "law",
+      "title": "LEI N.º 3.961/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 500.000,00 (quinhentos mil reais), e dá outras providências."
+    },
+    {
+      "id": "2109-043",
+      "page": 41,
+      "kind": "law",
+      "title": "LEI N.º 3.962/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "PREFEITO Dispõe sobre abertura de Crédito Especial até o valor de R$ 682.171,15 (seiscentos e oitenta e dois mil, cento e setenta e um reais e quinze centavos), e dá outras providências."
+    },
+    {
+      "id": "2109-044",
+      "page": 42,
+      "kind": "law",
+      "title": "LEI N.º 3.970/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Dispõe sobre a aprovação da revisão do Plano Municipal de Saneamento Básico do Município de Valença e dá outras providências."
+    },
+    {
+      "id": "2109-045",
+      "page": 43,
+      "kind": "law",
+      "title": "LEI N.º 3.971/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Dispõe sobre o pagamento das diferenças remuneratórias retroativas decorrentes da revisão geral anual de que trata a Lei Delegada nº 31/2025 aos servidores efetivos do Município de Valença e dá outras providências."
+    }
+  ]
+}

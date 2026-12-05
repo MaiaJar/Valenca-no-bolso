@@ -123,14 +123,18 @@
       "kind": "decree",
       "title": "DECRETO Nº 250, DE 17 DE SETEMBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "O decreto abre um crédito adicional suplementar no valor de R$ 1.000,00 para o pagamento de profissionais do ensino fundamental pelo FUNDEB 70. O recurso é obtido através da anulação de dotações do orçamento vigente.",
+      "topic": "educacao"
     },
     {
       "id": "2150-015",
       "page": 9,
       "kind": "notice",
       "title": "EDITAL Nº 001/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o edital número 001/PMV/2025 pela Prefeitura de Valença sem detalhes adicionais no texto.",
+      "topic": "administracao"
     },
     {
       "id": "2150-016",
@@ -158,7 +162,9 @@
       "page": 10,
       "kind": "notice",
       "title": "EDITAL Nº 002/PMV/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "O documento publicado é o Edital número 002/PMV/2026, sem informações adicionais no texto.",
+      "topic": "administracao"
     },
     {
       "id": "2150-020",
@@ -172,7 +178,9 @@
       "page": 10,
       "kind": "notice",
       "title": "EDITAL Nº 003/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Prefeitura de Valenza publicou o Edital número 003 de 2025.",
+      "topic": "administracao"
     },
     {
       "id": "2150-022",
@@ -209,7 +217,9 @@
       "kind": "law",
       "title": "LEI N.º 4.027/2026",
       "section": "LEIS",
-      "subject": "Autoriza a abertura de Crédito Adicional Suplementar ao Orçamento vigente e dá outras providências."
+      "subject": "Autoriza a abertura de Crédito Adicional Suplementar ao Orçamento vigente e dá outras providências.",
+      "summary": "Esta lei autoriza a abertura de crédito adicional suplementar no valor de trinta mil reais para a atenção primária à saúde. Os recursos são provenientes da anulação de dotações destinadas à saúde bucal.",
+      "topic": "saude"
     },
     {
       "id": "2150-027",
@@ -217,7 +227,9 @@
       "kind": "law",
       "title": "LEI N.º 4.028/2026",
       "section": "LEIS",
-      "subject": "Autoriza a abertura de Crédito Adicional Suplementar ao Orçamento vigente e dá outras providências."
+      "subject": "Autoriza a abertura de Crédito Adicional Suplementar ao Orçamento vigente e dá outras providências.",
+      "summary": "Esta lei autoriza a abertura de crédito adicional suplementar no valor de R$ 46.625,00 para a manutenção da Secretaria de Desenvolvimento Econômico, Indústria, Comércio e Serviços. Os recursos são obtidos por meio da anulação de dotação do orçamento vigente.",
+      "topic": "financas-e-orcamento"
     }
   ]
 }

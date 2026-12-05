@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "edition": 2104,
+  "date": "2026-06-12",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_21041.pdf",
+  "otherUrls": [],
+  "pages": 20,
+  "readAt": "2026-12-05",
+  "acts": [
+    {
+      "id": "2104-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de serviços de rádio destinados a atender as necessidades da Assessoria de Comunicação, especialmente para a veiculação de informações de interesse público relativas às ações, programas, obras, serviços e demais atividades desenvolvidas pela Prefeitura Municipal de Valença.",
+      "amountBRL": 128268.0
+    },
+    {
+      "id": "2104-002",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 3000.0
+    },
+    {
+      "id": "2104-003",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 1700.0
+    },
+    {
+      "id": "2104-004",
+      "page": 4,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO Despacho",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 4000.0
+    },
+    {
+      "id": "2104-005",
+      "page": 5,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 027/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada para prestação de serviços contínuos de fornecimento de equipamentos"
+    },
+    {
+      "id": "2104-006",
+      "page": 6,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 029/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de serviços de rádio destinados a atender as necessidades da Assessoria de Comunicação"
+    },
+    {
+      "id": "2104-007",
+      "page": 6,
+      "kind": "correction",
+      "title": "ERRATA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Errata para corrigir erro material no texto de divulgação, referentes as Audiências R$ 10.689,00 R$ 128.268,00 Públicas do Plano Diretor Participativo de Valença, publicado no Boletim Oficial Edição Nº. 2081, datado de 27 de Abril de 2026 (27/04/2026), página 03 (Três)."
+    },
+    {
+      "id": "2104-008",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 453, DE 11 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2104-009",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 455, DE 11 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2104-010",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 456, DE 12 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2104-011",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 457, DE 12 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2104-012",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 458, DE 12 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2104-013",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 36, DE 08 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2104-014",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 37, DE 08 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2104-015",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 38, DE 01 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2104-016",
+      "page": 10,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 39, DE 08 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2104-017",
+      "page": 10,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 40, DE 10 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2104-018",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 41, DE 10 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2104-019",
+      "page": 11,
+      "kind": "decree",
+      "title": "DECRETO Nº 138, DE 11 DE JUNHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "DISPÕE SOBRE PROIBIÇÃO DA COMERCIALIZAÇÃO E CONSUMO DE BEBIDAS EM GARRAFAS DE VIDRO DURANTE O ENCONTRO DE MOTOS NA SEDE DO MUNICÍPIO, BEM COMO, SOBRE A INTERDIÇÃO TEMPORÁRIA DE VIAS PÚBLICAS, DANDO OUTRAS PROVIDÊNCIAS."
+    },
+    {
+      "id": "2104-020",
+      "page": 12,
+      "kind": "decree",
+      "title": "DECRETO Nº 139, DE 11 DE JUNHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando."
+    },
+    {
+      "id": "2104-021",
+      "page": 13,
+      "kind": "decree",
+      "title": "DECRETO Nº 140, DE 11 DE JUNHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2104-022",
+      "page": 13,
+      "kind": "decree",
+      "title": "DECRETO Nº 141, DE 11 DE JUNHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2104-023",
+      "page": 14,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2104-024",
+      "page": 15,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2104-025",
+      "page": 16,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2104-026",
+      "page": 18,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2104-027",
+      "page": 19,
+      "kind": "procurement",
+      "title": "AVISO DE CONTRATAÇÃO DIRETA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de serviço de ambientação e decoração institucional para evento a ser realizado na Câmara Municipal de Valença/RJ, incluindo a disponibilização dos itens decorativos, frete, montagem e desmontagem da estrutura.",
+      "amountBRL": 7500.0
+    },
+    {
+      "id": "2104-028",
+      "page": 19,
+      "kind": "procurement",
+      "title": "AVISO DE CONTRATAÇÃO DIRETA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada no fornecimento de material gráfico para divulgação dos serviços da Procuradoria da Mulher, do PROCON Legislativo e dos demais projetos institucionais desenvolvidos pela Câmara Municipal de Valença/ RJ, incluindo capas de moção utilizadas em homenagens,…",
+      "amountBRL": 11320.0
+    },
+    {
+      "id": "2104-029",
+      "page": 19,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO DE ADITAMENTO 001/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Copeiro",
+      "amountBRL": 1857.73
+    },
+    {
+      "id": "2104-030",
+      "page": 19,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO DE ADITAMENTO 002/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Recepcionista",
+      "amountBRL": 1926.18
+    },
+    {
+      "id": "2104-031",
+      "page": 19,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO DE ADITAMENTO 002/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Continuo",
+      "amountBRL": 1708.83
+    },
+    {
+      "id": "2104-032",
+      "page": 20,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO DE ADITAMENTO 006/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Copeiro",
+      "amountBRL": 1857.73
+    },
+    {
+      "id": "2104-033",
+      "page": 20,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO DE ADITAMENTO 006/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Copeiro",
+      "amountBRL": 1857.73
+    },
+    {
+      "id": "2104-034",
+      "page": 20,
+      "kind": "law",
+      "title": "LEI N.º 3.902/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "§2º Empresa Contratante identificada no auto da infração fica responsável solidariamente direcionada ao seu CNPJ as seções aplicadas ao infrator, referente aos incisos I e II deste artigo. Vetado."
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "edition": 2110,
+  "date": "2026-06-26",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2110.pdf",
+  "otherUrls": [],
+  "pages": 17,
+  "readAt": "2026-12-05",
+  "acts": [
+    {
+      "id": "2110-001",
+      "page": 3,
+      "kind": "procurement",
+      "title": "EXTRATO DE CONTRATO AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de pó de café para atender a Prefeitura Municipal de Valença para servir a Secretaria Municipal de Planejamento e Gestão.",
+      "amountBRL": 26235.0
+    },
+    {
+      "id": "2110-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE RECONHECIMENTO DE DÍVIDA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO O RECONHECIMENTO FORMAL DA DÍVIDA CONTRAÍDA PELO MUNICÍPIO EM RAZÃO DA PRESTAÇÃO DE SERVIÇOS DE OXIGENOTERAPIA AOS PACIENTES ASSISTIDOS PELA SECRETARIA MUNICIPAL DE SAÚDE, DEVIDAMENTE COMPROVADOS MEDIANTE NOTAS FISCAIS EMITIDAS E DE ATESTO FORMAL DOS FISCAIS DO…",
+      "amountBRL": 68934.0
+    },
+    {
+      "id": "2110-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO DE CONFISSÃO DE DÍVIDA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "RECONHECIMENTO DE OBRIGAÇÃO INDENIZATÓRIA DECORRENTE DA PRESTAÇÃO EFETIVA E CONTÍNUA DOS SERVIÇOS DE LIMPEZA URBANA E MANEJO DE RESÍDUOS SÓLIDOS NO MUNICÍPIO DE VALENÇA, REALIZADOS NO PERÍODO DE 25/05/2026 a 23/06/2026, COM FUNDAMENTO NO ART. 149 DA LEI Nº 14.133/2021.",
+      "amountBRL": 1269706.57
+    },
+    {
+      "id": "2110-004",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de emissora de televisão para prestação de serviços de divulgação institucional, campanhas educativas, avisos oficiais, utilidade pública, publicidade institucional, cobertura de ações governamentais e demais conteúdos de interesse público da Prefeitura Municipal de Valença/RJ, por meio…"
+    },
+    {
+      "id": "2110-005",
+      "page": 4,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO Despacho",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de KITS DE L ANCHES, destinados aos participantes do DESFILE CÍVICO DO DIA 07 DE SETEMBRO DE 2026, na modalidade PREGÃO ELETRÔNICO no sistema de REGISTRO DE PREÇOS, cujas especificações mínimas do objeto e demais condições gerais para o fornecimento estão descritas no Termo de Referência,…"
+    },
+    {
+      "id": "2110-006",
+      "page": 5,
+      "kind": "correction",
+      "title": "ERRATA",
+      "section": "DECRETOS",
+      "subject": "Errata para corrigir erro material, no DECRETO Nº. 151, de 23 de junho de 2026, publicado no Boletim Oficial Edição Nº. 2109, datado de 24/06/2026, página 12. Dessa forma, torna-se necessária sua republicação, com as devidas correções que seguem abaixo"
+    },
+    {
+      "id": "2110-007",
+      "page": 5,
+      "kind": "decree",
+      "title": "DECRETO Nº 151, DE 23 DE JUNHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+    },
+    {
+      "id": "2110-008",
+      "page": 5,
+      "kind": "decree",
+      "title": "DECRETO Nº 157, DE 26 DE JUNHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "DECRETA PONTO FACULTATIVO NOS SETORES DA PREFEITURA DE VALENÇA, DANDO OUTRAS PROVIDÊNCIAS CORRELATAS."
+    },
+    {
+      "id": "2110-009",
+      "page": 6,
+      "kind": "decree",
+      "title": "DECRETO Nº 158, DE 26 DE JUNHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2110-010",
+      "page": 6,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARASECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2110-011",
+      "page": 8,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARASECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2110-012",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 034, DE 25 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2110-013",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 504, DE 25 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2110-014",
+      "page": 10,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 505, DE 25 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2110-015",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 507, DE 25 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2110-016",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 506, DE 25 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2110-017",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 508, DE 25 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2110-018",
+      "page": 12,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 509, DE 25 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2110-019",
+      "page": 12,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 511, DE 25 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2110-020",
+      "page": 12,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 510, DE 25 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2110-021",
+      "page": 12,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 513, DE 26 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2110-022",
+      "page": 13,
+      "kind": "resolution",
+      "title": "RESOLUÇÃO Nº 1.450/2026",
+      "section": "RESOLUÇÕES",
+      "subject": "De 14 de maio de 2026. EMENTA: Concede o Título Honorifico de Cidadão Valenciano ao Sr. Alexsandro Martins Cunha, conforme o."
+    },
+    {
+      "id": "2110-023",
+      "page": 13,
+      "kind": "resolution",
+      "title": "RESOLUÇÃO Nº 1.451/2026",
+      "section": "RESOLUÇÕES",
+      "subject": "De 14 de maio de 2026. EMENTA: Concede o Título."
+    },
+    {
+      "id": "2110-024",
+      "page": 13,
+      "kind": "resolution",
+      "title": "RESOLUÇÃO Nº 1.452/2026",
+      "section": "RESOLUÇÕES",
+      "subject": "De 26 de maio de 2026. EMENTA: Institui, no âmbito da Câmara Municipal de Valença, a Medalha “Mulher Empreendedora”, destinada a reconhecer mulheres que tenham se destacado em atividades de empreendedorismo no Município."
+    },
+    {
+      "id": "2110-025",
+      "page": 14,
+      "kind": "resolution",
+      "title": "RESOLUÇÃO Nº 1.453/2026",
+      "section": "RESOLUÇÕES",
+      "subject": "De 02 de junho de 2026. EMENTA: Concede o Título Honorifico de Cidadão Valenciano ao Sr. Luciano Vieira Mendes, conforme o."
+    },
+    {
+      "id": "2110-026",
+      "page": 14,
+      "kind": "resolution",
+      "title": "RESOLUÇÃO Nº 1.454/2026",
+      "section": "RESOLUÇÕES",
+      "subject": "De 02 de junho de 2026. EMENTA: Concede o Título Honorifico de Cidadão Valenciano ao Sr. Luiz Carlos Frazao, conforme o."
+    },
+    {
+      "id": "2110-027",
+      "page": 15,
+      "kind": "resolution",
+      "title": "RESOLUÇÃO Nº 1.455/2026",
+      "section": "RESOLUÇÕES",
+      "subject": "De 02 de junho de 2026. EMENTA: Concede o Título Honorifico de Cidadão Valenciano ao Sr. Gerson Chada Junior, conforme o."
+    },
+    {
+      "id": "2110-028",
+      "page": 15,
+      "kind": "resolution",
+      "title": "RESOLUÇÃO Nº 1.456/2026",
+      "section": "RESOLUÇÕES",
+      "subject": "De 11 de junho de 2026. EMENTA: Concede o Título Honorifico de Cidadão Valenciano ao Sr. Jonilson Miranda do Espírito Santos, conforme o."
+    },
+    {
+      "id": "2110-029",
+      "page": 15,
+      "kind": "resolution",
+      "title": "RESOLUÇÃO Nº 1.457/2026",
+      "section": "RESOLUÇÕES",
+      "subject": "De 11 de junho de 2026. EMENTA: Concede o Título Honorifico de Cidadã Valenciana a Sra. Alba R,egina Pereira Rodrigues, conforme o."
+    },
+    {
+      "id": "2110-030",
+      "page": 16,
+      "kind": "resolution",
+      "title": "RESOLUÇÃO Nº 1.458/2026",
+      "section": "RESOLUÇÕES",
+      "subject": "De 23 de junho de 2026. EMENTA: : Dispõe sobre a criação da Medalha de Honra ao Mérito Pastor Benedito Alves de Souza, no âmbito da câmara municipal de Valença."
+    },
+    {
+      "id": "2110-031",
+      "page": 16,
+      "kind": "resolution",
+      "title": "RESOLUÇÃO Nº 1.459/2026",
+      "section": "RESOLUÇÕES",
+      "subject": "De 25 de junho de 2026. Concede o título honorífico de Cidadão Valenciano ao Sr. Noriaki Okabayashi, conhecido como seu Paulo, conforme o art. 164, inciso I, c/c art. 165, §1º da Resolução nº 1.198/2019, Regimento Interno da Câmara Municipal de Valença, e dá outras providências."
+    },
+    {
+      "id": "2110-032",
+      "page": 17,
+      "kind": "resolution",
+      "title": "RESOLUÇÃO Nº 1.460/2026",
+      "section": "RESOLUÇÕES",
+      "subject": "De 25 de junho de 2026. desta Resolução, faz-se -á em Sessão Solene, em dia, hora e local a serem fixados pelo Exmo. Sr. Presidente, desta Casa Legislativa."
+    },
+    {
+      "id": "2110-033",
+      "page": 17,
+      "kind": "resolution",
+      "title": "RESOLUÇÃO Nº 1.462/2026",
+      "section": "RESOLUÇÕES",
+      "subject": "De 25 de junho de 2026. Concede o título honorífico de Cidadão Valenciano ao Sr. Haroldo Cruz Filho, conforme o art. 164, inciso I, c/c art. 165, §1º da Resolução nº 1.198/2019, Regimento Interno da Câmara Municipal de Valença, e dá outras providências."
+    },
+    {
+      "id": "2110-034",
+      "page": 17,
+      "kind": "resolution",
+      "title": "RESOLUÇÃO Nº 1.461/2026",
+      "section": "RESOLUÇÕES",
+      "subject": "De 25 de junho de 2026."
+    }
+  ]
+}

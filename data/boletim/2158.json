@@ -124,5 +124,7 @@
       "summary": "O edital divulga resultados de aprovação e desclassificação do processo seletivo da Secretaria Municipal de Educação. Também convoca candidatos para apresentação de documentos na sede da SME em 05/10/2026.",
       "topic": "educacao"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-05",
+  "summaryModel": "gemini-flash-lite-latest"
 }

@@ -302,5 +302,7 @@
       "section": "LEIS",
       "subject": "Reconhece a Bíblia Sagrada como…"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-05",
+  "summaryModel": "gemini-flash-lite-latest"
 }

@@ -152,7 +152,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 242, DE 15 DE SETEMBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "REGISTRE-SE; PUBLIQUE-SE INCLUSIVE POR AFIXAÇÃO; CUMPRA-SE. Saulo de Tarso Pereira Corrêa da Silva Prefeito."
+      "subject": "REGISTRE-SE; PUBLIQUE-SE INCLUSIVE POR AFIXAÇÃO; CUMPRA-SE. Saulo de Tarso Pereira Corrêa da Silva Prefeito.",
+      "summary": "O decreto estabelece gratuidade no transporte público coletivo municipal para todos os eleitores no dia 4 de outubro de 2026, das 6h às 19h. A medida garante o deslocamento gratuito para a votação nas linhas regulares do município.",
+      "topic": "transito-e-transporte"
     },
     {
       "id": "2149-020",
@@ -167,7 +169,9 @@
       "page": 16,
       "kind": "notice",
       "title": "EDITAL Nº 001/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o Edital número 001/PMV/2025 pela Prefeitura de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2149-022",
@@ -188,14 +192,18 @@
       "page": 16,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 055/SME/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A convocação chama candidatos aprovados para os cargos de professor, monitor de creche e auxiliar de serviços educacionais para comparecerem à Secretaria Municipal de Educação em 18 de setembro de 2026. Os horários variam das 9h às 11h, sendo obrigatória a apresentação de documentos conforme o edital.",
+      "topic": "educacao"
     },
     {
       "id": "2149-025",
       "page": 17,
       "kind": "notice",
       "title": "EDITAL Nº 001/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o Edital número 001/PMV/2025 pela Prefeitura de Valença sem informações detalhadas no texto disponível.",
+      "topic": "administracao"
     },
     {
       "id": "2149-026",
