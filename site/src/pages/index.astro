@@ -19,6 +19,7 @@ import { href } from '../lib/format';
 import { THEMES } from '../lib/nav';
 import Icon from '../components/common/Icon.astro';
 import TodayPanel from '../components/home/TodayPanel.astro';
+import WeatherAlerts from '../components/home/WeatherAlerts.astro';
 
 const today = todayInValenca();
 const all = (await getCollection('opportunities', ({ data }) => data.status !== 'draft')).map((e) => e.data);
@@ -40,6 +41,8 @@ const nextShows = [...week, ...later].slice(0, 3);
       <p>Cursos, concursos e editais da cidade explicados em linguagem simples, com prazo e link da fonte oficial.</p>
     </div>
   </section>
+
+  <WeatherAlerts />
 
   <TodayPanel
     today={today}

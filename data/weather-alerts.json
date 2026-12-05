@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "label": "Avisos meteorológicos do INMET (Instituto Nacional de Meteorologia)",
+    "url": "https://alertas2.inmet.gov.br"
+  },
+  "alerts": []
+}

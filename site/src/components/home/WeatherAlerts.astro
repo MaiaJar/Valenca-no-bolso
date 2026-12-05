@@ -1,0 +1,103 @@
+---
+/**
+ * INMET weather alerts for Valença (ADR 0034), above "Hoje em Valença".
+ * The data is fetched every hour and the site rebuilt when it changes; a
+ * script hides an alert whose end has passed if the page is an older copy.
+ */
+import raw from '../../../../data/weather-alerts.json';
+import { WeatherAlertsSchema } from '../../schemas/weather-alerts';
+import Icon from '../common/Icon.astro';
+
+const data = WeatherAlertsSchema.parse(raw);
+const WEEKDAYS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+const when = (stamp: string) => {
+  const [date, time] = stamp.split('T');
+  const day = WEEKDAYS[new Date(`${date}T12:00:00Z`).getUTCDay()];
+  const [h, m] = time.split(':');
+  return `${day}, ${date.slice(8, 10)}/${date.slice(5, 7)}, ${Number(h)}h${m === '00' ? '' : m}`;
+};
+const severity = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+---
+{
+  data.alerts.length > 0 && (
+    <section class="alerts container--wide" aria-labelledby="avisos-titulo" data-alerts>
+      <h2 id="avisos-titulo" class="visually-hidden">Avisos do tempo</h2>
+      {data.alerts.map((a) => (
+        <article class="alerts__item" data-end={a.end}>
+          <p class="alerts__head">
+            <Icon name="alert" size={22} />
+            <strong>Aviso do INMET: {a.event}</strong>
+            <span class="alerts__level" style={`background:${a.color}`}>{severity(a.severity)}</span>
+          </p>
+          <p class="alerts__when">De {when(a.start)} até {when(a.end)}.</p>
+          {a.risks && <p>{a.risks}</p>}
+          {a.advice && <p>{a.advice}</p>}
+          <p class="alerts__more">
+            <a href={a.url} target="_blank" rel="noopener">Ver o aviso no site do INMET</a> · Em emergência: Defesa Civil
+            {' '}<a href="tel:199">199</a>, Bombeiros <a href="tel:193">193</a>
+          </p>
+        </article>
+      ))}
+    </section>
+  )
+}
+
+<script is:inline>
+  (() => {
+    const box = document.querySelector('[data-alerts]');
+    if (!box) return;
+    const now = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+    }).format(new Date()).replace(' ', 'T');
+    const items = [...box.querySelectorAll('[data-end]')];
+    items.forEach((el) => { if (el.dataset.end <= now) el.hidden = true; });
+    if (items.every((el) => el.hidden)) box.hidden = true;
+  })();
+</script>
+
+<style>
+  .alerts {
+    display: grid;
+    gap: var(--s-3);
+    padding-top: var(--s-6);
+  }
+  .alerts[hidden],
+  .alerts__item[hidden] {
+    display: none;
+  }
+  .alerts__item {
+    display: grid;
+    gap: var(--s-2);
+    padding: var(--s-4);
+    background: var(--color-warning-bg);
+    color: var(--color-warning-ink);
+    border-radius: var(--panel-radius);
+  }
+  .alerts__item p {
+    margin: 0;
+    max-width: var(--measure);
+  }
+  .alerts__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2);
+    font-size: var(--text-md);
+  }
+  .alerts__level {
+    padding: 2px var(--s-2);
+    border-radius: var(--radius-sm);
+    color: #1a110c;
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+  .alerts__when {
+    font-weight: 600;
+  }
+  .alerts__more {
+    font-size: var(--text-sm);
+  }
+  .alerts a {
+    color: inherit;
+  }
+</style>
