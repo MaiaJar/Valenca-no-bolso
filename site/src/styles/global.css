@@ -8,6 +8,13 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
+/* "Letra e voz" (ADR 0035): every size is in rem, so this scales the whole page. */
+html[data-text='grande'] {
+  font-size: 118.75%;
+}
+html[data-text='maior'] {
+  font-size: 137.5%;
+}
 
 body {
   margin: 0;
