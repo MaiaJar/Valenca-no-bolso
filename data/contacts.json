@@ -21,6 +21,20 @@
       "label": "Números de emergência",
       "checkedAt": "2026-12-03",
       "note": "Números nacionais, gratuitos e iguais em todo o Brasil."
+    },
+    {
+      "id": "guia-servicos-essenciais",
+      "label": "Página \"Guia de Informações de Serviços Públicos Essenciais\" da Prefeitura",
+      "url": "https://valenca.rj.gov.br/page/448bc22e-6e27-4cbc-8107-2a8b340aa27b/informacoes-diversas",
+      "checkedAt": "2026-12-05",
+      "note": "A página não tem data."
+    },
+    {
+      "id": "noticia-familia-acolhedora",
+      "label": "Notícia da Prefeitura de 04/12/2026 sobre a nova sede do Serviço de Família Acolhedora",
+      "url": "https://valenca.rj.gov.br/todas-as-noticias/e5d288f8-19ba-4a44-adaf-642480b2f2c6",
+      "documentDate": "2026-12-04",
+      "checkedAt": "2026-12-05"
     }
   ],
   "groups": [
@@ -576,6 +590,101 @@
               "number": "(24) 2453-3043"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "saude-central",
+      "title": "Pronto-socorro e serviços de saúde no Centro",
+      "intro": "Da página de serviços essenciais da Prefeitura, que não tem data. Ligue antes de ir.",
+      "sourceId": "guia-servicos-essenciais",
+      "entries": [
+        {
+          "name": "Pronto Socorro Municipal",
+          "address": "Rua Tab. Sebastião Dantas Moreira, s/n (no Hospital Escola)",
+          "phones": [
+            {
+              "number": "(24) 2453-1333"
+            }
+          ]
+        },
+        {
+          "name": "Marcação de exames (Secretaria de Saúde)",
+          "address": "Centro Administrativo, Rua Dr. Figueiredo, 320, Centro",
+          "phones": [
+            {
+              "number": "(24) 2452-1455"
+            }
+          ],
+          "note": "De 8h às 17h."
+        },
+        {
+          "name": "Central de Imunização",
+          "address": "Praça Balbina Fonseca, 162, Centro",
+          "phones": [
+            {
+              "number": "(24) 2458-4798"
+            }
+          ],
+          "note": "De segunda a sexta, das 7h às 16h30."
+        },
+        {
+          "name": "Casa de Saúde do Idoso",
+          "address": "Rua Silva Jardim, 306, Centro",
+          "phones": [
+            {
+              "number": "(24) 2453-2999"
+            }
+          ],
+          "note": "De segunda a sexta, das 7h às 16h30."
+        },
+        {
+          "name": "Casa de Saúde Coletiva",
+          "address": "Rua Silva Jardim, 322, Centro",
+          "phones": [
+            {
+              "number": "(24) 2453-4665"
+            }
+          ],
+          "note": "De segunda a sexta, das 7h às 16h30."
+        }
+      ]
+    },
+    {
+      "id": "servicos-cidade",
+      "title": "Iluminação, limpeza, água e trânsito",
+      "intro": "Da página de serviços essenciais da Prefeitura, que não tem data.",
+      "sourceId": "guia-servicos-essenciais",
+      "entries": [
+        {
+          "name": "Iluminação pública, limpeza urbana, água e esgoto (Secretaria de Serviços Públicos)",
+          "address": "Rua Vito Pentagna, 1012, Benfica",
+          "phones": [
+            {
+              "number": "(24) 2452-1442"
+            }
+          ]
+        },
+        {
+          "name": "Trânsito e transporte público (Coordenadoria de Trânsito)",
+          "address": "Rua Vito Pentagna, 1012, Benfica",
+          "phones": [
+            {
+              "number": "(24) 2453-2121"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assistencia",
+      "title": "Assistência social",
+      "sourceId": "noticia-familia-acolhedora",
+      "entries": [
+        {
+          "name": "Serviço de Família Acolhedora",
+          "address": "Praça Balbina Fonseca, 62, Centro",
+          "note": "Sede nova, com inauguração marcada para 9/12/2026. Acolhe, em famílias preparadas, crianças e adolescentes que precisam de acolhimento."
         }
       ]
     }
