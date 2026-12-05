@@ -35,11 +35,36 @@ const current = (p: string) => (path === href(p) ? 'page' : undefined);
       <a class="site-header__btn" id="menu-btn" href={href('/#temas')} aria-controls="menu-panel">
         <Icon name="list" size={20} /><span class="site-header__label">Menu</span>
       </a>
+      <button type="button" class="site-header__btn" id="acc-btn" aria-controls="acc-panel" aria-expanded="false" hidden>
+        <span class="site-header__aa" aria-hidden="true">Aa</span><span class="site-header__label">Letra e voz</span>
+        <span class="visually-hidden">Tamanho da letra e leitura em voz alta</span>
+      </button>
       <a class="site-header__btn" href={href('/busca/')} aria-current={current('/busca/')}>
         <Icon name="search" size={20} /><span class="site-header__label">Buscar</span>
       </a>
     </div>
   </div>
+  <section class="menu acc" id="acc-panel" aria-labelledby="acc-title" hidden>
+    <div class="container--wide acc__inner">
+      <h2 id="acc-title">Letra e leitura</h2>
+      <div class="acc__group" role="group" aria-labelledby="acc-size">
+        <p id="acc-size">Tamanho da letra</p>
+        <div class="acc__row">
+          <button type="button" data-size="normal" aria-pressed="true">Normal</button>
+          <button type="button" data-size="grande" aria-pressed="false" class="acc__big">Grande</button>
+          <button type="button" data-size="maior" aria-pressed="false" class="acc__bigger">Maior</button>
+        </div>
+      </div>
+      <div class="acc__group" data-speech hidden>
+        <p>Ouvir esta página</p>
+        <div class="acc__row">
+          <button type="button" data-speak>Ouvir</button>
+          <button type="button" data-stop hidden>Parar</button>
+        </div>
+        <p class="acc__note">O próprio celular lê o texto, sem enviar nada para a internet.</p>
+      </div>
+    </div>
+  </section>
   <nav class="menu" id="menu-panel" aria-label="Todas as páginas" hidden>
     <div class="container--wide menu__grid">
       {
@@ -71,6 +96,95 @@ const current = (p: string) => (path === href(p) ? 'page' : undefined);
 </header>
 
 <script>
+  // "Letra e voz" (ADR 0035): text size kept only in this browser, speech by the device's own voice.
+  const accBtn = document.getElementById('acc-btn');
+  const accPanel = document.getElementById('acc-panel');
+  if (accBtn && accPanel) {
+    accBtn.hidden = false;
+    const setAcc = (open: boolean) => {
+      accPanel.hidden = !open;
+      accBtn.setAttribute('aria-expanded', String(open));
+    };
+    accBtn.addEventListener('click', () => setAcc(Boolean(accPanel.hidden)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !accPanel.hidden) {
+        setAcc(false);
+        accBtn.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!accPanel.hidden && !accPanel.contains(e.target as Node) && !accBtn.contains(e.target as Node)) setAcc(false);
+    });
+
+    const sizes = [...accPanel.querySelectorAll<HTMLButtonElement>('[data-size]')];
+    const showSize = (size: string) => sizes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.size === size)));
+    showSize(document.documentElement.dataset.text ?? 'normal');
+    for (const b of sizes) {
+      b.addEventListener('click', () => {
+        const size = b.dataset.size ?? 'normal';
+        if (size === 'normal') delete document.documentElement.dataset.text;
+        else document.documentElement.dataset.text = size;
+        try {
+          if (size === 'normal') localStorage.removeItem('vnb:letra');
+          else localStorage.setItem('vnb:letra', size);
+        } catch {
+          /* private mode: the size lasts until the page closes */
+        }
+        showSize(size);
+      });
+    }
+
+    const speech = accPanel.querySelector<HTMLElement>('[data-speech]');
+    const speak = accPanel.querySelector<HTMLButtonElement>('[data-speak]');
+    const stop = accPanel.querySelector<HTMLButtonElement>('[data-stop]');
+    if ('speechSynthesis' in window && speech && speak && stop) {
+      speech.hidden = false;
+      const synth = window.speechSynthesis;
+      const done = () => {
+        speak.hidden = false;
+        stop.hidden = true;
+      };
+      /** The page's main text, in pieces short enough for every voice engine. */
+      const pieces = () => {
+        const main = document.getElementById('conteudo');
+        if (!main) return [];
+        const copy = main.cloneNode(true) as HTMLElement;
+        copy.querySelectorAll('script, style, svg, [hidden], [aria-hidden="true"], .report').forEach((n) => n.remove());
+        const text = (copy.innerText || copy.textContent || '').replace(/\s+\n/g, '\n');
+        return text
+          .split(/\n+|(?<=[.!?])\s+/)
+          .map((t) => t.trim())
+          .filter(Boolean)
+          .flatMap((t) => t.match(/.{1,220}(\s|$)/g) ?? [t]);
+      };
+      speak.addEventListener('click', () => {
+        synth.cancel();
+        const voice = synth.getVoices().find((v) => v.lang.replace('_', '-').toLowerCase().startsWith('pt-br'))
+          ?? synth.getVoices().find((v) => v.lang.toLowerCase().startsWith('pt'));
+        const list = pieces();
+        list.forEach((t, i) => {
+          const u = new SpeechSynthesisUtterance(t);
+          u.lang = 'pt-BR';
+          if (voice) u.voice = voice;
+          u.rate = 0.95;
+          if (i === list.length - 1) u.onend = done;
+          synth.speak(u);
+        });
+        if (list.length) {
+          speak.hidden = true;
+          stop.hidden = false;
+          stop.focus();
+        }
+      });
+      stop.addEventListener('click', () => {
+        synth.cancel();
+        done();
+        speak.focus();
+      });
+      window.addEventListener('pagehide', () => synth.cancel());
+    }
+  }
+
   const btn = document.getElementById('menu-btn');
   const panel = document.getElementById('menu-panel');
   if (btn && panel) {
@@ -173,6 +287,74 @@ const current = (p: string) => (path === href(p) ? 'page' : undefined);
     font-weight: 700;
     font-size: var(--text-sm);
     text-decoration: none;
+  }
+  button.site-header__btn {
+    font: inherit;
+    font-weight: 700;
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+  .site-header__btn[hidden] {
+    display: none;
+  }
+  .site-header__aa {
+    font-size: var(--text-md);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .acc__inner {
+    display: grid;
+    gap: var(--s-5, var(--s-4));
+    padding-block: var(--s-6) var(--s-8);
+  }
+  .acc h2 {
+    font-size: var(--text-lg);
+  }
+  .acc__group {
+    display: grid;
+    gap: var(--s-2);
+  }
+  .acc__group[hidden] {
+    display: none;
+  }
+  .acc__group > p:first-child {
+    margin: 0;
+    font-weight: 700;
+  }
+  .acc__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+  .acc__row button {
+    min-height: 48px;
+    min-width: 6rem;
+    padding-inline: var(--s-4);
+    font: inherit;
+    font-weight: 700;
+    color: var(--color-primary);
+    background: var(--color-bg);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .acc__row button[hidden] {
+    display: none;
+  }
+  .acc__row button[aria-pressed='true'] {
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+  }
+  .acc__big {
+    font-size: 1.15em !important;
+  }
+  .acc__bigger {
+    font-size: 1.3em !important;
+  }
+  .acc__note {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
   }
   .site-header__btn[aria-expanded='true'] {
     background: var(--band-ink);
