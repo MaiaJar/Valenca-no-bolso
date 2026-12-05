@@ -17,13 +17,31 @@ const when = (stamp: string) => {
   return `${day}, ${date.slice(8, 10)}/${date.slice(5, 7)}, ${Number(h)}h${m === '00' ? '' : m}`;
 };
 const severity = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+/** INMET levels, mildest first. */
+const RANK = ['perigo potencial', 'perigo', 'grande perigo'];
+const rank = (s: string) => Math.max(0, RANK.indexOf(s.toLowerCase()));
+
+// The site is rebuilt when alerts change, so "now" at build is close; the script redoes this on the phone.
+const nowStamp = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+}).format(new Date()).replace(' ', 'T');
+const alerts = data.alerts.map((a) => ({ ...a, rank: rank(a.severity) }));
+const pick = (now: string) =>
+  alerts.filter((a) => a.start <= now && now < a.end).sort((x, y) => y.rank - x.rank || x.start.localeCompare(y.start))[0];
+const current = pick(nowStamp);
+/** Later days with an alert: the worst level per day. */
+const days = [...new Set(alerts.map((a) => a.start.slice(0, 10)))].filter((d) => d > nowStamp.slice(0, 10)).sort().map((day) => {
+  const worst = alerts.filter((a) => a.start.slice(0, 10) === day).sort((x, y) => y.rank - x.rank)[0];
+  return { day, rank: worst.rank, label: severity(worst.severity), event: worst.event.toLowerCase() };
+});
+const dayName = (iso: string) => `${WEEKDAYS[new Date(`${iso}T12:00:00Z`).getUTCDay()]} (${iso.slice(8, 10)}/${iso.slice(5, 7)})`;
 ---
 {
-  data.alerts.length > 0 && (
+  alerts.length > 0 && (
     <section class="alerts container--wide" aria-labelledby="avisos-titulo" data-alerts>
       <h2 id="avisos-titulo" class="visually-hidden">Avisos do tempo</h2>
-      {data.alerts.map((a) => (
-        <article class="alerts__item" data-end={a.end}>
+      {alerts.map((a) => (
+        <article class="alerts__item" data-start={a.start} data-end={a.end} data-rank={a.rank} hidden={a !== current}>
           <p class="alerts__head">
             <Icon name="alert" size={22} />
             <strong>Aviso do INMET: {a.event}</strong>
@@ -38,6 +56,19 @@ const severity = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCa
           </p>
         </article>
       ))}
+      <p class="alerts__next" data-next hidden={days.length === 0}>
+        <Icon name="alert" size={18} />
+        <span>
+          <strong>Avisos do INMET para os próximos dias:</strong>{' '}
+          {days.map((d, i) => (
+            <span data-day={d.day}>
+              {i > 0 && <span class="alerts__sep">; </span>}
+              {dayName(d.day)}, {d.event} ({d.label.toLowerCase()})
+            </span>
+          ))}
+          .
+        </span>
+      </p>
     </section>
   )
 }
@@ -49,12 +80,23 @@ const severity = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCa
     const now = new Intl.DateTimeFormat('sv-SE', {
       timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
     }).format(new Date()).replace(' ', 'T');
+    const today = now.slice(0, 10);
+    // Only the worst alert in force now gets the full card.
     const items = [...box.querySelectorAll('[data-end]')];
-    items.forEach((el) => { if (el.dataset.end <= now) el.hidden = true; });
-    if (items.every((el) => el.hidden)) box.hidden = true;
+    const live = items
+      .filter((el) => el.dataset.start <= now && now < el.dataset.end)
+      .sort((a, b) => b.dataset.rank - a.dataset.rank || a.dataset.start.localeCompare(b.dataset.start))[0];
+    items.forEach((el) => (el.hidden = el !== live));
+    // Later days in one line.
+    const next = box.querySelector('[data-next]');
+    const later = [...next.querySelectorAll('[data-day]')];
+    later.forEach((el) => (el.hidden = el.dataset.day <= today));
+    const shown = later.filter((el) => !el.hidden);
+    shown.forEach((el, i) => { const sep = el.querySelector('.alerts__sep'); if (sep) sep.hidden = i === 0; });
+    next.hidden = shown.length === 0;
+    box.hidden = !live && next.hidden;
   })();
 </script>
-
 <style>
   .alerts {
     display: grid;
@@ -93,6 +135,22 @@ const severity = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCa
   }
   .alerts__when {
     font-weight: 600;
+  }
+  .alerts__next {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s-2);
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+  .alerts__next[hidden],
+  .alerts__next [hidden] {
+    display: none;
+  }
+  .alerts__next :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--color-ochre);
   }
   .alerts__more {
     font-size: var(--text-sm);
