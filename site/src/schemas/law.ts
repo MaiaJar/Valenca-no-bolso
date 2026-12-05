@@ -15,6 +15,15 @@ export const LawSchema = z
     shortTitle: text,
     about: text,
     note: text.optional(),
+    /** Laws read from the Prefeitura's year pages (ADR 0033); absent for the codes and the Lei Orgânica. */
+    law: z
+      .object({
+        kind: z.enum(['ordinaria', 'complementar']),
+        number: z.number().int().positive(),
+        year: z.number().int().min(2000),
+        date: z.iso.date().optional(),
+      })
+      .optional(),
     source: z.object({
       url: z.url({ protocol: /^https$/ }),
       listedOn: z.url({ protocol: /^https$/ }),

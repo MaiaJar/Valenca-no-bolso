@@ -28,7 +28,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [run, summarize, refresh, list, preview, dump, render, laws-preview, laws, questions]
+        options: [run, summarize, refresh, list, preview, dump, render, laws-preview, laws, laws-new-preview, questions]
         default: run
       urls:
         description: PDF URLs separated by spaces (preview and dump)
@@ -78,6 +78,13 @@ jobs:
         if: inputs.mode == 'laws-preview'
         working-directory: pipelines/boletim
         run: uv run python -m boletim.cli laws --print
+
+      - name: New laws of the year pages, printed to the log (ADR 0033)
+        if: inputs.mode == 'laws-new-preview'
+        working-directory: pipelines/boletim
+        env:
+          LIMIT: ${{ inputs.limit || '10' }}
+        run: uv run python -m boletim.cli laws-new --print --limit "$LIMIT"
 
       - name: Laws, read again into a review branch (ADR 0021)
         if: inputs.mode == 'laws'

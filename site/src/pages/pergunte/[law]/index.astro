@@ -24,7 +24,8 @@ let lastPath = '';
       <h1>{law.title}</h1>
       <p class="law__lead">{law.about}</p>
       <p class="law__meta">
-        {law.articles.length} artigos. <a href={law.source.url} rel="noopener">PDF oficial</a>, publicado pela Prefeitura e
+        {law.law?.date && <>De {formatDate(law.law.date)}. </>}
+        {law.articles.length} {law.articles.length === 1 ? 'artigo' : 'artigos'}. <a href={law.source.url} rel="noopener">PDF oficial</a>, publicado pela Prefeitura e
         conferido em {formatDate(law.source.checkedAt)}.{law.note && <> {law.note}</>}
       </p>
     </header>
