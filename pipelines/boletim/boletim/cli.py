@@ -9,6 +9,8 @@
     uv run python -m boletim.cli preview <pdf-url> [...]
         prints the acts it would store, without writing
     uv run python -m boletim.cli dump <pdf-url> [...]
+    uv run python -m boletim.cli page <html-url> [...]
+        prints the text of a web page of the Prefeitura, table rows as " | " lines
         redacted text in reading order, for building tests
     uv run python -m boletim.cli list
         edition URLs on the 2026 page
@@ -90,6 +92,25 @@ def cmd_list(_args) -> int:
     html = fetch.get(discover.YEAR_PAGES[2026]).decode("utf-8", "replace")
     for url in discover.pdf_urls(html):
         print(url)
+    return 0
+
+
+def cmd_page(args) -> int:
+    """Text of a web page, one line per paragraph or table row, to transcribe data from it."""
+    import html as htmllib
+    import re
+
+    for url in args.urls:
+        page = fetch.get(url).decode("utf-8", "replace")
+        page = re.sub(r"(?is)<(script|style|noscript|svg)\b.*?</\1>", " ", page)
+        page = re.sub(r"(?i)</t[dh]>", " | ", page)
+        page = re.sub(r"(?i)<br\s*/?>|</(p|div|tr|li|h[1-6]|table|section)>", "\n", page)
+        text = htmllib.unescape(re.sub(r"<[^>]+>", " ", page))
+        print(f"##### {url}")
+        for line in text.splitlines():
+            line = re.sub(r"[ \t\xa0]+", " ", line).strip(" |")
+            if line:
+                print(line)
     return 0
 
 
@@ -473,6 +494,9 @@ def main(argv=None) -> int:
     render.add_argument("urls", nargs="+")
     render.set_defaults(run=cmd_render)
 
+    page = sub.add_parser("page")
+    page.add_argument("urls", nargs="+")
+    page.set_defaults(run=cmd_page)
     dump = sub.add_parser("dump")
     dump.add_argument("urls", nargs="+")
     dump.set_defaults(run=cmd_dump)
