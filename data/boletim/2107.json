@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "edition": 2107,
+  "date": "2026-06-19",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2107.pdf",
+  "otherUrls": [],
+  "pages": 25,
+  "readAt": "2026-12-05",
+  "acts": [
+    {
+      "id": "2107-001",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE DISPENSA ELETRÔNICA (SRP) Nº 110/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "O objeto da presente Dispensa Eletrônica é a contratação de serviço de remoção funerária para pessoas carentes , tendo em vista , ao atendimento as necessidades da população do Município de Valença RJ, nos moldes da Lei Municipal nº 3515/23, que presta esse serviço de benefício eventual , presente…"
+    },
+    {
+      "id": "2107-002",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de receituário controlado tipo talão de cheque B."
+    },
+    {
+      "id": "2107-003",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 3000.0
+    },
+    {
+      "id": "2107-004",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 5600.0
+    },
+    {
+      "id": "2107-005",
+      "page": 3,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 028/2026 ( REPUBLICAÇÃO)",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de medicamentos de A a Z, ÉTICOS, SIMILARES e GENÉRICOS, considerando o maior desconto sobre a",
+      "amountBRL": 1260000.0
+    },
+    {
+      "id": "2107-006",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Desenvolver o Plano de Ação Imediata de Trânsito (PAIT) para a área central da cidade de Valença - RJ, visando melhorar a circulação viária, segurança e acessibilidade.",
+      "amountBRL": 359000.0
+    },
+    {
+      "id": "2107-007",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE REPUBLICAÇÃO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição de medicamentos de A a Z, ÉTICOS, SIMILARES e GENÉRICOS, considerando o maior desconto sobre a Tabela de Preços CMED da ANVISA, para atender as demandas dos pacientes assistidos pelo Centro Assistencial e de Mandado.",
+      "amountBRL": 2925000.0
+    },
+    {
+      "id": "2107-008",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO ADITIVO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO A PRORROGAÇÃO DO PRAZO DE VIGÊNCIA E A ALTERAÇÃO DO VALOR DO CONTRATO N° 194/2025, QUE TEM POR OBJETO A CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS DE ENFERMAGEM EM ÂMBITO DOMICILIAR (HOME CARE) PARA ATENDIMENTO AO PACIENTE DAVI LUIS FURTADO.",
+      "amountBRL": 136154.82
+    },
+    {
+      "id": "2107-009",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O OBJETO DO PRESENTE CONTRATO É CONTRATAÇÃO TEM POR OBJETO O CREDENCIAMENTO DE PESSOA JURÍDICA ESPECIALIZADA PARA REALIZAÇÃO DE EXAMES DE IMAGENS, PROCEDIMENTOS E CIRURGIAS, A FIM DE ATENDER AS DEMANDAS DA SECRETARIA MUNICIPAL DE SAÚDE, PARA O EXERCÍCIO DE 2026, DEVIDAMENTE DESCRITOS,…",
+      "amountBRL": 712274.48
+    },
+    {
+      "id": "2107-010",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O OBJETO DO PRESENTE CONTRATO É CONTRATAÇÃO TEM POR OBJETO O CREDENCIAMENTO DE PESSOA JURÍDICA ESPECIALIZADA PARA REALIZAÇÃO DE EXAMES DE IMAGENS, PROCEDIMENTOS E CIRURGIAS, A FIM DE ATENDER AS DEMANDAS DA SECRETARIA MUNICIPAL DE SAÚDE, PARA O EXERCÍCIO DE 2026, DEVIDAMENTE DESCRITOS,…",
+      "amountBRL": 712274.48
+    },
+    {
+      "id": "2107-011",
+      "page": 5,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O OBJETO DO PRESENTE CONTRATO É CONTRATAÇÃO TEM POR OBJETO O CREDENCIAMENTO DE PESSOA JURÍDICA ESPECIALIZADA PARA REALIZAÇÃO DE EXAMES DE IMAGENS, PROCEDIMENTOS E CIRURGIAS, A FIM DE ATENDER AS DEMANDAS DA SECRETARIA MUNICIPAL DE SAÚDE, PARA O EXERCÍCIO DE 2026, DEVIDAMENTE DESCRITOS,…",
+      "amountBRL": 712274.48
+    },
+    {
+      "id": "2107-012",
+      "page": 5,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE RECONHECIMENTO DE DÍVIDA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO O RECONHECIMENTO FORMAL DA DÍVIDA CONTRAÍDA PELO MUNICÍPIO EM RAZÃO DA PRESTAÇÃO DE SERVIÇOS DE ENFERMAGEM DOMICILIAR (HOME CARE) PELO CREDOR, EM FAVOR DA PACIENTE JUDICIAL ZENILDA ALVES DOS REIS, DEVIDAMENTE COMPROVADOS MEDIANTE NOTAS FISCAIS EMITIDAS E DE ATESTO…",
+      "amountBRL": 26056.3
+    },
+    {
+      "id": "2107-013",
+      "page": 5,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE RECONHECIMENTO DE DÍVIDA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO O RECONHECIMENTO FORMAL DA DÍVIDA CONTRAÍDA PELO MUNICÍPIO EM RAZÃO DA PRESTAÇÃO DE SERVIÇOS DE ENFERMAGEM DOMICILIAR (HOME CARE) PELO CREDOR, EM FAVOR DA PACIENTE JUDICIAL ANGELA MARIA MONTEIRO LIMA, DEVIDAMENTE COMPROVADOS MEDIANTE NOTAS FISCAIS EMITIDAS E DE…",
+      "amountBRL": 29929.27
+    },
+    {
+      "id": "2107-014",
+      "page": 5,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE RECONHECIMENTO DE DÍVIDA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO O RECONHECIMENTO FORMAL DA DÍVIDA CONTRAÍDA PELO MUNICÍPIO EM RAZÃO DA PRESTAÇÃO DE SERVIÇOS DE ENFERMAGEM DOMICILIAR (HOME CARE) PELO CREDOR, EM FAVOR DA PACIENTE JUDICIAL MARIA ALICE LASNAU ANTONIO, DEVIDAMENTE COMPROVADOS MEDIANTE NOTAS FISCAIS EMITIDAS E DE…",
+      "amountBRL": 10129.95
+    },
+    {
+      "id": "2107-015",
+      "page": 5,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE RECONHECIMENTO DE DÍVIDA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO O RECONHECIMENTO FORMAL DA DÍVIDA CONTRAÍDA PELO MUNICÍPIO EM RAZÃO DA PRESTAÇÃO DE SERVIÇOS DE ENFERMAGEM DOMICILIAR (HOME CARE) PELO CREDOR, EM FAVOR DA PACIENTE JUDICIAL ZENILDA ALVES DOS REIS, DEVIDAMENTE COMPROVADOS MEDIANTE NOTAS FISCAIS EMITIDAS E DE ATESTO…",
+      "amountBRL": 14067.8
+    },
+    {
+      "id": "2107-016",
+      "page": 5,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE RECONHECIMENTO DE DÍVIDA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO O RECONHECIMENTO FORMAL DA DÍVIDA CONTRAÍDA PELO MUNICÍPIO EM RAZÃO DA PRESTAÇÃO DE SERVIÇOS DE ENFERMAGEM DOMICILIAR (HOME CARE) PELO CREDOR, EM FAVOR DO PACIENTE JUDICIAL FELIPE GOMES MOREIRA, DEVIDAMENTE COMPROVADOS MEDIANTE NOTAS FISCAIS EMITIDAS E DE ATESTO…",
+      "amountBRL": 15176.2
+    },
+    {
+      "id": "2107-017",
+      "page": 6,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE RECONHECIMENTO DE DÍVIDA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO O RECONHECIMENTO FORMAL DA DÍVIDA CONTRAÍDA PELO MUNICÍPIO EM RAZÃO DA PRESTAÇÃO DE SERVIÇOS DE ENFERMAGEM DOMICILIAR (HOME CARE) PELO CREDOR, EM FAVOR DA PACIENTE JUDICIAL ANGELA MARIA MONTEIRO LIMA, DEVIDAMENTE COMPROVADOS MEDIANTE NOTAS FISCAIS EMITIDAS E DE…",
+      "amountBRL": 29929.27
+    },
+    {
+      "id": "2107-018",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 416, DE 27 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2107-019",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 447, DE 9 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2107-020",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 452, DE 10 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2107-021",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 462, DE 15 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2107-022",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 461, DE 15 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2107-023",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 465, DE 15 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2107-024",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 467, DE 16 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2107-025",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 473, DE 18 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2107-026",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 474, DE 18 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2107-027",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 476, DE 18 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2107-028",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 475, DE 18 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2107-029",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 488, DE 18 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2107-030",
+      "page": 12,
+      "kind": "decree",
+      "title": "DECRETO Nº 146, DE 18 DE JUNHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2107-031",
+      "page": 12,
+      "kind": "decree",
+      "title": "DECRETO Nº 147, DE 18 DE JUNHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2107-032",
+      "page": 13,
+      "kind": "decree",
+      "title": "DECRETO Nº 148, DE 18 DE JUNHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2107-033",
+      "page": 14,
+      "kind": "decree",
+      "title": "DECRETO Nº 149, DE 19 DE JUNHO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando providências correlatas."
+    },
+    {
+      "id": "2107-034",
+      "page": 14,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2107-035",
+      "page": 15,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2107-036",
+      "page": 17,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2107-037",
+      "page": 18,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO DE ADITAMENTO 006/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Vigia",
+      "amountBRL": 2066.99
+    },
+    {
+      "id": "2107-038",
+      "page": 18,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO DE ADITAMENTO 006/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Copeiro",
+      "amountBRL": 1857.73
+    },
+    {
+      "id": "2107-039",
+      "page": 18,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO DE ADITAMENTO 006/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Copeiro",
+      "amountBRL": 3243.01
+    },
+    {
+      "id": "2107-040",
+      "page": 18,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO DE ADITAMENTO 003/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Continuo",
+      "amountBRL": 1708.83
+    },
+    {
+      "id": "2107-041",
+      "page": 18,
+      "kind": "law",
+      "title": "LEI N.º 3.918/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Dispõe sobre mecanismos de § 1º O relatório será apresentado até o quinto dia útil do mês subsequente. § 2º As informações serão disponibilizadas em meio eletrônico transparência, fiscalização e de acesso público no portal oficial do Município. rastreabilidade dos recursos públicos provenientes do…"
+    },
+    {
+      "id": "2107-042",
+      "page": 20,
+      "kind": "law",
+      "title": "LEI N.º 3.921/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Dispõe sobre a vedação à nomeação, no âmbito dos Poderes Executivo e Legislativo do Município de Valença, de pessoas condenadas por crimes de violência doméstica, familiar e."
+    },
+    {
+      "id": "2107-043",
+      "page": 20,
+      "kind": "law",
+      "title": "LEI N.º 3.923/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Institui e assegura o pagamento da tarifa de transporte coletivo no sistema de ônibus municipal por meio de cartão de débito, cartão de contra crianças e adolescentes, e dá crédito e PIX."
+    },
+    {
+      "id": "2107-044",
+      "page": 21,
+      "kind": "law",
+      "title": "LEI N.º 3.926/2026",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2107-045",
+      "page": 22,
+      "kind": "law",
+      "title": "LEI N.º 3.929/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Dispõe sobre a preferência de CAPÍTULO II OBJETIVOS E DIRETRIZES."
+    },
+    {
+      "id": "2107-046",
+      "page": 23,
+      "kind": "law",
+      "title": "LEI N.º 3.930/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Insere no Calendário Oficial do Município a Semana Municipal de Qualidade de Vida da Mulher no."
+    },
+    {
+      "id": "2107-047",
+      "page": 23,
+      "kind": "law",
+      "title": "LEI N.º 3.932/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Dispõe sobre a natureza pessoal das obrigações decorrentes dos serviços públicos de abastecimento de água e esgotamento sanitário no Município de Valença, veda práticas abusivas e dá outras providências."
+    },
+    {
+      "id": "2107-048",
+      "page": 24,
+      "kind": "law",
+      "title": "LEI N.º 3.933/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Institui o Dia Municipal do Empreendedorismo Feminino no Município de Valença, Rio de Janeiro e estabelece diretrizes de incentivo à participação feminina nos negócios."
+    },
+    {
+      "id": "2107-049",
+      "page": 25,
+      "kind": "law",
+      "title": "LEI N.º 3.951/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Altera a Lei Delegada n°. 21 de ANEXO III ............ SECRETARIA MUNICIPAL DE EDUCAÇÃO (...) -Coordenador Geral do CIMEE - a quem compete chefiar, gerenciar e executar, administrativamente, o projeto municipal de integração entre educação, assistência e saúde dos portadores de necessidades…"
+    }
+  ]
+}

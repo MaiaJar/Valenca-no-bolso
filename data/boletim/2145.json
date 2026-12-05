@@ -118,7 +118,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 228, DE 1º DE SETEMBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 871.196,78 para atender a despesas da Gestão do SUS. Os recursos utilizados são provenientes do superávit financeiro do exercício anterior.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2145-016",
@@ -126,7 +128,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 238, DE 9 DE SETEMBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 336.151,13 para despesas com pavimentação de ruas e espaços públicos. O recurso utilizado é proveniente de superávit financeiro apurado pela Secretaria Municipal de Fazenda.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2145-017",
@@ -134,7 +138,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 239, DE 9 DE SETEMBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 270.000,00 para a manutenção da Secretaria de Educação. O recurso é proveniente da anulação de dotações do orçamento de alimentação escolar.",
+      "topic": "educacao"
     },
     {
       "id": "2145-018",
@@ -148,14 +154,20 @@
       "page": 8,
       "kind": "selection",
       "title": "RESULTADO FINAL RETIFICADO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Divulga o resultado final retificado do processo seletivo para o cargo de auxiliar de cuidador feminino, com a classificação das candidatas. Candidatas que concorrem a vagas para cuidador são afetadas pelo documento.",
+      "topic": "administracao"
     },
     {
       "id": "2145-020",
       "page": 9,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Divulga o resultado da pós-convocação e convoca candidatos para cargos na Secretaria Municipal de Educação em 11 de setembro de 2026. Os convocados devem comparecer à sede da Secretaria portando a documentação exigida no edital.",
+      "topic": "educacao"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-05",
+  "summaryModel": "gemini-flash-lite-latest"
 }

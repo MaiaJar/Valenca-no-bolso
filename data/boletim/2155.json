@@ -133,7 +133,11 @@
       "page": 11,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital convoca candidatos aprovados no processo seletivo da Secretaria Municipal de Educação a apresentarem documentos originais e cópias para contratação. O não comparecimento com a documentação exigida resulta em eliminação sumária.",
+      "topic": "educacao"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-05",
+  "summaryModel": "gemini-flash-lite-latest"
 }
