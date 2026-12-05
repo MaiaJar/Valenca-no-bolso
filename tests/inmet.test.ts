@@ -35,3 +35,10 @@ test('the same INMET alert listed twice counts once', () => {
   const a = { ...base, id_aviso: 9, geocodes: '3306107', inicio: '2026-12-05 09:00', fim: '2026-12-05 18:00' };
   assert.equal(valencaAlerts({ hoje: [a], futuro: [a] }, '2026-12-05T10:00').length, 1);
 });
+
+test('risks and advice that come as lists are joined', () => {
+  const a = { ...base, id_aviso: 7, geocodes: '3306107', inicio: '2026-12-05 09:00', fim: '2026-12-05 18:00', riscos: ['Queda de galhos.', 'Alagamentos.'], instrucoes: ['Não se abrigue sob árvores.'] };
+  const [out] = valencaAlerts({ hoje: [a] }, '2026-12-05T10:00');
+  assert.equal(out.risks, 'Queda de galhos. Alagamentos.');
+  assert.equal(out.advice, 'Não se abrigue sob árvores.');
+});
