@@ -116,9 +116,14 @@ def header(pages: list[list[Line]]) -> tuple[str | None, str]:
         if re.match(r"^Autor(ia)?\b", text, re.I):
             continue
         ementa.append(text)
-    joined = re.sub(r"\s+", " ", " ".join(ementa)).strip().strip("“”\"' ").strip()
+    joined = re.sub(r"\s+", " ", " ".join(ementa)).strip()
+    # Some PDFs write "Ementa: “...”", sometimes after leftover header words: keep what follows the last label.
+    joined = re.split(r"\bEmenta\s*:", joined, flags=re.I)[-1]
+    joined = joined.strip().strip("“”\"' ").strip()
     joined = re.sub(r"\s+([,.])", r"\1", joined)
-    return date, sentence_case(joined)
+    joined = re.sub(r"\.{2,}$", ".", joined)
+    joined = sentence_case(joined)
+    return date, joined[:1].upper() + joined[1:]
 
 
 def is_budget_credit(ementa: str) -> bool:

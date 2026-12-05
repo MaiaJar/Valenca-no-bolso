@@ -84,3 +84,11 @@ def test_year_pages_and_listed_laws():
     )
     laws = listed_laws(year, "ordinaria", 2026, "p")
     assert [(l.number, l.slug) for l in laws] == [(4060, "lei-4060-2026"), (298, "lei-298-2026")]
+
+
+def test_ementa_label_and_leftover_header_words_are_dropped():
+    pages = [page("** LEI COMPLEMENTAR N.º 293/2026", "Municipal de Valença Ementa: “Altera o Novo Código Tributário", "Municipal.”",
+                  "A Câmara Municipal aprovou")]
+    assert header(pages)[1] == "Altera o Novo Código Tributário Municipal."
+    pages = [page("** LEI COMPLEMENTAR N.º 292/2026", "Ementa: “ introduz alterações na Lei Complementar nº 187..", "A Câmara Municipal aprovou")]
+    assert header(pages)[1] == "Introduz alterações na Lei Complementar nº 187."
