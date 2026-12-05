@@ -10,8 +10,8 @@ export interface RawAlert {
   descricao?: string;
   severidade?: string;
   aviso_cor?: string;
-  riscos?: string;
-  instrucoes?: string;
+  riscos?: string | string[];
+  instrucoes?: string | string[];
   inicio?: string; // "2026-12-04 09:35"
   fim?: string;
   data_inicio?: string; // "2026-12-05T00:00:00.000Z"
@@ -30,7 +30,11 @@ function stamp(joined: string | undefined, date: string | undefined, time: strin
   return null;
 }
 
-const clean = (t: string | undefined) => t?.replace(/\s+/g, ' ').trim() || undefined;
+/** Text fields sometimes come as a list of sentences. */
+const clean = (t: unknown): string | undefined => {
+  const s = Array.isArray(t) ? t.filter((x) => typeof x === 'string').join(' ') : typeof t === 'string' ? t : '';
+  return s.replace(/\s+/g, ' ').trim() || undefined;
+};
 
 /** Alerts that name Valença, still open at `now` (Brasília time), one per INMET alert, soonest first. */
 export function valencaAlerts(raw: { hoje?: RawAlert[]; futuro?: RawAlert[] }, now: string): WeatherAlert[] {
@@ -38,11 +42,11 @@ export function valencaAlerts(raw: { hoje?: RawAlert[]; futuro?: RawAlert[] }, n
   const seen = new Map<number, WeatherAlert>();
   for (const a of all) {
     if (a.encerrado) continue;
-    if (!(a.geocodes ?? '').split(',').map((g) => g.trim()).includes(VALENCA_GEOCODE)) continue;
+    if (!String(a.geocodes ?? '').split(',').map((g) => g.trim()).includes(VALENCA_GEOCODE)) continue;
     const start = stamp(a.inicio, a.data_inicio, a.hora_inicio);
     const end = stamp(a.fim, a.data_fim, a.hora_fim);
     if (!start || !end || end <= now) continue;
-    if (!a.descricao || !a.severidade) continue;
+    if (!clean(a.descricao) || !clean(a.severidade)) continue;
     seen.set(a.id_aviso, {
       id: a.id_aviso,
       event: clean(a.descricao)!,
