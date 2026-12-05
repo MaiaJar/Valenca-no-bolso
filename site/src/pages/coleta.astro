@@ -48,7 +48,10 @@ const shareText = (p: (typeof places)[number]) =>
                   </span>
                 ))}
               </p>
-              <WhatsAppLink text={shareText(p)} label="Mandar no WhatsApp" size="small" />
+              <div class="waste__actions">
+                <WhatsAppLink text={shareText(p)} label="Mandar no WhatsApp" size="small" />
+                <button type="button" class="waste__mine" data-mine={p.place}>Guardar como meu bairro</button>
+              </div>
             </li>
           ))
         }
@@ -103,6 +106,31 @@ const shareText = (p: (typeof places)[number]) =>
     if (count) count.textContent = q ? `${shown} ${shown === 1 ? 'lugar encontrado' : 'lugares encontrados'}.` : `${items.length} lugares na tabela.`;
     if (none) none.hidden = shown > 0;
   });
+
+  // "Meu bairro" (ADR 0031): kept only in this browser; the home page shows its collection today.
+  const KEY = 'vnb:bairro';
+  const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const save = (v: string) => { try { localStorage.setItem(KEY, v); } catch { /* private mode */ } };
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-mine]')];
+  const mark = (place: string | null) => {
+    for (const b of buttons) {
+      const mine = b.dataset.mine === place;
+      b.textContent = mine ? 'Este é o seu bairro' : 'Guardar como meu bairro';
+      b.setAttribute('aria-pressed', String(mine));
+    }
+  };
+  for (const b of buttons) {
+    b.addEventListener('click', () => {
+      save(b.dataset.mine ?? '');
+      mark(b.dataset.mine ?? null);
+    });
+  }
+  const saved = read();
+  if (saved && input && buttons.some((b) => b.dataset.mine === saved)) {
+    input.value = saved;
+    input.dispatchEvent(new Event('input'));
+    mark(saved);
+  }
   const days = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
   const today = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short' }).format(new Date());
   const idx = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(today);
@@ -115,6 +143,28 @@ const shareText = (p: (typeof places)[number]) =>
 </script>
 
 <style>
+  .waste__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2) var(--s-4);
+  }
+  .waste__mine {
+    min-height: 44px;
+    padding-inline: var(--s-3);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+    background: transparent;
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .waste__mine[aria-pressed='true'] {
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+  }
   .waste {
     display: grid;
     gap: var(--s-12);

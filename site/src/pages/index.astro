@@ -18,6 +18,7 @@ import { dayParts, splitSessions, timeLabel } from '../lib/agenda';
 import { href } from '../lib/format';
 import { THEMES } from '../lib/nav';
 import Icon from '../components/common/Icon.astro';
+import TodayPanel from '../components/home/TodayPanel.astro';
 
 const today = todayInValenca();
 const all = (await getCollection('opportunities', ({ data }) => data.status !== 'draft')).map((e) => e.data);
@@ -39,6 +40,11 @@ const nextShows = [...week, ...later].slice(0, 3);
       <p>Cursos, concursos e editais da cidade explicados em linguagem simples, com prazo e link da fonte oficial.</p>
     </div>
   </section>
+
+  <TodayPanel
+    today={today}
+    shows={[...week, ...later].map((s) => ({ date: s.date, time: s.time, title: s.event.title, url: s.event.source.url, free: Boolean(s.event.free) }))}
+  />
 
   <section class="container--wide themes" id="temas" aria-labelledby="temas-titulo">
     <h2 id="temas-titulo">O que você procura?</h2>
