@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "slug": "inauguracao-sede-familia-acolhedora",
+  "title": "Inauguração da sede do Serviço de Família Acolhedora",
+  "category": "Comunidade",
+  "summary": "A Prefeitura inaugura a nova sede do serviço que acolhe, em famílias preparadas, crianças e adolescentes que precisam de acolhimento. Aberto a toda a população.",
+  "venue": {
+    "name": "Sede do Serviço de Família Acolhedora",
+    "address": "Praça Balbina Fonseca, 62, Centro"
+  },
+  "sessions": [
+    {
+      "date": "2026-12-09",
+      "time": "09:00"
+    }
+  ],
+  "free": true,
+  "source": {
+    "publisher": "Prefeitura de Valença",
+    "url": "https://valenca.rj.gov.br/todas-as-noticias/e5d288f8-19ba-4a44-adaf-642480b2f2c6",
+    "kind": "official"
+  },
+  "verifiedAt": "2026-12-05"
+}
