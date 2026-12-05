@@ -1,0 +1,48 @@
+---
+/**
+ * "Achou um erro?" at the end of every page (ADR 0032): the GitHub correction
+ * form with the page already filled in, or a message on Instagram for whoever
+ * has no GitHub account. Both channels were already on the "Quem faz" page.
+ */
+import Icon from './Icon.astro';
+import { reportErrorUrl } from '../../config';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+const reportUrl = reportErrorUrl(title, new URL(Astro.url.pathname, Astro.site).href);
+---
+<aside class="report container--wide" aria-label="Avisar de um erro" data-pagefind-ignore>
+  <Icon name="flag" size={20} />
+  <p>
+    <strong>Achou um erro nesta página ou algo mudou?</strong>{' '}
+    Avise pelo <a href={reportUrl} target="_blank" rel="noopener">formulário de correção</a> (precisa de conta no{' '}
+    GitHub) ou por mensagem no <a href="https://www.instagram.com/maia.jar/" target="_blank" rel="noopener">Instagram @maia.jar</a>.
+  </p>
+</aside>
+
+<style>
+  .report {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s-3);
+    margin-block: var(--s-12) var(--s-8);
+    padding-top: var(--s-4);
+    border-top: var(--rule);
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .report p {
+    margin: 0;
+    max-width: var(--measure);
+  }
+  .report strong {
+    color: var(--color-ink);
+  }
+  .report :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--color-ochre);
+  }
+</style>
