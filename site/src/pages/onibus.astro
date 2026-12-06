@@ -46,6 +46,33 @@ const weekday = (iso: string) =>
 const jumpLabel: Record<string, string> = { valenca: 'Valença', 'santa-isabel-do-rio-preto': 'Santa Isabel' };
 const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => outOfOrder(d.times).size > 0);
 import WhatsAppLink from '../components/common/WhatsAppLink.astro';
+import BusNext from '../components/bus/BusNext.astro';
+import { destination, type Trip } from '../lib/bus-next';
+
+// Every departure of every line, for "Próximos ônibus" (ADR 0037).
+const trips: Trip[] = [
+  ...lines.flatMap((line) =>
+    line.departures.map((d) => ({
+      number: line.number ?? 'sem nº',
+      to: destination(line.name, d.from),
+      from: d.from,
+      days: d.days,
+      times: inTwentyFourHours(d.times).map((t) => t.time).sort(),
+      anchor: `linha-${line.id}`,
+    })),
+  ),
+  ...municipal.flatMap((line) =>
+    line.departures.map((d) => ({
+      number: 'municipal',
+      to: destination(line.name, d.from),
+      from: d.from,
+      days: d.days,
+      times: [...d.times].sort(),
+      anchor: `linha-${line.slug}`,
+      pending: line.officialCheck?.status === 'pending',
+    })),
+  ),
+];
 ---
 <BaseLayout
   title="Ônibus"
@@ -65,6 +92,8 @@ import WhatsAppLink from '../components/common/WhatsAppLink.astro';
       <WhatsAppLink text={`Horários de ônibus de Valença: ${new URL(Astro.url.pathname, Astro.site).href}`} label="Mandar esta página no WhatsApp" size="small" />
     </header>
 
+    <BusNext trips={trips} />
+
 
     {
       groups.map((g) => (
@@ -75,7 +104,7 @@ import WhatsAppLink from '../components/common/WhatsAppLink.astro';
               const lineFare = line.fares.find((f) => f.kind === 'line');
               return (
                 <li>
-                  <details class="line">
+                  <details class="line" id={`linha-${line.id}`}>
                     <summary>
                       <span class:list={['line__number', { 'line__number--none': !line.number }]}>{line.number ?? 'sem nº'}</span>
                       <span class="line__name">
@@ -206,7 +235,7 @@ import WhatsAppLink from '../components/common/WhatsAppLink.astro';
       <ul class="bus__lines">
         {municipal.map((line) => (
           <li>
-            <details class="line">
+            <details class="line" id={`linha-${line.slug}`}>
               <summary>
                 <span class="line__number line__number--none">municipal</span>
                 <span class="line__name"><strong>{line.name}</strong></span>
