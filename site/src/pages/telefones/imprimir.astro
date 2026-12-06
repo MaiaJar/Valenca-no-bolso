@@ -1,0 +1,389 @@
+---
+/**
+ * Telefones para imprimir (ADR 0043): one A4 sheet for the fridge with the
+ * emergency numbers, the pronto-socorro, the person's own health unit, the
+ * city services and how to get rain alerts. Everything comes from
+ * data/contacts.json. The health unit is picked on screen (or left blank to
+ * write by hand); the choice is not stored. QR codes are drawn at build time.
+ */
+import QRCode from 'qrcode';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import raw from '../../../../data/contacts.json';
+import { ContactsSchema } from '../../schemas/contacts';
+import { formatDate, href } from '../../lib/format';
+import { unitPlace } from '../../lib/neighbourhood';
+import { fold } from '../../lib/waste';
+
+const contacts = ContactsSchema.parse(raw);
+const group = (id: string) => contacts.groups.find((g) => g.id === id)?.entries ?? [];
+const entry = (id: string, name: string) => group(id).find((e) => e.name.startsWith(name));
+
+const emergency = group('emergencia').flatMap((e) => e.phones.map((p) => ({ number: p.number, name: e.name })));
+const guarda = entry('outros', 'Guarda Municipal');
+if (guarda) emergency.push({ number: guarda.phones[0].number, name: 'Guarda Municipal' });
+const prontoSocorro = entry('saude-central', 'Pronto Socorro');
+const units = group('saude').filter((u) => u.phones.length > 0);
+const city = [
+  { name: 'Prefeitura, central de atendimento', number: contacts.central },
+  ...group('servicos-cidade').map((e) => ({
+    name: e.name.replace(/\s*\(.*\)$/, ''),
+    number: e.phones[0]?.number,
+  })),
+].filter((x) => x.number);
+
+const used = new Set(['emergencia', 'outros', 'saude-central', 'saude', 'servicos-cidade'].map((id) => contacts.groups.find((g) => g.id === id)?.sourceId));
+const checked = contacts.sources.filter((s) => used.has(s.id)).map((s) => s.checkedAt).sort().at(-1)!;
+
+const site = new URL(import.meta.env.BASE_URL, Astro.site).href;
+const qr = (url: string) => QRCode.toString(url, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#000000', light: '#ffffff' } });
+const pharmacyUrl = `${site}farmacias/`;
+const pharmacyQr = await qr(pharmacyUrl);
+const siteQr = await qr(site);
+const shortSite = site.replace(/^https?:\/\//, '').replace(/\/$/, '');
+---
+<BaseLayout
+  title="Telefones para imprimir"
+  description="Uma folha com os telefones de emergência, o pronto-socorro, o seu posto de saúde e os serviços da Prefeitura de Valença, para imprimir e deixar na geladeira."
+>
+  <div class="container print-page">
+    <header class="print-page__head" data-screen-only>
+      <p class="print-page__crumb"><a href={href('/telefones/')}>Telefones e endereços</a></p>
+      <h1>Telefones para imprimir</h1>
+      <p>
+        Uma folha só, com letra grande, para deixar na geladeira ou perto do telefone. Escolha o seu posto de saúde e
+        imprima. Se preferir, deixe em branco e escreva à mão.
+      </p>
+      <div class="print-page__controls">
+        <label class="print-page__field">
+          <span>Seu posto de saúde</span>
+          <select data-unit>
+            <option value="">Deixar em branco</option>
+            {units.map((u) => (
+              <option value={u.name} data-place={fold(unitPlace(u.name))} data-phone={u.phones[0].number} data-address={u.address ?? ''}>
+                {u.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button type="button" class="print-page__print" data-print hidden>Imprimir</button>
+      </div>
+      <p class="print-page__hint">
+        No celular, a opção de imprimir fica no menu do navegador, às vezes em "Compartilhar". Também dá para salvar como
+        PDF e mandar para quem vai imprimir.
+      </p>
+    </header>
+
+    <article class="sheet" aria-labelledby="sheet-title">
+      <h2 id="sheet-title" class="sheet__title">Telefones úteis de Valença</h2>
+
+      <section class="sheet__sos" aria-label="Emergência">
+        <ul>
+          {emergency.map((e) => (
+            <li><strong>{e.number}</strong> <span>{e.name}</span></li>
+          ))}
+        </ul>
+        <p class="sheet__free">Ligação gratuita, de qualquer telefone.</p>
+      </section>
+
+      {
+        prontoSocorro && (
+          <section class="sheet__block">
+            <h3>Pronto Socorro Municipal</h3>
+            <p class="sheet__number">{prontoSocorro.phones[0]?.number}</p>
+            {prontoSocorro.address && <p>{prontoSocorro.address}</p>}
+          </section>
+        )
+      }
+
+      <section class="sheet__block">
+        <h3>Meu posto de saúde</h3>
+        <p class="sheet__unit" data-unit-name><span class="sheet__blank">Nome:</span></p>
+        <p class="sheet__number" data-unit-phone><span class="sheet__blank">Telefone:</span></p>
+        <p data-unit-address hidden></p>
+      </section>
+
+      <section class="sheet__block">
+        <h3>Prefeitura</h3>
+        <ul class="sheet__list">
+          {city.map((c) => (
+            <li><span>{c.name}</span> <strong>{c.number}</strong></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="sheet__block sheet__rain">
+        <h3>Alerta de chuva no celular</h3>
+        <p>Mande uma mensagem (SMS) só com o <strong>CEP</strong> da sua casa para <strong>40199</strong>. É grátis.</p>
+      </section>
+
+      <section class="sheet__qrs">
+        <figure>
+          <Fragment set:html={pharmacyQr} />
+          <figcaption><strong>Farmácia de plantão</strong> muda todo dia. Aponte a câmera do celular aqui.</figcaption>
+        </figure>
+        <figure>
+          <Fragment set:html={siteQr} />
+          <figcaption><strong>{shortSite}</strong> Coleta de lixo, ônibus e mais.</figcaption>
+        </figure>
+      </section>
+
+      <p class="sheet__foot">
+        Valença no Bolso. Números das fontes oficiais, conferidos em {formatDate(checked)}. Se algum mudar, a versão
+        atualizada está em {shortSite}/telefones.
+      </p>
+    </article>
+  </div>
+</BaseLayout>
+
+<script>
+  const select = document.querySelector<HTMLSelectElement>('[data-unit]');
+  const name = document.querySelector<HTMLElement>('[data-unit-name]');
+  const phone = document.querySelector<HTMLElement>('[data-unit-phone]');
+  const address = document.querySelector<HTMLElement>('[data-unit-address]');
+  const blankName = name?.innerHTML ?? '';
+  const blankPhone = phone?.innerHTML ?? '';
+
+  function show() {
+    const option = select?.selectedOptions[0];
+    if (!select || !name || !phone || !address || !option) return;
+    if (!option.value) {
+      name.innerHTML = blankName;
+      phone.innerHTML = blankPhone;
+      address.hidden = true;
+      return;
+    }
+    name.textContent = option.value;
+    phone.textContent = option.dataset.phone ?? '';
+    address.textContent = option.dataset.address ?? '';
+    address.hidden = !option.dataset.address;
+  }
+
+  if (select) {
+    // Start with the unit of the saved neighbourhood, if it has one. Read only.
+    try {
+      const saved = localStorage.getItem('vnb:bairro');
+      const key = saved?.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+      const match = [...select.options].find((o) => key && o.dataset.place === key);
+      if (match) select.value = match.value;
+    } catch {
+      /* private mode */
+    }
+    select.addEventListener('change', show);
+    show();
+  }
+
+  const button = document.querySelector<HTMLButtonElement>('[data-print]');
+  if (button) {
+    button.hidden = false;
+    button.addEventListener('click', () => window.print());
+  }
+</script>
+
+<style>
+  .print-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-8);
+    padding-block: var(--s-8) var(--s-12);
+  }
+  .print-page__head {
+    display: grid;
+    gap: var(--s-3);
+    max-width: var(--measure);
+  }
+  .print-page__head h1 {
+    font-size: var(--text-3xl);
+  }
+  .print-page__crumb {
+    font-size: var(--text-sm);
+  }
+  .print-page__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--s-3);
+  }
+  .print-page__field {
+    display: grid;
+    gap: var(--s-1);
+    flex: 1 1 16rem;
+    font-weight: 700;
+  }
+  .print-page__field select {
+    min-height: 44px;
+    padding-inline: var(--s-3);
+    font: inherit;
+    font-weight: 400;
+    color: var(--color-ink);
+    background: var(--color-bg);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+  .print-page__print {
+    min-height: 44px;
+    padding-inline: var(--s-6);
+    font: inherit;
+    font-weight: 700;
+    color: var(--color-bg);
+    background: var(--color-ink);
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .print-page__print[hidden] {
+    display: none;
+  }
+  .print-page__hint {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+
+  /* The sheet looks like paper on screen too, so what you see is what prints. */
+  .sheet {
+    --ink: #1a1a1a;
+    display: grid;
+    gap: 5mm;
+    width: 100%;
+    max-width: 190mm;
+    padding: 8mm;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid #ccc;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
+    font-size: 15pt;
+    line-height: 1.3;
+  }
+  .sheet h2,
+  .sheet h3 {
+    color: var(--ink);
+  }
+  .sheet__title {
+    font-size: 26pt;
+    padding: 0;
+    border: 0;
+  }
+  .sheet__sos ul,
+  .sheet__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sheet__sos ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(32mm, 1fr));
+    gap: 3mm;
+  }
+  .sheet__sos li {
+    display: grid;
+    justify-items: center;
+    padding: 2.5mm 1mm;
+    border: 2px solid var(--ink);
+    border-radius: 2mm;
+    text-align: center;
+  }
+  .sheet__sos strong {
+    font-size: 30pt;
+    line-height: 1.1;
+  }
+  .sheet__free {
+    margin-top: 1.5mm;
+    font-size: 12pt;
+  }
+  .sheet__block {
+    display: grid;
+    gap: 1mm;
+    padding-top: 3mm;
+    border-top: 1px solid #999;
+  }
+  .sheet__block h3 {
+    font-size: 17pt;
+  }
+  .sheet__number {
+    font-size: 21pt;
+    font-weight: 800;
+  }
+  .sheet__unit {
+    font-weight: 700;
+  }
+  .sheet__blank {
+    display: block;
+    min-height: 9mm;
+    border-bottom: 1px solid var(--ink);
+    font-size: 11pt;
+    font-weight: 400;
+  }
+  .sheet__list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 4mm;
+    padding-block: 1mm;
+  }
+  .sheet__list strong {
+    white-space: nowrap;
+  }
+  .sheet__qrs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6mm;
+    padding-top: 3mm;
+    border-top: 1px solid #999;
+  }
+  @media screen and (max-width: 40rem) {
+    .sheet {
+      padding: 5mm;
+    }
+    .sheet__qrs {
+      grid-template-columns: 1fr;
+    }
+  }
+  .sheet__qrs figure {
+    display: grid;
+    grid-template-columns: 30mm 1fr;
+    align-items: center;
+    gap: 3mm;
+    margin: 0;
+  }
+  .sheet__qrs :global(svg) {
+    width: 30mm;
+    height: 30mm;
+  }
+  .sheet__qrs figcaption {
+    font-size: 12pt;
+  }
+  .sheet__qrs figcaption strong {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  .sheet__foot {
+    font-size: 9pt;
+    color: #444;
+  }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 10mm;
+    }
+    :global(.skip-link),
+    :global(.site-header),
+    :global(.site-footer),
+    :global(.report),
+    [data-screen-only] {
+      display: none !important;
+    }
+    :global(body) {
+      background: #fff !important;
+    }
+    .print-page {
+      padding: 0;
+      max-width: none;
+    }
+    .sheet {
+      max-width: none;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+      break-inside: avoid;
+    }
+  }
+</style>

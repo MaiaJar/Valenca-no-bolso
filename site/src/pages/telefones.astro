@@ -7,7 +7,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import raw from '../../../data/contacts.json';
 import { ContactsSchema } from '../schemas/contacts';
-import { formatDate } from '../lib/format';
+import { formatDate, href } from '../lib/format';
 
 const contacts = ContactsSchema.parse(raw);
 const sources = new Map(contacts.sources.map((s) => [s.id, s]));
@@ -29,6 +29,7 @@ import WhatsAppLink from '../components/common/WhatsAppLink.astro';
       <nav class="phones__jump" aria-label="Ir para">
         {contacts.groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
       </nav>
+      <p class="phones__print"><a href={href('/telefones/imprimir/')}>Folha para imprimir e deixar na geladeira</a></p>
       <WhatsAppLink text={`Telefones e endereços de Valença: ${new URL(Astro.url.pathname, Astro.site).href}`} label="Mandar esta página no WhatsApp" size="small" />
     </header>
 
