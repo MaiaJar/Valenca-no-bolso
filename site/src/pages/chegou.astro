@@ -1,0 +1,233 @@
+---
+/**
+ * "Chegou em Valença?" (ADR 0049): a first-week checklist for someone who has
+ * just moved to the city. It only points to what the site already has, and
+ * the few addresses and phones it shows come from data/contacts.json.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
+import raw from '../../../data/contacts.json';
+import { ContactsSchema } from '../schemas/contacts';
+import { href } from '../lib/format';
+
+const contacts = ContactsSchema.parse(raw);
+const find = (group: string, name: string) => contacts.groups.find((g) => g.id === group)?.entries.find((e) => e.name.startsWith(name));
+const central = find('prefeitura', 'Central de atendimento');
+const camara = find('outros', 'Câmara Municipal');
+const ps = find('saude-central', 'Pronto Socorro');
+const vacina = find('saude-central', 'Central de Imunização');
+const tel = (n?: string) => (n ? `tel:${n.replace(/\D/g, '')}` : undefined);
+
+type IconName = Parameters<typeof Icon>[0]['name'];
+const steps: { icon: IconName; title: string; text: string; links: { label: string; path: string }[] }[] = [
+  {
+    icon: 'pin',
+    title: 'Ache o seu bairro',
+    text: 'Na página do bairro estão o dia da coleta de lixo, o posto de saúde que atende ali e os telefones de emergência. Guarde como "meu bairro" e a página inicial passa a mostrar a coleta de hoje.',
+    links: [{ label: 'Bairros e lugares', path: '/bairros/' }],
+  },
+  {
+    icon: 'plus-square',
+    title: 'Saiba onde é o seu posto de saúde',
+    text: 'O posto do bairro (ESF) é a porta de entrada no SUS: consultas, vacinas, encaminhamentos. Vale procurar o posto do seu bairro logo para fazer o cadastro.',
+    links: [
+      { label: 'Todos os postos, com endereço e telefone', path: '/telefones/#saude' },
+      { label: 'Farmácia de plantão hoje', path: '/farmacias/' },
+    ],
+  },
+  {
+    icon: 'phone',
+    title: 'Deixe os telefones importantes à mão',
+    text: 'Uma folha com letra grande para a geladeira: emergência, pronto-socorro, o seu posto e a Prefeitura.',
+    links: [{ label: 'Folha de telefones para imprimir', path: '/telefones/imprimir/' }],
+  },
+  {
+    icon: 'calendar',
+    title: 'Coloque o lixo no dia certo',
+    text: 'Cada bairro tem os seus dias e turnos de coleta.',
+    links: [{ label: 'Coleta de lixo', path: '/coleta/' }],
+  },
+  {
+    icon: 'bus',
+    title: 'Veja os ônibus',
+    text: 'Horários e tarifas das linhas para os distritos e outras cidades, e os próximos que saem agora. Em feriado, valem os horários de feriado.',
+    links: [
+      { label: 'Ônibus', path: '/onibus/' },
+      { label: 'Feriados', path: '/feriados/' },
+    ],
+  },
+  {
+    icon: 'alert',
+    title: 'Receba alerta de chuva forte no celular',
+    text: 'Mande por SMS o CEP da sua casa para 40199. A Defesa Civil avisa quando houver risco na sua área. É grátis.',
+    links: [{ label: 'Chuva forte: o que fazer', path: '/chuva/' }],
+  },
+  {
+    icon: 'doc',
+    title: 'Conheça a Prefeitura e a Câmara',
+    text: 'Quase todo atendimento da Prefeitura é no Centro Administrativo. Para pedir uma informação oficial, há um caminho próprio, com prazo para a resposta.',
+    links: [
+      { label: 'Telefones e endereços', path: '/telefones/' },
+      { label: 'Pedir informação à Prefeitura', path: '/pedir-informacao/' },
+      { label: 'O que a Prefeitura publica no Boletim', path: '/boletim/' },
+    ],
+  },
+  {
+    icon: 'star',
+    title: 'Aproveite a cidade',
+    text: 'Shows, teatro e as festas que voltam todo ano. E, se estiver procurando trabalho ou curso, os concursos e editais abertos.',
+    links: [
+      { label: 'Agenda', path: '/agenda/' },
+      { label: 'Concursos, cursos e editais', path: '/oportunidades/' },
+    ],
+  },
+];
+---
+<BaseLayout
+  title="Chegou em Valença? O essencial da primeira semana"
+  description="Para quem acabou de se mudar para Valença (RJ): posto de saúde do bairro, coleta de lixo, ônibus, alerta de chuva, Prefeitura e Câmara, num só lugar."
+>
+  <div class="container arrive">
+    <header class="arrive__head">
+      <h1>Chegou em Valença?</h1>
+      <p>
+        Boas-vindas! Aqui está o essencial para a primeira semana na cidade, na ordem em que costuma fazer falta. Cada
+        item leva à página do site com os detalhes e a fonte oficial.
+      </p>
+    </header>
+
+    <ol class="arrive__steps">
+      {steps.map((s) => (
+        <li>
+          <span class="arrive__icon"><Icon name={s.icon} size={22} /></span>
+          <div>
+            <h2>{s.title}</h2>
+            <p>{s.text}</p>
+            <ul class="arrive__links">
+              {s.links.map((l) => <li><a href={href(l.path)}>{l.label}</a></li>)}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <section class="arrive__card" aria-labelledby="enderecos">
+      <h2 id="enderecos">Endereços para guardar</h2>
+      <dl>
+        {central && (
+          <>
+            <dt>Prefeitura, Centro Administrativo</dt>
+            <dd>{central.address}. <a href={tel(central.phones[0]?.number)}>{central.phones[0]?.number}</a></dd>
+          </>
+        )}
+        {camara && (
+          <>
+            <dt>Câmara Municipal</dt>
+            <dd>{camara.address}. <a href={tel(camara.phones[0]?.number)}>{camara.phones[0]?.number}</a></dd>
+          </>
+        )}
+        {ps && (
+          <>
+            <dt>Pronto Socorro Municipal</dt>
+            <dd>{ps.address}. <a href={tel(ps.phones[0]?.number)}>{ps.phones[0]?.number}</a></dd>
+          </>
+        )}
+        {vacina && (
+          <>
+            <dt>Central de Imunização</dt>
+            <dd>{vacina.address}. {vacina.note} <a href={tel(vacina.phones[0]?.number)}>{vacina.phones[0]?.number}</a></dd>
+          </>
+        )}
+      </dl>
+      <p class="arrive__source">Endereços e telefones da <a href={href('/telefones/')}>página de telefones</a>, com a fonte oficial de cada um.</p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .arrive {
+    display: grid;
+    gap: var(--s-8);
+    padding-block: var(--s-12) var(--s-16);
+    max-width: calc(var(--measure) + 2 * var(--s-4));
+  }
+  .arrive__head {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .arrive__head h1 {
+    font-size: var(--text-3xl);
+  }
+  .arrive__head p {
+    font-size: var(--text-md);
+  }
+  .arrive__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+  }
+  .arrive__steps > li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: var(--s-3);
+    padding-block: var(--s-5, var(--s-4));
+    border-bottom: 1px solid var(--color-border);
+  }
+  .arrive__icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-primary);
+  }
+  .arrive__steps h2 {
+    font-size: var(--text-lg);
+  }
+  .arrive__steps p {
+    margin-block: var(--s-1) var(--s-2);
+  }
+  .arrive__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-4);
+  }
+  .arrive__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+  }
+  .arrive__card {
+    display: grid;
+    gap: var(--s-3);
+    padding: var(--s-5, var(--s-4));
+    background: var(--color-surface);
+    border-radius: var(--panel-radius, var(--radius-sm));
+  }
+  .arrive__card h2 {
+    font-size: var(--text-xl);
+  }
+  .arrive__card dl {
+    margin: 0;
+    display: grid;
+    gap: var(--s-1);
+  }
+  .arrive__card dt {
+    font-weight: 700;
+    margin-top: var(--s-2);
+  }
+  .arrive__card dd {
+    margin: 0;
+  }
+  .arrive__source {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+</style>
