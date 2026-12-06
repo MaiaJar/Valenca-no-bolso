@@ -25,22 +25,28 @@ const STRIPES = [
 ];
 
 const ease = (t: number) => (t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t));
-const f = (n: number) => n.toFixed(1);
+// Whole units across, one decimal down: at the sizes the header is drawn, finer
+// numbers are invisible but made up most of every page's weight (ADR 0041).
+const fx = (n: number) => String(Math.round(n));
+const f = (n: number) => String(Math.round(n * 10) / 10);
+/** Points joined with implicit line-tos: "M x y x y ..." */
+const poly = (pts: string[]) => pts.join(' ');
 
 function ridge(x0: number, x1: number, y: number, amp: number, period: number, phase: number): string {
-  let d = `M${f(x0)} ${VIEW_H} L${f(x0)} ${f(y)}`;
-  const n = 120;
+  const pts = [`${fx(x0)} ${VIEW_H}`, `${fx(x0)} ${f(y)}`];
+  const n = 36;
   for (let i = 1; i <= n; i++) {
     const x = x0 + ((x1 - x0) * i) / n;
     const s = Math.abs(x - x0) / Math.abs(x1 - x0);
-    d += ` L${f(x)} ${f(y + ease(s * 3) * amp * Math.sin((2 * Math.PI * Math.abs(x - x0)) / period + phase))}`;
+    pts.push(`${fx(x)} ${f(y + ease(s * 3) * amp * Math.sin((2 * Math.PI * Math.abs(x - x0)) / period + phase))}`);
   }
-  return `${d} L${f(x1)} ${VIEW_H} Z`;
+  pts.push(`${fx(x1)} ${VIEW_H}`);
+  return `M${poly(pts)}Z`;
 }
 
 /** A stripe leaves the leaf at its measured height, curves up like the leaf tip, then fans out in one long shared wave. */
 function stripe(x0: number, x1: number, s0: (typeof STRIPES)[number], k: number, period: number): string {
-  const n = 140;
+  const n = 40;
   const top: string[] = [];
   const bottom: string[] = [];
   for (let i = 0; i <= n; i++) {
@@ -51,10 +57,10 @@ function stripe(x0: number, x1: number, s0: (typeof STRIPES)[number], k: number,
     const rise = -ease(s * 2) * ART_H * 0.1;
     const wave = ease(s * 1.5) * ART_H * 0.05 * Math.sin((2 * Math.PI * Math.abs(x - x0)) / period + 0.6 + k * 0.18);
     const th = s0.t * ART_H * (1 + 1.3 * ease(s * 1.2));
-    top.push(`${f(x)} ${f(y0 + rise + wave - th / 2)}`);
-    bottom.push(`${f(x)} ${f(y0 + rise + wave + th / 2)}`);
+    top.push(`${fx(x)} ${f(y0 + rise + wave - th / 2)}`);
+    bottom.push(`${fx(x)} ${f(y0 + rise + wave + th / 2)}`);
   }
-  return `M${top.join(' L')} L${bottom.reverse().join(' L')} Z`;
+  return `M${poly([...top, ...bottom.reverse()])}Z`;
 }
 
 export interface Shape {

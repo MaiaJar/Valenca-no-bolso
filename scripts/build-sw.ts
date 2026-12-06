@@ -30,9 +30,17 @@ export const ESSENTIAL_PAGES = [
   'privacidade/',
 ];
 
+/**
+ * Font files for other alphabets (Thai, Vietnamese, extended Latin...). The
+ * browser only asks for them when a page has one of those letters, so they are
+ * saved when used instead of at install (ADR 0041).
+ */
+export const isOtherScriptFont = (f: string) =>
+  /-(latin-ext|cyrillic|cyrillic-ext|greek|greek-ext|vietnamese|thai|math|symbols)-[\w.-]*\.woff2$/.test(f);
+
 /** Styles, scripts and fonts the pages need; photos are saved when seen. */
 export function precacheList(files: string[]): string[] {
-  const assets = files.filter((f) => f.startsWith('_astro/') && /\.(css|js|woff2)$/.test(f));
+  const assets = files.filter((f) => f.startsWith('_astro/') && /\.(css|js|woff2)$/.test(f) && !isOtherScriptFont(f));
   const extra = ['manifest.webmanifest', 'favicon.svg', 'header-art.webp', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
   const pages = ESSENTIAL_PAGES.filter((p) => files.includes(`${p}index.html`));
   return [...pages, ...extra.filter((f) => files.includes(f)), ...assets.sort()];

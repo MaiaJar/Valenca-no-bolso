@@ -15,8 +15,16 @@ const MAX_SEARCH = 400;
 const scope = self.registration.scope;
 const url = (path) => new URL(path, scope).href;
 
+// With data saving on (or on 2G), the search files, about 1 MB, are not
+// fetched at install; they are saved as searches are made (ADR 0041).
+function lightInstall() {
+  const c = self.navigator.connection;
+  return Boolean(c && (c.saveData || /2g/.test(c.effectiveType || '')));
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CORE).then((cache) => cache.addAll(PRECACHE.map(url))).then(() => self.skipWaiting()));
+  const list = lightInstall() ? PRECACHE.filter((p) => !p.startsWith('pagefind/')) : PRECACHE;
+  event.waitUntil(caches.open(CORE).then((cache) => cache.addAll(list.map(url))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
