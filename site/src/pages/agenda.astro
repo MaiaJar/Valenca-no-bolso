@@ -8,6 +8,8 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/common/Icon.astro';
 import AgendaSwitch from '../components/agenda/AgendaSwitch.astro';
+import AddToCalendar from '../components/common/AddToCalendar.astro';
+import { itemFile, sessionItem } from '../lib/calendar-file';
 import { formatDate, href } from '../lib/format';
 import { todayInValenca } from '../lib/dates';
 import { dayParts, splitSessions, timeLabel } from '../lib/agenda';
@@ -84,6 +86,7 @@ const groups = [
                         </a>
                       </h3>
                       <p class="event__summary">{e.summary}</p>
+                      <AddToCalendar item={sessionItem(e, s)} file={href(`/agenda/${itemFile(e.slug, s.date, s.time)}`)} />
                       {(!mainVenue || e.accessibility.length > 0) && (
                         <p class="event__where">
                           {!mainVenue && <><Icon name="pin" size={16} /> {e.venue.name}</>}

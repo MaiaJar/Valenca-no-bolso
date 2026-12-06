@@ -9,10 +9,15 @@ import { timelineStates, type StepState } from '../../lib/timeline';
 import { todayInValenca } from '../../lib/dates';
 import { formatPeriod } from '../../lib/format';
 import Icon from '../common/Icon.astro';
+import AddToCalendar from '../common/AddToCalendar.astro';
+import { stepItem } from '../../lib/calendar-file';
+import { href } from '../../lib/format';
 interface Props { opportunity: Opportunity }
-const { timeline } = Astro.props.opportunity;
+const opportunity = Astro.props.opportunity;
+const { timeline } = opportunity;
+const pageUrl = new URL(href(`/oportunidades/${opportunity.slug}/`), Astro.site).href;
 const states = timelineStates(timeline, todayInValenca());
-const items = timeline.map((step, i) => ({ step, state: states[i] }));
+const items = timeline.map((step, i) => ({ step, state: states[i], index: i }));
 const done = items.filter((x) => x.state === 'done');
 const rest = items.filter((x) => x.state !== 'done');
 const label: Record<StepState, string> = {
@@ -53,7 +58,7 @@ const label: Record<StepState, string> = {
       )}
 
       <ol class="timeline__list">
-        {rest.map(({ step, state }) => (
+        {rest.map(({ step, state, index }) => (
           <li class="timeline__item" data-state={state} aria-current={state === 'now' ? 'step' : undefined}>
             <span class="timeline__date">
               {step.start ? formatPeriod(step.start, step.end) : step.dateNote}
@@ -62,6 +67,10 @@ const label: Record<StepState, string> = {
               {label[state] && <p class="timeline__badge">{label[state]}</p>}
               <h3>{step.title}</h3>
               {step.description && <p>{step.description}</p>}
+              {(() => {
+                const item = stepItem(opportunity, step, index, pageUrl);
+                return item && <AddToCalendar item={item} file={href(`/oportunidades/${opportunity.slug}/etapa-${index + 1}.ics`)} />;
+              })()}
             </div>
           </li>
         ))}
