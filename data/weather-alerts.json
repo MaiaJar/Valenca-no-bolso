@@ -6,37 +6,37 @@
   },
   "alerts": [
     {
-      "id": 28821,
+      "id": 28834,
+      "event": "Chuvas Intensas",
+      "severity": "Perigo Potencial",
+      "color": "#FFFE00",
+      "risks": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h). Baixo risco de corte de energia elétrica, queda de galhos de árvores, alagamentos e de descargas elétricas.",
+      "advice": "Em caso de rajadas de vento: (não se abrigue debaixo de árvores, pois há leve risco de queda e descargas elétricas e não estacione veículos próximos a torres de transmissão e placas de propaganda). Evite usar aparelhos eletrônicos ligados à tomada. Obtenha mais informações junto à Defesa Civil (telefone 199) e ao Corpo de Bombeiros (telefone 193).",
+      "start": "2026-12-06T10:30",
+      "end": "2026-12-06T23:59",
+      "url": "https://alertas2.inmet.gov.br/28834"
+    },
+    {
+      "id": 28830,
       "event": "Tempestade",
       "severity": "Perigo Potencial",
       "color": "#FFFE00",
       "risks": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos.",
       "advice": "Em caso de rajadas de vento: (não se abrigue debaixo de árvores, pois há leve risco de queda e descargas elétricas e não estacione veículos próximos a torres de transmissão e placas de propaganda). Evite usar aparelhos eletrônicos ligados à tomada. Obtenha mais informações junto à Defesa Civil (telefone 199) e ao Corpo de Bombeiros (telefone 193).",
-      "start": "2026-12-06T00:01",
-      "end": "2026-12-06T23:59",
-      "url": "https://alertas2.inmet.gov.br/28821"
-    },
-    {
-      "id": 28822,
-      "event": "Tempestade",
-      "severity": "Perigo",
-      "color": "#F96602",
-      "risks": "Chuva entre 30 e 60 mm/h ou 50 e 100 mm/dia, ventos intensos (60-100 km/h), e queda de granizo. Risco de corte de energia elétrica, estragos em plantações, queda de árvores e de alagamentos.",
-      "advice": "Em caso de rajadas de vento: (não se abrigue debaixo de árvores, pois há risco de queda e descargas elétricas e não estacione veículos próximos a torres de transmissão e placas de propaganda). Se possível, desligue aparelhos elétricos e quadro geral de energia. Obtenha mais informações junto à Defesa Civil (telefone 199) e ao Corpo de Bombeiros (telefone 193).",
-      "start": "2026-12-06T00:01",
-      "end": "2026-12-06T23:59",
-      "url": "https://alertas2.inmet.gov.br/28822"
-    },
-    {
-      "id": 28825,
-      "event": "Tempestade",
-      "severity": "Perigo Potencial",
-      "color": "#FFFE00",
-      "risks": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos.",
-      "advice": "Em caso de rajadas de vento: (não se abrigue debaixo de árvores, pois há leve risco de queda e descargas elétricas e não estacione veículos próximos a torres de transmissão e placas de propaganda). Evite usar aparelhos eletrônicos ligados à tomada. Obtenha mais informações junto à Defesa Civil (telefone 199) e ao Corpo de Bombeiros (telefone 193).",
-      "start": "2026-12-07T00:01",
+      "start": "2026-12-07T00:00",
       "end": "2026-12-07T23:59",
-      "url": "https://alertas2.inmet.gov.br/28825"
+      "url": "https://alertas2.inmet.gov.br/28830"
+    },
+    {
+      "id": 28832,
+      "event": "Tempestade",
+      "severity": "Perigo Potencial",
+      "color": "#FFFE00",
+      "risks": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos.",
+      "advice": "Em caso de rajadas de vento: (não se abrigue debaixo de árvores, pois há leve risco de queda e descargas elétricas e não estacione veículos próximos a torres de transmissão e placas de propaganda). Evite usar aparelhos eletrônicos ligados à tomada. Obtenha mais informações junto à Defesa Civil (telefone 199) e ao Corpo de Bombeiros (telefone 193).",
+      "start": "2026-12-08T00:00",
+      "end": "2026-12-08T23:59",
+      "url": "https://alertas2.inmet.gov.br/28832"
     }
   ]
 }
