@@ -48,9 +48,19 @@ export function weekdayIndex(iso: string): number {
 
 const minutes = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
 
-/** Departures from `from` on `date` at or after `time`, soonest first (holidays not known: weekday rules). */
-export function nextDepartures(trips: Trip[], from: string, date: string, time: string, limit = 6): NextDeparture[] {
-  const day = weekdayIndex(date);
+/**
+ * Departures from `from` on `date` at or after `time`, soonest first. On a
+ * holiday (ADR 0046) the holiday flag of each timetable is used instead of the weekday.
+ */
+export function nextDepartures(
+  trips: Trip[],
+  from: string,
+  date: string,
+  time: string,
+  limit = 6,
+  holidays: ReadonlySet<string> = new Set(),
+): NextDeparture[] {
+  const day = holidays.has(date) ? 7 : weekdayIndex(date);
   const now = minutes(time);
   return trips
     .filter((t) => t.from === from && t.days[day] === '1')

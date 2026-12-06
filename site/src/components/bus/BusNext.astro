@@ -7,6 +7,10 @@
  * as before.
  */
 import type { Trip } from '../../lib/bus-next';
+import holidaysRaw from '../../../../data/holidays.json';
+import { HolidaysSchema } from '../../schemas/holidays';
+import { holidaysOf } from '../../lib/holidays';
+import { todayInValenca } from '../../lib/dates';
 
 interface Props {
   trips: Trip[];
@@ -16,6 +20,10 @@ interface Props {
   linesPage?: string;
 }
 const { trips, from, linesPage = '' } = Astro.props;
+// Holidays of this year and the next (ADR 0046): the timetables' holiday column applies on them.
+const year = Number(todayInValenca().slice(0, 4));
+const holidayData = HolidaysSchema.parse(holidaysRaw);
+const holidays = Object.fromEntries([...holidaysOf(holidayData, year), ...holidaysOf(holidayData, year + 1)].map((h) => [h.date, h.name]));
 const FIRST = ['Valença', 'Conservatória', 'Barão de Juparanã', 'Santa Isabel do Rio Preto', 'Parapeúna'];
 const places = [...new Set(trips.map((t) => t.from))].sort((a, b) => {
   const ia = FIRST.indexOf(a);
@@ -45,11 +53,11 @@ const places = [...new Set(trips.map((t) => t.from))].sort((a, b) => {
   <p class="next__when" data-when></p>
   <ol class="next__list" data-list></ol>
   <p class="next__note">
-    {from ? 'Pelos horários da página de ônibus' : 'Pelos horários desta página'}, que podem mudar em feriados. Toque na linha para ver a tabela completa.
+    {from ? 'Pelos horários da página de ônibus' : 'Pelos horários desta página'}. Nos <a href={`${import.meta.env.BASE_URL}feriados/`}>feriados</a>, valem os horários de feriado de cada linha. Toque na linha para ver a tabela completa.
   </p>
 </section>
 
-<script is:inline define:vars={{ trips, fixed: Boolean(from), linesPage }}>
+<script is:inline define:vars={{ trips, fixed: Boolean(from), linesPage, holidays }}>
   (() => {
     const box = document.querySelector('[data-bus-next]');
     if (!box) return;
@@ -80,7 +88,7 @@ const places = [...new Set(trips.map((t) => t.from))].sort((a, b) => {
     const NAMES = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'];
 
     const next = (from, date, time, limit) => {
-      const day = weekday(date);
+      const day = holidays[date] ? 7 : weekday(date);
       const now = mins(time);
       return trips
         .filter((t) => t.from === from && t.days[day] === '1')
@@ -119,7 +127,9 @@ const places = [...new Set(trips.map((t) => t.from))].sort((a, b) => {
       const { date, time } = parts();
       let items = next(from, date, time, 6);
       if (items.length) {
-        when.textContent = `Hoje, ${NAMES[weekday(date)]}, a partir das ${time.replace(':', 'h')}:`;
+        when.textContent = holidays[date]
+          ? `Hoje é feriado (${holidays[date]}). Horários de feriado, a partir das ${time.replace(':', 'h')}:`
+          : `Hoje, ${NAMES[weekday(date)]}, a partir das ${time.replace(':', 'h')}:`;
         list.replaceChildren(...items.map((d) => row(d, true)));
         return;
       }
@@ -130,7 +140,7 @@ const places = [...new Set(trips.map((t) => t.from))].sort((a, b) => {
         items = next(from, day, '00:00', 4);
       }
       when.textContent = items.length
-        ? `Hoje não há mais saídas de ${from}. Os primeiros de ${NAMES[weekday(day)]}:`
+        ? `Hoje não há mais saídas de ${from}. Os primeiros de ${NAMES[weekday(day)]}${holidays[day] ? ` (feriado: ${holidays[day]})` : ''}:`
         : `Não há saídas de ${from} nas tabelas desta página.`;
       list.replaceChildren(...items.map((d) => row(d, false)));
     };
