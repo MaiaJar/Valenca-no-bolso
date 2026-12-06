@@ -1,0 +1,278 @@
+---
+/**
+ * One page per place of the waste collection table (ADR 0038): collection days,
+ * the health unit named after the place, emergency numbers and links to the
+ * daily pages. Shareable and found by the site search ("coleta Cambota").
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/common/Icon.astro';
+import WhatsAppLink from '../../components/common/WhatsAppLink.astro';
+import wasteRaw from '../../../../data/waste-collection.json';
+import contactsRaw from '../../../../data/contacts.json';
+import { WasteCollectionSchema } from '../../schemas/waste';
+import { ContactsSchema } from '../../schemas/contacts';
+import { byPlace, DAY_LABELS, SHIFT_LABELS, type PlaceSchedule } from '../../lib/waste';
+import { placeSlug, unitsFor } from '../../lib/neighbourhood';
+import { formatDate, href } from '../../lib/format';
+
+export function getStaticPaths() {
+  const waste = WasteCollectionSchema.parse(wasteRaw);
+  return byPlace(waste).map((p) => ({ params: { place: placeSlug(p.place) }, props: { schedule: p } }));
+}
+
+interface Props {
+  schedule: PlaceSchedule;
+}
+const { schedule } = Astro.props;
+const waste = WasteCollectionSchema.parse(wasteRaw);
+const contacts = ContactsSchema.parse(contactsRaw);
+const health = contacts.groups.find((g) => g.id === 'saude');
+const healthSource = contacts.sources.find((s) => s.id === health?.sourceId);
+const units = health ? unitsFor(schedule.place, health.entries) : [];
+const emergency = contacts.groups.find((g) => g.id === 'emergencia')?.entries ?? [];
+const tel = (n: string) => `tel:${n.replace(/\D/g, '')}`;
+const shifts = (s: string[]) => s.map((x) => SHIFT_LABELS[x] ?? x).join(', ');
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+---
+<BaseLayout
+  title={`${schedule.place}: coleta de lixo e posto de saúde`}
+  description={`Dias da coleta de lixo em ${schedule.place}, Valença (RJ)${units.length ? ', o posto de saúde do bairro' : ''} e os telefones de emergência.`}
+>
+  <div class="container place" data-place={schedule.place}>
+    <header class="place__head">
+      <p class="place__crumb"><a href={href('/bairros/')}>Bairros e lugares</a></p>
+      <h1>{schedule.place}</h1>
+      <div class="place__actions">
+        <button type="button" class="place__mine" data-mine hidden>Guardar como meu bairro</button>
+        <WhatsAppLink text={`${schedule.place}: coleta de lixo e posto de saúde em ${pageUrl}`} label="Mandar no WhatsApp" size="small" />
+      </div>
+    </header>
+
+    <section class="place__card" aria-labelledby="coleta">
+      <h2 id="coleta"><Icon name="calendar" size={22} /> Coleta de lixo</h2>
+      <p class="place__today" data-today hidden></p>
+      <ul class="place__days">
+        {schedule.days.map((d) => (
+          <li data-day={d.day}>
+            <strong>{DAY_LABELS[d.day]}</strong> {shifts(d.shifts)}
+          </li>
+        ))}
+      </ul>
+      <p class="place__source">
+        Fonte: <a href={waste.source.url} rel="noopener">{waste.source.label}</a>, conferida em
+        {' '}{formatDate(waste.source.checkedAt)}. <a href={href('/coleta/')}>Tabela da semana inteira</a>.
+      </p>
+    </section>
+
+    {
+      units.length > 0 && (
+        <section class="place__card" aria-labelledby="saude">
+          <h2 id="saude"><Icon name="plus-square" size={22} /> Posto de saúde</h2>
+          <ul class="place__units">
+            {units.map((u) => (
+              <li>
+                <strong>{u.name}</strong>
+                {u.address && <span>{u.address}</span>}
+                {u.phones.map((p) => <a href={tel(p.number)}>{p.number}</a>)}
+              </li>
+            ))}
+          </ul>
+          {health?.intro && <p class="place__source">{health.intro}</p>}
+          {healthSource && (
+            <p class="place__source">
+              Fonte: {healthSource.url ? <a href={healthSource.url} rel="noopener">{healthSource.label}</a> : healthSource.label}.
+              {' '}<a href={href('/telefones/#saude')}>Todos os postos</a>.
+            </p>
+          )}
+        </section>
+      )
+    }
+
+    <section class="place__card" aria-labelledby="emergencia">
+      <h2 id="emergencia"><Icon name="phone" size={22} /> Emergência</h2>
+      <ul class="place__sos">
+        {emergency.map((e) => e.phones.map((p) => (
+          <li><a href={tel(p.number)}><strong>{p.number}</strong> {e.name}</a></li>
+        )))}
+      </ul>
+    </section>
+
+    <nav class="place__more" aria-label="Também no site">
+      <a href={href('/farmacias/')}>Farmácia de plantão hoje</a>
+      <a href={href('/onibus/#proximos')}>Próximos ônibus</a>
+      <a href={href('/chuva/')}>Chuva forte: o que fazer</a>
+      <a href={href('/telefones/')}>Telefones e endereços</a>
+    </nav>
+  </div>
+</BaseLayout>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-place]');
+  if (box) {
+    const place = box.dataset.place ?? '';
+    const KEY = 'vnb:bairro';
+    const button = box.querySelector<HTMLButtonElement>('[data-mine]');
+    const mark = () => {
+      let saved: string | null = null;
+      try {
+        saved = localStorage.getItem(KEY);
+      } catch {
+        /* private mode */
+      }
+      if (!button) return;
+      button.hidden = false;
+      const mine = saved === place;
+      button.textContent = mine ? 'Este é o seu bairro' : 'Guardar como meu bairro';
+      button.setAttribute('aria-pressed', String(mine));
+    };
+    button?.addEventListener('click', () => {
+      try {
+        localStorage.setItem(KEY, place);
+      } catch {
+        /* private mode */
+      }
+      mark();
+    });
+    mark();
+
+    // Today's collection, on the visitor's date.
+    const KEYS = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
+    const today = KEYS[new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' })).getDay()];
+    const row = box.querySelector<HTMLElement>(`[data-day="${today}"]`);
+    const out = box.querySelector<HTMLElement>('[data-today]');
+    if (out) {
+      out.textContent = row ? `Hoje tem coleta: ${row.textContent?.replace(/^\S+\s*/, '').trim().toLowerCase()}.` : 'Hoje não tem coleta aqui.';
+      out.hidden = false;
+      row?.classList.add('is-today');
+    }
+  }
+</script>
+
+<style>
+  .place {
+    display: grid;
+    gap: var(--s-6);
+    padding-block: var(--s-8) var(--s-12);
+    max-width: calc(var(--measure) + 2 * var(--s-4));
+  }
+  .place__head {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .place__crumb {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+  .place h1 {
+    font-size: var(--text-3xl);
+  }
+  .place__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2) var(--s-4);
+  }
+  .place__mine {
+    min-height: 44px;
+    padding-inline: var(--s-3);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+    background: transparent;
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .place__mine[hidden] {
+    display: none;
+  }
+  .place__mine[aria-pressed='true'] {
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+  }
+  .place__card {
+    display: grid;
+    gap: var(--s-3);
+    padding: var(--s-5, var(--s-4));
+    background: var(--color-surface);
+    border-radius: var(--panel-radius);
+  }
+  .place__card h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-size: var(--text-lg);
+    color: var(--color-primary);
+  }
+  .place__today {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+  .place__today[hidden] {
+    display: none;
+  }
+  .place__days,
+  .place__units,
+  .place__sos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .place__days li {
+    padding: var(--s-2) var(--s-3);
+    background: var(--color-bg);
+    border-radius: var(--radius-sm);
+  }
+  .place__days li.is-today {
+    outline: 2px solid var(--color-primary);
+  }
+  .place__units li {
+    display: grid;
+    gap: var(--s-1, 4px);
+  }
+  .place__units a {
+    font-weight: 700;
+    justify-self: start;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .place__sos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .place__sos a {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-2);
+    min-height: 48px;
+    padding: var(--s-2) var(--s-3);
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+  }
+  .place__sos strong {
+    font-size: var(--text-lg);
+  }
+  .place__source {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .place__more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-4);
+    font-weight: 600;
+  }
+  .place__more a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+</style>

@@ -77,7 +77,10 @@ const nextShows = shows.slice(0, 6);
       <h3><Icon name="calendar" size={22} /> Coleta de lixo</h3>
       <div data-waste-result hidden>
         <p class="today__main" data-slot="waste"></p>
-        <button type="button" class="today__link" data-waste-change>Trocar o bairro</button>
+        <p class="today__links">
+          <a data-waste-page href={href('/bairros/')}>Tudo do seu bairro</a>
+          <button type="button" class="today__link" data-waste-change>Trocar o bairro</button>
+        </p>
       </div>
       <form class="today__form" data-waste-form>
         <label for="hoje-bairro">Seu bairro ou rua</label>
@@ -162,7 +165,10 @@ const nextShows = shows.slice(0, 6);
       }
       return `${place}: a tabela não traz dia de coleta.`;
     };
+    const slug = (t) => fold(t).replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const show = (place) => {
+      const page = result.querySelector('[data-waste-page]');
+      page.href = page.href.replace(/bairros\/.*$/, `bairros/${slug(place)}/`);
       result.querySelector('[data-slot="waste"]').textContent = describe(place);
       result.hidden = false;
       form.hidden = true;
@@ -313,9 +319,18 @@ const nextShows = shows.slice(0, 6);
     border-radius: var(--radius-sm);
     cursor: pointer;
   }
+  .today__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--s-4);
+    margin: var(--s-2) 0 0;
+  }
+  .today__links a {
+    font-weight: 600;
+  }
   .today__link {
     padding: 0;
-    margin-top: var(--s-2);
     min-height: 44px;
     font: inherit;
     color: var(--color-primary);
