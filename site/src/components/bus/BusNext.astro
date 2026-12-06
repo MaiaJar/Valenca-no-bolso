@@ -1,0 +1,221 @@
+---
+/**
+ * "Próximos ônibus" (ADR 0037) at the top of the bus page: pick where you are
+ * and see the next departures of every line from there. All in the browser,
+ * from the timetables of this page; the chosen place stays only in this
+ * browser. Without JavaScript the panel stays hidden and the tables below work
+ * as before.
+ */
+import type { Trip } from '../../lib/bus-next';
+
+interface Props {
+  trips: Trip[];
+}
+const { trips } = Astro.props;
+const FIRST = ['Valença', 'Conservatória', 'Barão de Juparanã', 'Santa Isabel do Rio Preto', 'Parapeúna'];
+const places = [...new Set(trips.map((t) => t.from))].sort((a, b) => {
+  const ia = FIRST.indexOf(a);
+  const ib = FIRST.indexOf(b);
+  if (ia >= 0 || ib >= 0) return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  return a.localeCompare(b, 'pt-BR');
+});
+---
+<section class="next" aria-labelledby="proximos" data-bus-next hidden>
+  <div class="next__head">
+    <h2 id="proximos">Próximos ônibus</h2>
+    <label class="next__from">
+      <span>Saindo de</span>
+      <select data-from>
+        {places.map((p) => <option value={p}>{p}</option>)}
+      </select>
+    </label>
+  </div>
+  <p class="next__when" data-when></p>
+  <ol class="next__list" data-list></ol>
+  <p class="next__note">
+    Pelos horários desta página, que podem mudar em feriados. Toque na linha para ver a tabela completa.
+  </p>
+</section>
+
+<script is:inline define:vars={{ trips }}>
+  (() => {
+    const box = document.querySelector('[data-bus-next]');
+    if (!box) return;
+    box.hidden = false;
+    const select = box.querySelector('[data-from]');
+    const list = box.querySelector('[data-list]');
+    const when = box.querySelector('[data-when]');
+    const KEY = 'vnb:origem';
+    try {
+      const saved = localStorage.getItem(KEY);
+      if (saved && [...select.options].some((o) => o.value === saved)) select.value = saved;
+    } catch {}
+
+    const parts = () => {
+      const f = new Intl.DateTimeFormat('sv-SE', {
+        timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+      });
+      const [date, time] = f.format(new Date()).split(' ');
+      return { date, time };
+    };
+    const weekday = (iso) => (new Date(iso + 'T12:00:00Z').getUTCDay() + 6) % 7;
+    const mins = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+    const addDay = (iso) => {
+      const d = new Date(iso + 'T12:00:00Z');
+      d.setUTCDate(d.getUTCDate() + 1);
+      return d.toISOString().slice(0, 10);
+    };
+    const NAMES = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'];
+
+    const next = (from, date, time, limit) => {
+      const day = weekday(date);
+      const now = mins(time);
+      return trips
+        .filter((t) => t.from === from && t.days[day] === '1')
+        .flatMap((t) => t.times.filter((x) => mins(x) >= now).map((x) => ({ ...t, time: x, inMinutes: mins(x) - now })))
+        .sort((a, b) => a.time.localeCompare(b.time) || a.to.localeCompare(b.to, 'pt-BR'))
+        .slice(0, limit);
+    };
+    const wait = (m) =>
+      m < 1 ? 'agora' : m < 60 ? `em ${m} min` : `em ${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}`;
+    const row = (d, today) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = '#' + d.anchor;
+      const t = document.createElement('strong');
+      t.className = 'next__time';
+      t.textContent = d.time.replace(':', 'h');
+      const to = document.createElement('span');
+      to.className = 'next__to';
+      to.textContent = `para ${d.to}`;
+      const meta = document.createElement('span');
+      meta.className = 'next__meta';
+      meta.textContent = [
+        today ? wait(d.inMinutes) : null,
+        d.number === 'municipal' ? 'linha municipal' : `linha ${d.number}`,
+        d.pending ? 'quadro da rodoviária' : null,
+      ]
+        .filter(Boolean)
+        .join(' · ');
+      a.append(t, to, meta);
+      li.append(a);
+      return li;
+    };
+
+    const render = () => {
+      const from = select.value;
+      const { date, time } = parts();
+      let items = next(from, date, time, 6);
+      if (items.length) {
+        when.textContent = `Hoje, ${NAMES[weekday(date)]}, a partir das ${time.replace(':', 'h')}:`;
+        list.replaceChildren(...items.map((d) => row(d, true)));
+        return;
+      }
+      // Nothing left today: the first ones of the next day with departures.
+      let day = date;
+      for (let i = 0; i < 7 && !items.length; i++) {
+        day = addDay(day);
+        items = next(from, day, '00:00', 4);
+      }
+      when.textContent = items.length
+        ? `Hoje não há mais saídas de ${from}. Os primeiros de ${NAMES[weekday(day)]}:`
+        : `Não há saídas de ${from} nas tabelas desta página.`;
+      list.replaceChildren(...items.map((d) => row(d, false)));
+    };
+
+    select.addEventListener('change', () => {
+      try {
+        localStorage.setItem(KEY, select.value);
+      } catch {}
+      render();
+    });
+    render();
+    setInterval(render, 60000);
+
+    // A link to a line opens its table.
+    const openTarget = () => {
+      const el = location.hash && document.getElementById(location.hash.slice(1));
+      if (el && el.tagName === 'DETAILS') el.open = true;
+    };
+    window.addEventListener('hashchange', openTarget);
+    openTarget();
+  })();
+</script>
+
+<style>
+  .next {
+    display: grid;
+    gap: var(--s-3);
+    padding: var(--s-5, var(--s-4));
+    background: var(--color-surface);
+    border-radius: var(--panel-radius);
+  }
+  .next[hidden] {
+    display: none;
+  }
+  .next__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+  }
+  .next__head h2 {
+    font-size: var(--text-xl);
+  }
+  .next__from {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-weight: 600;
+  }
+  .next__from select {
+    min-height: 44px;
+    padding-inline: var(--s-3);
+    font: inherit;
+    color: var(--color-ink);
+    background: var(--color-bg);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+  .next__when {
+    margin: 0;
+    font-weight: 600;
+  }
+  .next__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .next__list :global(a) {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    align-items: baseline;
+    column-gap: var(--s-3);
+    min-height: 44px;
+    padding: var(--s-2) var(--s-3);
+    color: inherit;
+    text-decoration: none;
+    background: var(--color-bg);
+    border-radius: var(--radius-sm);
+  }
+  .next__list :global(.next__time) {
+    grid-row: span 2;
+    font-size: var(--text-xl);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-primary);
+  }
+  .next__list :global(.next__to) {
+    font-weight: 700;
+  }
+  .next__list :global(.next__meta),
+  .next__note {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .next__note {
+    margin: 0;
+  }
+</style>
