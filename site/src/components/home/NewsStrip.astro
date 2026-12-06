@@ -7,6 +7,8 @@
  */
 import { getCollection } from 'astro:content';
 import { newsData } from '../../lib/news';
+import tendersRaw from '../../../../data/licitacoes.json';
+import { TendersSchema } from '../../schemas/tenders';
 import { todayInValenca } from '../../lib/dates';
 
 // First-commit dates written by scripts/added-dates.ts; missing file = no history = no strip.
@@ -20,6 +22,7 @@ const data = newsData(
     opportunities: (await getCollection('opportunities', ({ data }) => data.status !== 'draft')).map((e) => e.data),
     editions: (await getCollection('boletim')).map((e) => e.data),
     lawFiles,
+    tenders: TendersSchema.parse(tendersRaw).tenders,
   },
   todayInValenca(),
 );
@@ -70,6 +73,9 @@ const empty = Object.keys(added).length === 0;
       const text = eds.length === 1 ? `edição nº ${eds[0]}` : `${eds.length} edições, do nº ${eds[0]} ao nº ${eds[eds.length - 1]}`;
       item('Boletim Oficial', [link(text, 'boletim/')]);
     }
+    const nowStamp = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date()).replace(' ', 'T');
+    const tenders = recent(data.tenders).filter((t) => t.closes >= nowStamp);
+    if (tenders.length) item('Licitações abertas', [link(tenders.length === 1 ? tenders[0].title : `${tenders.length} compras novas recebendo proposta`, 'licitacoes/')]);
     const laws = recent(data.laws).length;
     if (laws) item('Leis da cidade', [link(laws === 1 ? '1 lei nova para consultar' : `${laws} leis novas para consultar`, 'leis/')]);
     if (list.children.length) box.hidden = false;

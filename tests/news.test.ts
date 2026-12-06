@@ -29,3 +29,11 @@ test('news keeps only dated files, and only events still to happen', () => {
   assert.equal(data.laws.length, 1);
   assert.equal(windowStart('2026-12-06'), '2026-11-30');
 });
+
+test('open purchases count from the day proposals started', () => {
+  const data = newsData({}, { events: [], opportunities: [], editions: [], lawFiles: [], tenders: [
+    { opens: '2026-12-04T08:00', closes: '2026-12-17T10:00', object: 'Aquisição de veículo sedã, zero quilômetro', buyer: 'Câmara Municipal de Valença' },
+    { opens: null, closes: '2026-12-17T10:00', object: 'X', buyer: 'Y' },
+  ] }, '2026-12-06');
+  assert.deepEqual(data.tenders, [{ date: '2026-12-04', closes: '2026-12-17T10:00', title: 'Aquisição de veículo sedã (Câmara Municipal de Valença)' }]);
+});

@@ -19,6 +19,8 @@ export interface CalendarItem {
   description?: string;
   /** When the data was last checked (YYYY-MM-DD), used as the file's timestamp. */
   stamp: string;
+  /** Reminder before the start, as an RFC 5545 duration; defaults to 2 hours (timed) or 9h the day before (all day). */
+  alarm?: string;
 }
 
 const compact = (date: string) => date.replaceAll('-', '');
@@ -80,7 +82,7 @@ export function icsFile(items: CalendarItem[]): string {
       'BEGIN:VALARM',
       'ACTION:DISPLAY',
       `DESCRIPTION:${escapeText(item.title)}`,
-      `TRIGGER:${item.time ? '-PT2H' : '-PT15H'}`,
+      `TRIGGER:${item.alarm ?? (item.time ? '-PT2H' : '-PT15H')}`,
       'END:VALARM',
       'END:VEVENT',
     );
@@ -150,5 +152,30 @@ export function stepItem(o: OpportunityLike, step: StepLike, index: number, page
     endDate: step.end && step.end !== step.start ? step.end : undefined,
     description: [step.description, `Datas podem mudar por comunicado. Detalhes: ${pageUrl}`].filter(Boolean).join('\n'),
     stamp: o.verifiedAt,
+  };
+}
+
+interface TenderLike {
+  id: string;
+  buyer: string;
+  object: string;
+  closes: string;
+  pncpUrl: string;
+}
+
+/** File name of a purchase's deadline: "29076130000190-1-000388-2026". */
+export const tenderFile = (id: string) => id.replace(/[^0-9A-Za-z]+/g, '-').replace(/^-|-$/g, '');
+
+/** The proposal deadline of an open purchase (ADR 0051), with a reminder the day before. */
+export function tenderItem(t: TenderLike, checkedOn: string): CalendarItem {
+  const short = t.object.length > 80 ? `${t.object.slice(0, 77).replace(/\s+\S*$/, '')}...` : t.object;
+  return {
+    uid: `licitacao-${tenderFile(t.id)}`,
+    title: `Prazo de proposta: ${short} (${t.buyer})`,
+    date: t.closes.slice(0, 10),
+    time: t.closes.slice(11, 16),
+    description: `${t.object}\nO prazo pode mudar e a compra pode ser suspensa. Edital: ${t.pncpUrl}`,
+    stamp: checkedOn,
+    alarm: '-P1D',
   };
 }
