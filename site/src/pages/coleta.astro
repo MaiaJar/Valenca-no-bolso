@@ -9,6 +9,7 @@ import raw from '../../../data/waste-collection.json';
 import { WasteCollectionSchema } from '../schemas/waste';
 import { byPlace, fold, DAY_LABELS, SHIFT_LABELS } from '../lib/waste';
 import { formatDate, href } from '../lib/format';
+import { placeSlug } from '../lib/neighbourhood';
 import WhatsAppLink from '../components/common/WhatsAppLink.astro';
 
 const data = WasteCollectionSchema.parse(raw);
@@ -51,6 +52,7 @@ const shareText = (p: (typeof places)[number]) =>
               <div class="waste__actions">
                 <WhatsAppLink text={shareText(p)} label="Mandar no WhatsApp" size="small" />
                 <button type="button" class="waste__mine" data-mine={p.place}>Guardar como meu bairro</button>
+                <a class="waste__page" href={href(`/bairros/${placeSlug(p.place)}/`)}>Página do bairro</a>
               </div>
             </li>
           ))
@@ -160,6 +162,13 @@ const shareText = (p: (typeof places)[number]) =>
     border: 2px solid var(--color-primary);
     border-radius: var(--radius-sm);
     cursor: pointer;
+  }
+  .waste__page {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
   .waste__mine[aria-pressed='true'] {
     color: var(--color-on-primary);

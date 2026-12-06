@@ -40,6 +40,8 @@ export function precacheList(files: string[]): string[] {
 
 /** Law articles: about 1,800 small pages, saved only when they come up in a search online. */
 export const isLawArticle = (url: string) => /\/pergunte\/[^/]+\/art-[^/]+\/?$/.test(url);
+/** Place pages (ADR 0038): about 110, saved as they are visited, like law articles. */
+export const isPlacePage = (url: string) => /\/bairros\/[^/]+\/?$/.test(url);
 
 /**
  * The search files kept on the phone (ADR 0030): Pagefind's script, its
@@ -57,7 +59,7 @@ export function searchPrecache(files: string[], fragmentUrl: (file: string) => s
       /^pagefind\/wasm\.(?!unknown)[\w-]+\.pagefind$/.test(f) ||
       /^pagefind\/(index|filter)\//.test(f),
   );
-  const excerpts = files.filter((f) => f.startsWith('pagefind/fragment/') && !isLawArticle(fragmentUrl(f)));
+  const excerpts = files.filter((f) => f.startsWith('pagefind/fragment/') && !isLawArticle(fragmentUrl(f)) && !isPlacePage(fragmentUrl(f)));
   return [...core.sort(), ...excerpts.sort()];
 }
 

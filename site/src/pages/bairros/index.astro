@@ -1,0 +1,57 @@
+---
+/** List of the places with their own page (ADR 0038), A to Z. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import wasteRaw from '../../../../data/waste-collection.json';
+import { WasteCollectionSchema } from '../../schemas/waste';
+import { byPlace } from '../../lib/waste';
+import { placeSlug } from '../../lib/neighbourhood';
+import { href } from '../../lib/format';
+
+const places = byPlace(WasteCollectionSchema.parse(wasteRaw)).map((p) => p.place);
+---
+<BaseLayout
+  title="Bairros e lugares"
+  description="Uma página para cada bairro e lugar da coleta de lixo de Valença (RJ), com os dias da coleta, o posto de saúde e os telefones de emergência."
+>
+  <div class="container places">
+    <h1>Bairros e lugares</h1>
+    <p>
+      Cada bairro, rua ou lugar da tabela de coleta de lixo da Prefeitura tem uma página com os dias da coleta, o posto de
+      saúde que leva o nome do bairro (quando existe) e os telefones de emergência. Os nomes estão como a Prefeitura
+      escreveu.
+    </p>
+    <ul class="places__list">
+      {places.map((p) => <li><a href={href(`/bairros/${placeSlug(p)}/`)}>{p}</a></li>)}
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .places {
+    display: grid;
+    gap: var(--s-4);
+    padding-block: var(--s-8) var(--s-12);
+  }
+  .places h1 {
+    font-size: var(--text-3xl);
+  }
+  .places p {
+    max-width: var(--measure);
+    margin: 0;
+  }
+  .places__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 15rem;
+    column-gap: var(--s-6);
+  }
+  .places__list li {
+    break-inside: avoid;
+  }
+  .places__list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>
