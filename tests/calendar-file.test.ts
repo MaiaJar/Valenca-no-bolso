@@ -52,3 +52,14 @@ test('Google link for a timed session uses Valença time', () => {
   assert.equal(google.searchParams.get('dates'), '20261212T160000/20261212T160000');
   assert.equal(google.searchParams.get('ctz'), 'America/Sao_Paulo');
 });
+
+import { tenderFile, tenderItem } from '../site/src/lib/calendar-file.ts';
+
+test('a purchase deadline with a reminder the day before', () => {
+  const t = { id: '29076130000190-1-000388/2026', buyer: 'Prefeitura de Valença', object: 'Manutenção da frota municipal', closes: '2026-12-10T13:00', pncpUrl: 'https://pncp.gov.br/app/editais/29076130000190/2026/388' };
+  assert.equal(tenderFile(t.id), '29076130000190-1-000388-2026');
+  const ics = icsFile([tenderItem(t, '2026-12-06')]).replace(/\r\n /g, '');
+  assert.match(ics, /DTSTART:20261210T160000Z/);
+  assert.match(ics, /TRIGGER:-P1D/);
+  assert.match(ics, /SUMMARY:Prazo de proposta: Manutenção da frota municipal \(Prefeitura de Valença\)/);
+});

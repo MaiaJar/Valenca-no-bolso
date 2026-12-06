@@ -8,6 +8,8 @@ export interface NewsData {
   opportunities: { date: string; title: string; slug: string }[];
   boletim: { date: string; edition: number }[];
   laws: { date: string }[];
+  /** Open purchases by the day proposals started (ADR 0051); the browser drops those already closed. */
+  tenders: { date: string; closes: string; title: string }[];
 }
 
 export function newsData(
@@ -17,6 +19,7 @@ export function newsData(
     opportunities: { slug: string; title: string }[];
     editions: { edition: number }[];
     lawFiles: string[];
+    tenders?: { opens: string | null; closes: string; object: string; buyer: string }[];
   },
   today: string,
 ): NewsData {
@@ -32,6 +35,9 @@ export function newsData(
       .filter((e) => at(`data/boletim/${e.edition}.json`))
       .map((e) => ({ date: at(`data/boletim/${e.edition}.json`), edition: e.edition })),
     laws: input.lawFiles.filter((f) => at(f)).map((f) => ({ date: at(f) })),
+    tenders: (input.tenders ?? [])
+      .filter((t) => t.opens)
+      .map((t) => ({ date: t.opens!.slice(0, 10), closes: t.closes, title: `${t.object.split(/[,.;]/)[0].slice(0, 70)} (${t.buyer})` })),
   };
 }
 
