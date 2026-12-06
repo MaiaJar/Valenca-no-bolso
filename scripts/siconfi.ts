@@ -12,7 +12,7 @@ export const NEIGHBOURS = [
   { ibge: 3306107, name: 'Valença' },
   { ibge: 3300308, name: 'Barra do Piraí' },
   { ibge: 3306206, name: 'Vassouras' },
-  { ibge: 3304409, name: 'Rio das Flores' },
+  { ibge: 3304508, name: 'Rio das Flores' },
 ];
 
 export interface Row {
