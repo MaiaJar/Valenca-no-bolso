@@ -11,6 +11,10 @@ test('the phone keeps the essential pages, styles, scripts and woff2 fonts, not 
     '_astro/page.def.js',
     '_astro/font.ghi.woff2',
     '_astro/font.ghi.woff',
+    '_astro/schibsted-grotesk-latin-wght-normal.a1.woff2',
+    '_astro/schibsted-grotesk-latin-ext-wght-normal.b2.woff2',
+    '_astro/chakra-petch-thai-700-normal.c3.woff2',
+    '_astro/chakra-petch-vietnamese-600-normal.d4.woff2',
     '_astro/praca.jkl.webp',
     'manifest.webmanifest',
     'icons/icon-192.png',
@@ -19,6 +23,14 @@ test('the phone keeps the essential pages, styles, scripts and woff2 fonts, not 
   for (const p of ESSENTIAL_PAGES) assert.ok(list.includes(p), p);
   assert.ok(list.includes('_astro/site.abc.css') && list.includes('_astro/font.ghi.woff2'));
   assert.ok(!list.some((f) => f.endsWith('.webp') || f.endsWith('.woff') || f.includes('art-18')));
+  assert.ok(list.includes('_astro/schibsted-grotesk-latin-wght-normal.a1.woff2'));
+  assert.ok(!list.some((f) => /latin-ext|thai|vietnamese/.test(f)), 'other alphabets are saved when used');
+});
+
+test('with data saving on, install skips the search files', () => {
+  const sw = readFileSync(new URL('../scripts/sw-template.js', import.meta.url), 'utf8');
+  assert.match(sw, /saveData/);
+  assert.match(sw, /lightInstall\(\) \? PRECACHE\.filter\(\(p\) => !p\.startsWith\('pagefind\/'\)\)/);
 });
 
 test('the manifest uses paths relative to the site, so it works on any base path', () => {
