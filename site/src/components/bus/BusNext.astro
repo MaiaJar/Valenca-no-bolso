@@ -10,8 +10,12 @@ import type { Trip } from '../../lib/bus-next';
 
 interface Props {
   trips: Trip[];
+  /** Fixed departure point (place pages, ADR 0042): no picker, nothing saved. */
+  from?: string;
+  /** Where the line tables are; empty on the bus page itself. */
+  linesPage?: string;
 }
-const { trips } = Astro.props;
+const { trips, from, linesPage = '' } = Astro.props;
 const FIRST = ['Valença', 'Conservatória', 'Barão de Juparanã', 'Santa Isabel do Rio Preto', 'Parapeúna'];
 const places = [...new Set(trips.map((t) => t.from))].sort((a, b) => {
   const ia = FIRST.indexOf(a);
@@ -22,22 +26,30 @@ const places = [...new Set(trips.map((t) => t.from))].sort((a, b) => {
 ---
 <section class="next" aria-labelledby="proximos" data-bus-next hidden>
   <div class="next__head">
-    <h2 id="proximos">Próximos ônibus</h2>
-    <label class="next__from">
-      <span>Saindo de</span>
-      <select data-from>
-        {places.map((p) => <option value={p}>{p}</option>)}
-      </select>
-    </label>
+    <h2 id="proximos">{from ? `Ônibus saindo de ${from}` : 'Próximos ônibus'}</h2>
+    {
+      from ? (
+        <select data-from hidden aria-hidden="true" tabindex="-1">
+          <option value={from}>{from}</option>
+        </select>
+      ) : (
+        <label class="next__from">
+          <span>Saindo de</span>
+          <select data-from>
+            {places.map((p) => <option value={p}>{p}</option>)}
+          </select>
+        </label>
+      )
+    }
   </div>
   <p class="next__when" data-when></p>
   <ol class="next__list" data-list></ol>
   <p class="next__note">
-    Pelos horários desta página, que podem mudar em feriados. Toque na linha para ver a tabela completa.
+    {from ? 'Pelos horários da página de ônibus' : 'Pelos horários desta página'}, que podem mudar em feriados. Toque na linha para ver a tabela completa.
   </p>
 </section>
 
-<script is:inline define:vars={{ trips }}>
+<script is:inline define:vars={{ trips, fixed: Boolean(from), linesPage }}>
   (() => {
     const box = document.querySelector('[data-bus-next]');
     if (!box) return;
@@ -47,7 +59,7 @@ const places = [...new Set(trips.map((t) => t.from))].sort((a, b) => {
     const when = box.querySelector('[data-when]');
     const KEY = 'vnb:origem';
     try {
-      const saved = localStorage.getItem(KEY);
+      const saved = fixed ? null : localStorage.getItem(KEY);
       if (saved && [...select.options].some((o) => o.value === saved)) select.value = saved;
     } catch {}
 
@@ -81,7 +93,7 @@ const places = [...new Set(trips.map((t) => t.from))].sort((a, b) => {
     const row = (d, today) => {
       const li = document.createElement('li');
       const a = document.createElement('a');
-      a.href = '#' + d.anchor;
+      a.href = linesPage + '#' + d.anchor;
       const t = document.createElement('strong');
       t.className = 'next__time';
       t.textContent = d.time.replace(':', 'h');

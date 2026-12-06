@@ -4,7 +4,10 @@
  * the health unit named after the place, emergency numbers and links to the
  * daily pages. Shareable and found by the site search ("coleta Cambota").
  */
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BusNext from '../../components/bus/BusNext.astro';
+import { buildTrips, departurePoint } from '../../lib/bus-next';
 import Icon from '../../components/common/Icon.astro';
 import WhatsAppLink from '../../components/common/WhatsAppLink.astro';
 import wasteRaw from '../../../../data/waste-collection.json';
@@ -32,11 +35,18 @@ const units = health ? unitsFor(schedule.place, health.entries) : [];
 const emergency = contacts.groups.find((g) => g.id === 'emergencia')?.entries ?? [];
 const tel = (n: string) => `tel:${n.replace(/\D/g, '')}`;
 const shifts = (s: string[]) => s.map((x) => SHIFT_LABELS[x] ?? x).join(', ');
+// Where buses start from this place (ADR 0042). The timetables list no stops,
+// so only departure points get the panel.
+const trips = buildTrips(
+  (await getCollection('bus')).map((e) => e.data),
+  (await getCollection('busMunicipal')).map((e) => e.data),
+);
+const busFrom = departurePoint(trips, schedule.place);
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 ---
 <BaseLayout
   title={`${schedule.place}: coleta de lixo e posto de saúde`}
-  description={`Dias da coleta de lixo em ${schedule.place}, Valença (RJ)${units.length ? ', o posto de saúde do bairro' : ''} e os telefones de emergência.`}
+  description={`Dias da coleta de lixo em ${schedule.place}, Valença (RJ)${units.length ? ', o posto de saúde do bairro' : ''}${busFrom ? ', os próximos ônibus que saem daqui' : ''} e os telefones de emergência.`}
 >
   <div class="container place" data-place={schedule.place}>
     <header class="place__head">
@@ -63,6 +73,8 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
         {' '}{formatDate(waste.source.checkedAt)}. <a href={href('/coleta/')}>Tabela da semana inteira</a>.
       </p>
     </section>
+
+    {busFrom && <BusNext trips={trips.filter((t) => t.from === busFrom)} from={busFrom} linesPage={href('/onibus/')} />}
 
     {
       units.length > 0 && (

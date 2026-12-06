@@ -47,32 +47,10 @@ const jumpLabel: Record<string, string> = { valenca: 'Valença', 'santa-isabel-d
 const hasFlag = (line: (typeof lines)[number]) => line.departures.some((d) => outOfOrder(d.times).size > 0);
 import WhatsAppLink from '../components/common/WhatsAppLink.astro';
 import BusNext from '../components/bus/BusNext.astro';
-import { destination, type Trip } from '../lib/bus-next';
+import { buildTrips, type Trip } from '../lib/bus-next';
 
 // Every departure of every line, for "Próximos ônibus" (ADR 0037).
-const trips: Trip[] = [
-  ...lines.flatMap((line) =>
-    line.departures.map((d) => ({
-      number: line.number ?? 'sem nº',
-      to: destination(line.name, d.from),
-      from: d.from,
-      days: d.days,
-      times: inTwentyFourHours(d.times).map((t) => t.time).sort(),
-      anchor: `linha-${line.id}`,
-    })),
-  ),
-  ...municipal.flatMap((line) =>
-    line.departures.map((d) => ({
-      number: 'municipal',
-      to: destination(line.name, d.from),
-      from: d.from,
-      days: d.days,
-      times: [...d.times].sort(),
-      anchor: `linha-${line.slug}`,
-      pending: line.officialCheck?.status === 'pending',
-    })),
-  ),
-];
+const trips: Trip[] = buildTrips(lines, municipal);
 ---
 <BaseLayout
   title="Ônibus"

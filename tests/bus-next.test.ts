@@ -26,3 +26,18 @@ test('next departures from a place, soonest first, only on the days the line run
   assert.deepEqual(sunday.map((d) => d.time), ['17:00', '18:00']);
   assert.deepEqual(nextDepartures(trips, 'Valença', '2026-12-07', '19:01'), []);
 });
+
+import { buildTrips, departurePoint } from '../site/src/lib/bus-next.ts';
+
+test('trips from intercity and municipal lines, and departure points by place name', () => {
+  const trips = buildTrips(
+    [{ id: '1', number: 'P430', name: 'Barra do Piraí - Conservatória', departures: [{ from: 'Conservatória', days: '11111000', times: ['05:00', '01:30'] }] }],
+    [{ slug: 'parapeuna', name: 'Parapeúna x Valença', departures: [{ from: 'Parapeúna', days: '11111110', times: ['06:00'] }], officialCheck: { status: 'pending' } }],
+  );
+  assert.deepEqual(trips.map((t) => [t.number, t.from, t.to, t.anchor, t.times.join(), Boolean(t.pending)]), [
+    ['P430', 'Conservatória', 'Barra do Piraí', 'linha-1', '05:00,13:30', false],
+    ['municipal', 'Parapeúna', 'Valença', 'linha-parapeuna', '06:00', true],
+  ]);
+  assert.equal(departurePoint(trips, 'CONSERVATORIA'), 'Conservatória');
+  assert.equal(departurePoint(trips, 'Cambota'), null);
+});
