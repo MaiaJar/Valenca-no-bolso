@@ -15,6 +15,7 @@ import { ContactsSchema } from '../site/src/schemas/contacts.ts';
 import { WasteCollectionSchema } from '../site/src/schemas/waste.ts';
 import { FinancesSchema } from '../site/src/schemas/finances.ts';
 import { WeatherAlertsSchema } from '../site/src/schemas/weather-alerts.ts';
+import { FinancesNeighboursSchema } from '../site/src/schemas/finances-neighbours.ts';
 import { LawSchema } from '../site/src/schemas/law.ts';
 import { PharmacyDutySchema } from '../site/src/schemas/pharmacy-duty.ts';
 import { LawQuestionsSchema } from '../site/src/schemas/law-questions.ts';
@@ -102,6 +103,12 @@ export async function validateFinances(): Promise<string[]> {
   return result.success ? [] : result.error.issues.map((i) => `finances.json: ${i.path.join('.')}: ${i.message}`);
 }
 
+export async function validateNeighbours(): Promise<string[]> {
+  const file = new URL('../data/finances-neighbours.json', import.meta.url).pathname;
+  const result = FinancesNeighboursSchema.safeParse(JSON.parse(await readFile(file, 'utf8')));
+  return result.success ? [] : result.error.issues.map((i) => `finances-neighbours.json: ${i.path.join('.')}: ${i.message}`);
+}
+
 export async function validateWeatherAlerts(): Promise<string[]> {
   const file = new URL('../data/weather-alerts.json', import.meta.url).pathname;
   const result = WeatherAlertsSchema.safeParse(JSON.parse(await readFile(file, 'utf8')));
@@ -143,7 +150,7 @@ export async function validateLawQuestions(): Promise<string[]> {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste()), ...(await validateFinances()), ...(await validateLaws()), ...(await validateLawQuestions()), ...(await validatePharmacyDuty()), ...(await validateWeatherAlerts())];
+  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste()), ...(await validateFinances()), ...(await validateLaws()), ...(await validateLawQuestions()), ...(await validatePharmacyDuty()), ...(await validateWeatherAlerts()), ...(await validateNeighbours())];
   if (errors.length) {
     console.error(`✗ ${errors.length} problem(s) in data/:\n  ` + errors.join('\n  '));
     process.exit(1);

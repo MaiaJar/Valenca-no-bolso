@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "year": 2025,
+  "fetchedAt": "2026-12-05",
+  "cities": [
+    {
+      "name": "Valença",
+      "ibge": 3306107,
+      "population": 72264,
+      "total": 394990967.06,
+      "functions": {
+        "Saúde": 131214611.35,
+        "Educação": 96363820.9,
+        "Administração": 83243039.62,
+        "Previdência Social": 34831708.11,
+        "Urbanismo": 24384053.8,
+        "Encargos Especiais": 14249211.68,
+        "Assistência Social": 8269538.42,
+        "Legislativa": 1865500.01,
+        "Cultura": 412841.53,
+        "Gestão Ambiental": 66085.79,
+        "Segurança Pública": 43318.3,
+        "Transporte": 27677.62,
+        "Comércio e Serviços": 9838.96,
+        "Saneamento": 9720.97
+      },
+      "source": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2025&no_anexo=DCA-Anexo%20I-E&id_ente=3306107"
+    },
+    {
+      "name": "Barra do Piraí",
+      "ibge": 3300308,
+      "population": 91025,
+      "total": 432092774.04,
+      "functions": {
+        "Saúde": 107936080.64,
+        "Administração": 101853921.4,
+        "Educação": 97598049,
+        "Previdência Social": 65644615.79,
+        "Encargos Especiais": 17705896.6,
+        "Legislativa": 12022571.03,
+        "Assistência Social": 6339233.6,
+        "Urbanismo": 4294203.79,
+        "Gestão Ambiental": 3812576.85,
+        "Ciência e Tecnologia": 3108134.92,
+        "Judiciária": 2760156.76,
+        "Cultura": 2219476.89,
+        "Comunicações": 1544081.26,
+        "Segurança Pública": 1537048.79,
+        "Agricultura": 1296528.41,
+        "Desporto e Lazer": 1122255.37,
+        "Trabalho": 761542.89,
+        "Habitação": 525405.59,
+        "Direitos da Cidadania": 10370.46,
+        "Transporte": 624
+      },
+      "source": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2025&no_anexo=DCA-Anexo%20I-E&id_ente=3300308"
+    },
+    {
+      "name": "Vassouras",
+      "ibge": 3306206,
+      "population": 38081,
+      "total": 291508023.05,
+      "functions": {
+        "Saúde": 115464869.86,
+        "Educação": 53817327.77,
+        "Administração": 51824335.54,
+        "Previdência Social": 26104296.46,
+        "Urbanismo": 11012510.79,
+        "Encargos Especiais": 9079371.2,
+        "Assistência Social": 8414037.92,
+        "Gestão Ambiental": 5649730.98,
+        "Cultura": 2783369.15,
+        "Agricultura": 2357410.04,
+        "Trabalho": 1705579.44,
+        "Transporte": 1619141.07,
+        "Legislativa": 1583699,
+        "Desporto e Lazer": 77459.5,
+        "Comércio e Serviços": 14884.33
+      },
+      "source": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2025&no_anexo=DCA-Anexo%20I-E&id_ente=3306206"
+    },
+    {
+      "name": "Rio das Flores",
+      "ibge": 3304508,
+      "population": 9387,
+      "total": 104832652.06,
+      "functions": {
+        "Educação": 31603502.2,
+        "Saúde": 26648901.23,
+        "Administração": 16420040.97,
+        "Encargos Especiais": 6129608.36,
+        "Gestão Ambiental": 5043047.83,
+        "Assistência Social": 4599895.33,
+        "Legislativa": 3588933.51,
+        "Urbanismo": 2294187.01,
+        "Desporto e Lazer": 1839221.9,
+        "Habitação": 1815997.06,
+        "Agricultura": 1571943.36,
+        "Cultura": 1512827.5,
+        "Saneamento": 1144118.37,
+        "Comunicações": 576958.87,
+        "Trabalho": 40468.56,
+        "Comércio e Serviços": 3000
+      },
+      "source": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2025&no_anexo=DCA-Anexo%20I-E&id_ente=3304508"
+    }
+  ]
+}
