@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "mgi-2026",
+      "label": "Calendário oficial de feriados nacionais de 2026, Ministério da Gestão (Portaria MGI nº 11.460/2025)",
+      "url": "https://www.gov.br/gestao/pt-br/assuntos/noticias/2025/dezembro/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026",
+      "checkedAt": "2026-12-06"
+    },
+    {
+      "id": "alerj-5243",
+      "label": "Lei estadual nº 5.243/2008 (terça-feira de Carnaval), Alerj",
+      "url": "http://alerjln1.alerj.rj.gov.br/contlei.nsf/f25edae7e64db53b032564fe005262ef/063f7c027766eab48325744a007a4ab0?OpenDocument",
+      "checkedAt": "2026-12-06"
+    },
+    {
+      "id": "alerj-5198",
+      "label": "Lei estadual nº 5.198/2008 (Dia de São Jorge), Alerj",
+      "url": "http://alerjln1.alerj.rj.gov.br/contlei.nsf/f25edae7e64db53b032564fe005262ef/1baf90ca125ff96f8325740a00776600?OpenDocument",
+      "checkedAt": "2026-12-06"
+    },
+    {
+      "id": "stf-corpus-christi",
+      "label": "Lei estadual nº 11.002/2025 (Corpus Christi), mantida pelo STF na ADI 7898",
+      "url": "https://noticias.stf.jus.br/postsnoticias/stf-valida-criacao-de-feriado-de-corpus-christi-no-estado-do-rio-de-janeiro/",
+      "checkedAt": "2026-12-06"
+    },
+    {
+      "id": "tjrj-municipais",
+      "label": "Feriados municipais do 5º Núcleo Regional, Tribunal de Justiça do RJ",
+      "url": "https://infancia.tjrj.jus.br/documents/5736540/6175653/calend_5_nurc.pdf",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "holidays": [
+    { "name": "Confraternização Universal", "kind": "nacional", "rule": { "fixed": "01-01" }, "sourceId": "mgi-2026" },
+    { "name": "Terça-feira de Carnaval", "kind": "estadual", "rule": { "easter": -47 }, "sourceId": "alerj-5243" },
+    { "name": "Paixão de Cristo", "kind": "nacional", "rule": { "easter": -2 }, "sourceId": "mgi-2026" },
+    { "name": "Tiradentes", "kind": "nacional", "rule": { "fixed": "04-21" }, "sourceId": "mgi-2026" },
+    { "name": "Dia de São Jorge", "kind": "estadual", "rule": { "fixed": "04-23" }, "sourceId": "alerj-5198" },
+    { "name": "Dia do Trabalho", "kind": "nacional", "rule": { "fixed": "05-01" }, "sourceId": "mgi-2026" },
+    { "name": "Corpus Christi", "kind": "estadual", "rule": { "easter": 60 }, "sourceId": "stf-corpus-christi" },
+    { "name": "Nossa Senhora da Glória, padroeira de Valença", "kind": "municipal", "rule": { "fixed": "08-15" }, "sourceId": "tjrj-municipais" },
+    { "name": "Independência do Brasil", "kind": "nacional", "rule": { "fixed": "09-07" }, "sourceId": "mgi-2026" },
+    { "name": "Nossa Senhora Aparecida", "kind": "nacional", "rule": { "fixed": "10-12" }, "sourceId": "mgi-2026" },
+    { "name": "Finados", "kind": "nacional", "rule": { "fixed": "11-02" }, "sourceId": "mgi-2026" },
+    { "name": "Proclamação da República", "kind": "nacional", "rule": { "fixed": "11-15" }, "sourceId": "mgi-2026" },
+    { "name": "Dia Nacional de Zumbi e da Consciência Negra", "kind": "nacional", "rule": { "fixed": "11-20" }, "sourceId": "mgi-2026" },
+    { "name": "Natal", "kind": "nacional", "rule": { "fixed": "12-25" }, "sourceId": "mgi-2026" }
+  ]
+}

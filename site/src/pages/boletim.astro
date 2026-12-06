@@ -32,7 +32,8 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
       <h1>Boletim Oficial</h1>
       <p class="boletim__lead">
         É no Boletim que a Prefeitura publica leis, decretos, concursos, compras e contratos. Aqui cada edição aparece
-        separada por assunto, e cada ato leva direto à página dele no PDF.
+        separada por assunto, e cada ato leva direto à página dele no PDF. Não sabe o que é um decreto ou uma
+        inexigibilidade? <a href={`${import.meta.env.BASE_URL}boletim/o-que-e/`}>Veja o que quer dizer cada ato</a>.
       </p>
       {
         newest && (
@@ -100,6 +101,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
                 </select>
               </div>
               <button type="reset" class="filter__clear">Limpar</button>
+              <a class="filter__what" href={`${import.meta.env.BASE_URL}boletim/o-que-e/`}>O que quer dizer cada tipo de ato?</a>
               <p class="filter__status" role="status" aria-live="polite"></p>
             </form>
             {editions.map((edition, index) => (
@@ -361,6 +363,12 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
     border-radius: var(--radius-sm);
     cursor: pointer;
   }
+  .filter__what {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--text-sm);
+  }
   .filter__status {
     flex-basis: 100%;
     font-size: var(--text-sm);
@@ -408,6 +416,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
     font-size: var(--text-base);
     color: var(--color-ochre);
   }
+
   .acts li {
     display: grid;
     gap: 2px;

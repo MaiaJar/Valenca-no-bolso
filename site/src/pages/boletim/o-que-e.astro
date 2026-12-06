@@ -1,0 +1,126 @@
+---
+/**
+ * "O que é isso?" (ADR 0047): the kinds of act in the Boletim Oficial in plain
+ * words, with the law behind each. Linked from every group on the Boletim page.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { GLOSSARY } from '../../lib/act-glossary';
+import { href } from '../../lib/format';
+
+const link = (h: string) => (h.startsWith('/') ? href(h) : h);
+---
+<BaseLayout
+  title="O que quer dizer cada ato do Boletim"
+  description="Lei, decreto, portaria, crédito suplementar, dispensa e inexigibilidade de licitação, ata de registro de preços: o que cada ato do Boletim Oficial de Valença quer dizer, em palavras simples."
+>
+  <div class="container glossary">
+    <header class="glossary__head">
+      <p class="glossary__crumb"><a href={href('/boletim/')}>Boletim Oficial</a></p>
+      <h1>O que quer dizer cada ato do Boletim</h1>
+      <p>
+        O Boletim Oficial usa palavras da lei que nem sempre são claras. Aqui está o que cada uma quer dizer, em poucas
+        linhas, com a lei que a define. É uma explicação geral: o que vale em cada caso é o texto do ato.
+      </p>
+      <nav class="glossary__jump" aria-label="Ir para">
+        {GLOSSARY.flatMap((s) => s.terms).map((t) => <a href={`#${t.id}`}>{t.term.replace(/\s*\(.*\)$/, '')}</a>)}
+      </nav>
+    </header>
+
+    {
+      GLOSSARY.map((section) => (
+        <section aria-labelledby={`sec-${section.id}`}>
+          <h2 id={`sec-${section.id}`}>{section.title}</h2>
+          <dl class="glossary__list">
+            {section.terms.map((t) => (
+              <div class="glossary__item" id={t.id}>
+                <dt>{t.term}</dt>
+                <dd>
+                  <p>{t.text}</p>
+                  {t.example && <p class="glossary__example">No Boletim: {t.example}</p>}
+                  {t.bases.length > 0 && (
+                    <p class="glossary__base">
+                      Base: {t.bases.map((b, i) => (
+                        <>
+                          {i > 0 && '; '}
+                          <a href={link(b.href)} rel={b.href.startsWith('/') ? undefined : 'noopener'}>{b.label}</a>
+                        </>
+                      ))}.
+                    </p>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))
+    }
+
+    <p class="glossary__back"><a href={href('/boletim/')}>Voltar ao Boletim Oficial</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .glossary {
+    display: grid;
+    gap: var(--s-8);
+    padding-block: var(--s-12) var(--s-16);
+    max-width: calc(var(--measure) + 2 * var(--s-4));
+  }
+  .glossary__head {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .glossary__head h1 {
+    font-size: var(--text-3xl);
+  }
+  .glossary__crumb {
+    font-size: var(--text-sm);
+  }
+  .glossary__jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-3);
+    font-size: var(--text-sm);
+  }
+  .glossary__jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .glossary h2 {
+    font-size: var(--text-xl);
+    padding-top: var(--s-3);
+    border-top: var(--rule);
+  }
+  .glossary__list {
+    margin: 0;
+  }
+  .glossary__item {
+    display: grid;
+    gap: var(--s-1);
+    padding-block: var(--s-4);
+    border-bottom: 1px solid var(--color-border);
+    scroll-margin-top: var(--s-4);
+  }
+  .glossary__item:target {
+    background: var(--color-surface);
+    margin-inline: calc(-1 * var(--s-3));
+    padding-inline: var(--s-3);
+    border-radius: var(--radius-sm);
+  }
+  .glossary__item dt {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-lg);
+  }
+  .glossary__item dd {
+    margin: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .glossary__example,
+  .glossary__base {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+</style>
