@@ -13,6 +13,7 @@ export interface PncpRow {
   valorGlobal: number | null;
   objetoContrato: string;
   orgaoEntidade: { cnpj: string };
+  tipoContrato?: { nome?: string } | null;
 }
 
 /** The five districts besides the seat. Patterns match the names as written in contract texts. */
@@ -77,3 +78,40 @@ export function totalOf(rows: PncpRow[]): { count: number; value: number } {
 
 export const pageUrl = (from: string, to: string, page: number) =>
   `${PNCP_API}?dataInicial=${from}&dataFinal=${to}&cnpjOrgao=${PREFEITURA_CNPJ}&pagina=${page}&tamanhoPagina=50`;
+
+export interface RecentContract {
+  id: string;
+  signedAt: string;
+  value: number;
+  kind: string | null;
+  object: string;
+  url: string;
+}
+
+/**
+ * Contracts signed on or after `from` (ADR 0052), newest first, duplicates
+ * once. Supplier names are not kept, as in byDistrict: some suppliers are
+ * people (MEI), and the PNCP page linked has the full record.
+ */
+export function recentContracts(rows: PncpRow[], from: string, to: string): RecentContract[] {
+  const seen = new Set<string>();
+  return rows
+    .filter((r) => !seen.has(r.numeroControlePNCP) && seen.add(r.numeroControlePNCP))
+    .filter((r) => r.dataAssinatura >= from && r.dataAssinatura <= to)
+    .map((r) => ({
+      id: r.numeroControlePNCP,
+      signedAt: r.dataAssinatura.slice(0, 10),
+      value: r.valorGlobal ?? 0,
+      kind: r.tipoContrato?.nome?.trim() || null,
+      object: cleanObject(r.objetoContrato),
+      url: contractUrl(r),
+    }))
+    .sort((a, b) => b.signedAt.localeCompare(a.signedAt) || b.value - a.value);
+}
+
+/** From the first day of the previous month: a monthly run on the 5th covers the last month and the days since. */
+export function recentFrom(today: string): string {
+  const [y, m] = today.split('-').map(Number);
+  const prev = m === 1 ? [y - 1, 12] : [y, m - 1];
+  return `${prev[0]}-${String(prev[1]).padStart(2, '0')}-01`;
+}

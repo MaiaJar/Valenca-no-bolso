@@ -3,11 +3,13 @@
  * every contract of the Prefeitura published from Jan 1st of last year to
  * today, grouped by the district its text names. The PNCP is slow, so each
  * page is tried a few times; a page that never answers stops the run rather
- * than publishing a partial list.
+ * than publishing a partial list. It also writes data/contratos-recentes.json
+ * (ADR 0052): the contracts signed since the first day of last month.
  */
 import { writeFile } from 'node:fs/promises';
 import { DistrictContractsSchema } from '../site/src/schemas/district-contracts.ts';
-import { byDistrict, pageUrl, totalOf, type PncpRow } from './pncp.ts';
+import { RecentContractsSchema } from '../site/src/schemas/recent-contracts.ts';
+import { byDistrict, pageUrl, recentContracts, recentFrom, totalOf, type PncpRow } from './pncp.ts';
 import { todayInValenca } from '../site/src/lib/dates.ts';
 
 async function page(url: string): Promise<{ data: PncpRow[]; totalPaginas: number }> {
@@ -48,3 +50,13 @@ const data = DistrictContractsSchema.parse({
 });
 await writeFile(new URL('../data/district-contracts.json', import.meta.url), JSON.stringify(data, null, 2) + '\n');
 console.log(`${data.all.count} contratos; ` + data.districts.map((d) => `${d.name}: ${d.contracts.length}`).join(', '));
+
+const recentStart = recentFrom(today);
+const recent = RecentContractsSchema.parse({
+  schemaVersion: 1,
+  fetchedAt: today,
+  period: { from: recentStart, to: today },
+  contracts: recentContracts(rows, recentStart, today),
+});
+await writeFile(new URL('../data/contratos-recentes.json', import.meta.url), JSON.stringify(recent, null, 2) + '\n');
+console.log(`${recent.contracts.length} contratos assinados desde ${recentStart}`);

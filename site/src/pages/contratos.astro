@@ -1,0 +1,181 @@
+---
+/**
+ * Contratos recentes da Prefeitura (ADR 0052): what was contracted since the
+ * first day of last month, from the PNCP, refreshed monthly with the money
+ * data. No supplier names: the PNCP link has the full record.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
+import raw from '../../../data/contratos-recentes.json';
+import { RecentContractsSchema } from '../schemas/recent-contracts';
+import { brl } from '../lib/boletim';
+import { formatDate, href } from '../lib/format';
+
+const data = RecentContractsSchema.parse(raw);
+const MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const months = [...new Set(data.contracts.map((c) => c.signedAt.slice(0, 7)))].map((key) => {
+  const contracts = data.contracts.filter((c) => c.signedAt.startsWith(key));
+  return {
+    key,
+    label: `${MONTHS[Number(key.slice(5, 7)) - 1].replace(/^./, (c) => c.toUpperCase())} de ${key.slice(0, 4)}`,
+    contracts,
+    total: contracts.reduce((s, c) => s + c.value, 0),
+  };
+});
+const total = data.contracts.reduce((s, c) => s + c.value, 0);
+---
+<BaseLayout
+  title="Contratos recentes da Prefeitura de Valença"
+  description="O que a Prefeitura de Valença contratou desde o início do mês passado: objeto, valor e data de assinatura de cada contrato, pelo Portal Nacional de Contratações Públicas."
+>
+  <div class="container contracts">
+    <header class="contracts__head">
+      <h1>Contratos recentes da Prefeitura</h1>
+      <p>
+        O que a Prefeitura contratou{data.period && ` de ${formatDate(data.period.from)} a ${formatDate(data.period.to)}`}:
+        o que foi contratado, por quanto e quando o contrato foi assinado. É o passo depois das{' '}
+        <a href={href('/licitacoes/')}>licitações</a>: lá aparece o que vai ser comprado, aqui o que foi contratado.
+      </p>
+      {
+        data.contracts.length > 0 && (
+          <p class="contracts__total">
+            <strong>{data.contracts.length} {data.contracts.length === 1 ? 'contrato' : 'contratos'}</strong>, somando{' '}
+            <strong>{brl(total)}</strong>.
+          </p>
+        )
+      }
+      <p class="contracts__meta">
+        Fonte: Portal Nacional de Contratações Públicas (PNCP). Atualizado uma vez por mês, com os outros dados de
+        dinheiro{data.fetchedAt && `, a última vez em ${formatDate(data.fetchedAt)}`}.
+      </p>
+    </header>
+
+    {
+      data.contracts.length === 0 && (
+        <p class="contracts__empty">
+          {data.fetchedAt ? 'Nenhum contrato publicado no período.' : 'A lista ainda não foi consultada.'} Veja os
+          contratos direto no{' '}
+          <a href="https://pncp.gov.br/app/contratos" rel="noopener">PNCP</a>.
+        </p>
+      )
+    }
+
+    {
+      months.map((m) => (
+        <section aria-labelledby={`mes-${m.key}`}>
+          <h2 id={`mes-${m.key}`}>
+            {m.label} <span>{m.contracts.length} {m.contracts.length === 1 ? 'contrato' : 'contratos'}, {brl(m.total)}</span>
+          </h2>
+          <ul class="contracts__list">
+            {m.contracts.map((c) => (
+              <li>
+                <p class="contracts__object">{c.object}</p>
+                <p class="contracts__facts">
+                  <strong>{brl(c.value)}</strong>
+                  <span>assinado em {formatDate(c.signedAt)}</span>
+                  {c.kind && <span>{c.kind}</span>}
+                </p>
+                <a href={c.url} rel="noopener">Contrato no PNCP <Icon name="external" size={14} /></a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+
+    <aside class="contracts__notes">
+      <h2>Para ler esta lista</h2>
+      <ul>
+        <li>O valor é o total do contrato, que pode ser pago ao longo de meses ou anos, e não o que já foi gasto.</li>
+        <li>
+          O nome da empresa contratada fica no PNCP. O site não guarda esses nomes porque alguns fornecedores são pessoas,
+          como os microempreendedores individuais (MEI).
+        </li>
+        <li>Termos aditivos e contratos de outros órgãos, como a Câmara, não entram aqui.</li>
+        <li>
+          Para ver os gastos por área no ano, veja <a href={href('/dinheiro/')}>Para onde vai o dinheiro</a>. Para o que
+          quer dizer cada termo, veja <a href={href('/boletim/o-que-e/#extrato')}>o que é cada ato</a>.
+        </li>
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .contracts {
+    display: grid;
+    gap: var(--s-8);
+    padding-block: var(--s-12) var(--s-16);
+    max-width: calc(var(--measure) + 2 * var(--s-4));
+  }
+  .contracts__head {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .contracts__head h1 {
+    font-size: var(--text-3xl);
+  }
+  .contracts__total {
+    font-size: var(--text-md);
+  }
+  .contracts__meta {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .contracts h2 {
+    font-size: var(--text-xl);
+    padding-top: var(--s-3);
+    border-top: var(--rule);
+  }
+  .contracts h2 span {
+    display: block;
+    font-family: var(--font-body, inherit);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--color-ink-soft);
+  }
+  .contracts__list {
+    list-style: none;
+    margin: var(--s-3) 0 0;
+    padding: 0;
+  }
+  .contracts__list li {
+    display: grid;
+    gap: var(--s-1);
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .contracts__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-3);
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .contracts__facts strong {
+    color: var(--color-ink);
+  }
+  .contracts__list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 44px;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    justify-self: start;
+  }
+  .contracts__notes {
+    display: grid;
+    gap: var(--s-2);
+    font-size: var(--text-sm);
+  }
+  .contracts__notes h2 {
+    font-size: var(--text-lg);
+  }
+  .contracts__notes ul {
+    margin: 0;
+    padding-left: var(--s-4);
+    display: grid;
+    gap: var(--s-1);
+  }
+</style>

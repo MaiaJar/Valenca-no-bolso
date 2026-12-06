@@ -30,3 +30,17 @@ test('data/district-contracts.json follows the contract', { skip: !existsSync(ne
   const r = DistrictContractsSchema.safeParse(JSON.parse(readFileSync(new URL('../data/district-contracts.json', import.meta.url), 'utf8')));
   assert.ok(r.success, r.success ? '' : r.error.message);
 });
+
+import { recentContracts, recentFrom } from '../scripts/pncp.ts';
+
+test('recent contracts: signed in the period, newest first, no supplier', () => {
+  const all = recentContracts(rows, '2000-01-01', '2100-12-31');
+  assert.ok(all.length > 0);
+  assert.ok(all.every((c, i) => i === 0 || all[i - 1].signedAt >= c.signedAt));
+  assert.ok(all.every((c) => !/\b(CNPJ|CPF|denominad[ao])\b/i.test(c.object)));
+  assert.ok(!JSON.stringify(all).includes(rows[0].nomeRazaoSocialFornecedor));
+  const one = all[0];
+  assert.deepEqual(recentContracts(rows, one.signedAt, one.signedAt).map((c) => c.signedAt).filter((d) => d !== one.signedAt), []);
+  assert.equal(recentFrom('2027-01-05'), '2026-12-01');
+  assert.equal(recentFrom('2026-12-06'), '2026-11-01');
+});
