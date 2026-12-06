@@ -3,6 +3,7 @@
  * hours. Pure functions, unit tested; the page runs the same logic in the
  * browser with the data it embeds.
  */
+import { inTwentyFourHours } from './bus';
 export interface Trip {
   /** Line number, or "municipal". */
   number: string;
@@ -60,4 +61,54 @@ export function nextDepartures(trips: Trip[], from: string, date: string, time: 
     )
     .sort((a, b) => a.time.localeCompare(b.time) || a.to.localeCompare(b.to, 'pt-BR'))
     .slice(0, limit);
+}
+
+interface LineData {
+  id: string;
+  number: string | null;
+  name: string;
+  departures: { from: string; days: string; times: string[] }[];
+}
+interface MunicipalData {
+  slug: string;
+  name: string;
+  departures: { from: string; days: string; times: string[] }[];
+  officialCheck?: { status: string } | null;
+}
+
+/** Every departure of every line, intercity (DETRO) and municipal. */
+export function buildTrips(lines: LineData[], municipal: MunicipalData[]): Trip[] {
+  return [
+    ...lines.flatMap((line) =>
+      line.departures.map((d) => ({
+        number: line.number ?? 'sem nº',
+        to: destination(line.name, d.from),
+        from: d.from,
+        days: d.days,
+        times: inTwentyFourHours(d.times).map((t) => t.time).sort(),
+        anchor: `linha-${line.id}`,
+      })),
+    ),
+    ...municipal.flatMap((line) =>
+      line.departures.map((d) => ({
+        number: 'municipal',
+        to: destination(line.name, d.from),
+        from: d.from,
+        days: d.days,
+        times: [...d.times].sort(),
+        anchor: `linha-${line.slug}`,
+        pending: line.officialCheck?.status === 'pending',
+      })),
+    ),
+  ];
+}
+
+const foldName = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+/**
+ * The departure point named like a place (ADR 0042): Conservatória, Barão de
+ * Juparanã... Only where buses start, since the timetables list no stops.
+ */
+export function departurePoint(trips: Trip[], place: string): string | null {
+  return trips.find((t) => foldName(t.from) === foldName(place))?.from ?? null;
 }
