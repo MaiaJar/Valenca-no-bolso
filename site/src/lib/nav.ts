@@ -35,6 +35,7 @@ export const THEMES: NavTheme[] = [
     id: 'cidade',
     title: 'Dia a dia na cidade',
     links: [
+      { label: 'Chegou em Valença?', path: '/chegou/', hint: 'o essencial da primeira semana' },
       { label: 'Coleta de lixo', path: '/coleta/', hint: 'em que dia passa na sua rua' },
       { label: 'Seu bairro', path: '/bairros/', hint: 'coleta, posto de saúde e emergência' },
       { label: 'Telefones e endereços', path: '/telefones/', hint: 'secretarias, distritos, Guarda, Câmara' },
