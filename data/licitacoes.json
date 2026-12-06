@@ -4,6 +4,72 @@
     "label": "Portal Nacional de Contratações Públicas (PNCP)",
     "url": "https://pncp.gov.br/app/editais?status=recebendo_proposta&municipios=3306107"
   },
-  "checkedOn": null,
-  "tenders": []
+  "checkedOn": "2026-12-06",
+  "tenders": [
+    {
+      "id": "29076130000190-1-000381/2026",
+      "buyer": "Prefeitura de Valença",
+      "modality": "Pregão - Eletrônico",
+      "object": "Aquisição de equipamentos e materiais de consumo destinados ao Centro de Especialidades Odontológicos (CEO), visando atender às necessidades de funcionamento, manutenção e continuidade dos serviços odontológicos.",
+      "estimatedBRL": 1535899.86,
+      "priceRegistry": true,
+      "opens": "2026-11-23T08:00",
+      "closes": "2026-12-07T13:00",
+      "status": "Suspensa",
+      "pncpUrl": "https://pncp.gov.br/app/editais/29076130000190/2026/381",
+      "systemUrl": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=98592105003282026"
+    },
+    {
+      "id": "29076130000190-1-000387/2026",
+      "buyer": "Prefeitura de Valença",
+      "modality": "Pregão - Eletrônico",
+      "object": "Aquisição de insumos, equipamentos e medicamentos voltados ao cuidado com o paciente, bem como de materiais de expediente para atender o Programa em Casa, através do Serviço de Atendimento Domiciliar - SAD.",
+      "estimatedBRL": 128146.46,
+      "priceRegistry": true,
+      "opens": "2026-11-24T08:00",
+      "closes": "2026-12-08T13:00",
+      "status": "Suspensa",
+      "pncpUrl": "https://pncp.gov.br/app/editais/29076130000190/2026/387",
+      "systemUrl": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=98592105003292026"
+    },
+    {
+      "id": "00394452000103-1-022097/2026",
+      "buyer": "COMANDO DO EXERCITO",
+      "modality": "Pregão - Eletrônico",
+      "object": "A aquisição de gêneros alimentícios para o 1º Esquadrão de Cavalaria Leve",
+      "estimatedBRL": 715842.97,
+      "priceRegistry": true,
+      "opens": "2026-11-27T08:00",
+      "closes": "2026-12-09T08:00",
+      "status": "Divulgada no PNCP",
+      "pncpUrl": "https://pncp.gov.br/app/editais/00394452000103/2026/22097",
+      "systemUrl": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=16033805000902026"
+    },
+    {
+      "id": "29076130000190-1-000388/2026",
+      "buyer": "Prefeitura de Valença",
+      "modality": "Pregão - Eletrônico",
+      "object": "Contratação de empresa especializada para a prestação contínua de serviços de manutenção preventiva e corretiva dos veículos leves e pesados integrantes da frota da Prefeitura Municipal de Valença-RJ, compreendendo o fornecimento integral de mão de obra qualificada, materiais, peças, componentes e acessórios novos, originais ou genuínos.",
+      "estimatedBRL": 5978785.02,
+      "priceRegistry": true,
+      "opens": "2026-11-26T09:55",
+      "closes": "2026-12-10T13:00",
+      "status": "Suspensa",
+      "pncpUrl": "https://pncp.gov.br/app/editais/29076130000190/2026/388",
+      "systemUrl": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=98592105003362026"
+    },
+    {
+      "id": "39756648000128-1-000003/2026",
+      "buyer": "Câmara Municipal de Valença",
+      "modality": "Pregão - Eletrônico",
+      "object": "Aquisição de 01 (um) veículo automóvel tipo sedã, zero quilômetro, 4 portas, 5 ocupantes, cor branca, motor flex, transmissão automática, potência mínima de 98 cv, porta-malas mínimo de 460 litros, com garantia de fábrica, para a frota oficial da Câmara Municipal de Valença/RJ, conforme especificações mínimas do Termo de Referência.",
+      "estimatedBRL": 117970,
+      "priceRegistry": false,
+      "opens": "2026-12-04T08:00",
+      "closes": "2026-12-17T10:00",
+      "status": "Divulgada no PNCP",
+      "pncpUrl": "https://pncp.gov.br/app/editais/39756648000128/2026/3",
+      "systemUrl": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=93117505000032026"
+    }
+  ]
 }
