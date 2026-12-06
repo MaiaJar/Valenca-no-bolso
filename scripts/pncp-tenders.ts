@@ -38,12 +38,16 @@ export const RawPage = z.object({
 const minute = (s?: string | null) => (s ? s.slice(0, 16) : null);
 const tidy = (s: string) => s.replace(/\s+/g, ' ').trim();
 
-/** "MUNICIPIO DE VALENCA" -> "Prefeitura de Valença" for the two local bodies; others keep the official name. */
+/** Plain names for the bodies that buy in Valença; others keep the official name from the PNCP. */
+const PLAIN_NAMES: [RegExp, string][] = [
+  [/^MUNICIPIO DE VALENCA\b/, 'Prefeitura de Valença'],
+  [/^CAMARA MUNICIPAL DE VALENCA\b/, 'Câmara Municipal de Valença'],
+  [/^COMANDO DO EXERCITO\b/, 'Exército Brasileiro'],
+];
+
 export function buyerName(razao: string): string {
-  const r = razao.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
-  if (/^MUNICIPIO DE VALENCA\b/.test(r)) return 'Prefeitura de Valença';
-  if (/^CAMARA MUNICIPAL DE VALENCA\b/.test(r)) return 'Câmara Municipal de Valença';
-  return tidy(razao);
+  const r = razao.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim();
+  return PLAIN_NAMES.find(([pattern]) => pattern.test(r))?.[1] ?? tidy(razao);
 }
 
 /** Records still open at `now` (YYYY-MM-DDTHH:MM, Brasília), soonest closing first. Bad records are skipped and returned apart. */
