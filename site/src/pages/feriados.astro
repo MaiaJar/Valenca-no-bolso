@@ -1,0 +1,160 @@
+---
+/**
+ * Feriados em Valença (ADR 0046): national, RJ state and municipal holidays
+ * of this year and the next, each with its legal source. The bus panel uses
+ * the same dates to switch to holiday timetables.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import raw from '../../../data/holidays.json';
+import { HolidaysSchema } from '../schemas/holidays';
+import { holidaysOf } from '../lib/holidays';
+import { todayInValenca } from '../lib/dates';
+import { formatDate, href } from '../lib/format';
+
+const data = HolidaysSchema.parse(raw);
+const today = todayInValenca();
+const year = Number(today.slice(0, 4));
+const sources = new Map(data.sources.map((s) => [s.id, s]));
+const WEEKDAYS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+const weekday = (iso: string) => WEEKDAYS[new Date(`${iso}T12:00:00Z`).getUTCDay()];
+const KIND = { nacional: 'Nacional', estadual: 'Estadual (RJ)', municipal: 'Municipal' } as const;
+const years = [year, year + 1].map((y) => ({ year: y, list: holidaysOf(data, y) }));
+const next = years.flatMap((y) => y.list).find((h) => h.date >= today);
+const checked = data.sources.map((s) => s.checkedAt).sort().at(-1)!;
+---
+<BaseLayout
+  title="Feriados em Valença"
+  description={`Feriados nacionais, estaduais e municipais em Valença (RJ) em ${year} e ${year + 1}, com o dia da semana e a lei de cada um.`}
+>
+  <div class="container holidays">
+    <header class="holidays__head">
+      <h1>Feriados em Valença</h1>
+      <p>
+        Os feriados nacionais, os do estado do Rio de Janeiro e o da cidade, com a lei ou o documento oficial de cada um.
+        Pontos facultativos, como a segunda de Carnaval, não entram aqui: a Prefeitura decide a cada ano e publica no{' '}
+        <a href={href('/boletim/')}>Boletim Oficial</a>.
+      </p>
+      {
+        next && (
+          <p class="holidays__next">
+            Próximo feriado: <strong>{next.name}</strong>, {weekday(next.date)}, {formatDate(next.date)}
+            {next.date === today && ' (hoje)'}.
+          </p>
+        )
+      }
+    </header>
+
+    {
+      years.map(({ year: y, list }) => (
+        <section aria-labelledby={`ano-${y}`}>
+          <h2 id={`ano-${y}`}>{y}</h2>
+          <ul class="holidays__list">
+            {list.map((h) => (
+              <li class:list={{ 'is-past': h.date < today, 'is-next': h === next }}>
+                <span class="holidays__date">
+                  <strong>{h.date.slice(8, 10)}/{h.date.slice(5, 7)}</strong> <span>{weekday(h.date)}</span>
+                </span>
+                <span class="holidays__name">{h.name}</span>
+                <span class="holidays__kind">{KIND[h.kind]}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+
+    <aside class="holidays__notes">
+      <h2>De onde vêm as datas</h2>
+      <ul>
+        {data.sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}
+      </ul>
+      <p>
+        Algumas listas na internet colocam 29 de setembro, aniversário de Valença, como feriado. Não encontramos lei ou
+        documento oficial que confirme, por isso ele não está aqui. Se você tiver a lei, <a href={href('/sobre/#erro')}>avise</a>.
+      </p>
+      <p>
+        Nos feriados, os <a href={href('/onibus/#proximos')}>próximos ônibus</a> passam a mostrar os horários de feriado de
+        cada linha. Datas conferidas em {formatDate(checked)}.
+      </p>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .holidays {
+    display: grid;
+    gap: var(--s-10, var(--s-8));
+    padding-block: var(--s-12) var(--s-16);
+    max-width: calc(var(--measure) + 2 * var(--s-4));
+  }
+  .holidays__head {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .holidays__head h1 {
+    font-size: var(--text-3xl);
+  }
+  .holidays__next {
+    padding: var(--s-3) var(--s-4);
+    background: var(--color-surface);
+    border-radius: var(--panel-radius, var(--radius-sm));
+    font-size: var(--text-md);
+  }
+  .holidays h2 {
+    font-size: var(--text-xl);
+    padding-top: var(--s-3);
+    border-top: var(--rule);
+  }
+  .holidays__list {
+    list-style: none;
+    margin: var(--s-3) 0 0;
+    padding: 0;
+  }
+  .holidays__list li {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0 var(--s-3);
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .holidays__list li.is-past {
+    color: var(--color-ink-soft);
+  }
+  .holidays__list li.is-next .holidays__name {
+    font-weight: 800;
+  }
+  .holidays__date {
+    grid-row: span 2;
+  }
+  .holidays__date strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    line-height: 1.2;
+  }
+  .holidays__date span {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .holidays__name {
+    font-weight: 600;
+  }
+  .holidays__kind {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .holidays__notes {
+    display: grid;
+    gap: var(--s-3);
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .holidays__notes h2 {
+    font-size: var(--text-lg);
+    color: var(--color-ink);
+  }
+  .holidays__notes ul {
+    margin: 0;
+    padding-left: var(--s-5, var(--s-4));
+  }
+</style>
