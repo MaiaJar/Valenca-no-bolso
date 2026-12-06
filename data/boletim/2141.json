@@ -305,7 +305,9 @@
       "page": 16,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "O edital desclassifica uma candidata e convoca outros dois para o cargo de auxiliar de serviços gerais no processo seletivo da prefeitura. Os convocados devem comparecer à SME no dia 02 de setembro de 2026 com os documentos exigidos para contratação.",
+      "topic": "administracao"
     },
     {
       "id": "2141-037",
@@ -321,7 +323,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 217, DE 27 DE AGOSTO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas.",
+      "summary": "Este decreto abre um crédito especial no valor de R$ 9.000.000,00 para qualificar a atenção hospitalar do SUS. Os recursos são provenientes de apoio financeiro da Secretaria Estadual de Saúde.",
+      "topic": "saude"
     },
     {
       "id": "2141-039",
@@ -335,7 +339,9 @@
       "page": 20,
       "kind": "selection",
       "title": "CONCURSO PÚBLICO PARA PROVIMENTO DE VAGAS E FORMAÇÃO DE CADASTRO RESERVA PARA CARGOS EFETIVOS DE PROFESSOR III E PROFESSOR IV DA REDE MUNICIPAL DE ENSINO, EDITAL Nº 001, DE 31 DE AGOSTO DE 2026",
-      "section": "CONCURSOS PÚBLICOS"
+      "section": "CONCURSOS PÚBLICOS",
+      "summary": "A Prefeitura de Valença abriu concurso público para preenchimento de vagas e cadastro reserva para os cargos de Professor III e Professor IV na rede municipal de ensino. A seleção inclui provas objetivas e avaliação de títulos, sob a execução do Instituto Quadrix.",
+      "topic": "educacao"
     },
     {
       "id": "2141-041",
@@ -351,7 +357,11 @@
       "kind": "law",
       "title": "LEI N.º 4.010/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 9.000.000,00 (nove milhões de reais), e dá outras providências."
+      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 9.000.000,00 (nove milhões de reais), e dá outras providências.",
+      "summary": "Esta lei autoriza a abertura de crédito especial de R$ 9.000.000,00 para qualificar a assistência hospitalar pelo SUS na rede regional. Os recursos vêm da Resolução SES-RJ n° 4.234/2026.",
+      "topic": "saude"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-05",
+  "summaryModel": "gemini-flash-lite-latest"
 }

@@ -96,7 +96,9 @@
       "page": 6,
       "kind": "notice",
       "title": "EDITAL DE DIVULGAÇÃO DE CANDIDATURAS E",
-      "section": "COMPRAS E LICITAÇÕES"
+      "section": "COMPRAS E LICITAÇÕES",
+      "summary": "O edital divulga as candidaturas inscritas.",
+      "topic": "administracao"
     },
     {
       "id": "2142-012",
@@ -161,7 +163,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 225, DE 31 DE AGOSTO DE 2026",
       "section": "DECRETOS",
-      "subject": "DESIGNA SERVIDOR EM SUBSTITUIÇÃO PARA CARGO DE SECRETÁRIO."
+      "subject": "DESIGNA SERVIDOR EM SUBSTITUIÇÃO PARA CARGO DE SECRETÁRIO.",
+      "summary": "Este decreto designa um servidor para responder pela Secretaria Municipal de Fazenda de 14 de setembro a 5 de outubro de 2026, durante as férias da titular.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2142-021",
@@ -169,7 +173,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 228, DE 1º DE SETEMBRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas.",
+      "summary": "O decreto abre um crédito adicional suplementar no valor de R$ 871.196,78 para atender a despesas da Gestão do SUS e da assistência farmacêutica. Os recursos utilizados provêm do superávit financeiro do exercício anterior.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2142-022",
@@ -177,28 +183,36 @@
       "kind": "decree",
       "title": "DECRETO Nº 229, DE 2 DE SETEMBRO",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre DE 2026 a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+      "subject": "Dispõe sobre DE 2026 a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas.",
+      "summary": "O decreto abre um crédito adicional suplementar de R$ 2.361.000,00 para os serviços de limpeza pública e pavimentação de ruas. Os recursos utilizam o superávit financeiro apurado pela Secretaria Municipal de Fazenda.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2142-023",
       "page": 10,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital convoca candidatos ao cargo de auxiliar de serviços diversos e gerais para comparecimento à Secretaria Municipal de Educação em 03 de setembro de 2026, a partir das 15h, para apresentação de documentos.",
+      "topic": "educacao"
     },
     {
       "id": "2142-024",
       "page": 11,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital divulga o resultado de pós-convocação e a nova convocação de candidatos para cargos da Secretaria Municipal de Educação. Os convocados devem comparecer à sede da Secretaria no dia 04 de setembro de 2026, a partir das 9h15, munidos de documentos.",
+      "topic": "educacao"
     },
     {
       "id": "2142-025",
       "page": 13,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital convoca candidatos aprovados em processo seletivo da Secretaria Municipal de Educação a apresentarem documentos pessoais, comprovantes e certidões exigidos. O não comparecimento com a documentação original e cópia resulta na eliminação sumária.",
+      "topic": "educacao"
     },
     {
       "id": "2142-026",
@@ -220,7 +234,9 @@
       "kind": "law",
       "title": "LEI N.º 3.989/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "adesão a atas de registro de preços com preços tabelados e sem margem de negociação pelo ente municipal. CAPÍTULO II Veda a participação em licitações DAS VEDAÇÕES e a celebração de contratos administrativos com o Município por parte de agentes eletivos,."
+      "subject": "adesão a atas de registro de preços com preços tabelados e sem margem de negociação pelo ente municipal. CAPÍTULO II Veda a participação em licitações DAS VEDAÇÕES e a celebração de contratos administrativos com o Município por parte de agentes eletivos,.",
+      "summary": "A Lei n.º 3.989/2026 proíbe que agentes políticos, servidores públicos municipais e seus parentes participem de licitações ou fechem contratos com a Prefeitura de Valença. A medida cria mecanismos de controle e transparência na administração pública municipal.",
+      "topic": "administracao"
     },
     {
       "id": "2142-029",
@@ -236,7 +252,9 @@
       "kind": "law",
       "title": "LEI N.º 3.999/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Institui o Programa Municipal de Incentivo à Empregabilidade e à Autonomia de Jovens Egressos da Casa Municipal da Criança e § 2º A participação das empresas observará a legislação trabalhista, previdenciária, de aprendizagem profissional, de estágio, de saúde e segurança do trabalho, bem como as…"
+      "subject": "Institui o Programa Municipal de Incentivo à Empregabilidade e à Autonomia de Jovens Egressos da Casa Municipal da Criança e § 2º A participação das empresas observará a legislação trabalhista, previdenciária, de aprendizagem profissional, de estágio, de saúde e segurança do trabalho, bem como as…",
+      "summary": "Esta lei cria o Programa Municipal de Incentivo à Empregabilidade e à Autonomia para jovens de 18 a 21 anos que saem de abrigos institucionais. O programa busca facilitar a entrada desses jovens no trabalho, no estágio e nos estudos com o apoio voluntário de empresas.",
+      "topic": "assistencia-social"
     },
     {
       "id": "2142-031",
@@ -244,7 +262,11 @@
       "kind": "law",
       "title": "LEI N.º 4.000/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Institui diretrizes municipais de incentivo ao primeiro emprego e à inserção profissional de jovens de 18 a 24 anos no Município de Valença e dá outras providências."
+      "subject": "Institui diretrizes municipais de incentivo ao primeiro emprego e à inserção profissional de jovens de 18 a 24 anos no Município de Valença e dá outras providências.",
+      "summary": "A lei municipal institui diretrizes para incentivar o primeiro emprego e a inserção profissional de jovens de 18 a 24 anos. A norma entrou em vigor em agosto de 2026.",
+      "topic": "administracao"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-05",
+  "summaryModel": "gemini-flash-lite-latest"
 }
