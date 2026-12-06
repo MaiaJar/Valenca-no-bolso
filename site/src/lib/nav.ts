@@ -47,6 +47,7 @@ export const THEMES: NavTheme[] = [
     title: 'Trabalho e estudo',
     links: [
       { label: 'Concursos, cursos e editais', path: '/oportunidades/', hint: 'o que está com inscrição aberta' },
+      { label: 'Licitações abertas', path: '/licitacoes/', hint: 'o que os órgãos públicos estão comprando' },
     ],
   },
   {

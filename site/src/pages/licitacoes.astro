@@ -1,0 +1,184 @@
+---
+/**
+ * Licitações abertas (ADR 0050): purchases of public bodies in Valença still
+ * receiving proposals, from the PNCP, refreshed every morning. Neutral: what
+ * is being bought, by whom, the estimate and the deadline, with the official
+ * links. Items whose deadline has passed are hidden in the browser, so an old
+ * build does not show closed purchases as open.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
+import raw from '../../../data/licitacoes.json';
+import { TendersSchema } from '../schemas/tenders';
+import { brl } from '../lib/boletim';
+import { formatDate, href } from '../lib/format';
+
+const data = TendersSchema.parse(raw);
+const when = (stamp: string) => `${formatDate(stamp.slice(0, 10))}, às ${stamp.slice(11, 13)}h${stamp.slice(14, 16) === '00' ? '' : stamp.slice(14, 16)}`;
+---
+<BaseLayout
+  title="Licitações abertas em Valença"
+  description="O que a Prefeitura, a Câmara e outros órgãos públicos em Valença estão comprando agora, com o valor estimado e o prazo para enviar proposta, direto do Portal Nacional de Contratações Públicas."
+>
+  <div class="container tenders">
+    <header class="tenders__head">
+      <h1>Licitações abertas em Valença</h1>
+      <p>
+        O que os órgãos públicos da cidade estão comprando agora e até quando dá para enviar proposta. Serve para quem tem
+        um negócio aqui, inclusive MEI, saber das compras a tempo de participar.
+      </p>
+      <p class="tenders__meta">
+        Fonte: <a href={data.source.url} rel="noopener">{data.source.label}</a>, onde a Lei 14.133/2021 manda
+        publicar os editais de compras públicas. Lista atualizada todo dia de manhã{data.checkedOn && `, a última vez em ${formatDate(data.checkedOn)}`}.
+      </p>
+    </header>
+
+    <ul class="tenders__list" data-tenders>
+      {data.tenders.map((t) => (
+        <li class="tender" data-closes={t.closes}>
+          <p class="tender__buyer">{t.buyer}</p>
+          <h2 class="tender__object">{t.object}</h2>
+          <dl class="tender__facts">
+            <div>
+              <dt>Propostas até</dt>
+              <dd><strong>{when(t.closes)}</strong></dd>
+            </div>
+            {t.estimatedBRL !== null && (
+              <div>
+                <dt>{t.priceRegistry ? 'Valor máximo estimado' : 'Valor estimado'}</dt>
+                <dd>{brl(t.estimatedBRL)}</dd>
+              </div>
+            )}
+            <div>
+              <dt>Modalidade</dt>
+              <dd>{t.modality}{t.priceRegistry && ', registro de preços'}</dd>
+            </div>
+            <div>
+              <dt>Situação</dt>
+              <dd class:list={{ 'is-warning': !/divulgada/i.test(t.status) }}>{t.status}</dd>
+            </div>
+          </dl>
+          <p class="tender__links">
+            <a href={t.pncpUrl} rel="noopener">Edital no PNCP <Icon name="external" size={14} /></a>
+            {t.systemUrl && <a href={t.systemUrl} rel="noopener">Onde enviar a proposta <Icon name="external" size={14} /></a>}
+          </p>
+        </li>
+      ))}
+    </ul>
+
+    <p class="tenders__empty" data-tenders-empty hidden={data.tenders.length > 0}>
+      {data.checkedOn ? 'Nenhuma compra com proposta aberta em Valença no momento.' : 'A lista ainda não foi consultada.'}{' '}
+      Veja a <a href={data.source.url} rel="noopener">busca direto no PNCP</a>.
+    </p>
+
+    <aside class="tenders__notes">
+      <h2>Antes de participar</h2>
+      <ul>
+        <li>As regras, os documentos exigidos e as datas que valem estão no edital. A data pode mudar, e uma compra pode ser suspensa ou cancelada.</li>
+        <li>"Registro de preços" quer dizer que o órgão registra o preço e compra aos poucos, se precisar. O valor é um teto, não uma compra garantida.</li>
+        <li>Não sabe o que é pregão, dispensa ou inexigibilidade? <a href={href('/boletim/o-que-e/#licitacao')}>Veja o que quer dizer cada termo</a>.</li>
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>
+
+<script>
+  // Hide purchases whose deadline has passed since the page was built.
+  const now = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+  }).format(new Date()).replace(' ', 'T');
+  const items = [...document.querySelectorAll<HTMLElement>('[data-closes]')];
+  for (const li of items) if ((li.dataset.closes ?? '') < now) li.hidden = true;
+  const empty = document.querySelector<HTMLElement>('[data-tenders-empty]');
+  if (empty && items.length && items.every((li) => li.hidden)) empty.hidden = false;
+</script>
+
+<style>
+  .tenders {
+    display: grid;
+    gap: var(--s-8);
+    padding-block: var(--s-12) var(--s-16);
+    max-width: calc(var(--measure) + 2 * var(--s-4));
+  }
+  .tenders__head {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .tenders__head h1 {
+    font-size: var(--text-3xl);
+  }
+  .tenders__meta {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .tenders__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-4);
+  }
+  .tender {
+    display: grid;
+    gap: var(--s-2);
+    padding: var(--s-4);
+    background: var(--color-surface);
+    border-radius: var(--panel-radius, var(--radius-sm));
+  }
+  .tender[hidden],
+  .tenders__empty[hidden] {
+    display: none;
+  }
+  .tender__buyer {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-ink-soft);
+  }
+  .tender__object {
+    font-size: var(--text-md);
+    line-height: 1.35;
+  }
+  .tender__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: var(--s-2) var(--s-4);
+    margin: 0;
+  }
+  .tender__facts dt {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .tender__facts dd {
+    margin: 0;
+  }
+  .tender__facts .is-warning {
+    font-weight: 700;
+    color: var(--color-danger-ink);
+  }
+  .tender__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-4);
+  }
+  .tender__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 44px;
+    font-weight: 700;
+  }
+  .tenders__notes {
+    display: grid;
+    gap: var(--s-2);
+    font-size: var(--text-sm);
+  }
+  .tenders__notes h2 {
+    font-size: var(--text-lg);
+  }
+  .tenders__notes ul {
+    margin: 0;
+    padding-left: var(--s-4);
+    display: grid;
+    gap: var(--s-1);
+  }
+</style>
