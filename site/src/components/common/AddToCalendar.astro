@@ -1,0 +1,41 @@
+---
+/**
+ * "Pôr na agenda" (ADR 0044): Google Agenda with the item filled in, or the
+ * .ics file for the phone's own calendar (iPhone, Samsung, Outlook).
+ */
+import Icon from './Icon.astro';
+import { googleCalendarUrl, type CalendarItem } from '../../lib/calendar-file';
+
+interface Props {
+  item: CalendarItem;
+  /** Site path of the .ics file. */
+  file: string;
+}
+const { item, file } = Astro.props;
+---
+<p class="add-cal">
+  <span>Pôr na agenda:</span>
+  <a href={googleCalendarUrl(item)} rel="noopener" target="_blank">Google Agenda <Icon name="external" size={14} label="abre em outra aba" /></a>
+  <a href={file} download>Outras agendas</a>
+</p>
+
+<style>
+  .add-cal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--s-3);
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+  .add-cal span {
+    color: var(--color-ink-soft);
+  }
+  .add-cal a {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 44px;
+    font-weight: 700;
+  }
+</style>
