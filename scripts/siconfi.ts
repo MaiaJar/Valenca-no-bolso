@@ -7,6 +7,14 @@ import type { FinanceYear } from '../site/src/schemas/finances.ts';
 export const API = 'https://apidatalake.tesouro.gov.br/ords/siconfi/tt';
 export const VALENCA = 3306107;
 
+/** Neighbouring municipalities compared on the money page (ADR 0039): IBGE code and the name SICONFI gives. */
+export const NEIGHBOURS = [
+  { ibge: 3306107, name: 'Valença' },
+  { ibge: 3300308, name: 'Barra do Piraí' },
+  { ibge: 3306206, name: 'Vassouras' },
+  { ibge: 3304409, name: 'Rio das Flores' },
+];
+
 export interface Row {
   exercicio: number;
   populacao: number;
@@ -66,7 +74,7 @@ export function fromRreo(rows: Row[], bimester: number, source: string): Finance
   return { ...build(liq[0].exercicio, liq[0].populacao, list), report: 'RREO', bimester, source };
 }
 
-export const dcaUrl = (year: number) =>
-  `${API}/dca?an_exercicio=${year}&no_anexo=DCA-Anexo%20I-E&id_ente=${VALENCA}`;
+export const dcaUrl = (year: number, ente: number = VALENCA) =>
+  `${API}/dca?an_exercicio=${year}&no_anexo=DCA-Anexo%20I-E&id_ente=${ente}`;
 export const rreoUrl = (year: number, bimester: number) =>
   `${API}/rreo?an_exercicio=${year}&nr_periodo=${bimester}&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=${VALENCA}`;

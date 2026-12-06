@@ -36,17 +36,18 @@ jobs:
           git checkout -B "$BRANCH"
           npx tsx scripts/fetch-finances.ts | tee "$RUNNER_TEMP/report.txt"
           npx tsx scripts/fetch-contracts.ts | tee -a "$RUNNER_TEMP/report.txt"
+          npx tsx scripts/fetch-neighbours.ts | tee -a "$RUNNER_TEMP/report.txt"
           npm run validate && npx tsx --test tests/finances.test.ts tests/district-contracts.test.ts
       - name: Print (dry run)
         if: inputs.dry_run
-        run: cat data/district-contracts.json
+        run: cat data/finances-neighbours.json
       - name: Commit and open the review issue
         if: ${{ !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # fetchedAt changes every run; only a change in the numbers is news.
-          git add data/finances.json data/district-contracts.json
+          git add data/finances.json data/district-contracts.json data/finances-neighbours.json
           if git diff --cached --quiet -I '"fetchedAt"' -I '"to":'; then echo "Nada novo."; exit 0; fi
           git commit -q -m "Finanças: dados novos do SICONFI e do PNCP"
           git push --force origin "$BRANCH"
