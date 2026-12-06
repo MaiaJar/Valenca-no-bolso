@@ -22,7 +22,8 @@ const record = (over: Record<string, unknown> = {}) => ({
 test('local bodies get a plain name; others keep the official one', () => {
   assert.equal(buyerName('MUNICIPIO DE VALENCA'), 'Prefeitura de Valença');
   assert.equal(buyerName('CÂMARA MUNICIPAL DE VALENÇA'), 'Câmara Municipal de Valença');
-  assert.equal(buyerName('COMANDO DO EXERCITO'), 'COMANDO DO EXERCITO');
+  assert.equal(buyerName('COMANDO DO EXERCITO'), 'Exército Brasileiro');
+  assert.equal(buyerName('FUNDACAO X'), 'FUNDACAO X');
 });
 
 test('open purchases, soonest closing first, with the PNCP page link', () => {
