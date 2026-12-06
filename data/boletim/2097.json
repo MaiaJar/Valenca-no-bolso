@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "edition": 2097,
+  "date": "2026-05-28",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2097.pdf",
+  "otherUrls": [],
+  "pages": 6,
+  "readAt": "2026-12-05",
+  "acts": [
+    {
+      "id": "2097-001",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 1500.0
+    },
+    {
+      "id": "2097-002",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 1760.0
+    },
+    {
+      "id": "2097-003",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 2400.0
+    },
+    {
+      "id": "2097-004",
+      "page": 4,
+      "kind": "procurement",
+      "title": "EXTRATO DE TERMO DE CONTRATO DE ADESÃO A ATA DE REGISTRO DE PREÇOS DO CONSÓRCIO INTERMUNICIPAL DE SAÚDE DO ALTO RIO PARDO.",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de material médico hospitalar para atender as demandas do Município.",
+      "amountBRL": 1935055.18
+    },
+    {
+      "id": "2097-005",
+      "page": 4,
+      "kind": "procurement",
+      "title": "EXTRATO DE TERMO DE CONTRATO DE ADESÃO A ATA DE REGISTRO DE PREÇOS DO CONSÓRCIO INTERMUNICIPAL DE SAÚDE DO ALTO RIO PARDO.",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de material médico hospitalar para atender as demandas do Município.",
+      "amountBRL": 6930544.79
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "edition": 2100,
+  "date": "2026-06-03",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2100.pdf",
+  "otherUrls": [],
+  "pages": 24,
+  "readAt": "2026-12-05",
+  "acts": [
+    {
+      "id": "2100-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE DECISÃO ADMINISTRATIVA",
+      "section": "ATOS DO PODER EXECUTIVO",
+      "subject": "Apuração de suposto descumprimento de atribuições funcionais.",
+      "amountBRL": 5000.0
+    },
+    {
+      "id": "2100-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO DE CONFISSÃO DE DÍVIDA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Reconhecimento de dívida referente à locação e manutenção de relógios eletrônicos de ponto, com leitor facial, no período de 01/03/2026 a 28/05/2026.",
+      "amountBRL": 92561.01
+    },
+    {
+      "id": "2100-003",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 3200.0
+    },
+    {
+      "id": "2100-004",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada na Manutenção Preventiva de 50 a 2000 horas da mini carregadeira BobCat S570 para atender a Prefeitura Municipal de Valença para servir a Secretaria Municipal de Serviço Publico.",
+      "amountBRL": 43241.94
+    },
+    {
+      "id": "2100-005",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO TERMO DE AUTORIZAÇÃO DE USO DE ESPAÇO PÚBLICO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "USO DE ESPAÇO PÚBLICO - PRAÇA VISCONDE DO RIO PRETO, CENTRO, FAN FEST JARDIM DE CIMA, NOS JOGOS DO BRASIL NO PERÍODO DA COPA",
+      "amountBRL": 1162.34
+    },
+    {
+      "id": "2100-006",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO TERMO DE AUTORIZAÇÃO DE USO DE ESPAÇO PÚBLICO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "USO DE ESPAÇO PÚBLICO - PRAÇA VISCONDE DO RIO PRETO, CENTRO, PARA REALIZAÇÃO DA 5ª FESTA DO QUEIJO DE VALENÇA, NO PERÍODO DE 04 A 07/06/2026",
+      "amountBRL": 1162.34
+    },
+    {
+      "id": "2100-007",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DO TERMO DE AUTORIZAÇÃO DE USO DE",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2100-008",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 78, DE 26 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2100-009",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 227, DE 18 DE MARÇO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2100-010",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 424, DE 28 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2100-011",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 425, DE 28 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2100-012",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 426, DE 28 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2100-013",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 432, DE 1º DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2100-014",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 433, DE 1º DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2100-015",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 434, DE 2 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2100-016",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 435, DE 2 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2100-017",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 028, DE 02 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2100-018",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 029, DE 03 DE JUNHO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2100-019",
+      "page": 7,
+      "kind": "decree",
+      "title": "DECRETO Nº 117, DE 28 DE MAIO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+    },
+    {
+      "id": "2100-020",
+      "page": 8,
+      "kind": "decree",
+      "title": "DECRETO Nº 118, DE 28 DE MAIO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+    },
+    {
+      "id": "2100-021",
+      "page": 8,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2100-022",
+      "page": 9,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2100-023",
+      "page": 11,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2100-024",
+      "page": 13,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2100-025",
+      "page": 13,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL CLASSIFICAÇÃO PRELIMINAR, APÓS PROVA PRÁTICA",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2100-026",
+      "page": 15,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL CLASSIFICAÇÃO PRELIMINAR, APÓS PROVA PRÁTICA",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2100-027",
+      "page": 17,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL CLASSIFICAÇÃO PRELIMINAR, APÓS PROVA PRÁTICA",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2100-028",
+      "page": 19,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL CLASSIFICAÇÃO PRELIMINAR, APÓS PROVA PRÁTICA",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2100-029",
+      "page": 21,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL CLASSIFICAÇÃO PRELIMINAR, APÓS PROVA PRÁTICA",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2100-030",
+      "page": 23,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO ADITIVO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Prorrogação da vigência do Contrato Administrativo nº 036/2025, cujo objeto consiste na prestação de serviços técnicos especializados de sonorização (áudio e vídeo) para atendimento às sessões ordinárias, extraordinárias, audiências públicas, solenidades, sessões itinerantes e demais eventos…",
+      "amountBRL": 28341.32
+    },
+    {
+      "id": "2100-031",
+      "page": 23,
+      "kind": "procurement",
+      "title": "AVISO DE CONTRATAÇÃO DIRETA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "contratação direta de empresa especializada ou profissional habilitado para prestação de serviço de instalação de 01 (um) aparelho de ar-condicionado de 12.000 BTUs, adquirido no âmbito do Processo Administrativo nº 160/2026, a ser instalado na cozinha/copa da Câmara Municipal de Valença/RJ.",
+      "amountBRL": 3591.3
+    },
+    {
+      "id": "2100-032",
+      "page": 23,
+      "kind": "procurement",
+      "title": "AVISO DE CONTRATAÇÃO DIRETA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada na prestação de serviços gráficos para confecção e fornecimento de 500 (quinhentas) capas de processo em papel 180g, 1.500 (mil e quinhentos) envelopes pardos personalizados, 2.000 (dois mil) envelopes sem impressão em diferentes formatos, 1.000 (mil) envelopes…",
+      "amountBRL": 10050.0
+    },
+    {
+      "id": "2100-033",
+      "page": 24,
+      "kind": "procurement",
+      "title": "AVISO DE CONTRATAÇÃO DIRETA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada para prestação de serviço de ornamentação e ambientação institucional do stand da Câmara Municipal de Valença/RJ na 19ª Exposição Agropecuária de Valença + Dia de Campo 2026, a ser realizada no período de 14 a 17 de maio de 2026, contemplando a disponibilização…",
+      "amountBRL": 11500.0
+    },
+    {
+      "id": "2100-034",
+      "page": 24,
+      "kind": "procurement",
+      "title": "AVISO DE CONTRATAÇÃO DIRETA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de 01 (um) nobreak com capacidade mínima de 3200VA, destinado ao atendimento das demandas operacionais e administrativas da Câmara Municipal de Valença/RJ .",
+      "amountBRL": 6250.0
+    }
+  ]
+}

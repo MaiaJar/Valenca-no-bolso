@@ -141,7 +141,9 @@
       "page": 9,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 056/SME/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação chama professores e auxiliar de serviços educacionais para comparecer à SME no dia 21 de setembro de 2026, com horários entre 9h e 9h30min. O não comparecimento elimina o candidato do processo.",
+      "topic": "educacao"
     },
     {
       "id": "2150-017",
@@ -155,7 +157,9 @@
       "page": 9,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 056/PMV/2026 DA CONVOCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação exige que candidatos apresentem documentos pessoais e comprovantes de escolaridade e antecedentes criminais, sob pena de eliminação.",
+      "topic": "administracao"
     },
     {
       "id": "2150-019",
@@ -194,7 +198,9 @@
       "page": 10,
       "kind": "notice",
       "title": "EDITAL Nº 003/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o Edital nº 003/PMV/2025 pela Prefeitura de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2150-024",
@@ -231,5 +237,7 @@
       "summary": "Esta lei autoriza a abertura de crédito adicional suplementar no valor de R$ 46.625,00 para a manutenção da Secretaria de Desenvolvimento Econômico, Indústria, Comércio e Serviços. Os recursos são obtidos por meio da anulação de dotação do orçamento vigente.",
       "topic": "financas-e-orcamento"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-05",
+  "summaryModel": "gemini-flash-lite-latest"
 }

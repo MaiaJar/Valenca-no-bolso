@@ -12,7 +12,9 @@
       "page": 3,
       "kind": "selection",
       "title": "CONVOCAÇÃO Nº 01/2026 CONCESSÃO DE LICENÇA",
-      "section": "ATOS DO PODER EXECUTIVO"
+      "section": "ATOS DO PODER EXECUTIVO",
+      "summary": "O Departamento de Trânsito convoca todos os permissionários de táxi para uma reunião pública sobre o uso de taxímetro no dia 04 de setembro de 2026, às 14 horas, na Secretaria de Ordem Pública. A Secretaria Municipal de Meio Ambiente também concedeu licenças ambientais para troca de tanques em posto de combustível, implantação de loteamento e execução de passarela para pedestres.",
+      "topic": "transito-e-transporte"
     },
     {
       "id": "2140-002",
@@ -239,7 +241,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 213, DE 27 DE AGOSTO DE 2026",
       "section": "DECRETOS",
-      "subject": "ALTERA O DECRETO Nº. 46, DE 25 DE FEVEREIRO DE 2025 QUE, ““REGULAMENTA O SISTEMA DE REGISTRO DE PREÇOS-SRP, NO ÂMBITO DA ADMINISTRAÇÃO PÚBLICA MUNICIPAL DIRETA, AUTÁRQUICA E FUNDACIONAL E DÁ OUTRAS PROVIDÊNCIAS."
+      "subject": "ALTERA O DECRETO Nº. 46, DE 25 DE FEVEREIRO DE 2025 QUE, ““REGULAMENTA O SISTEMA DE REGISTRO DE PREÇOS-SRP, NO ÂMBITO DA ADMINISTRAÇÃO PÚBLICA MUNICIPAL DIRETA, AUTÁRQUICA E FUNDACIONAL E DÁ OUTRAS PROVIDÊNCIAS.",
+      "summary": "Este decreto altera a norma sobre o Sistema de Registro de Preços municipal, permitindo que a administração pública adira a atas de consórcios públicos de outros estados ou do Distrito Federal. A medida entra em vigor na data de sua publicação em 27 de agosto de 2026.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2140-032",
@@ -255,7 +259,9 @@
       "kind": "decree",
       "title": "DECRETO Nº. 216, DE 27 DE AGOSTO",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre correlatas."
+      "subject": "Dispõe sobre correlatas.",
+      "summary": "O decreto abre um crédito especial no valor de R$ 1.700.000,00 para despesas com o custeio dos serviços de atenção primária à saúde. Os recursos são provenientes da Portaria GM/MS nº 11.414.",
+      "topic": "saude"
     },
     {
       "id": "2140-034",
@@ -263,7 +269,9 @@
       "kind": "decree",
       "title": "DECRETO Nº. 217, DE 27 DE AGOSTO",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre correlatas."
+      "subject": "Dispõe sobre correlatas.",
+      "summary": "Este decreto abre um crédito especial no valor de R$ 2.900.000,00 para custeio da atenção especializada em saúde. Os recursos são provenientes de portaria federal.",
+      "topic": "saude"
     },
     {
       "id": "2140-035",
@@ -271,7 +279,9 @@
       "kind": "decree",
       "title": "DECRETO Nº. 218, DE 27 DE AGOSTO",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre correlatas."
+      "subject": "Dispõe sobre correlatas.",
+      "summary": "O decreto abre um crédito especial no valor de R$ 2.900.000,00 para custeio da atenção especializada à saúde. Os recursos são provenientes da Portaria GM/MS nº 11.570 de 2026.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2140-036",
