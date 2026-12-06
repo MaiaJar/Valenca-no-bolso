@@ -8,6 +8,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import raw from '../../../data/finances.json';
 import rawDistricts from '../../../data/district-contracts.json';
+import rawNeighbours from '../../../data/finances-neighbours.json';
+import { FinancesNeighboursSchema } from '../schemas/finances-neighbours';
 import { DistrictContractsSchema } from '../schemas/district-contracts';
 import { FinancesSchema } from '../schemas/finances';
 import { money, perPerson, share, change, periodLabel, FUNCTION_NOTES } from '../lib/finances';
@@ -15,6 +17,9 @@ import { formatDate } from '../lib/format';
 
 const data = FinancesSchema.parse(raw);
 const places = DistrictContractsSchema.parse(rawDistricts);
+// Valença and its neighbours, per person (ADR 0039).
+const neighbours = FinancesNeighboursSchema.parse(rawNeighbours);
+const COMPARE = ['Saúde', 'Educação', 'Assistência Social', 'Urbanismo', 'Administração'];
 // A contract that names two districts is counted once in the share.
 const placesUnique = new Map(places.districts.flatMap((d) => d.contracts).map((c) => [c.id, c.value]));
 const placesShare = share([...placesUnique.values()].reduce((n, v) => n + v, 0), places.all.value);
@@ -174,6 +179,48 @@ const first3Share = share(first3.reduce((s, f) => s + f.value, 0), main.total);
       </ul>
     </section>
 
+    <section class="money__year" aria-labelledby="vizinhas">
+      <h2 id="vizinhas">Valença e as cidades vizinhas em {neighbours.year}</h2>
+      <p class="money__intro">
+        Quanto cada prefeitura gastou por habitante em {neighbours.year}, pelos mesmos relatórios do Tesouro Nacional.
+        Cidades menores costumam gastar mais por habitante, porque alguns custos existem em qualquer tamanho de cidade.
+        Gastar mais ou menos não diz, sozinho, se o serviço é melhor.
+      </p>
+      <div class="money__scroll" role="region" aria-labelledby="vizinhas" tabindex="0">
+        <table class="money__table">
+          <thead>
+            <tr>
+              <th scope="col">Cidade</th>
+              <th scope="col">Total</th>
+              {COMPARE.map((f) => <th scope="col">{f}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {neighbours.cities.map((c) => (
+              <tr class:list={{ 'is-home': c.ibge === data.entity.ibge }}>
+                <th scope="row">
+                  {c.name}
+                  <span class="money__meta">{c.population.toLocaleString('pt-BR')} hab.</span>
+                </th>
+                <td>{perPerson(c.total, c.population)}</td>
+                {COMPARE.map((f) => <td>{perPerson(c.functions[f] ?? 0, c.population)}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="money__meta">
+        Valores por habitante, em reais, de despesa liquidada. População informada por cada prefeitura ao Tesouro. Fontes:{' '}
+        {neighbours.cities.map((c, i) => (
+          <>
+            {i > 0 && ', '}
+            <a href={c.source} rel="noopener">DCA {neighbours.year} de {c.name}</a>
+          </>
+        ))}
+        .
+      </p>
+    </section>
+
     <section class="money__how" aria-labelledby="como-ler">
       <h2 id="como-ler">Como ler estes números</h2>
       <ul>
@@ -220,6 +267,39 @@ const first3Share = share(first3.reduce((s, f) => s + f.value, 0), main.total);
   }
   .money__head,
   .money__year,
+  .money__scroll {
+    overflow-x: auto;
+  }
+  .money__table {
+    width: 100%;
+    min-width: 36rem;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .money__table th,
+  .money__table td {
+    padding: var(--s-2) var(--s-3);
+    text-align: right;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .money__table thead th {
+    font-size: var(--text-sm);
+    vertical-align: bottom;
+    white-space: normal;
+  }
+  .money__table th[scope='row'],
+  .money__table thead th:first-child {
+    text-align: left;
+  }
+  .money__table th[scope='row'] .money__meta {
+    display: block;
+    font-weight: 400;
+  }
+  .money__table tr.is-home {
+    background: var(--color-surface);
+    font-weight: 700;
+  }
   .money__how {
     display: grid;
     gap: var(--s-4);
