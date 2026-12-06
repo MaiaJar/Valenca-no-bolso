@@ -9,7 +9,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/common/Icon.astro';
 import { formatDate } from '../lib/format';
-import { brl, explanation, groupActs, latest, pdfPage, readable, TOPIC_LABELS } from '../lib/boletim';
+import { brl, editionMonths, explanation, groupActs, latest, presentGroups, pdfPage, readable, TOPIC_LABELS } from '../lib/boletim';
 
 const PORTAL = 'https://valenca.rj.gov.br/page/92c714d1-b4c7-4805-b8e3-16d6d8bf1dae/boletins-oficiais';
 const editions = (await getCollection('boletim')).map((e) => e.data).sort((a, b) => b.edition - a.edition);
@@ -17,6 +17,8 @@ const newest = editions[0];
 const selections = latest(editions, ['selection', 'notice'], 6);
 const laws = latest(editions, ['law'], 6);
 const hasSummaries = editions.some((e) => e.acts.some((a) => a.summary));
+const months = editionMonths(editions);
+const kinds = presentGroups(editions);
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 ---
 <BaseLayout
@@ -79,8 +81,26 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 
           <section aria-labelledby="edicoes" class="boletim__editions">
             <h2 id="edicoes">Edição por edição</h2>
+            <form class="filter" id="boletim-filtro" hidden>
+              <div class="filter__field">
+                <label for="filtro-tipo">Tipo de ato</label>
+                <select id="filtro-tipo" name="tipo">
+                  <option value="">Todos</option>
+                  {kinds.map((k) => <option value={k.id}>{k.title}</option>)}
+                </select>
+              </div>
+              <div class="filter__field">
+                <label for="filtro-mes">Mês</label>
+                <select id="filtro-mes" name="mes">
+                  <option value="">Todos</option>
+                  {months.map((m) => <option value={m.value}>{m.label}</option>)}
+                </select>
+              </div>
+              <button type="reset" class="filter__clear">Limpar</button>
+              <p class="filter__status" role="status" aria-live="polite"></p>
+            </form>
             {editions.map((edition, index) => (
-              <details class="edition" open={index === 0}>
+              <details class="edition" open={index === 0} data-month={edition.date.slice(0, 7)}>
                 <summary>
                   <span class="edition__number">nº {edition.edition}</span>
                   <span>{formatDate(edition.date)}</span>
@@ -95,7 +115,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
                 </p>
                 {groupActs(edition.acts).map((group) =>
                   group.id === 'pessoas' ? (
-                    <div class="group">
+                    <div class="group" data-group={group.id} data-count={group.acts.length}>
                       <h3 id={`ed-${edition.edition}-${group.id}`}>{group.title}, edição {edition.edition}</h3>
                       <p class="group__people">
                         {plural(group.acts.length, 'ato', 'atos')} sobre servidores e contratados, a partir da{' '}
@@ -104,7 +124,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
                       </p>
                     </div>
                   ) : (
-                    <div class="group">
+                    <div class="group" data-group={group.id} data-count={group.acts.length}>
                       <h3 id={`ed-${edition.edition}-${group.id}`}>{group.title}, edição {edition.edition}</h3>
                       <ul class="acts">
                         {group.acts.map((act) => (
@@ -155,9 +175,68 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 </BaseLayout>
 
 <script>
+  // Filter by kind of act and month. Without JavaScript the form stays hidden
+  // and every edition is listed. The choice goes in the address (?tipo=&mes=)
+  // so a filtered list can be shared; nothing is stored or sent anywhere.
+  const form = document.getElementById('boletim-filtro') as HTMLFormElement | null;
+  const editions = [...document.querySelectorAll<HTMLDetailsElement>('details.edition')];
+  const firstOpen = editions.map((d) => d.open);
+
+  function apply(fromUser: boolean) {
+    if (!form) return;
+    const tipo = (form.elements.namedItem('tipo') as HTMLSelectElement).value;
+    const mes = (form.elements.namedItem('mes') as HTMLSelectElement).value;
+    let shownEditions = 0;
+    let shownActs = 0;
+    editions.forEach((details, i) => {
+      let acts = 0;
+      details.querySelectorAll<HTMLElement>('.group').forEach((g) => {
+        const match = !tipo || g.dataset.group === tipo;
+        g.hidden = !match;
+        if (match) acts += Number(g.dataset.count);
+      });
+      const show = (!mes || details.dataset.month === mes) && acts > 0;
+      details.hidden = !show;
+      if (show) {
+        shownEditions++;
+        shownActs += acts;
+      }
+      details.open = tipo || mes ? show && (Boolean(tipo) || shownEditions === 1) : firstOpen[i];
+    });
+    const status = form.querySelector('.filter__status')!;
+    const ed = `${shownEditions} ${shownEditions === 1 ? 'edição' : 'edições'}`;
+    const at = `${shownActs} ${shownActs === 1 ? 'ato' : 'atos'}`;
+    status.textContent = tipo || mes ? (shownEditions ? `${ed}, ${at}.` : 'Nenhuma edição com esse filtro.') : '';
+    if (fromUser) {
+      const params = new URLSearchParams();
+      if (tipo) params.set('tipo', tipo);
+      if (mes) params.set('mes', mes);
+      const query = params.toString();
+      history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
+    }
+  }
+
+  if (form) {
+    const params = new URLSearchParams(location.search);
+    for (const name of ['tipo', 'mes']) {
+      const select = form.elements.namedItem(name) as HTMLSelectElement;
+      const value = params.get(name);
+      if (value && [...select.options].some((o) => o.value === value)) select.value = value;
+    }
+    form.hidden = false;
+    form.addEventListener('change', () => apply(true));
+    form.addEventListener('reset', () => setTimeout(() => apply(true)));
+    form.addEventListener('submit', (e) => e.preventDefault());
+    apply(false);
+  }
+
   // Search results and shared links point inside a closed edition: open it.
   function openTarget() {
     const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (target && form && target.closest('[hidden]')) {
+      form.reset();
+      apply(true);
+    }
     const details = target?.closest('details');
     if (target && details && !details.open) {
       details.open = true;
@@ -237,6 +316,55 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
   .boletim__editions {
     display: grid;
     gap: var(--s-2);
+  }
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--s-3) var(--s-4);
+    padding-block: var(--s-3) var(--s-4);
+  }
+  .filter[hidden],
+  .edition[hidden],
+  .group[hidden] {
+    display: none;
+  }
+  .filter__field {
+    display: grid;
+    gap: var(--s-1);
+    flex: 1 1 14rem;
+  }
+  .filter label {
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+  .filter select {
+    min-height: 44px;
+    padding-inline: var(--s-3);
+    font: inherit;
+    color: var(--color-ink);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+  .filter__clear {
+    min-height: 44px;
+    padding-inline: var(--s-4);
+    font: inherit;
+    font-weight: 700;
+    color: var(--color-ink);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .filter__status {
+    flex-basis: 100%;
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .filter__status:empty {
+    display: none;
   }
   .edition {
     border-bottom: 1px solid var(--color-border);

@@ -13,6 +13,29 @@ export const KIND_GROUPS = [
   { id: 'outros', title: 'Outros', kinds: ['other'] },
 ] as const;
 
+const MONTH_NAMES = [
+  'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+  'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro',
+];
+
+/** Months that have editions, newest first: { value: '2026-10', label: 'outubro de 2026', editions: 14 }. */
+export function editionMonths(editions: { date: string }[]) {
+  const count = new Map<string, number>();
+  for (const e of editions) count.set(e.date.slice(0, 7), (count.get(e.date.slice(0, 7)) ?? 0) + 1);
+  return [...count]
+    .sort(([a], [b]) => b.localeCompare(a))
+    .map(([value, editions]) => {
+      const [y, m] = value.split('-');
+      return { value, label: `${MONTH_NAMES[Number(m) - 1]} de ${y}`, editions };
+    });
+}
+
+/** Kind groups that appear in at least one edition, in page order, with how many acts each has. */
+export function presentGroups(editions: { acts: BoletimAct[] }[]) {
+  const all = editions.flatMap((e) => e.acts);
+  return groupActs(all).map(({ id, title, acts }) => ({ id, title, count: acts.length }));
+}
+
 /** Link straight to the page of the act inside the PDF. */
 export function pdfPage(url: string, page: number): string {
   return `${url}#page=${page}`;
