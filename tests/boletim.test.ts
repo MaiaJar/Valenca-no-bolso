@@ -96,3 +96,22 @@ test('a law published twice appears once, newest number first', () => {
   assert.equal(out[1].act.summary, 'Cria o programa.');
   assert.equal(out[1].alsoIn.length, 1);
 });
+
+import { editionMonths, presentGroups } from '../site/src/lib/boletim.ts';
+
+test('months with editions, newest first, and the kinds that appear', () => {
+  const eds = [{ date: '2026-07-03' }, { date: '2026-10-29' }, { date: '2026-07-20' }];
+  assert.deepEqual(editionMonths(eds), [
+    { value: '2026-10', label: 'outubro de 2026', editions: 1 },
+    { value: '2026-07', label: 'julho de 2026', editions: 2 },
+  ]);
+  const acts = [
+    { id: '1-001', page: 1, kind: 'decree', title: 'DECRETO' },
+    { id: '1-002', page: 1, kind: 'contract', title: 'EXTRATO' },
+    { id: '1-003', page: 1, kind: 'law', title: 'LEI' },
+  ];
+  assert.deepEqual(presentGroups([{ acts }] as never), [
+    { id: 'normas', title: 'Leis, decretos e resoluções', count: 2 },
+    { id: 'gastos', title: 'Compras, contratos e convênios', count: 1 },
+  ]);
+});
