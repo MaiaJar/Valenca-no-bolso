@@ -8,6 +8,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/common/Icon.astro';
+import FollowFeed from '../components/common/FollowFeed.astro';
 import { formatDate } from '../lib/format';
 import { brl, editionMonths, explanation, groupActs, latest, presentGroups, pdfPage, readable, TOPIC_LABELS } from '../lib/boletim';
 
@@ -24,6 +25,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 <BaseLayout
   title="Boletim Oficial explicado"
   description="As edições do Boletim Oficial de Valença separadas por assunto: concursos, leis, decretos, compras e contratos, com link para a página do PDF."
+  feed={{ title: 'Boletim Oficial de Valença, explicado', href: `${import.meta.env.BASE_URL}boletim/feed.xml` }}
 >
   <div class="container boletim">
     <header class="boletim__head">
@@ -41,6 +43,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
           </p>
         )
       }
+      <FollowFeed href={`${import.meta.env.BASE_URL}boletim/feed.xml`} what="as novas edições" />
     </header>
 
     {
@@ -100,7 +103,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
               <p class="filter__status" role="status" aria-live="polite"></p>
             </form>
             {editions.map((edition, index) => (
-              <details class="edition" open={index === 0} data-month={edition.date.slice(0, 7)}>
+              <details class="edition" id={`ed-${edition.edition}`} open={index === 0} data-month={edition.date.slice(0, 7)}>
                 <summary>
                   <span class="edition__number">nº {edition.edition}</span>
                   <span>{formatDate(edition.date)}</span>
