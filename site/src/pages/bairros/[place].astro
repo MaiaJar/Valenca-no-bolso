@@ -3,7 +3,9 @@
  * One page per place of the waste collection table (ADR 0038): collection days,
  * the health unit named after the place, emergency numbers and links to the
  * daily pages. Shareable and found by the site search ("coleta Cambota").
+ * It also prints as a one-page sheet for the fridge (ADR 0053).
  */
+import QRCode from 'qrcode';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BusNext from '../../components/bus/BusNext.astro';
@@ -43,6 +45,9 @@ const trips = buildTrips(
 );
 const busFrom = departurePoint(trips, schedule.place);
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+// Printed sheets point back to the page, where the data stays current.
+const qr = await QRCode.toString(pageUrl, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#000000', light: '#ffffff' } });
+const shortUrl = pageUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
 ---
 <BaseLayout
   title={`${schedule.place}: coleta de lixo e posto de saúde`}
@@ -55,7 +60,9 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
       <div class="place__actions">
         <button type="button" class="place__mine" data-mine hidden>Guardar como meu bairro</button>
         <WhatsAppLink text={`${schedule.place}: coleta de lixo e posto de saúde em ${pageUrl}`} label="Mandar no WhatsApp" size="small" />
+        <button type="button" class="place__print" data-print hidden>Imprimir folha do bairro</button>
       </div>
+      <p class="place__print-title">Valença no Bolso: o essencial do bairro</p>
     </header>
 
     <section class="place__card" aria-labelledby="coleta">
@@ -109,6 +116,14 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
       </ul>
     </section>
 
+    <footer class="place__print-foot" aria-hidden="true">
+      <Fragment set:html={qr} />
+      <p>
+        <strong>Farmácia de plantão, ônibus e atualizações:</strong> aponte a câmera do celular aqui ou acesse {shortUrl}.
+        Coleta conferida em {formatDate(waste.source.checkedAt)}.
+      </p>
+    </footer>
+
     <nav class="place__more" aria-label="Também no site">
       <a href={href('/farmacias/')}>Farmácia de plantão hoje</a>
       <a href={href('/onibus/#proximos')}>Próximos ônibus</a>
@@ -137,6 +152,11 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
       button.textContent = mine ? 'Este é o seu bairro' : 'Guardar como meu bairro';
       button.setAttribute('aria-pressed', String(mine));
     };
+    const print = box.querySelector<HTMLButtonElement>('[data-print]');
+    if (print) {
+      print.hidden = false;
+      print.addEventListener('click', () => window.print());
+    }
     button?.addEventListener('click', () => {
       try {
         localStorage.setItem(KEY, place);
@@ -161,6 +181,26 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 </script>
 
 <style>
+  .place__print {
+    min-height: 44px;
+    padding-inline: var(--s-3);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-ink);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .place__print[hidden] {
+    display: none;
+  }
+  .place__print-title,
+  .place__print-foot {
+    display: none;
+  }
+
   .place {
     display: grid;
     gap: var(--s-6);
@@ -286,5 +326,96 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
     min-height: 44px;
     display: inline-flex;
     align-items: center;
+  }
+
+  /* One A4 sheet for the fridge (ADR 0053): what does not change from day to day. */
+  @media print {
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+    :global(.skip-link),
+    :global(.site-header),
+    :global(.site-footer),
+    :global(.report),
+    :global(.next),
+    .place__crumb,
+    .place__actions,
+    .place__today,
+    .place__more,
+    .place__source {
+      display: none !important;
+    }
+    :global(body) {
+      background: #fff !important;
+      color: #111 !important;
+      font-size: 14pt;
+    }
+    .place {
+      padding: 0;
+      gap: 6mm;
+      max-width: none;
+    }
+    .place__print-title {
+      display: block;
+      margin: 0;
+      font-size: 12pt;
+    }
+    .place h1 {
+      font-size: 30pt;
+    }
+    .place__card {
+      padding: 0;
+      background: none;
+      border-top: 1px solid #999;
+      border-radius: 0;
+      padding-top: 4mm;
+      break-inside: avoid;
+    }
+    .place__card h2 {
+      color: #111;
+      font-size: 17pt;
+    }
+    .place__days li {
+      background: none;
+      padding: 1mm 0;
+      font-size: 15pt;
+    }
+    .place__days li.is-today {
+      outline: none;
+      background: none;
+      font-weight: inherit;
+    }
+    .place__sos {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .place__sos a {
+      color: #111 !important;
+      background: none !important;
+      border: 2px solid #111;
+      text-decoration: none;
+    }
+    .place__units a {
+      color: #111;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .place__sos strong {
+      font-size: 22pt;
+    }
+    .place__print-foot {
+      display: grid;
+      grid-template-columns: 28mm 1fr;
+      align-items: center;
+      gap: 5mm;
+      padding-top: 4mm;
+      border-top: 1px solid #999;
+      font-size: 11pt;
+      break-inside: avoid;
+    }
+    .place__print-foot :global(svg) {
+      width: 28mm;
+      height: 28mm;
+    }
   }
 </style>
