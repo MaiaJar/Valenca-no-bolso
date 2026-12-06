@@ -1,7 +1,8 @@
-# Para onde vai o dinheiro (ADR 0020, 0022): reads the SICONFI API and the PNCP
-# contracts once a month and, when something changed, commits data/finances.json
-# and data/district-contracts.json to a review branch and opens or updates a
-# "financas" issue with a link to the PR. dry_run prints the data instead.
+# Para onde vai o dinheiro (ADR 0020, 0022, 0052): reads the SICONFI API and the
+# PNCP contracts once a month and, when something changed, commits the money data
+# (finances, district contracts, neighbours, recent contracts) to a review branch
+# and opens or updates a "financas" issue with a link to the PR. dry_run prints
+# the data instead.
 name: Finanças
 on:
   schedule:
@@ -47,7 +48,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # fetchedAt changes every run; only a change in the numbers is news.
-          git add data/finances.json data/district-contracts.json data/finances-neighbours.json
+          git add data/finances.json data/district-contracts.json data/finances-neighbours.json data/contratos-recentes.json
           if git diff --cached --quiet -I '"fetchedAt"' -I '"to":'; then echo "Nada novo."; exit 0; fi
           git commit -q -m "Finanças: dados novos do SICONFI e do PNCP"
           git push --force origin "$BRANCH"
