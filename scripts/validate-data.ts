@@ -109,6 +109,12 @@ export async function validateHolidays(): Promise<string[]> {
   return result.success ? [] : result.error.issues.map((i) => `holidays.json: ${i.path.join('.')}: ${i.message}`);
 }
 
+export async function validateTenders(): Promise<string[]> {
+  const { TendersSchema } = await import('../site/src/schemas/tenders.ts');
+  const result = TendersSchema.safeParse(JSON.parse(await readFile(new URL('../data/licitacoes.json', import.meta.url), 'utf8')));
+  return result.success ? [] : result.error.issues.map((i) => `licitacoes.json: ${i.path.join('.')}: ${i.message}`);
+}
+
 export async function validateNeighbours(): Promise<string[]> {
   const file = new URL('../data/finances-neighbours.json', import.meta.url).pathname;
   const result = FinancesNeighboursSchema.safeParse(JSON.parse(await readFile(file, 'utf8')));
@@ -156,7 +162,7 @@ export async function validateLawQuestions(): Promise<string[]> {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste()), ...(await validateFinances()), ...(await validateLaws()), ...(await validateLawQuestions()), ...(await validatePharmacyDuty()), ...(await validateWeatherAlerts()), ...(await validateNeighbours()), ...(await validateHolidays())];
+  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste()), ...(await validateFinances()), ...(await validateLaws()), ...(await validateLawQuestions()), ...(await validatePharmacyDuty()), ...(await validateWeatherAlerts()), ...(await validateNeighbours()), ...(await validateHolidays()), ...(await validateTenders())];
   if (errors.length) {
     console.error(`✗ ${errors.length} problem(s) in data/:\n  ` + errors.join('\n  '));
     process.exit(1);

@@ -1,0 +1,52 @@
+# Purchases open for bids in Valença, from the PNCP (ADR 0050).
+#
+# Every morning it reads the PNCP's public API for purchases of any public body
+# in Valença (Prefeitura, Câmara, federal units) that are still receiving
+# proposals, and writes data/licitacoes.json. When the file changes it commits
+# straight to main and starts the deploy, like the weather alerts: a deadline
+# copied from the official portal is only useful while it is still open.
+name: Licitações abertas
+on:
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/fetch-tenders.ts, scripts/pncp-tenders.ts, .github/workflows/licitacoes.yml]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: licitacoes
+  cancel-in-progress: false
+
+jobs:
+  licitacoes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - name: Read the PNCP
+        shell: bash
+        run: |
+          set -o pipefail
+          npx tsx scripts/fetch-tenders.ts | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Publish when they changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- data/licitacoes.json; then echo "Sem mudança nas licitações."; exit 0; fi
+          npm run validate
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/licitacoes.json
+          git commit -q -m "Licitações abertas em Valença atualizadas"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          # A push made with the job token does not start other workflows; a dispatch does.
+          gh workflow run deploy.yml --ref main
