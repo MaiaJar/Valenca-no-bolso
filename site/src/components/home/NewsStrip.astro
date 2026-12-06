@@ -1,0 +1,106 @@
+---
+/**
+ * "Novidades no site" (ADR 0048): what entered the site in the last 7 days,
+ * counted on the visitor's date so a page built days ago does not call old
+ * things new. Hidden without JavaScript, without git history or when nothing
+ * is new.
+ */
+import { getCollection } from 'astro:content';
+import { newsData } from '../../lib/news';
+import { todayInValenca } from '../../lib/dates';
+
+// First-commit dates written by scripts/added-dates.ts; missing file = no history = no strip.
+const generated = import.meta.glob<{ default: Record<string, string> }>('../../../.generated/added.json', { eager: true });
+const added = Object.values(generated)[0]?.default ?? {};
+const lawFiles = Object.keys(import.meta.glob('../../../../data/laws/lei-*-20[0-9][0-9].json')).map((p) => p.replace(/^(\.\.\/)+/, ''));
+const data = newsData(
+  added,
+  {
+    events: (await getCollection('events')).map((e) => e.data),
+    opportunities: (await getCollection('opportunities', ({ data }) => data.status !== 'draft')).map((e) => e.data),
+    editions: (await getCollection('boletim')).map((e) => e.data),
+    lawFiles,
+  },
+  todayInValenca(),
+);
+const base = import.meta.env.BASE_URL;
+const empty = Object.keys(added).length === 0;
+---
+{
+  !empty && (
+    <section class="news container--wide" aria-labelledby="novidades" data-news hidden>
+      <h2 id="novidades">Novidades no site nesta semana</h2>
+      <ul class="news__list" data-news-list></ul>
+    </section>
+  )
+}
+
+<script is:inline define:vars={{ data, base }}>
+  (() => {
+    const box = document.querySelector('[data-news]');
+    if (!box) return;
+    const fmt = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' });
+    const today = fmt.format(new Date());
+    const d = new Date(today + 'T12:00:00Z');
+    d.setUTCDate(d.getUTCDate() - 6);
+    const from = d.toISOString().slice(0, 10);
+    const recent = (list) => list.filter((x) => x.date >= from && x.date <= today);
+    const list = box.querySelector('[data-news-list]');
+    const item = (label, parts) => {
+      const li = document.createElement('li');
+      const strong = document.createElement('strong');
+      strong.textContent = label + ': ';
+      li.append(strong, ...parts);
+      list.append(li);
+    };
+    const link = (text, path) => {
+      const a = document.createElement('a');
+      a.href = base + path;
+      a.textContent = text;
+      return a;
+    };
+    const joinLinks = (links) => links.flatMap((a, i) => (i ? [', ', a] : [a]));
+
+    const agenda = recent(data.agenda);
+    if (agenda.length) item('Agenda', joinLinks(agenda.slice(0, 3).map((e) => link(e.title, 'agenda/'))).concat(agenda.length > 3 ? [` e mais ${agenda.length - 3}`] : []));
+    const opps = recent(data.opportunities);
+    if (opps.length) item('Oportunidades', joinLinks(opps.map((o) => link(o.title, `oportunidades/${o.slug}/`))));
+    const eds = recent(data.boletim).map((e) => e.edition).sort((a, b) => a - b);
+    if (eds.length) {
+      const text = eds.length === 1 ? `edição nº ${eds[0]}` : `${eds.length} edições, do nº ${eds[0]} ao nº ${eds[eds.length - 1]}`;
+      item('Boletim Oficial', [link(text, 'boletim/')]);
+    }
+    const laws = recent(data.laws).length;
+    if (laws) item('Leis da cidade', [link(laws === 1 ? '1 lei nova para consultar' : `${laws} leis novas para consultar`, 'leis/')]);
+    if (list.children.length) box.hidden = false;
+  })();
+</script>
+
+<style>
+  .news {
+    display: grid;
+    gap: var(--s-3);
+    padding-block: var(--s-6);
+  }
+  .news[hidden] {
+    display: none;
+  }
+  .news h2 {
+    font-size: var(--text-xl);
+  }
+  .news__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+    max-width: var(--measure);
+  }
+  .news__list :global(li) {
+    padding-block: var(--s-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .news__list :global(a) {
+    font-weight: 600;
+  }
+</style>
