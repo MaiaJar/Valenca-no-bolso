@@ -1,0 +1,89 @@
+---
+/**
+ * "Acompanhar sem cadastro" (ADR 0045): the feed address to paste into a
+ * feed reader app, with a copy button. No account, no e-mail.
+ */
+interface Props {
+  /** Site path of the feed. */
+  href: string;
+  what: string;
+}
+const { href, what } = Astro.props;
+const url = new URL(href, Astro.site).href;
+---
+<details class="follow">
+  <summary>Acompanhar {what} sem cadastro</summary>
+  <div class="follow__body">
+    <p>
+      Num aplicativo leitor de notícias (os que aceitam feed, também chamado de RSS), adicione este endereço. As
+      novidades chegam lá, sem e-mail e sem conta neste site.
+    </p>
+    <p class="follow__url">
+      <code>{url}</code>
+      <button type="button" data-copy={url} hidden>Copiar</button>
+    </p>
+  </div>
+</details>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.follow [data-copy]').forEach((button) => {
+    if (!navigator.clipboard) return;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        button.textContent = 'Copiado';
+      } catch {
+        button.textContent = 'Não deu para copiar';
+      }
+    });
+  });
+</script>
+
+<style>
+  .follow {
+    max-width: var(--measure);
+    font-size: var(--text-sm);
+  }
+  .follow summary {
+    display: list-item;
+    padding-block: var(--s-3);
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+  }
+  .follow__body {
+    display: grid;
+    gap: var(--s-2);
+    padding-bottom: var(--s-2);
+  }
+  .follow__url {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2);
+  }
+  .follow__url code {
+    overflow-wrap: anywhere;
+    padding: 2px var(--s-2);
+    background: var(--color-surface);
+    border-radius: var(--radius-sm);
+  }
+  .follow__url button {
+    min-height: 44px;
+    padding-inline: var(--s-4);
+    font: inherit;
+    font-weight: 700;
+    color: var(--color-ink);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .follow__url button[hidden] {
+    display: none;
+  }
+</style>

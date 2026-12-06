@@ -22,8 +22,10 @@ interface Props {
   redirectTo?: string;
   /** Include the page in the site search (Pagefind). Off for redirects, 404 and the search page. */
   searchable?: boolean;
+  /** Atom feed that follows this page (ADR 0045). */
+  feed?: { title: string; href: string };
 }
-const { title, description, theme = 'base', image, redirectTo, searchable = !redirectTo } = Astro.props;
+const { title, description, theme = 'base', image, redirectTo, searchable = !redirectTo, feed } = Astro.props;
 const canonical = new URL(redirectTo ?? Astro.url.pathname, Astro.site);
 const pageTitle = `${title} | ${SITE_NAME}`;
 // Every page gets a link preview: its own image, or the one of its section (ADR 0027).
@@ -64,6 +66,7 @@ const builtAt = new Date().toISOString();
     {imageUrl && <meta property="og:image:alt" content={title} />}
     <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    {feed && <link rel="alternate" type="application/atom+xml" title={feed.title} href={feed.href} />}
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
     <link rel="manifest" href={`${base}manifest.webmanifest`} />
     <link rel="apple-touch-icon" href={`${base}icons/apple-touch-icon.png`} />

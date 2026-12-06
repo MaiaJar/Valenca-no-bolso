@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NoteRow from '../../components/home/NoteRow.astro';
+import FollowFeed from '../../components/common/FollowFeed.astro';
 import { groupOpportunities } from '../../lib/digest';
 import { todayInValenca } from '../../lib/dates';
 
@@ -11,12 +12,14 @@ const groups = groupOpportunities(all, todayInValenca());
 <BaseLayout
   title="Oportunidades em Valença"
   description="Cursos gratuitos, concursos, editais e programas para quem mora em Valença (RJ), explicados de um jeito simples."
+  feed={{ title: 'Oportunidades em Valença', href: `${import.meta.env.BASE_URL}oportunidades/feed.xml` }}
 >
   <div class="container list">
     <h1>Oportunidades em Valença</h1>
     <p class="list__intro">
       Cursos gratuitos, concursos e editais explicados em linguagem simples, com o link da fonte oficial em cada página.
     </p>
+    <FollowFeed href={`${import.meta.env.BASE_URL}oportunidades/feed.xml`} what="as oportunidades" />
     {
       groups.map((g) => (
         <section aria-labelledby={g.id}>
