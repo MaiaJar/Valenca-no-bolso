@@ -8,10 +8,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/common/Icon.astro';
 import { THEMES } from '../lib/nav';
 import { href } from '../lib/format';
+import { GOATCOUNTER_CODE } from '../config';
 const base = import.meta.env.BASE_URL;
 
 // Words that always find something here, shown as ready-made searches so the
 // visitor sees at a glance what kind of thing the site covers (ADR 0054).
+// "Quero isso no site" sends the word only when tapped, as a GoatCounter
+// event (ADR 0055), so it exists only where the counter is switched on.
+const canAsk = Boolean(GOATCOUNTER_CODE);
 const EXAMPLES = ['farmácia', 'Conservatória', 'concurso', 'coleta', 'feriado'];
 ---
 <BaseLayout
@@ -56,6 +60,17 @@ const EXAMPLES = ['farmácia', 'Conservatória', 'concurso', 'coleta', 'feriado'
         <Icon name="search" size={18} /> <span>Procurar no Google Maps</span>
       </a>
       <p class="search__maps-note">Abre o Google Maps. Só quando você toca, o que você digitou vai para o Google.</p>
+      {
+        canAsk && (
+          <div class="search__want">
+            <button type="button" class="search__want-btn">Quero isso no site</button>
+            <p class="search__want-note" role="status" aria-live="polite">
+              Ao tocar, só a palavra que você buscou é enviada, sem nenhum dado seu. Assim a gente sabe o que as pessoas
+              querem encontrar aqui.
+            </p>
+          </div>
+        )
+      }
       <h3>O que tem no site</h3>
       <ul class="search__themes">
         {
@@ -89,6 +104,35 @@ const EXAMPLES = ['farmácia', 'Conservatória', 'concurso', 'coleta', 'feriado'
   const emptyTitle = document.getElementById('vazio-titulo');
   const maps = document.querySelector('.search__maps');
   const mapsLabel = maps.querySelector('span');
+  const wantBtn = document.querySelector('.search__want-btn');
+  const wantNote = document.querySelector('.search__want-note');
+  const wantDefault = wantNote ? wantNote.textContent : '';
+  const asked = new Set();
+  let wantTerm = '';
+
+  // The word goes to the visit counter as an event named "quero-no-site/<word>",
+  // only on this tap and with nothing else about the visitor (ADR 0055).
+  function setWant(term) {
+    if (!wantBtn) return;
+    wantTerm = term;
+    const done = asked.has(fold(term));
+    wantBtn.disabled = done;
+    wantBtn.textContent = done ? 'Pedido anotado' : 'Quero isso no site';
+    wantNote.textContent = done ? 'Obrigada! Seu pedido foi anotado.' : wantDefault;
+  }
+  if (wantBtn) {
+    wantBtn.addEventListener('click', () => {
+      const key = fold(wantTerm).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+      if (!key) return;
+      if (!window.goatcounter || typeof window.goatcounter.count !== 'function') {
+        wantNote.textContent = 'Não deu para enviar agora. Confira a internet e tente de novo, ou peça pelo Instagram @maia.jar.';
+        return;
+      }
+      window.goatcounter.count({ path: `quero-no-site/${key}`, title: wantTerm.slice(0, 60), event: true });
+      asked.add(fold(wantTerm));
+      setWant(wantTerm);
+    });
+  }
   let pagefind;
 
   // Pagefind forgives typos, so "sushi" brings pages about the SUS. A result
@@ -111,6 +155,7 @@ const EXAMPLES = ['farmácia', 'Conservatória', 'concurso', 'coleta', 'feriado'
     emptyTitle.textContent = `"${term}" ainda não está no Valença no Bolso`;
     maps.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${term} em Valença - RJ`)}`;
     mapsLabel.textContent = `Procurar "${term}" em Valença no Google Maps`;
+    setWant(term);
     empty.hidden = false;
   }
   let latest = 0;
@@ -372,6 +417,33 @@ const EXAMPLES = ['farmácia', 'Conservatória', 'concurso', 'coleta', 'feriado'
     text-decoration: none;
   }
   .search__maps-note {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .search__want {
+    display: grid;
+    gap: var(--s-2);
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--color-border);
+  }
+  .search__want-btn {
+    justify-self: start;
+    min-height: 48px;
+    padding-inline: var(--s-4);
+    font: inherit;
+    font-weight: 700;
+    color: var(--color-primary);
+    background: var(--color-bg);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .search__want-btn:disabled {
+    color: var(--color-ink-soft);
+    border-color: var(--color-border);
+    cursor: default;
+  }
+  .search__want-note {
     font-size: var(--text-sm);
     color: var(--color-ink-soft);
   }
