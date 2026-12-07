@@ -5,361 +5,729 @@
     "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar",
     "fileUrl": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2025_.zip",
     "year": 2025,
-    "checkedAt": "2026-12-07"
+    "checkedAt": "2026-12-07",
+    "contactsYear": 2024
   },
   "schools": [
     {
       "inep": "33097208",
       "name": "CIEP Municipal Professor Costa Junior",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "pre-escola",
+        "fundamental-1"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua José Tabet, 85",
+      "neighbourhood": "Chacrinha",
+      "cep": "27604-725",
+      "phone": "(24) 98863-9983"
     },
     {
       "inep": "33035415",
       "name": "CIEP Municipal Professor Luciano Gomes Ribeiro",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "pre-escola",
+        "fundamental-1"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Dom Rodolfo Pena, 357  A",
+      "neighbourhood": "Bairro de Fátima",
+      "cep": "27603-072"
     },
     {
       "inep": "33101477",
-      "name": "Centro Integrado Municipal de Educacao Especial Marcia Leite de Almeida",
+      "name": "Centro Integrado Municipal de Educação Especial Márcia Leite de Almeida",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "especial"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Gumercindo de Oliveira, 20",
+      "neighbourhood": "Centro",
+      "cep": "27600-011",
+      "phone": "(24) 2453-3004"
     },
     {
       "inep": "33200661",
-      "name": "Centro Municipal de Educacao Infantil Theresinha Souza do Valle",
+      "name": "Centro Municipal de Educação Infantil Theresinha Souza do Valle",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "creche",
+        "pre-escola"
+      ],
+      "district": "Santa Isabel do Rio Preto",
+      "area": "urbana",
+      "address": "Rua Coronel Leite Pinto, 167",
+      "neighbourhood": "Centro",
+      "cep": "27600-126",
+      "phone": "(24) 2457-1174"
     },
     {
       "inep": "33035555",
       "name": "Creche Mul Paulo Demarchi Gomes",
       "network": "municipal",
-      "stages": [],
-      "area": "rural"
+      "stages": [
+        "creche"
+      ],
+      "district": "Valença",
+      "area": "rural",
+      "address": "Rua São Jorge, 5",
+      "neighbourhood": "Chacrinha",
+      "cep": "27604-710",
+      "phone": "(24) 98122-4868"
     },
     {
       "inep": "33035539",
       "name": "Creche Mun Odilon Gomes",
       "network": "municipal",
-      "stages": [],
-      "area": "rural"
+      "stages": [
+        "creche"
+      ],
+      "district": "Valença",
+      "area": "rural",
+      "address": "Rua Phamphilo Tavares, 4",
+      "neighbourhood": "Biquinha",
+      "cep": "27601-880",
+      "phone": "(24) 2453-1544"
     },
     {
       "inep": "33223807",
       "name": "Creche Municipal Caic Djalma Macedo",
       "network": "municipal",
-      "stages": [],
-      "area": "rural"
+      "stages": [
+        "creche"
+      ],
+      "district": "Barão de Juparanã",
+      "area": "rural",
+      "address": "Rua Silvio Camargo, 14",
+      "neighbourhood": "Centro",
+      "cep": "27640-000"
     },
     {
       "inep": "33035504",
       "name": "Creche Municipal Doutor Alfredo Souza Lemos",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "creche"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Quintino Bocaiuva, 175",
+      "neighbourhood": "Torres Homem",
+      "cep": "27601-648"
     },
     {
       "inep": "33035520",
       "name": "Creche Municipal Maria Margarida Cardoso Macedo",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "creche"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua 27 de Janeiro, 57",
+      "neighbourhood": "Carambita",
+      "cep": "27603-737",
+      "phone": "(24) 2453-7614"
     },
     {
       "inep": "33035512",
-      "name": "Creche Municipal Maria da Conceicao de Souza Mattos",
+      "name": "Creche Municipal Maria da Conceição de Souza Mattos",
       "network": "municipal",
-      "stages": [],
-      "area": "rural"
+      "stages": [
+        "creche"
+      ],
+      "district": "Valença",
+      "area": "rural",
+      "address": "Rua Licinio Figueira, 178",
+      "neighbourhood": "Osorio",
+      "cep": "27604-125",
+      "phone": "(24) 99937-3052"
     },
     {
       "inep": "33035547",
       "name": "Creche Municipal Paulina Porto Silva",
       "network": "municipal",
-      "stages": [],
-      "area": "rural"
+      "stages": [
+        "creche"
+      ],
+      "district": "Valença",
+      "area": "rural",
+      "address": "Rodovia Rj-145, s/n",
+      "neighbourhood": "Cambota",
+      "cep": "27602-100"
     },
     {
       "inep": "33178712",
       "name": "Creche Municipal Policial Militar Fabiana Aparecida de Souza",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "creche"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Projetada, a, s/n",
+      "neighbourhood": "Cambota - Vadinho Fonseca",
+      "cep": "27602-100",
+      "phone": "(24) 2453-1295"
     },
     {
       "inep": "33150010",
       "name": "Creche Municipal Professor Lelio Amaral",
       "network": "municipal",
-      "stages": [],
-      "area": "rural"
+      "stages": [
+        "creche"
+      ],
+      "district": "Valença",
+      "area": "rural",
+      "address": "Rodovia Rj-145, s/n",
+      "neighbourhood": "Varginha",
+      "cep": "27605-034"
     },
     {
       "inep": "33444307",
       "name": "Creche Municipal Professora Lia Coutinho da Silveira Sousa",
       "network": "municipal",
-      "stages": [],
-      "area": "rural"
+      "stages": [
+        "creche"
+      ],
+      "district": "Valença",
+      "area": "rural",
+      "address": "Rua Felipe Tabet, 55",
+      "neighbourhood": "Hildebrando Lopes",
+      "cep": "27603-255",
+      "phone": "(24) 2453-2958"
     },
     {
       "inep": "33035385",
-      "name": "Creche Municipal Sao Jose",
+      "name": "Creche Municipal São José",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "creche"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Frederico de La Vega, 84",
+      "neighbourhood": "Vila Progresso",
+      "cep": "27600-320",
+      "phone": "(24) 2452-7845"
     },
     {
       "inep": "33138826",
       "name": "Creche Municipal Vo Domingas",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "creche"
+      ],
+      "district": "Conservatória",
+      "area": "urbana",
+      "address": "Rua Monsenhor Paschoal Librelotto, 307",
+      "neighbourhood": "Centro",
+      "cep": "27655-000",
+      "phone": "(24) 99312-1725"
     },
     {
       "inep": "33036535",
-      "name": "E M Antonio Alves Moreira",
+      "name": "E M Antônio Alves Moreira",
       "network": "municipal",
-      "stages": [],
-      "area": "rural"
+      "stages": [
+        "pre-escola",
+        "fundamental-1"
+      ],
+      "district": "Santa Isabel do Rio Preto",
+      "area": "rural",
+      "address": "Quilombo São José da Serra, s/n",
+      "cep": "27657-000",
+      "phone": "(24) 99822-8440"
     },
     {
       "inep": "33154600",
       "name": "E M Arlindo da Silva Nogueira",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "pre-escola"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Campo Velho, s/n",
+      "neighbourhood": "Biquinha",
+      "cep": "27602-060",
+      "phone": "(24) 2453-6134"
     },
     {
       "inep": "33035784",
       "name": "E M Eduardo Leite Pinto",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "pre-escola",
+        "fundamental-1",
+        "fundamental-2"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Durval Passos de Mello, SEM NUMERO",
+      "neighbourhood": "São José das Palmeiras",
+      "cep": "27603-510"
     },
     {
       "inep": "33035822",
       "name": "E M Fernando de Oliveira Castro",
       "network": "municipal",
-      "stages": [],
-      "area": "rural"
+      "stages": [
+        "pre-escola",
+        "fundamental-1"
+      ],
+      "district": "Valença",
+      "area": "rural",
+      "address": "Rua Antônio Aleixo, 35",
+      "neighbourhood": "Varginha",
+      "cep": "27604-865",
+      "phone": "(24) 2420-2143"
     },
     {
       "inep": "33035857",
       "name": "E M Marcos Esteves",
       "network": "municipal",
-      "stages": [],
-      "area": "rural"
+      "stages": [
+        "pre-escola",
+        "fundamental-1",
+        "fundamental-2"
+      ],
+      "district": "Valença",
+      "area": "rural",
+      "address": "Rua Jorge da Silva Giesta, 325",
+      "neighbourhood": "Canteiro",
+      "cep": "27605-016",
+      "phone": "(24) 2453-5250"
     },
     {
       "inep": "33036128",
       "name": "E M Maria Medianeira",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "pre-escola",
+        "fundamental-1",
+        "fundamental-2"
+      ],
+      "district": "Conservatória",
+      "area": "urbana",
+      "address": "Rua Monsenhor Paschoal Librelotto, 307",
+      "neighbourhood": "Centro",
+      "cep": "27655-000",
+      "phone": "(24) 98107-7474"
     },
     {
       "inep": "33035890",
       "name": "E M Pres Tancredo de Almeida Neves",
       "network": "municipal",
-      "stages": [],
-      "area": "rural"
+      "stages": [
+        "pre-escola",
+        "fundamental-1",
+        "fundamental-2"
+      ],
+      "district": "Valença",
+      "area": "rural",
+      "address": "Rua Mariano José da Silva, 3635",
+      "neighbourhood": "Ponte Funda",
+      "cep": "27604-067"
     },
     {
       "inep": "33035903",
-      "name": "E M Prof Maria da Gloria Giffoni",
+      "name": "E M Prof Maria da Glória Giffoni",
       "network": "municipal",
-      "stages": [],
-      "area": "rural"
+      "stages": [
+        "creche",
+        "pre-escola",
+        "fundamental-1",
+        "fundamental-2"
+      ],
+      "district": "Valença",
+      "area": "rural",
+      "address": "Rua Robert Eduard Mac Gregor, 282",
+      "neighbourhood": "São Francisco",
+      "cep": "27605-420",
+      "phone": "(24) 99918-7090"
     },
     {
       "inep": "33035970",
       "name": "E M de Ensino Fundamental Deputado Luiz Pinto",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "fundamental-1",
+        "fundamental-2"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Benjamim Guimaraes, 104",
+      "neighbourhood": "Centro",
+      "cep": "27600-031",
+      "phone": "(24) 98123-1248"
     },
     {
       "inep": "33035652",
       "name": "EM Daura Silva Barbosa",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "fundamental-1",
+        "fundamental-2"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Santa Augusta, 2025",
+      "neighbourhood": "Biquinha",
+      "cep": "27602-050",
+      "phone": "(24) 2452-8747"
     },
     {
       "inep": "33035636",
       "name": "Escola Municipal Associacao Balbina Fonseca",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "pre-escola",
+        "fundamental-1"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Dom Andre Arcoverde, 123",
+      "neighbourhood": "Centro",
+      "cep": "27600-296"
     },
     {
       "inep": "33159807",
       "name": "Escola Municipal Deputado Luiz Pinto",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "pre-escola",
+        "fundamental-1"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Avenida Nilo Pecanha, 919",
+      "neighbourhood": "Centro",
+      "cep": "27600-246",
+      "phone": "(24) 2452-3475"
     },
     {
       "inep": "33035849",
-      "name": "Escola Municipal Henrique de Oliveira Conceicao",
+      "name": "Escola Municipal Henrique de Oliveira Conceição",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "pre-escola",
+        "fundamental-1"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua 27 de Novembro, 1413",
+      "neighbourhood": "João Dias",
+      "cep": "27601-120",
+      "phone": "(24) 99395-8575"
     },
     {
       "inep": "33154619",
-      "name": "Escola Municipal Joao Baptista Gomes",
+      "name": "Escola Municipal João Baptista Gomes",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "fundamental-1"
+      ],
+      "district": "Santa Isabel do Rio Preto",
+      "area": "urbana",
+      "address": "Rua Dr Fernando Ferraz, s/n",
+      "cep": "27657-000"
     },
     {
       "inep": "33036470",
-      "name": "Escola Municipal Joao Esteves",
+      "name": "Escola Municipal João Esteves",
       "network": "municipal",
       "stages": [
+        "pre-escola",
+        "fundamental-1",
+        "fundamental-2",
         "eja"
       ],
-      "area": "urbana"
+      "district": "Pentagna",
+      "area": "urbana",
+      "address": "Ladeira Balbina Esteves, 50",
+      "neighbourhood": "Pentagna",
+      "cep": "27650-000",
+      "phone": "(24) 2452-9427"
     },
     {
       "inep": "33035865",
       "name": "Escola Municipal Maria Ielpo Capobianco",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "pre-escola",
+        "fundamental-1"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua João Esteves, 374",
+      "neighbourhood": "Cambota",
+      "cep": "27602-200",
+      "phone": "(24) 2420-2129"
     },
     {
       "inep": "33035660",
       "name": "Escola Municipal Maria do Carmo Osorio Campos",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "pre-escola",
+        "fundamental-1"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Licinio Figueira, 4960",
+      "neighbourhood": "Osorio",
+      "cep": "27604-125"
     },
     {
       "inep": "33035725",
       "name": "Escola Municipal Marieta Lopes Ielpo",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "pre-escola",
+        "fundamental-1",
+        "fundamental-2"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Dulce Goncalves da Silva, 561",
+      "neighbourhood": "João Bonito",
+      "cep": "27604-020",
+      "phone": "(24) 2453-8864"
     },
     {
       "inep": "33035873",
       "name": "Escola Municipal Nossa Senhora Aparecida",
       "network": "municipal",
       "stages": [
+        "fundamental-1",
+        "fundamental-2",
         "eja"
       ],
-      "area": "urbana"
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Doutor Figueiredo, 1401",
+      "neighbourhood": "Aparecida",
+      "cep": "27601-010",
+      "phone": "(24) 2420-2117"
     },
     {
       "inep": "33036012",
       "name": "Escola Municipal Pedro Paulo",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "pre-escola",
+        "fundamental-1",
+        "fundamental-2"
+      ],
+      "district": "Barão de Juparanã",
+      "area": "urbana",
+      "address": "Rua Pedro Correa de Macedo, 323",
+      "cep": "27640-000"
     },
     {
       "inep": "33102031",
       "name": "Escola Municipal Pingo de Mel",
       "network": "municipal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "creche",
+        "pre-escola",
+        "fundamental-1"
+      ],
+      "district": "Parapeúna",
+      "area": "urbana",
+      "address": "Praca Alvaro de Oliveira, 112/114 - Centro",
+      "neighbourhood": "5º DISTRITO - PARAPEUNA",
+      "cep": "27650-000",
+      "phone": "(24) 2453-9125"
     },
     {
       "inep": "33094179",
       "name": "Escola Municipal Professora Regina Coeli Amorim",
       "network": "municipal",
       "stages": [
+        "fundamental-1",
+        "fundamental-2",
         "eja"
       ],
-      "area": "urbana"
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Avenida João Alves, s/n",
+      "neighbourhood": "Cambota",
+      "cep": "27602-170"
     },
     {
       "inep": "33035938",
-      "name": "Escola Municipal Santo Antonio",
+      "name": "Escola Municipal Santo Antônio",
       "network": "municipal",
-      "stages": [],
-      "area": "rural"
+      "stages": [
+        "pre-escola",
+        "fundamental-1"
+      ],
+      "district": "Valença",
+      "area": "rural",
+      "address": "Rua Santa Clara, 368",
+      "neighbourhood": "Serra da Glória",
+      "cep": "27601-770",
+      "phone": "(24) 99877-8582"
     },
     {
       "inep": "33036071",
       "name": "CE Alfredo Gomes",
       "network": "estadual",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "medio"
+      ],
+      "district": "Conservatória",
+      "area": "urbana",
+      "address": "Praca Getulio Vargas, 100 - Distrito Conservator",
+      "neighbourhood": "Conservatória",
+      "cep": "27655-000",
+      "phone": "(24) 2438-1348"
     },
     {
       "inep": "33035628",
       "name": "CE Almirante Rodrigues Silva",
       "network": "estadual",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "medio"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Allan Kardec, 254",
+      "neighbourhood": "Fátima",
+      "cep": "27603-107",
+      "phone": "(24) 2452-9053"
     },
     {
       "inep": "33036209",
       "name": "CE Arnor Silvestre Vieira",
       "network": "estadual",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "fundamental-2",
+        "medio"
+      ],
+      "district": "Parapeúna",
+      "area": "urbana",
+      "address": "Rua São Pedro, 351",
+      "neighbourhood": "Parapeúna",
+      "cep": "27650-000",
+      "phone": "(24) 2453-9301"
     },
     {
       "inep": "33036004",
-      "name": "CE Barao de Juparana",
+      "name": "CE Barão de Juparanã",
       "network": "estadual",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "fundamental-2",
+        "medio"
+      ],
+      "district": "Barão de Juparanã",
+      "area": "urbana",
+      "address": "Rua Barão de Santa Mônica, 305",
+      "neighbourhood": "Barão de Juparanã",
+      "cep": "27640-000",
+      "phone": "(24) 2471-5419"
     },
     {
       "inep": "33035644",
       "name": "CE Coronel Benjamin Guimaraes Brasil-africa do Sul",
       "network": "estadual",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "fundamental-2",
+        "medio",
+        "tecnico"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Praca Padre Gomes Leal, 303",
+      "neighbourhood": "Centro",
+      "cep": "27600-036",
+      "phone": "(24) 2453-6506"
     },
     {
       "inep": "33036519",
       "name": "CE Doutor Guilherme Milward",
       "network": "estadual",
       "stages": [
+        "fundamental-2",
+        "medio",
         "eja"
       ],
-      "area": "rural"
+      "district": "Santa Isabel do Rio Preto",
+      "area": "rural",
+      "address": "Rua Doutor Fernando Ferraz, 00 - STA. Isabel do Rio P",
+      "neighbourhood": "Leca",
+      "cep": "27657-000",
+      "phone": "(24) 2457-1170"
     },
     {
       "inep": "33035679",
       "name": "CE Doutor Oswaldo Terra",
       "network": "estadual",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "medio",
+        "tecnico"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Waldemar Ferreira Cristiano, 497",
+      "neighbourhood": "Vila Ferroviaria",
+      "cep": "27601-590",
+      "phone": "(24) 2453-8629"
     },
     {
       "inep": "33035458",
-      "name": "CE Jose Fonseca",
+      "name": "CE José Fonseca",
       "network": "estadual",
       "stages": [
+        "fundamental-2",
+        "medio",
         "eja"
       ],
-      "area": "urbana"
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Avenida Nilo Pecanha, 82",
+      "neighbourhood": "Centro",
+      "cep": "27600-246",
+      "phone": "(24) 2453-6582"
     },
     {
       "inep": "33035962",
-      "name": "CE Padre Sebastiao da Silva Pereira",
+      "name": "CE Padre Sebastião da Silva Pereira",
       "network": "estadual",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "medio",
+        "tecnico"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Tanguara, 247",
+      "neighbourhood": "Santa Cruz",
+      "cep": "27600-742",
+      "phone": "(24) 2453-7462"
     },
     {
       "inep": "33035466",
       "name": "CE Theodorico Fonseca",
       "network": "estadual",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "fundamental-2",
+        "medio",
+        "tecnico"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Praca Visconde do Rio Preto, 401",
+      "neighbourhood": "Centro",
+      "cep": "27600-063",
+      "phone": "(24) 2453-7393"
     },
     {
       "inep": "33145199",
@@ -368,105 +736,232 @@
       "stages": [
         "eja"
       ],
-      "area": "urbana"
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Comendador Araujo Leite, 265",
+      "neighbourhood": "Centro",
+      "cep": "27600-306",
+      "phone": "(24) 2452-8577"
     },
     {
       "inep": "33035407",
       "name": "Cia Monsenhor Tomas Tejerina de Prado",
       "network": "estadual",
-      "stages": [],
-      "area": "rural"
+      "stages": [
+        "fundamental-2",
+        "medio",
+        "tecnico"
+      ],
+      "district": "Valença",
+      "area": "rural",
+      "address": "Estrada Fazenda Campo Alegre, 393 - Rua Dario Augusto de",
+      "neighbourhood": "Chacrinha",
+      "cep": "27604-740",
+      "phone": "(24) 2453-8519"
     },
     {
       "inep": "33164223",
-      "name": "Cefet-rj - Uned Valenca",
+      "name": "Cefet-rj - Uned Valença",
       "network": "federal",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "medio",
+        "tecnico"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Voluntarios da Patria, 305",
+      "neighbourhood": "Belo Horizonte",
+      "cep": "27600-845",
+      "phone": "(24) 2453-0201"
     },
     {
       "inep": "33035733",
-      "name": "APAE Valenca",
+      "name": "APAE Valença",
       "network": "privada",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "fundamental-1",
+        "especial"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Tanguara, s/n",
+      "neighbourhood": "Santa Cruz",
+      "cep": "27600-742",
+      "phone": "(24) 2453-4093"
     },
     {
       "inep": "33157561",
       "name": "Centro Educ Caminho do Saber",
       "network": "privada",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "creche",
+        "pre-escola"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Rodolfo Penna, s/n",
+      "neighbourhood": "Bairro de Fátima",
+      "cep": "27603-072",
+      "phone": "(24) 2452-7249"
     },
     {
       "inep": "33112134",
       "name": "Centro Educ Passo a Passo Ltda",
       "network": "privada",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "pre-escola",
+        "fundamental-1",
+        "fundamental-2"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Travessa Ventura Alves de Souza, 218",
+      "neighbourhood": "Centro",
+      "cep": "27600-221",
+      "phone": "(24) 2453-3430"
     },
     {
       "inep": "33178291",
       "name": "Centro Educacional Arca de Noe",
       "network": "privada",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "creche",
+        "pre-escola",
+        "fundamental-1"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Castro Alves, 141",
+      "neighbourhood": "Centro",
+      "cep": "27600-121",
+      "phone": "(24) 2452-1915"
     },
     {
       "inep": "33196737",
-      "name": "Centro Educacional Caminho do Saber - Valenca",
+      "name": "Centro Educacional Caminho do Saber - Valença",
       "network": "privada",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "fundamental-1"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Doutor Figueiredo, 372 - Casas 2 e 3",
+      "neighbourhood": "Centro",
+      "cep": "27600-211",
+      "phone": "(24) 98824-6063"
     },
     {
       "inep": "33177538",
       "name": "Centro Educacional Pedacinho do Ceu",
       "network": "privada",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "pre-escola",
+        "fundamental-1",
+        "fundamental-2"
+      ],
+      "district": "Conservatória",
+      "area": "urbana",
+      "address": "Localidade, s/n - Parque Veneza",
+      "cep": "27655-000",
+      "phone": "(24) 99972-9742"
     },
     {
       "inep": "33035482",
-      "name": "Colegio Arcoverde",
+      "name": "Colégio Arcoverde",
       "network": "privada",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "creche",
+        "pre-escola",
+        "fundamental-1",
+        "fundamental-2",
+        "medio",
+        "tecnico"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Praca Xv de Novembro, 50",
+      "neighbourhood": "Centro",
+      "cep": "27600-088",
+      "phone": "(24) 2453-0799"
     },
     {
       "inep": "33139024",
-      "name": "Colegio Laf",
+      "name": "Colégio Laf",
       "network": "privada",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "fundamental-1",
+        "fundamental-2",
+        "medio"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Doutor Figueiredo, 333",
+      "neighbourhood": "Centro",
+      "cep": "27600-211",
+      "phone": "(24) 2453-7820"
     },
     {
       "inep": "33170355",
-      "name": "Colegio Lider",
+      "name": "Colégio Lider",
       "network": "privada",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "creche",
+        "pre-escola",
+        "fundamental-1",
+        "fundamental-2",
+        "medio"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Silva Jardim com Dom Andre Arcoverde com Domingos Mariano, 401",
+      "neighbourhood": "Centro",
+      "cep": "27600-131",
+      "phone": "(24) 2453-2278"
     },
     {
       "inep": "33526230",
-      "name": "Educandario Nos Passos de Jesus",
+      "name": "Educandário Nos Passos de Jesus",
       "network": "privada",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "creche",
+        "pre-escola",
+        "fundamental-1",
+        "fundamental-2"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Doutor Luiz Pinto, 35",
+      "neighbourhood": "Santa Cruz",
+      "cep": "27600-694",
+      "phone": "(24) 2452-2525"
     },
     {
       "inep": "33167311",
-      "name": "Escola Tecnica Moreira e Nery",
+      "name": "Escola Técnica Moreira e Nery",
       "network": "privada",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "tecnico"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Rua Visconde de Ipiabas, 87 - 1º,2º ,3º ANDARES",
+      "neighbourhood": "Centro",
+      "cep": "27600-086",
+      "phone": "(24) 2452-2585"
     },
     {
       "inep": "33175080",
-      "name": "SENAI Valenca",
+      "name": "SENAI Valença",
       "network": "privada",
-      "stages": [],
-      "area": "urbana"
+      "stages": [
+        "tecnico"
+      ],
+      "district": "Valença",
+      "area": "urbana",
+      "address": "Avenida Osiris de Paiva Souza, 1020",
+      "neighbourhood": "Benfica",
+      "cep": "27601-510",
+      "phone": "(24) 2447-7174"
     }
   ]
 }
