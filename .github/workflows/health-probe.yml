@@ -1,4 +1,4 @@
-# Temporary: look for a CNES source reachable from a runner (removed before merge).
+# Temporary: look at the CNES file from OpenDataSUS (removed before merge).
 name: Saúde (sonda)
 on:
   push:
@@ -9,18 +9,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for u in \
-            https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/CNES/cnes_estabelecimentos.zip \
-            https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/CNES/cnes_estabelecimentos_csv.zip \
-            https://opendatasus.saude.gov.br/dataset/cnes-cadastro-nacional-de-estabelecimentos-de-saude \
-            https://cnes.datasus.gov.br/ \
-            https://apidadosabertos.saude.gov.br/ \
-            ftp://ftp.datasus.gov.br/cnes/ ; do
-            curl -sSIL -m 40 "$u" -o /dev/null -w "%{http_code} %{size_download} %{url_effective}\n" || echo "FAIL $u"
-          done
-          curl -sSL -m 60 https://opendatasus.saude.gov.br/api/3/action/package_search?q=cnes | python3 -c "
-          import json,sys
-          d=json.load(sys.stdin)
-          for p in d['result']['results']:
-            for r in p.get('resources',[]): print(p['name'],'|',r.get('name'),'|',r.get('url'),'|',r.get('last_modified') or r.get('created'))
-          " | head -40 || true
+          mkdir out
+          curl -fsSL -m 600 https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/CNES/cnes_estabelecimentos.zip -o cnes.zip
+          ls -l cnes.zip; curl -sSI https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/CNES/cnes_estabelecimentos.zip | grep -i "last-modified\|content-length"
+          unzip -l cnes.zip
+          unzip -o -q cnes.zip -d x
+          f=$(find x -type f | head -1); echo "FILE $f"; file "$f"
+          head -c 1500 "$f" | iconv -f latin1 -t utf8; echo
+          head -1 "$f" > out/valenca.csv; grep -a "330610" "$f" >> out/valenca.csv || true
+          iconv -f latin1 -t utf8 out/valenca.csv > out/valenca-utf8.csv || true
+          wc -l out/valenca.csv
+      - uses: actions/upload-artifact@v4
+        with: { name: cnes-valenca, path: out }
