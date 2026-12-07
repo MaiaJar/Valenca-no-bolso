@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "edition": 2082,
+  "date": "2026-04-29",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2082.pdf",
+  "otherUrls": [],
+  "pages": 17,
+  "readAt": "2026-12-06",
+  "acts": [
+    {
+      "id": "2082-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE DECISÃO ADMINISTRATIVA",
+      "section": "ATOS DO PODER EXECUTIVO"
+    },
+    {
+      "id": "2082-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2082-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO NA PROPOSTA N° 36000706442202500, CADASTRADA NO SISTEMA OFICIAL INVESTSUS/MS, SENDO A MESMA…",
+      "amountBRL": 1047610.31
+    },
+    {
+      "id": "2082-004",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição de gêneros alimentícios destinados à composição da merenda escolar, a serem utilizados no atendimento aos alunos da Rede Municipal de Ensino de Valença/RJ, no exercício de 2026.",
+      "amountBRL": 320817.3
+    },
+    {
+      "id": "2082-005",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO NA PROPOSTA N° 36000705369202500, CADASTRADA NO SISTEMA OFICIAL INVESTSUS/MS, SENDO A MESMA…",
+      "amountBRL": 1000000.0
+    },
+    {
+      "id": "2082-006",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO NA PROPOSTA N° 36000710284202500, CADASTRADA NO SISTEMA OFICIAL INVESTSUS/MS, SENDO A MESMA…",
+      "amountBRL": 400000.0
+    },
+    {
+      "id": "2082-007",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE RECONHECIMENTO DE DÍVIDA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO O RECONHECIMENTO FORMAL DA DÍVIDA CONTRAÍDA PELO MUNICÍPIO EM RAZÃO DA PRESTAÇÃO DE SERVIÇOS, SENDO ESTES, A REALIZAÇÃO DE EXAMES DE IMAGEM, PROCEDIMENTOS E CIRURGIAS, VISANDO O ATENDIMENTO DAS DEMANDAS DESTA SECRETARIA, DEVIDAMENTE COMPROVADOS MEDIANTE NOTAS FISCAIS…",
+      "amountBRL": 12014.8
+    },
+    {
+      "id": "2082-008",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO ADITIVO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ALTERA O QUANTITIVO DO CONTRATO Nº 154/ SME/2025, CONFORME DISPÕE O ART. 65, I, §§ 1º E 2º DA LEI Nº 8666/93. A ALTERAÇÃO ORA FIRMADA RESULTARÁ EM ACRÉSCIMO DO OBJETO CONTRATUAL CORRESPONDENTE DE 25% DO QUANTITATIVO E DO VALOR FINAL DO CONTRATO.",
+      "amountBRL": 11456.0
+    },
+    {
+      "id": "2082-009",
+      "page": 4,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de veículo para transporte da equipe multiprofissional do Serviço de Atendimento Domiciliar conforme estabelece seus critérios na portaria nº 825, de 25 de abril de 2016, destinada ao fortalecimento das ações e ao cuidado com o paciente. Proposta de Equipamento nº 11934211000125002."
+    },
+    {
+      "id": "2082-010",
+      "page": 4,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de atividades artísticas e culturais",
+      "amountBRL": 2800.0
+    },
+    {
+      "id": "2082-011",
+      "page": 4,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de profissional para atividades artísticas e culturais",
+      "amountBRL": 3000.0
+    },
+    {
+      "id": "2082-012",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de profissional para atividades artísticas e culturais",
+      "amountBRL": 2000.0
+    },
+    {
+      "id": "2082-013",
+      "page": 5,
+      "kind": "procurement",
+      "title": "AVISO DE DISPENSA ELETRÔNICA Nº 056/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "O objeto da presente Dispensa Eletrônica é a aquisição de bonés modelo trucker e camisas tipo polo personalizadas destinados à utilização na 19ª Exposição Agropecuária de Valença promovida pela Administração Pública."
+    },
+    {
+      "id": "2082-014",
+      "page": 5,
+      "kind": "procurement",
+      "title": "AVISO DE DISPENSA ELETRÔNICA Nº 057/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "O objeto da presente Dispensa Eletrônica é a contratação de empresa especializada para prestação de serviços de locação, montagem, operação, manutenção e desmontagem de estrutura de SONORIZAÇÃO DE GRANDE PORTE, ILUMINAÇÃO DE GRANDE PORTE e PAINEL DE LED, para a realização da 19ª EXPOSIÇÃO…"
+    },
+    {
+      "id": "2082-015",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 023, DE 22 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2082-016",
+      "page": 6,
+      "kind": "decree",
+      "title": "DECRETO Nº 97, DE 28 DE ABRIL DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2082-017",
+      "page": 9,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2082-018",
+      "page": 10,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2082-019",
+      "page": 12,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2082-020",
+      "page": 12,
+      "kind": "law",
+      "title": "LEI N.º 3.891/2026",
+      "section": "ATOS DO PODER LEGISLATIVO"
+    },
+    {
+      "id": "2082-021",
+      "page": 13,
+      "kind": "law",
+      "title": "LEI N.º3.895/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Dispõe sobre a criação da nomenclatura da Rua Flavio Kopke da Silva, e dá outras providências."
+    },
+    {
+      "id": "2082-022",
+      "page": 13,
+      "kind": "law",
+      "title": "LEI N.º 3.896/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Dispõe sobre a denominação do Centro de Saúde do Município de Valença, dando-lhe o nome de Centro de Saúde Vete Correa, e da outras providencias."
+    },
+    {
+      "id": "2082-023",
+      "page": 14,
+      "kind": "law",
+      "title": "LEI N.º 3.898/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Institui o Dia Municipal da Cavalgada no Município de Valença/RJ."
+    },
+    {
+      "id": "2082-024",
+      "page": 14,
+      "kind": "law",
+      "title": "LEI N.º 3.901/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Institui o Programa “Adote um Ponto de Ônibus” no Município de Valença/RJ e estabelece diretrizes para sua implementação."
+    },
+    {
+      "id": "2082-025",
+      "page": 15,
+      "kind": "law",
+      "title": "LEI N.º 3.906/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Institui o programa municipal de proteção aos animais comunitários, dispões sobre a obrigatoriedade da instalação de bebedouros e comedouros públicos para cães e gatos em situação de rua, no município de Valença/RJ."
+    },
+    {
+      "id": "2082-026",
+      "page": 16,
+      "kind": "law",
+      "title": "LEI N.º 3.910/2026",
+      "section": "ATOS DO PODER LEGISLATIVO"
+    },
+    {
+      "id": "2082-027",
+      "page": 17,
+      "kind": "law",
+      "title": "LEI N.º 3.911/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Institui o Programa Municipal Mulheres Guardiãs: Lideranças Comunitárias na Prevenção de Riscos, no Município de Valença/RJ, e dá outras providências."
+    }
+  ]
+}

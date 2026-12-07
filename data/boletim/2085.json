@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "edition": 2085,
+  "date": "2026-05-06",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2085.pdf",
+  "otherUrls": [],
+  "pages": 14,
+  "readAt": "2026-12-06",
+  "acts": [
+    {
+      "id": "2085-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "amountBRL": 770.0
+    },
+    {
+      "id": "2085-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO DE RESCISÃO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2085-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2085-004",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DO CONTRATO DE RATEIO 002/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Concessão dos serviços de manejo de resíduos sólidos urbanos, de serviços de saúde e de construção civil do Consórcio Vale do Café.",
+      "amountBRL": 2491347.34
+    },
+    {
+      "id": "2085-005",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DO CONTRATO DE RATEIO 002/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Concessão dos serviços de manejo de resíduos sólidos urbanos, de serviços de saúde e de construção civil do Consórcio Vale do Café.",
+      "amountBRL": 2491347.34
+    },
+    {
+      "id": "2085-006",
+      "page": 4,
+      "kind": "procurement",
+      "title": "EXTRATO DE TERMO DE CONTRATO DE ADESÃO A ATA DE REGISTRO DE PREÇOS DO CONSÓRCIO INTERMUNICIPAL DE SAÚDE DO ALTO RIO PARDO.",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de medicamentos e insumos.",
+      "amountBRL": 9270560.0
+    },
+    {
+      "id": "2085-007",
+      "page": 4,
+      "kind": "procurement",
+      "title": "EXTRATO DE TERMO DE CONTRATO DE ADESÃO A ATA DE REGISTRO DE PREÇOS DO CONSÓRCIO INTERMUNICIPAL DE SAÚDE DO ALTO RIO PARDO.",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de medicamentos e insumos.",
+      "amountBRL": 4543700.0
+    },
+    {
+      "id": "2085-008",
+      "page": 4,
+      "kind": "procurement",
+      "title": "EXTRATO DE TERMO DE CONTRATO DE ADESÃO A ATA DE REGISTRO DE PREÇOS DO CONSÓRCIO INTERMUNICIPAL DE SAÚDE DO ALTO RIO PARDO.",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de medicamentos e insumos.",
+      "amountBRL": 2434370.0
+    },
+    {
+      "id": "2085-009",
+      "page": 4,
+      "kind": "procurement",
+      "title": "EXTRATO DE TERMO DE CONTRATO DE ADESÃO A ATA DE REGISTRO DE PREÇOS DO CONSÓRCIO MULTIFINALITÁRIO DE CONSERVAÇÃO E DESENVOLVIMENTO SUSTENTÁVEL DOS VALES - CONSERVAR MUCURI",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "CONTRATAÇÃO DE EMPRESA PARA PRESTAÇÃO DE SERVIÇOS DE INFRAESTRUTURA URBANA E RURAL EM VIAS PÚBLICAS INCLUINDO FORNECIMENTO DE MÃO DE OBRA E MATERIAIS.",
+      "amountBRL": 13911266.37
+    },
+    {
+      "id": "2085-010",
+      "page": 5,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 020/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Futura e eventual locação de 02 (dois) caminhões com carroceria de madeira, no mínimo 3,5 toneladas, com",
+      "amountBRL": 70.0
+    },
+    {
+      "id": "2085-011",
+      "page": 5,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2085-012",
+      "page": 6,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2085-013",
+      "page": 7,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2085-014",
+      "page": 9,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2085-015",
+      "page": 10,
+      "kind": "correction",
+      "title": "ERRATA",
+      "section": "PORTARIAS",
+      "subject": "Errata para corrigir erro material na Portaria nº. 219, de 17 de março de 2026, publicada no Boletim Oficial Edição Nº. 2064, datado de 20/03/2026, página 8. ONDE SE LÊ: (...) VLC-020506-000098/2026 (....)"
+    },
+    {
+      "id": "2085-016",
+      "page": 10,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 219, DE 17 DE MARÇO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2085-017",
+      "page": 10,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 296, DE 16 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2085-018",
+      "page": 10,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 301, DE 20 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2085-019",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 306, DE 20 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2085-020",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 309, DE 22 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2085-021",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 307, DE 20 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2085-022",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 311, DE 22 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2085-023",
+      "page": 12,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 312, DE 22 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2085-024",
+      "page": 12,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 319, DE 22 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2085-025",
+      "page": 12,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 324, DE 27 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2085-026",
+      "page": 12,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 325, DE 27 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2085-027",
+      "page": 13,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 326, DE 27 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2085-028",
+      "page": 13,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 329, DE 27 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2085-029",
+      "page": 13,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 327, DE 27 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2085-030",
+      "page": 13,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 334, DE 28 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2085-031",
+      "page": 14,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO Nº 006/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Cessão onerosa de espaço físico estruturado, localizado na Área de Negócios da 19ª Exposição Agropecuária de Valença + Dia de Campo 2026, destinado à instalação de unidade institucional temporária para atendimento ao público, no período de 14 a 17 de maio de 2026, no Município de Valença/RJ.",
+      "amountBRL": 30000.0
+    },
+    {
+      "id": "2085-032",
+      "page": 14,
+      "kind": "procurement",
+      "title": "EXTRATO DE INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de cessão onerosa de espaço físico estruturado (stand), destinado à participação institucional da Câmara Municipal de Valença/RJ na 19ª Exposição Agropecuária de Valença + Dia de Campo 2026, a ser realizada no período de 14 a 17 de maio de 2026, no Município de Valença/RJ.",
+      "amountBRL": 30000.0
+    },
+    {
+      "id": "2085-033",
+      "page": 14,
+      "kind": "procurement",
+      "title": "AVISO DE CONTRATAÇÃO DIRETA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de seguro automotivo anual, com cobertura contra colisão, incêndio, roubo/furto, danos a terceiros, assistência 24 horas e demais garantias previstas em apólice, destinado ao veículo oficial Fiat Cronos Precision 1.3 8V CVT Flex, ano/modelo 2023/2024, placa SRA5G74, integrante da frota…",
+      "amountBRL": 6965.42
+    }
+  ]
+}

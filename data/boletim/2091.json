@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "edition": 2091,
+  "date": "2026-05-15",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2091.pdf",
+  "otherUrls": [],
+  "pages": 6,
+  "readAt": "2026-12-06",
+  "acts": [
+    {
+      "id": "2091-001",
+      "page": 3,
+      "kind": "procurement",
+      "title": "EXTRATO DA DISPENSA ELETRÔNICA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de profissional tradutor de libras (intérpretes) para o suporte nas atividades do 19° Exposição Agropecuária de Valença/RJ que acontecerá nos dias 14 à 17 de Maio de 2026, garantindo acessibilidade durante a organização do evento.",
+      "amountBRL": 12600.0
+    },
+    {
+      "id": "2091-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "REPASSE DE RECURSOS ORIUNDOS DA PORTARIA GM/MS N° 10.965 DE 27 DE ABRIL DE 2026, DESTINADOS A ASSISTÊNCIA FINANCEIRA COMPLEMANTAR DA UNIÃO DESTINADA AO CUMPRIMENTO DO PISO SALARIAL NACIONAL DE ENFERMEIROS TÉCNICOS E AUXILIARES DE ENFERMAGEM E PARTEIRAS.",
+      "amountBRL": 3044.89
+    },
+    {
+      "id": "2091-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O INSTRUMENTO PACTUADO TEM COMO OBJETO A INTEGRAÇÃO DA INSTITUIÇÃO CONVENIADA AO SISTEMA ÚNICO DE SAÚDE – SUS, PARA EXECUÇÃO DE SERVIÇOS ASSISTENCIAIS ESPECIALIZADOS, CONFORME DEFINIDO NO PLANO OPERATIVO ANUAL.",
+      "amountBRL": 30466297.06
+    },
+    {
+      "id": "2091-004",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "REPASSE DE RECURSOS ORIUNDOS DA RESOLUÇÃO SES N° 3655 DE 17 DE JUNHO DE 2025, QUE INSTITUI O COFINANCIAMENTO AOS PRESTADORES HABILITADOS JUNTO AO SUS, PARA QUE O PROCEDIMENTO DE TERAPIA RENAL SUBSTITUTIVA (HEMODIÁLISE) E A CONFECÇÃO DE FÍSTULA ARTERIOVENOSA (FAV), CONTRATUALIZADOS COM O MUNICÍPIO –…",
+      "amountBRL": 190200.0
+    },
+    {
+      "id": "2091-005",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "REPASSE DE RECURSOS ORIUNDOS DA PORTARIA GM/MS N° 10.965 DE 27 DE ABRIL DE 2026, DESTINADOS A ASSISTÊNCIA FINANCEIRA COMPLEMANTAR DA UNIÃO AO CUMPRIMENTO DO PISO SALARIAL NACIONAL DE ENFERMEIROS TÉCNICOS E AUXILIARES DE ENFERMAGEM E PARTEIRAS.",
+      "amountBRL": 475019.99
+    },
+    {
+      "id": "2091-006",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE RECONHECIMENTO DE DÍVIDA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO O RECONHECIMENTO FORMAL DA DÍVIDA CONTRAÍDA PELO MUNICÍPIO EM RAZÃO DA PRESTAÇÃO DE SERVIÇOS DE ENFERMAGEM DOMICILIAR (HOME CARE) PELO CREDOR, EM FAVOR DA PACIENTE JUDICIAL MARIA APARECIDA ESTEVES DA SILVA CUNHA, DEVIDAMENTE COMPROVADOS MEDIANTE NOTAS FISCAIS…",
+      "amountBRL": 26241.5
+    },
+    {
+      "id": "2091-007",
+      "page": 4,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO Secretário Municipal de Saúde",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 3000.0
+    },
+    {
+      "id": "2091-008",
+      "page": 4,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de prestação de serviços de consultoria sobre Mercado Pecuário, em Valença/RJ, durante a 19ª Exposição Agropecuária do Município, nos dias 16 e 17 de Maio de 2026",
+      "amountBRL": 14500.0
+    },
+    {
+      "id": "2091-009",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 025, DE 14 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2091-010",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 381, DE 15 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    }
+  ]
+}
