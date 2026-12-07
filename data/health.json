@@ -63,16 +63,6 @@
       "open24h": true
     },
     {
-      "cnes": "5667593",
-      "name": "Associacao dos Aposentados de Valença",
-      "kind": "Posto de saúde",
-      "group": "posto",
-      "sector": "publico",
-      "address": "Rua Dom Rodolfo Pena, 530",
-      "neighbourhood": "Bairro de Fátima",
-      "phone": "(24) 2452-3926"
-    },
-    {
       "cnes": "2292750",
       "name": "ESF Bairro de Fátima",
       "kind": "Posto de saúde",
@@ -239,7 +229,7 @@
       "group": "posto",
       "sector": "publico",
       "address": "Praca Tobias Lenzi, 75",
-      "neighbourhood": "Sta Isabel",
+      "neighbourhood": "Santa Isabel",
       "phone": "(24) 3524-0082"
     },
     {

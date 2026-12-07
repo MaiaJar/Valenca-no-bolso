@@ -35,7 +35,6 @@ PAGE = "https://cnes.datasus.gov.br/"
 
 # TP_UNIDADE -> (label shown on the site, group). None: not listed.
 TYPES: dict[str, tuple[str, str] | None] = {
-    "1": ("Posto de saúde", "posto"),
     "2": ("Posto de saúde", "posto"),
     "4": ("Policlínica", "clinica"),
     "5": ("Hospital", "hospital"),
@@ -55,7 +54,7 @@ TYPES: dict[str, tuple[str, str] | None] = {
     "83": ("Centro de referência", "clinica"),
 }
 # Only listed when public: elsewhere these are shops, gyms or companies.
-PUBLIC_ONLY = {"1", "43", "74", "77", "81", "83"}
+PUBLIC_ONLY = {"43", "74", "77", "81", "83"}
 SKIP_NAMES = re.compile(r"(?i)resid[eê]ncia terap|\bsamu\b|secretaria|vigil[aâ]ncia|rede de frio|nasf|almoxarifado|central de ambul")
 REQUIRED = ["CO_UNIDADE", "CO_CNES", "NO_FANTASIA", "TP_UNIDADE", "CO_NATUREZA_JUR", "CO_MOTIVO_DESAB"]
 
@@ -107,7 +106,7 @@ def service(row: dict) -> dict | None:
         extra = nice(row.get("NO_COMPLEMENTO") or "")
         address = street + (f", {number}" if number and number.upper() not in {"S/N", "SN", "0"} else ", s/n")
         data["address"] = address + (f" - {extra}" if extra else "")
-    if bairro := nice(row.get("NO_BAIRRO") or ""):
+    if bairro := re.sub(r"^Sta\b\.?", "Santa", nice(row.get("NO_BAIRRO") or "")):
         data["neighbourhood"] = bairro
     if tel := phone(row.get("NU_TELEFONE") or ""):
         data["phone"] = tel
