@@ -47,6 +47,28 @@ LOWER = {"a", "as", "o", "os", "e", "de", "da", "das", "do", "dos", "em", "na", 
 UPPER = {"RJ", "BR", "CIEP", "CE", "EM", "EMEI", "CEI", "CMEI", "ETEC", "FAETEC", "IFRJ", "SESI", "SENAI", "SESC", "SENAC", "APAE", "II", "III", "IV", "CEDERJ", "UNIFAA", "UNIFRAN"}
 
 
+# The Censo writes names without accents. Common words get them back; a name
+# the list does not know stays as the Censo has it.
+ACCENTS = {
+    "educacao": "Educação", "educacional": "Educacional", "basica": "Básica", "medio": "Médio", "tecnico": "Técnico",
+    "tecnica": "Técnica", "tecnologico": "Tecnológico", "colegio": "Colégio", "educandario": "Educandário",
+    "infancia": "Infância", "crianca": "Criança", "criancas": "Crianças", "ciencias": "Ciências", "creche": "Creche",
+    "valenca": "Valença", "conservatoria": "Conservatória", "barao": "Barão", "juparana": "Juparanã",
+    "parapeuna": "Parapeúna", "sao": "São", "joao": "João", "jose": "José", "antonio": "Antônio", "gloria": "Glória",
+    "coracao": "Coração", "jesus": "Jesus", "conceicao": "Conceição", "assuncao": "Assunção", "fatima": "Fátima",
+    "vitoria": "Vitória", "agua": "Água", "aguas": "Águas", "fria": "Fria", "esperanca": "Esperança",
+    "republica": "República", "inacio": "Inácio", "lucia": "Lúcia", "lucio": "Lúcio", "monica": "Mônica",
+    "angela": "Ângela", "cecilia": "Cecília", "julio": "Júlio", "claudio": "Cláudio", "sebastiao": "Sebastião",
+    "estevao": "Estevão", "simao": "Simão", "joaquim": "Joaquim", "brasilia": "Brasília", "ines": "Inês",
+    "integral": "Integral", "assistencia": "Assistência", "unidade": "Unidade", "municipio": "Município",
+    "pratica": "Prática", "academico": "Acadêmico", "pedagogico": "Pedagógico", "nucleo": "Núcleo",
+    "jardim": "Jardim", "aplicacao": "Aplicação", "formacao": "Formação", "integracao": "Integração",
+    "cristao": "Cristão", "evangelico": "Evangélico", "catolico": "Católico", "patricia": "Patrícia",
+    "marcia": "Márcia", "sergio": "Sérgio", "rogerio": "Rogério", "flavio": "Flávio", "fabio": "Fábio",
+    "helio": "Hélio", "otavio": "Otávio", "vinicius": "Vinícius", "cicero": "Cícero", "elisio": "Elísio",
+}
+
+
 def zip_url(year: int) -> str:
     # The 2025 file name ends in "_" on the INEP page; the others do not.
     return f"https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_{year}{'_' if year == 2025 else ''}.zip"
@@ -64,6 +86,8 @@ def nice(text: str) -> str:
             words.append(word)
         elif i > 0 and word.lower() in LOWER:
             words.append(word.lower())
+        elif word.lower() in ACCENTS:
+            words.append(ACCENTS[word.lower()])
         else:
             words.append(word[:1] + word[1:].lower())
     return " ".join(words)

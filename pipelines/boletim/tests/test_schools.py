@@ -31,7 +31,7 @@ def test_fields():
     municipal, estadual, privada = schools.read_zip(make_zip(ROWS))
     assert municipal == {
         "inep": "33000001",
-        "name": "Escola Municipal Jose da Silva",
+        "name": "Escola Municipal José da Silva",
         "network": "municipal",
         "stages": ["pre-escola", "fundamental-1"],
         "area": "urbana",
@@ -51,6 +51,7 @@ def test_names_keep_abbreviations():
     assert schools.nice("CIEP 291 BRIZOLAO") == "CIEP 291 Brizolao"
     assert schools.nice("E.M. PROFESSORA ANA DE SOUZA") == "E.M. Professora Ana de Souza"
     assert schools.nice("Já Formatado") == "Já Formatado"
+    assert schools.nice("COLEGIO ESTADUAL DE BARAO DE JUPARANA") == "Colégio Estadual de Barão de Juparanã"
 
 
 def test_missing_columns_stop_the_run():
@@ -77,7 +78,7 @@ def test_2025_layout_with_contacts_from_an_older_census():
         )
     contacts = schools.contacts_from(make_zip(ROWS))
     [found] = schools.read_zip(new.getvalue(), contacts)
-    assert found["district"] == "Conservatoria"
+    assert found["district"] == "Conservatória"
     assert found["stages"] == ["creche", "pre-escola"]
     assert found["address"] == "Rua dos Mineiros, 120"
     assert found["phone"] == "(24) 2453-1234"
