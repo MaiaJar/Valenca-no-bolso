@@ -22,6 +22,8 @@
         health services of Valença from the CNES, into data/health.json (ADR 0060)
     uv run python -m boletim.cli colleges --year 2024 --zip FILE
         colleges and courses in Valença from the Censo da Educação Superior, into data/colleges.json (ADR 0061)
+    uv run python -m boletim.cli tourism
+        attractions (Prefeitura) and lodging (Cadastur), into data/tourism.json (ADR 0062)
         newest edition on the 2026 page, into data/boletim-source.json (ADR 0056)
     uv run python -m boletim.cli laws [--only SLUG] [--print]
         splits the city's main laws into articles (data/laws, ADR 0021)
@@ -34,6 +36,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import time
 import sys
@@ -43,7 +46,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import acts as acts_mod
-from . import colleges, discover, edition, fetch, laws, pdftext, health, questions, schools, source_status, year_laws
+from . import colleges, discover, tourism, edition, fetch, laws, pdftext, health, questions, schools, source_status, year_laws
 from .summarize import SUMMARIZED_KINDS, Gemini, RateLimited
 from .redact import redact
 
@@ -166,6 +169,22 @@ def cmd_colleges(args) -> int:
     print(f"{len(found)} instituições, {sum(len(i['courses']) for i in found)} cursos")
     for item in found:
         print(f"- {item['name']}: {len(item['courses'])} cursos")
+    return 0
+
+
+def cmd_tourism(_args) -> int:
+    today = datetime.now(TIMEZONE).date()
+    attractions = tourism.attractions_from_html(fetch.get(tourism.ATTRACTIONS_URL).decode("utf-8", "replace"))
+    package = json.loads(fetch.get(tourism.CADASTUR_API))["result"]
+    newest = max(package["resources"], key=lambda r: r.get("created") or "")
+    lodging = tourism.lodging_from_xlsx(fetch.get(newest["url"], timeout=300))
+    if not attractions or not lodging:
+        print(f"Atrações: {len(attractions)}, hospedagens: {len(lodging)}; o arquivo fica como está.")
+        return 1
+    tourism.save(tourism.build(attractions, lodging, {"name": newest["name"], "url": newest["url"]}, today))
+    print(f"{len(attractions)} atrações, {len(lodging)} hospedagens ({newest['name']})")
+    for a in attractions:
+        print("-", a["district"], "|", a["name"], "|", a["price"], "|", {k: v for k, v in a.items() if k not in ("name", "district", "price")})
     return 0
 
 
@@ -565,6 +584,7 @@ def main(argv=None) -> int:
     college.add_argument("--zip", required=True)
     college.add_argument("--year", type=int, required=True)
     college.set_defaults(run=cmd_colleges)
+    sub.add_parser("tourism").set_defaults(run=cmd_tourism)
     law = sub.add_parser("laws")
     law.add_argument("--only")
     law.add_argument("--print", action="store_true")
