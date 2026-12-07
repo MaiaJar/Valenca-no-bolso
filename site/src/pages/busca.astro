@@ -98,6 +98,9 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
       <summary></summary>
       <ol class="search__results"></ol>
     </details>
+    <p class="search__notit" hidden>
+      Não era isso? <a href="https://www.google.com/maps" target="_blank" rel="noopener">Procurar no Google Maps</a>
+    </p>
     <noscript><p>A busca precisa de JavaScript ligado no navegador.</p></noscript>
     <p class="search__note">
       A busca roda no seu navegador: o que você digita não é enviado a ninguém.
@@ -106,14 +109,14 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
 </BaseLayout>
 
 <script>
-  import { fold, shortcutsFor } from '../lib/search-shortcuts';
+  import { fold, hasAllWords, looksLikeCommerce, shortcutsFor } from '../lib/search-shortcuts';
 
   type PagefindData = {
     url: string;
     content: string;
     excerpt: string;
     meta: { title?: string };
-    sub_results?: { url: string; title: string }[];
+    sub_results?: { url: string; title: string; excerpt?: string }[];
   };
   type Pagefind = {
     options(o: object): Promise<void>;
@@ -136,6 +139,8 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
   const emptyLead = document.querySelector<HTMLElement>('.search__empty-lead')!;
   const emptyLeadDefault = emptyLead.textContent;
   const maps = document.querySelector<HTMLAnchorElement>('.search__maps')!;
+  const notIt = document.querySelector<HTMLElement>('.search__notit')!;
+  const notItLink = notIt.querySelector<HTMLAnchorElement>('a')!;
   const mapsLabel = maps.querySelector<HTMLElement>('span')!;
   const wantBtn = document.querySelector<HTMLButtonElement>('.search__want-btn');
   const wantNote = document.querySelector<HTMLElement>('.search__want-note');
@@ -166,32 +171,39 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
     setWant(wantTerm);
   });
 
-  // Pagefind forgives typos, so "sushi" brings pages about the SUS. A result
-  // only counts as a real match when its text has a word starting like each
-  // typed word (minus the last two letters, so plurals and accents still match).
-  function hasTerm(content: string, q: string) {
-    const words = new Set(fold(content).split(/[^a-z0-9]+/));
-    return fold(q)
-      .split(/[^a-z0-9]+/)
-      .filter((w) => w.length >= 3)
-      .every((w) => {
-        const stem = w.slice(0, Math.max(4, w.length - 2));
-        for (const x of words) if (x.startsWith(stem)) return true;
-        return false;
-      });
+  // Pagefind forgives typos ("sushi" brings the SUS) and matches words spread
+  // over a long page ("loja cem" found "Cem" in a laboratory name). A result
+  // counts as a real match only when every typed word is in one passage: the
+  // title, the excerpt Pagefind shows, or one section (ADR 0064).
+  const strip = (html?: string) => (html ?? '').replace(/<[^>]+>/g, '');
+  function together(d: PagefindData, q: string) {
+    const passages = [
+      `${d.meta.title ?? ''} ${strip(d.excerpt)}`,
+      ...(d.sub_results ?? []).map((s) => `${s.title} ${strip(s.excerpt)}`),
+    ];
+    return passages.some((p) => hasAllWords(p, q));
   }
 
   // Nothing practical found: say plainly that the site does not cover it yet
   // and offer the same words on Google Maps, limited to Valença (ADR 0054).
   // When the word only shows up in laws, say that too (ADR 0059).
-  function showEmpty(q: string, onlyLaws: boolean) {
+  // For shops and private services the map comes first, and what the site has
+  // stays below it (ADR 0064).
+  function showEmpty(q: string, mode: 'none' | 'laws' | 'commerce') {
     const term = q.trim();
-    emptyTitle.textContent = onlyLaws
-      ? `Não temos uma página sobre "${term}"`
-      : `"${term}" ainda não está no Valença no Bolso`;
-    emptyLead.textContent = onlyLaws
-      ? 'A palavra só aparece nas leis da cidade (mais abaixo). Para achar um lugar ou serviço, procure no mapa:'
-      : emptyLeadDefault;
+    emptyTitle.textContent =
+      mode === 'commerce'
+        ? `Procurando "${term}"?`
+        : mode === 'laws'
+          ? `Não temos uma página sobre "${term}"`
+          : `"${term}" ainda não está no Valença no Bolso`;
+    emptyLead.textContent =
+      mode === 'commerce'
+        ? 'Lojas e serviços particulares ainda não estão no site. O Google Maps mostra os de Valença, com endereço e horário:'
+        : mode === 'laws'
+          ? 'A palavra só aparece nas leis da cidade (mais abaixo). Para achar um lugar ou serviço, procure no mapa:'
+          : emptyLeadDefault;
+    empty.classList.toggle('is-commerce', mode === 'commerce');
     maps.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${term} em Valença - RJ`)}`;
     mapsLabel.textContent = `Procurar "${term}" em Valença no Google Maps`;
     setWant(term);
@@ -256,6 +268,7 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
     const id = ++latest;
     for (const el of [shortcutList, list, lawList]) el.replaceChildren();
     empty.hidden = true;
+    notIt.hidden = true;
     laws.hidden = true;
     if (!q.trim()) {
       status.textContent = '';
@@ -275,18 +288,22 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
       const [practical, legal] = await Promise.all([settle(pages.slice(0, 12)), settle(lawOnly.results.slice(0, 8))]);
       if (id !== latest) return;
 
-      const main = (d: PagefindData) => mainPages.has(d.url.split('#')[0]) && hasTerm(d.meta.title || '', q);
+      const main = (d: PagefindData) => mainPages.has(d.url.split('#')[0]) && hasAllWords(d.meta.title || '', q);
       const shortcutUrls = new Set(shortcuts.map((s) => `${base}${s.path.replace(/^\//, '').split('#')[0]}`));
-      const data = practical.data
-        .filter((d) => !shortcutUrls.has(d.url.split('#')[0]))
-        .sort((a, b) => Number(main(b)) - Number(main(a)));
-      const exactPages = data.some((d) => hasTerm(d.content || '', q));
-      const exactLaws = legal.data.some((d) => hasTerm(d.content || '', q));
+      const candidates = practical.data.filter((d) => !shortcutUrls.has(d.url.split('#')[0]));
+      const exact = candidates.filter((d) => together(d, q)).sort((a, b) => Number(main(b)) - Number(main(a)));
+      const exactLaws = legal.data.filter((d) => together(d, q));
+      // With real matches, the near misses are noise; without them, they are
+      // shown as "parecidas" below the map.
+      const commerce = !shortcuts.length && looksLikeCommerce(q);
+      // Below the map, only pages that really mention the shop or service.
+      const shown = exact.length || commerce ? exact : candidates;
 
-      list.replaceChildren(...data.map(item));
-      if (legal.data.length || legal.missing) {
-        lawList.replaceChildren(...legal.data.map(item));
-        const n = lawOnly.results.length;
+      list.replaceChildren(...shown.map(item));
+      const lawsShown = exactLaws.length ? exactLaws : legal.data;
+      if (lawsShown.length || legal.missing) {
+        lawList.replaceChildren(...lawsShown.map(item));
+        const n = exactLaws.length || lawOnly.results.length;
         lawsSummary.textContent = `Nas leis da cidade: ${plural(n, 'artigo', 'artigos')} com "${q.trim()}"`;
         if (legal.missing) {
           lawsSummary.textContent += legal.data.length
@@ -294,23 +311,32 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
             : ' (aparecem quando a internet voltar)';
         }
         laws.hidden = false;
-        laws.open = !exactPages && !shortcuts.length;
+        laws.open = !exact.length && !shortcuts.length && !commerce;
       }
 
-      const n = pages.length + lawOnly.results.length;
-      if (shortcuts.length || exactPages) {
-        status.textContent = shortcuts.length && !exactPages
-          ? `Atalho para "${q.trim()}".`
-          : `${plural(pages.length + shortcuts.length, 'página', 'páginas')} com "${q.trim()}".`;
-      } else if (exactLaws) {
-        status.textContent = `"${q.trim()}" só aparece nas leis da cidade.`;
-        showEmpty(q, true);
-      } else if (n === 0) {
-        status.textContent = `Nada encontrado para "${q.trim()}".`;
-        showEmpty(q, false);
+      const term = q.trim();
+      if (commerce) {
+        status.textContent = exact.length ? `No site, ${plural(exact.length, 'página fala', 'páginas falam')} de "${term}" (mais abaixo).` : '';
+        showEmpty(q, 'commerce');
+      } else if (shortcuts.length || exact.length) {
+        status.textContent = exact.length
+          ? `${plural(exact.length + shortcuts.length, 'página', 'páginas')} com "${term}".`
+          : `Atalho para "${term}".`;
+      } else if (exactLaws.length) {
+        status.textContent = `"${term}" só aparece nas leis da cidade.`;
+        showEmpty(q, 'laws');
+      } else if (pages.length + lawOnly.results.length === 0) {
+        status.textContent = `Nada encontrado para "${term}".`;
+        showEmpty(q, 'none');
       } else {
-        status.textContent = `Nada com "${q.trim()}" no site. Mais abaixo, páginas com palavras parecidas.`;
-        showEmpty(q, false);
+        status.textContent = `Nada com "${term}" no site. Mais abaixo, páginas com palavras parecidas.`;
+        showEmpty(q, 'none');
+      }
+      // Whatever was found, the map is one tap away when it was not this.
+      if (empty.hidden && !shortcuts.length) {
+        notItLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${term} em Valença - RJ`)}`;
+        notItLink.textContent = `Procurar "${term}" em Valença no Google Maps`;
+        notIt.hidden = false;
       }
     } catch {
       status.textContent = shortcuts.length ? 'Sem internet: só os atalhos acima.' : 'A busca não carregou. Tente recarregar a página.';
@@ -394,6 +420,15 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
   }
   .search__status {
     color: var(--color-ink-soft);
+  }
+  .search__notit {
+    max-width: var(--measure);
+    font-size: var(--text-sm);
+  }
+  .search__notit[hidden],
+  .search__empty.is-commerce :global(.search__themes),
+  .search__empty.is-commerce h3 {
+    display: none;
   }
   .search__shortcuts {
     list-style: none;
