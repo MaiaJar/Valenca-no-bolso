@@ -19,6 +19,329 @@
       "open24h": true
     },
     {
+      "cnes": "2292912",
+      "name": "Hospital Escola Luiz Gioseffi Jannuzzi",
+      "kind": "Hospital",
+      "group": "hospital",
+      "sector": "filantropico",
+      "address": "Rua Dom José Costa Campos, 20",
+      "neighbourhood": "Centro",
+      "phone": "(24) 2453-1333",
+      "open24h": true
+    },
+    {
+      "cnes": "2295075",
+      "name": "Hospital Gustavo Monteiro Junior",
+      "kind": "Hospital",
+      "group": "hospital",
+      "sector": "filantropico",
+      "address": "Rua Oswaldo Fonseca, 02",
+      "neighbourhood": "Conservatória",
+      "phone": "(24) 2438-1202",
+      "open24h": true
+    },
+    {
+      "cnes": "2295105",
+      "name": "Hospital Santa Isabel",
+      "kind": "Hospital",
+      "group": "hospital",
+      "sector": "filantropico",
+      "address": "Rua Olimpia Junqueira, 279",
+      "neighbourhood": "Santa Isabel",
+      "phone": "(24) 2457-1117",
+      "open24h": true
+    },
+    {
+      "cnes": "3211649",
+      "name": "Hospital de Clínicas Marquês de Valença",
+      "kind": "Hospital",
+      "group": "hospital",
+      "sector": "particular",
+      "address": "Avenida do Contorno, 800",
+      "neighbourhood": "Jardim Valença",
+      "phone": "(24) 2453-9700",
+      "open24h": true
+    },
+    {
+      "cnes": "5667593",
+      "name": "Associacao dos Aposentados de Valença",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua Dom Rodolfo Pena, 530",
+      "neighbourhood": "Bairro de Fátima",
+      "phone": "(24) 2452-3926"
+    },
+    {
+      "cnes": "2292750",
+      "name": "ESF Bairro de Fátima",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua Dom Rodolfo Penna, 156",
+      "neighbourhood": "Bairro de Fátima",
+      "phone": "(24) 3524-0083"
+    },
+    {
+      "cnes": "4158636",
+      "name": "ESF Barroso",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Travessa Larivouir, 81",
+      "neighbourhood": "Barroso",
+      "phone": "(24) 3524-0086"
+    },
+    {
+      "cnes": "2292718",
+      "name": "ESF Biquinha",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Joaquim Gabriel, 65 - Perto da Quadra",
+      "neighbourhood": "Biquinha",
+      "phone": "(24) 3524-0075"
+    },
+    {
+      "cnes": "2292858",
+      "name": "ESF Cambota",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua Pedro Ponciano, 122",
+      "neighbourhood": "Cambota",
+      "phone": "(24) 3524-0076"
+    },
+    {
+      "cnes": "7087101",
+      "name": "ESF Centro",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua Dr Figueiredo, 271",
+      "neighbourhood": "Centro",
+      "phone": "(24) 3524-0065"
+    },
+    {
+      "cnes": "2292874",
+      "name": "ESF Conservatória",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua Monsenhor Paschoal Obreloto, s/n",
+      "neighbourhood": "Conservatória",
+      "phone": "(24) 3524-0081"
+    },
+    {
+      "cnes": "9895485",
+      "name": "ESF Hildebrando Lopes",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua Felipe Tabet, 75",
+      "neighbourhood": "Hildebrando Lopes",
+      "phone": "(24) 3524-0084"
+    },
+    {
+      "cnes": "2292947",
+      "name": "ESF Jardim Valença",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua America Faria Machado, 13",
+      "neighbourhood": "Jardim Valença",
+      "phone": "(24) 3524-0069"
+    },
+    {
+      "cnes": "2292866",
+      "name": "ESF João Bonito",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua Dois, 90",
+      "neighbourhood": "João Bonito",
+      "phone": "(24) 3524-0070"
+    },
+    {
+      "cnes": "2292696",
+      "name": "ESF João Dias",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua Pedro Mello Ferreira, 249",
+      "neighbourhood": "João Dias",
+      "phone": "(24) 99283-5567"
+    },
+    {
+      "cnes": "2292793",
+      "name": "ESF Juparanã",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua Bernardino Souza Rocha, 338",
+      "neighbourhood": "Juparanã",
+      "phone": "(24) 3524-0079"
+    },
+    {
+      "cnes": "2292742",
+      "name": "ESF Juparanã Centro",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua Barão de Santa Mônica, s/n",
+      "neighbourhood": "Barão de Juparanã",
+      "phone": "(24) 3524-0080"
+    },
+    {
+      "cnes": "2292831",
+      "name": "ESF Osorio",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Estrada Velha Valença Pentagna, 4995",
+      "neighbourhood": "Osorio",
+      "phone": "(24) 3524-0071"
+    },
+    {
+      "cnes": "2292890",
+      "name": "ESF Parapeúna",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua Benjamin Ielpo, 15",
+      "neighbourhood": "Parapeúna",
+      "phone": "(24) 3524-0073"
+    },
+    {
+      "cnes": "2293048",
+      "name": "ESF Parque Pentagna",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua David Alves dos Santos, 375",
+      "neighbourhood": "Parque Pentagna",
+      "phone": "(24) 3524-0074"
+    },
+    {
+      "cnes": "2292823",
+      "name": "ESF Pentagna",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Praca Simoes Correia, s/n",
+      "neighbourhood": "Pentagna",
+      "phone": "(24) 3524-0072"
+    },
+    {
+      "cnes": "2292882",
+      "name": "ESF Santa Isabel",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Praca Tobias Lenzi, 75",
+      "neighbourhood": "Sta Isabel",
+      "phone": "(24) 3524-0082"
+    },
+    {
+      "cnes": "2292998",
+      "name": "ESF Spalla II",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua das Flores, s/n",
+      "neighbourhood": "Spalla II",
+      "phone": "(24) 3524-0067"
+    },
+    {
+      "cnes": "2292777",
+      "name": "ESF São Francisco",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua Dorcino Costa de Oliveira, 167",
+      "neighbourhood": "São Francisco",
+      "phone": "(24) 3524-0078"
+    },
+    {
+      "cnes": "2293021",
+      "name": "ESF São José das Palmeiras",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua Antônio Augusto Siqueira, s/n - Praca Arco Iris",
+      "neighbourhood": "São José das Palmeir",
+      "phone": "(24) 3524-0085"
+    },
+    {
+      "cnes": "8129959",
+      "name": "ESF Vadinho Fonseca",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua Pedro Ponciano, 122 - Anexo",
+      "neighbourhood": "Cambota"
+    },
+    {
+      "cnes": "2292688",
+      "name": "ESF Varginha",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua G, 485",
+      "neighbourhood": "Varginha",
+      "phone": "(24) 3524-0077"
+    },
+    {
+      "cnes": "2292815",
+      "name": "UBS Canteiro",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua Nossa Sra de Nazare, s/n",
+      "neighbourhood": "Canteiro",
+      "phone": "(24) 3524-0061"
+    },
+    {
+      "cnes": "2295628",
+      "name": "UBS Chacrinha",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua José Tabet, 177",
+      "neighbourhood": "Chacrinha",
+      "phone": "(24) 3524-0062"
+    },
+    {
+      "cnes": "6388701",
+      "name": "UBS Laranjeiras",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rua Silva Jardim, 195",
+      "neighbourhood": "Centro",
+      "phone": "(24) 3524-0063"
+    },
+    {
+      "cnes": "2697130",
+      "name": "UBS Passagem",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Estrada da Passagem, 2801",
+      "neighbourhood": "Passagem",
+      "phone": "(24) 3524-0060"
+    },
+    {
+      "cnes": "6194656",
+      "name": "UBS Quirino",
+      "kind": "Posto de saúde",
+      "group": "posto",
+      "sector": "publico",
+      "address": "Rodovia RJ 143, 2885",
+      "neighbourhood": "Quirino",
+      "phone": "(24) 3524-0064"
+    },
+    {
       "cnes": "9802649",
       "name": "Academia da Saúde Parapeúna",
       "kind": "Academia da Saúde",
@@ -35,6 +358,16 @@
       "sector": "publico",
       "address": "Rua Maciel Nascimento, s/n - Loteamento Praca",
       "neighbourhood": "Varginha"
+    },
+    {
+      "cnes": "2292807",
+      "name": "Ambulatório de Medicina Integral AMI",
+      "kind": "Policlínica",
+      "group": "publico",
+      "sector": "publico",
+      "address": "Rua Coronel Leite Pinto, 20",
+      "neighbourhood": "Centro",
+      "phone": "(24) 3206-0090"
     },
     {
       "cnes": "2697394",
@@ -58,7 +391,7 @@
     },
     {
       "cnes": "6839134",
-      "name": "Capsi",
+      "name": "CAPSI",
       "kind": "CAPS (saúde mental)",
       "group": "publico",
       "sector": "publico",
@@ -76,6 +409,26 @@
       "phone": "(24) 99279-7039"
     },
     {
+      "cnes": "2697033",
+      "name": "Centro Multidisciplinar",
+      "kind": "Policlínica",
+      "group": "publico",
+      "sector": "publico",
+      "address": "Rua Cel Leite Pinto, 62",
+      "neighbourhood": "Centro",
+      "phone": "(24) 3524-0057"
+    },
+    {
+      "cnes": "4207831",
+      "name": "Centro Municipal Multisaude",
+      "kind": "Policlínica",
+      "group": "publico",
+      "sector": "publico",
+      "address": "Avenida Nilo Pecanha, 1066 - A",
+      "neighbourhood": "Centro",
+      "phone": "(24) 3524-0059"
+    },
+    {
       "cnes": "2292939",
       "name": "Centro Municipal de Fisioterapia",
       "kind": "Clínica ou centro de especialidades",
@@ -86,14 +439,44 @@
       "phone": "(24) 3524-0059"
     },
     {
+      "cnes": "2697025",
+      "name": "Centro de Aconselhamento e Testagem de Valença Cat",
+      "kind": "Policlínica",
+      "group": "publico",
+      "sector": "publico",
+      "address": "Rua Silva Jardim, 322",
+      "neighbourhood": "Belo Horizonte",
+      "phone": "(24) 3524-0050"
+    },
+    {
+      "cnes": "5667585",
+      "name": "Centro de Atenção a Saúde do Idoso",
+      "kind": "Policlínica",
+      "group": "publico",
+      "sector": "publico",
+      "address": "Praca Paulo de Frontin, 12",
+      "neighbourhood": "Centro",
+      "phone": "(24) 3524-0058"
+    },
+    {
       "cnes": "2292769",
-      "name": "Centro de Especialidades Odontologicas de Valença",
+      "name": "Centro de Especialidades Odontológicas de Valença",
       "kind": "Clínica ou centro de especialidades",
       "group": "publico",
       "sector": "publico",
       "address": "Rua Dr Oswaldo Terra, 108",
       "neighbourhood": "Centro",
       "phone": "(24) 3524-0093"
+    },
+    {
+      "cnes": "2292971",
+      "name": "Cimee Centro I M Educação Especial",
+      "kind": "Policlínica",
+      "group": "publico",
+      "sector": "publico",
+      "address": "Travessa Gumercindo de Oliveira, 20",
+      "neighbourhood": "Centro",
+      "phone": "(24) 2453-2615"
     },
     {
       "cnes": "5935911",
@@ -114,6 +497,15 @@
       "address": "Avenida Nilo Pecanha, 1066 - Anexo",
       "neighbourhood": "Centro",
       "phone": "(24) 3524-0059"
+    },
+    {
+      "cnes": "4300661",
+      "name": "Saúde do Trabalhador Visat",
+      "kind": "Policlínica",
+      "group": "publico",
+      "sector": "publico",
+      "address": "Rua Cel Leite Pinto, 101",
+      "neighbourhood": "Centro"
     },
     {
       "cnes": "6075398",
@@ -155,7 +547,7 @@
     },
     {
       "cnes": "4423917",
-      "name": "C e V o Centro de Estudos LTDA",
+      "name": "C E V O Centro de Estudos LTDA",
       "kind": "Clínica ou centro de especialidades",
       "group": "clinica",
       "sector": "particular",
@@ -170,8 +562,7 @@
       "group": "clinica",
       "sector": "particular",
       "address": "Rua Comendador José Fonseca, 192",
-      "neighbourhood": "Centro",
-      "phone": "(24) 24242-9814"
+      "neighbourhood": "Centro"
     },
     {
       "cnes": "2293056",
@@ -193,8 +584,28 @@
       "neighbourhood": "Centro"
     },
     {
+      "cnes": "9929355",
+      "name": "Clínica Cuidar Mais",
+      "kind": "Policlínica",
+      "group": "clinica",
+      "sector": "particular",
+      "address": "Comendador Araujo Leite, 304",
+      "neighbourhood": "Centro",
+      "phone": "(24) 2453-4935"
+    },
+    {
+      "cnes": "0514845",
+      "name": "Clínica Dr Saúde",
+      "kind": "Policlínica",
+      "group": "clinica",
+      "sector": "particular",
+      "address": "Rafael Jannuzzi, 15 - Sobreloja 23",
+      "neighbourhood": "Centro",
+      "phone": "(24) 99987-8646"
+    },
+    {
       "cnes": "0514462",
-      "name": "Clínica Odontológica Oral Lider",
+      "name": "Clínica Odontológica Oral Líder",
       "kind": "Clínica ou centro de especialidades",
       "group": "clinica",
       "sector": "particular",
@@ -223,13 +634,12 @@
     },
     {
       "cnes": "4882733",
-      "name": "Creiah Centro de Referência EM Ecologia Integral Humana",
+      "name": "Creiah Centro de Referência em Ecologia Integral Humana",
       "kind": "Clínica ou centro de especialidades",
       "group": "clinica",
       "sector": "particular",
       "address": "27 de Novembro, 10",
-      "neighbourhood": "Santa Cruz",
-      "phone": "(24) 9293-0213"
+      "neighbourhood": "Santa Cruz"
     },
     {
       "cnes": "7714297",
@@ -242,7 +652,7 @@
     },
     {
       "cnes": "2902788",
-      "name": "Lider Med",
+      "name": "Líder Med",
       "kind": "Clínica ou centro de especialidades",
       "group": "clinica",
       "sector": "particular",
@@ -252,7 +662,7 @@
     },
     {
       "cnes": "5937167",
-      "name": "Lider Med Clínica Médica",
+      "name": "Líder Med Clínica Médica",
       "kind": "Clínica ou centro de especialidades",
       "group": "clinica",
       "sector": "particular",
@@ -290,8 +700,28 @@
       "phone": "(24) 2453-4191"
     },
     {
+      "cnes": "6201261",
+      "name": "Sindicato dos Empregados no Comercio",
+      "kind": "Policlínica",
+      "group": "clinica",
+      "sector": "filantropico",
+      "address": "Rua Dom Andre Arcoverde, 348",
+      "neighbourhood": "Centro",
+      "phone": "(24) 2453-4610"
+    },
+    {
+      "cnes": "6021786",
+      "name": "São Lucas Centro Médico",
+      "kind": "Policlínica",
+      "group": "clinica",
+      "sector": "particular",
+      "address": "Rua Dom Andre Arcoverde, 209",
+      "neighbourhood": "Centro",
+      "phone": "(24) 2453-4105"
+    },
+    {
       "cnes": "7142757",
-      "name": "C C Diagnósticos Médicos Por Imagens LTDA ME",
+      "name": "C C Diagnósticos Médicos por Imagens LTDA ME",
       "kind": "Laboratório ou exames de imagem",
       "group": "exames",
       "sector": "particular",
@@ -343,7 +773,7 @@
       "kind": "Laboratório ou exames de imagem",
       "group": "exames",
       "sector": "particular",
-      "address": "Raphael Jannuzzi com Fundos P o Beco da, 55 - Loja",
+      "address": "Raphael Jannuzzi com Fundos P O Beco da, 55 - Loja",
       "neighbourhood": "Centro",
       "phone": "(24) 2452-3536"
     },
@@ -371,7 +801,7 @@
       "kind": "Laboratório ou exames de imagem",
       "group": "exames",
       "sector": "particular",
-      "address": "Cel Leite Pinto, 88 - Loja 1 a",
+      "address": "Cel Leite Pinto, 88 - Loja 1 A",
       "neighbourhood": "Centro",
       "phone": "(24) 2453-4678",
       "open24h": true
@@ -398,7 +828,7 @@
     },
     {
       "cnes": "6149154",
-      "name": "Maximagem Diagnósticos Por Imagem",
+      "name": "Maximagem Diagnósticos por Imagem",
       "kind": "Laboratório ou exames de imagem",
       "group": "exames",
       "sector": "particular",
@@ -466,7 +896,7 @@
     },
     {
       "cnes": "4239636",
-      "name": "Wr Laboratório de Analise Clínica LTDA",
+      "name": "Wr Laboratório de Análise Clínica LTDA",
       "kind": "Laboratório ou exames de imagem",
       "group": "exames",
       "sector": "particular",
