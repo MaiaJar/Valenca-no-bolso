@@ -10,11 +10,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/common/Icon.astro';
 import FollowFeed from '../components/common/FollowFeed.astro';
 import { formatDate } from '../lib/format';
-import { brl, editionMonths, explanation, groupActs, latest, presentGroups, pdfPage, readable, TOPIC_LABELS } from '../lib/boletim';
+import { brl, daysBetween, editionMonths, explanation, groupActs, latest, presentGroups, pdfPage, QUIET_DAYS, readable, TOPIC_LABELS } from '../lib/boletim';
+import sourceRaw from '../../../data/boletim-source.json';
+import { BoletimSourceSchema } from '../schemas/boletim-source';
 
 const PORTAL = 'https://valenca.rj.gov.br/page/92c714d1-b4c7-4805-b8e3-16d6d8bf1dae/boletins-oficiais';
 const editions = (await getCollection('boletim')).map((e) => e.data).sort((a, b) => b.edition - a.edition);
 const newest = editions[0];
+// What the Prefeitura's page lists, checked every day (ADR 0056).
+const source = BoletimSourceSchema.parse(sourceRaw);
+const quietDays = daysBetween(source.latest.date, source.checkedAt);
+const behind = !newest || newest.edition < source.latest.edition;
 const selections = latest(editions, ['selection', 'notice'], 6);
 const laws = latest(editions, ['law'], 6);
 const hasSummaries = editions.some((e) => e.acts.some((a) => a.summary));
@@ -35,15 +41,23 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
         separada por assunto, e cada ato leva direto à página dele no PDF. Não sabe o que é um decreto ou uma
         inexigibilidade? <a href={`${import.meta.env.BASE_URL}boletim/o-que-e/`}>Veja o que quer dizer cada ato</a>.
       </p>
-      {
-        newest && (
-          <p class="boletim__status">
-            Edição mais recente no{' '}
-            <a href={PORTAL} rel="noopener">portal da Prefeitura</a>: <strong>nº {newest.edition}</strong>, de{' '}
-            {formatDate(newest.date)}. O portal costuma publicar as edições com atraso.
-          </p>
-        )
-      }
+      <p class="boletim__status">
+        Edição mais recente na <a href={source.listUrl} rel="noopener">página do Boletim da Prefeitura</a>:{' '}
+        <strong>nº {source.latest.edition}</strong>, de {formatDate(source.latest.date)} (conferido em{' '}
+        {formatDate(source.checkedAt)}).{behind && ' As edições mais novas ainda estão em revisão e aparecem aqui em breve.'}
+      </p>
+      {quietDays > QUIET_DAYS && (
+      <p class="boletim__quiet">
+        <Icon name="alert" />
+        <span>
+          Até {formatDate(source.checkedAt)}, a Prefeitura estava há <strong>{quietDays} dias</strong> sem colocar edição
+          nova na página do Boletim: a última é a nº {source.latest.edition}, de {formatDate(source.latest.date)}. Decretos, editais e
+          convocações publicados depois disso podem estar só em outras páginas do portal ou nas redes da Prefeitura. Se
+          você precisa de um ato recente, dá para{' '}
+          <a href={`${import.meta.env.BASE_URL}pedir-informacao/`}>pedir a informação à Prefeitura</a>.
+        </span>
+      </p>
+      )}
       <FollowFeed href={`${import.meta.env.BASE_URL}boletim/feed.xml`} what="as novas edições" />
     </header>
 
@@ -268,6 +282,20 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
   .boletim__lead {
     font-size: var(--text-md);
     max-width: var(--measure);
+  }
+  .boletim__quiet {
+    display: flex;
+    gap: var(--s-2);
+    align-items: flex-start;
+    max-width: var(--measure);
+    padding: var(--s-3) var(--s-4);
+    border-radius: var(--radius-md);
+    background: var(--color-warning-bg);
+    color: var(--color-warning-ink);
+    font-size: var(--text-sm);
+  }
+  .boletim__quiet a {
+    color: inherit;
   }
   .boletim__status {
     font-size: var(--text-sm);

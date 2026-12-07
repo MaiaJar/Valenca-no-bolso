@@ -9,6 +9,11 @@
 # Nothing reaches the site until a person opens and merges that pull request,
 # which also runs the full CI (ADR 0004).
 #
+# A second job (ADR 0056) records which edition is on top of the Prefeitura's
+# page in data/boletim-source.json and commits it straight to main, so the
+# site can say when the Prefeitura stops adding editions. It is copied from
+# the official page, not summarised, and the nightly rebuild publishes it.
+#
 # On demand (Actions > Boletim Oficial > Run workflow):
 #   run      same as the daily run
 #   summarize only the plain-language summaries (Gemini, step 3),
@@ -196,3 +201,28 @@ jobs:
           else
             gh issue create --label boletim --title "Boletim Oficial: edições para revisar" --body-file "$RUNNER_TEMP/body.md"
           fi
+
+  source-status:
+    # Daily only: the on-demand modes inspect or re-read and should not commit to main.
+    if: github.event_name == 'schedule' || inputs.mode == 'run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: astral-sh/setup-uv@v6
+      - name: Newest edition on the Prefeitura's page
+        working-directory: pipelines/boletim
+        run: uv sync --locked && uv run python -m boletim.cli source-status | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - name: Commit to main when it changed
+        run: |
+          if git diff --quiet -- data/boletim-source.json; then echo "Sem mudança."; exit 0; fi
+          npm ci && npm run validate
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/boletim-source.json
+          git commit -q -m "Boletim Oficial: página da Prefeitura conferida"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main

@@ -133,6 +133,13 @@ export async function validateWeatherAlerts(): Promise<string[]> {
   return result.success ? [] : result.error.issues.map((i) => `weather-alerts.json: ${i.path.join('.')}: ${i.message}`);
 }
 
+export async function validateBoletimSource(): Promise<string[]> {
+  const { BoletimSourceSchema } = await import('../site/src/schemas/boletim-source.ts');
+  const data = BoletimSourceSchema.safeParse(JSON.parse(await readFile(new URL('../data/boletim-source.json', import.meta.url), 'utf8')));
+  if (!data.success) return data.error.issues.map((i) => `boletim-source.json: ${i.path.join('.')}: ${i.message}`);
+  return data.data.latest.date > data.data.checkedAt ? ['boletim-source.json: latest.date is after checkedAt'] : [];
+}
+
 export async function validateLaws(): Promise<string[]> {
   const dir = new URL('../data/laws/', import.meta.url).pathname;
   const errors: string[] = [];
@@ -168,7 +175,7 @@ export async function validateLawQuestions(): Promise<string[]> {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste()), ...(await validateFinances()), ...(await validateLaws()), ...(await validateLawQuestions()), ...(await validatePharmacyDuty()), ...(await validateWeatherAlerts()), ...(await validateNeighbours()), ...(await validateHolidays()), ...(await validateTenders()), ...(await validateRecentContracts())];
+  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste()), ...(await validateFinances()), ...(await validateLaws()), ...(await validateLawQuestions()), ...(await validatePharmacyDuty()), ...(await validateWeatherAlerts()), ...(await validateNeighbours()), ...(await validateHolidays()), ...(await validateTenders()), ...(await validateRecentContracts()), ...(await validateBoletimSource())];
   if (errors.length) {
     console.error(`✗ ${errors.length} problem(s) in data/:\n  ` + errors.join('\n  '));
     process.exit(1);
