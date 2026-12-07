@@ -160,6 +160,18 @@ def cmd_health(args) -> int:
     return 0
 
 
+def cmd_city_news(_args) -> int:
+    from . import city_news
+
+    pages = {kind: [city_news.search(term) for term in terms] for kind, terms in city_news.SEARCHES.items()}
+    data = city_news.build(pages, datetime.now(TIMEZONE).date())
+    city_news.save(data)
+    jobs = data["jobs"]
+    print(f"SINE: {jobs['date'] + ' ' + jobs['title'] if jobs else 'nenhuma lista'}")
+    print(f"Ônibus: {len(data['bus'])} aviso(s)" + "".join(f"\n- {n['date']} {n['title']}" for n in data["bus"]))
+    return 0
+
+
 def cmd_colleges(args) -> int:
     found = colleges.read_zip(Path(args.zip))
     if not found:
@@ -580,6 +592,7 @@ def main(argv=None) -> int:
     cnes.add_argument("--zip", required=True)
     cnes.add_argument("--month", required=True, help="AAAAMM of the CNES base")
     cnes.set_defaults(run=cmd_health)
+    sub.add_parser("city-news").set_defaults(run=cmd_city_news)
     college = sub.add_parser("colleges")
     college.add_argument("--zip", required=True)
     college.add_argument("--year", type=int, required=True)
