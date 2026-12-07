@@ -5,20 +5,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl -fsSL "https://valenca.rj.gov.br/todas-as-noticias/d2778f76-b6c0-411f-b50a-e1edbca1ba2c" -o bus.html
-          curl -fsSL "https://valenca.rj.gov.br/todas-as-noticias" -o list.html
-          curl -fsSL "https://valenca.rj.gov.br/todas-as-noticias?search=sine" -o sine.html || true
+          for u in b23acc9f-8695-46ca-8f69-7432ff099e72 dd18bb04-00af-4705-8f7c-ffb09341b136 d2778f76-b6c0-411f-b50a-e1edbca1ba2c; do
+            curl -fsSL "https://valenca.rj.gov.br/todas-as-noticias/$u" -o $u.html
+          done
+          curl -fsSL "https://valenca.rj.gov.br/todas-as-noticias?search=sine" -o sine.html
           python3 - <<'P'
-          import re,json,html
+          import re,json,html,glob
           def payload(f):
               s=open(f,encoding='utf-8',errors='ignore').read()
               return ''.join(json.loads('"'+c+'"') for c in re.findall(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)',s,flags=re.S))
-          t=payload('bus.html')
-          i=t.find('"queries"'); seg=t[i:i+9000]
-          print('BUS', re.sub(r'<[^>]+>',' ',html.unescape(seg))[:7000])
-          for f in ('list.html','sine.html'):
-              t=payload(f); print('=====',f,len(t))
-              for m in re.finditer(r'"queryKey":\[[^\]]*\]',t): print(m.group(0))
-              for m in re.finditer(r'"id":"([0-9a-f-]{36})","slug":"[^"]*","title":"([^"]*)"',t): print(m.group(1),m.group(2))
-              for m in re.finditer(r'"(created_at|published_at|date|createdAt|publishedAt)":"([^"]*)"',t): print(m.group(0)); break
+          def queries(t):
+              out=[]
+              for m in re.finditer(r'\{"state":\{"mutations":\[\],"queries":',t):
+                  dec=json.JSONDecoder(); obj,_=dec.raw_decode(t,m.start()); out+=obj['state']['queries']
+              return out
+          for f in sorted(glob.glob('*.html')):
+              print('=====',f)
+              for q in queries(payload(f)):
+                  if q['queryKey'][0]=='portal-config': continue
+                  d=q['state']['data']
+                  if isinstance(d,dict) and 'results' in d:
+                      print('KEYS',list(d.keys()), 'ITEM KEYS', list(d['results'][0].keys()))
+                      for r in d['results'][:3]: print({k:(v if not isinstance(v,str) else v[:120]) for k,v in r.items()})
+                  else:
+                      print(q['queryKey'], json.dumps(d,ensure_ascii=False)[:6000])
           P
