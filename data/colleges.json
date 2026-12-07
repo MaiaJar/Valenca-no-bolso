@@ -1,0 +1,2396 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "label": "Censo da Educação Superior 2024, microdados do INEP",
+    "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-da-educacao-superior",
+    "fileUrl": "https://download.inep.gov.br/microdados/microdados_censo_da_educacao_superior_2024.zip",
+    "year": 2024,
+    "checkedAt": "2026-12-07"
+  },
+  "institutions": [
+    {
+      "code": "593",
+      "name": "Centro Federal de Educação Tecnológica Celso Suckow da Fonseca",
+      "acronym": "CEFET/RJ",
+      "network": "publica",
+      "courses": [
+        {
+          "code": "1304118",
+          "name": "Administração",
+          "degree": "Bacharelado",
+          "mode": "presencial",
+          "free": true,
+          "seats": 80,
+          "students": 147
+        },
+        {
+          "code": "1272017",
+          "name": "Engenharia De Alimentos",
+          "degree": "Bacharelado",
+          "mode": "presencial",
+          "free": true,
+          "seats": 51,
+          "students": 107
+        }
+      ]
+    },
+    {
+      "code": "163",
+      "name": "Universidade Estácio de Sá",
+      "acronym": "UNESA",
+      "network": "privada",
+      "courses": [
+        {
+          "code": "121297",
+          "name": "Administração",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 11
+        },
+        {
+          "code": "1487665",
+          "name": "Administração Pública",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1119473",
+          "name": "Análise E Desenvolvimento De Sistemas",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 9
+        },
+        {
+          "code": "1485757",
+          "name": "Artes Visuais",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1575500",
+          "name": "Automação Industrial",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1485748",
+          "name": "Banco De Dados",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1453286",
+          "name": "Biomedicina",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1453298",
+          "name": "Ciências Biológicas",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1453299",
+          "name": "Ciências Biológicas",
+          "degree": "Licenciatura",
+          "mode": "a distância"
+        },
+        {
+          "code": "1115471",
+          "name": "Ciências Contábeis",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 18
+        },
+        {
+          "code": "1443998",
+          "name": "Ciências Da Computação",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 5
+        },
+        {
+          "code": "1444018",
+          "name": "Ciências Econômicas",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1486646",
+          "name": "Ciências Exatas",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "1575509",
+          "name": "Ciências Sociais",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1485772",
+          "name": "Defesa Cibernética",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1599519",
+          "name": "Desenvolvimento Full Stack",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1471370",
+          "name": "Enfermagem",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1203194",
+          "name": "Engenharia Civil",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 6
+        },
+        {
+          "code": "1154048",
+          "name": "Engenharia De Produção",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1498018",
+          "name": "Engenharia De Software",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1364164",
+          "name": "Engenharia Elétrica",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1517075",
+          "name": "Engenharia Mecânica",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1453295",
+          "name": "Estética E Cosmética",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1453296",
+          "name": "Farmácia",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1404147",
+          "name": "Filosofia",
+          "degree": "Licenciatura",
+          "mode": "a distância"
+        },
+        {
+          "code": "1425407",
+          "name": "Fisioterapia",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1404146",
+          "name": "Geografia",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1443961",
+          "name": "Geografia",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1174691",
+          "name": "Gestão Ambiental",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1178366",
+          "name": "Gestão Comercial",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1444005",
+          "name": "Gestão Da Produção Industrial",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1443967",
+          "name": "Gestão Da Qualidade",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 4
+        },
+        {
+          "code": "1119481",
+          "name": "Gestão Da Tecnologia Da Informação",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1576556",
+          "name": "Gestão De Mídias Digitais",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1204185",
+          "name": "Gestão De Negócios Imobiliários",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 4
+        },
+        {
+          "code": "1116776",
+          "name": "Gestão De Recursos Humanos",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 12
+        },
+        {
+          "code": "1485806",
+          "name": "Gestão De Segurança Privada",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1576118",
+          "name": "Gestão Desportiva E De Lazer",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1515533",
+          "name": "Gestão E Empreendedorismo",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1174688",
+          "name": "Gestão Financeira",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1174577",
+          "name": "Gestão Hospitalar",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1175191",
+          "name": "Gestão Pública",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1160839",
+          "name": "História",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1443997",
+          "name": "História",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1363845",
+          "name": "Investigação Forense E Perícia Criminal",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1485749",
+          "name": "Jogos Digitais",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1485753",
+          "name": "Jornalismo",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1183559",
+          "name": "Letras - Inglês",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 9
+        },
+        {
+          "code": "1486628",
+          "name": "Letras - Libras - Língua Portuguesa",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1125999",
+          "name": "Letras - Língua Portuguesa",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1485792",
+          "name": "Letras - Língua Portuguesa",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "1124348",
+          "name": "Logística",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1116842",
+          "name": "Marketing",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1566450",
+          "name": "Marketing Digital",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1160830",
+          "name": "Matemática",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1485797",
+          "name": "Matemática",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "1116879",
+          "name": "Pedagogia",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 9
+        },
+        {
+          "code": "1161357",
+          "name": "Processos Gerenciais",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1566507",
+          "name": "Psicopedagogia",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "1485794",
+          "name": "Publicidade E Propaganda",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1453292",
+          "name": "Radiologia",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1175535",
+          "name": "Redes De Computadores",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1498104",
+          "name": "Relações Internacionais",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1487704",
+          "name": "Secretariado Executivo",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1487702",
+          "name": "Segurança No Trabalho",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1202868",
+          "name": "Segurança Pública",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 6
+        },
+        {
+          "code": "1126004",
+          "name": "Serviço Social",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 7
+        },
+        {
+          "code": "1566570",
+          "name": "Serviços Jurídicos E Notariais",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1119382",
+          "name": "Sistemas De Informação",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1485750",
+          "name": "Sistemas Para Internet",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1516694",
+          "name": "Tecnologias Educacionais",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1404145",
+          "name": "Teologia",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 4
+        }
+      ]
+    },
+    {
+      "code": "1196",
+      "name": "Universidade Cesumar",
+      "acronym": "UNICESUMAR",
+      "network": "privada",
+      "courses": [
+        {
+          "code": "1665919",
+          "name": "Acompanhamento Do Transtorno Do Espectro Autista",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "121026",
+          "name": "Administração",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 11
+        },
+        {
+          "code": "1661351",
+          "name": "Agrotecnologia",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1170053",
+          "name": "Análise E Desenvolvimento De Sistemas",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1615360",
+          "name": "Biblioteconomia",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1598380",
+          "name": "Ciência Da Felicidade",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1458157",
+          "name": "Ciências Biológicas",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 4
+        },
+        {
+          "code": "1170032",
+          "name": "Ciências Contábeis",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "1342812",
+          "name": "Ciências Econômicas",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "1595964",
+          "name": "Comércio Exterior",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1615343",
+          "name": "Criminologia",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1615805",
+          "name": "Dança",
+          "degree": "Licenciatura",
+          "mode": "a distância"
+        },
+        {
+          "code": "1342712",
+          "name": "Design De Interiores",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 4
+        },
+        {
+          "code": "1342813",
+          "name": "Design De Moda",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1382819",
+          "name": "Design De Produto",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1598130",
+          "name": "Design Musical",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1596137",
+          "name": "Educação Especial",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1342710",
+          "name": "Educação Física",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 4
+        },
+        {
+          "code": "1420353",
+          "name": "Educação Física",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 33
+        },
+        {
+          "code": "1425256",
+          "name": "Empreendedorismo",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1314145",
+          "name": "Engenharia De Produção",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "1314138",
+          "name": "Engenharia De Software",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 5
+        },
+        {
+          "code": "1639256",
+          "name": "Fotografia",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1314140",
+          "name": "Gastronomia",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 8
+        },
+        {
+          "code": "1292569",
+          "name": "Geografia",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1556788",
+          "name": "Gerontologia",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1170031",
+          "name": "Gestão Ambiental",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "99012",
+          "name": "Gestão Comercial",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1562738",
+          "name": "Gestão Da Produção Industrial",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1342814",
+          "name": "Gestão Da Qualidade",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1314139",
+          "name": "Gestão Da Tecnologia Da Informação",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1342816",
+          "name": "Gestão De Cooperativas",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1596128",
+          "name": "Gestão De Esporte E Alto Rendimento",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1382820",
+          "name": "Gestão De Lojas E Pontos De Vendas",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "111268",
+          "name": "Gestão De Negócios Imobiliários",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "99008",
+          "name": "Gestão De Recursos Humanos",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 6
+        },
+        {
+          "code": "1596130",
+          "name": "Gestão De Saúde Pública",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1458158",
+          "name": "Gestão De Segurança Privada",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1596133",
+          "name": "Gestão De Serviços Judiciais E Notariais",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "111266",
+          "name": "Gestão Do Agronegócio",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "99010",
+          "name": "Gestão Financeira",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1342815",
+          "name": "Gestão Hospitalar",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1164570",
+          "name": "Gestão Pública",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1279057",
+          "name": "História",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 4
+        },
+        {
+          "code": "1596127",
+          "name": "Investigação Forense E Perícia Criminal",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 4
+        },
+        {
+          "code": "1596466",
+          "name": "Jogos Digitais",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1596134",
+          "name": "Jornalismo",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "1615818",
+          "name": "Letras - Libras",
+          "degree": "Licenciatura",
+          "mode": "a distância"
+        },
+        {
+          "code": "1205437",
+          "name": "Letras - Português E Inglês",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1205174",
+          "name": "Logística",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1170036",
+          "name": "Marketing",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 9
+        },
+        {
+          "code": "1292570",
+          "name": "Matemática",
+          "degree": "Licenciatura",
+          "mode": "a distância"
+        },
+        {
+          "code": "1615749",
+          "name": "Mídias Sociais Digitais",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1598139",
+          "name": "Música",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "111270",
+          "name": "Pedagogia",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 7
+        },
+        {
+          "code": "121028",
+          "name": "Processos Gerenciais",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1458153",
+          "name": "Psicopedagogia",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1596135",
+          "name": "Publicidade E Propaganda",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1595777",
+          "name": "Redes De Computadores",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1617717",
+          "name": "Segurança Cibernética",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1314142",
+          "name": "Segurança Do Trabalho",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1596132",
+          "name": "Segurança Pública",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1292571",
+          "name": "Serviço Social",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1342524",
+          "name": "Teologia",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        }
+      ]
+    },
+    {
+      "code": "1472",
+      "name": "Centro Universitário Leonardo da Vinci",
+      "acronym": "UNIASSELVI",
+      "network": "privada",
+      "courses": [
+        {
+          "code": "1665821",
+          "name": "Acompanhamento Do Transtorno Do Espectro Autista",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "111720",
+          "name": "Administração",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 5
+        },
+        {
+          "code": "1363694",
+          "name": "Administração Pública",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1483694",
+          "name": "Agronomia",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1576571",
+          "name": "Antropologia",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "1266797",
+          "name": "Análise E Desenvolvimento De Sistemas",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1484102",
+          "name": "Big Data E Inteligência Analítica",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "111726",
+          "name": "Ciências Contábeis",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1551626",
+          "name": "Dança",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1483676",
+          "name": "Design De Interiores",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1516781",
+          "name": "Design De Moda",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1638137",
+          "name": "Design Gráfico",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1595680",
+          "name": "Despachante Documentalista",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1403882",
+          "name": "Educação Física",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "1551658",
+          "name": "Energias Renováveis",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1439950",
+          "name": "Enfermagem",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 6
+        },
+        {
+          "code": "1595679",
+          "name": "Engenharia De Software",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "1516387",
+          "name": "Farmácia",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1457459",
+          "name": "Fisioterapia",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 4
+        },
+        {
+          "code": "1638140",
+          "name": "Fotografia",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1424598",
+          "name": "Gastronomia",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "99950",
+          "name": "Geografia",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "106072",
+          "name": "Gestão Comercial",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1624711",
+          "name": "Gestão De Investimentos E Mercado Financeiro",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1170317",
+          "name": "Gestão De Recursos Humanos",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 4
+        },
+        {
+          "code": "1576574",
+          "name": "Gestão De Segurança Privada",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1363691",
+          "name": "Gestão Do Agronegócio",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1170394",
+          "name": "Gestão Financeira",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1170436",
+          "name": "Gestão Pública",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "99940",
+          "name": "História",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1259134",
+          "name": "Informática",
+          "degree": "Licenciatura",
+          "mode": "a distância"
+        },
+        {
+          "code": "1446209",
+          "name": "Investigação Forense E Perícia Criminal",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1375259",
+          "name": "Letras - Espanhol",
+          "degree": "Licenciatura",
+          "mode": "a distância"
+        },
+        {
+          "code": "1363693",
+          "name": "Letras - Inglês",
+          "degree": "Licenciatura",
+          "mode": "a distância"
+        },
+        {
+          "code": "99968",
+          "name": "Letras - Português",
+          "degree": "Licenciatura",
+          "mode": "a distância"
+        },
+        {
+          "code": "99962",
+          "name": "Logística",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "99952",
+          "name": "Matemática",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1516786",
+          "name": "Museologia",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1573046",
+          "name": "Mídias Sociais Digitais",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1457468",
+          "name": "Nutrição",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "102280",
+          "name": "Pedagogia",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 6
+        },
+        {
+          "code": "1608586",
+          "name": "Podologia",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1483692",
+          "name": "Publicidade E Propaganda",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1375366",
+          "name": "Química",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1457478",
+          "name": "Radiologia",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "118760",
+          "name": "Segurança Do Trabalho",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1483678",
+          "name": "Segurança Pública",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "111730",
+          "name": "Serviço Social",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "101770",
+          "name": "Teologia",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1607811",
+          "name": "Terapia Ocupacional",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 10
+        },
+        {
+          "code": "1551630",
+          "name": "Terapias Integrativas E Complementares",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1551486",
+          "name": "Tradução",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        }
+      ]
+    },
+    {
+      "code": "298",
+      "name": "Universidade Pitágoras Unopar Anhanguera",
+      "acronym": "Unopar",
+      "network": "privada",
+      "courses": [
+        {
+          "code": "97980",
+          "name": "Administração",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 12
+        },
+        {
+          "code": "111090",
+          "name": "Análise E Desenvolvimento De Sistemas",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1266926",
+          "name": "Artes Visuais",
+          "degree": "Licenciatura",
+          "mode": "a distância"
+        },
+        {
+          "code": "1575926",
+          "name": "Blockchain, Criptomoedas E Finanças Na Era Digital",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "97982",
+          "name": "Ciências Contábeis",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1613448",
+          "name": "Ciências Da Computação",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "1549931",
+          "name": "Ciências De Dados",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1267982",
+          "name": "Ciências Econômicas",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1576055",
+          "name": "Ciências Políticas",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1576060",
+          "name": "Coaching E Desenvolvimento Humano",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1576059",
+          "name": "Criminologia",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 4
+        },
+        {
+          "code": "1537350",
+          "name": "Desenvolvimento Back-End",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1576063",
+          "name": "Design De Moda",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1576218",
+          "name": "Design Gráfico",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 5
+        },
+        {
+          "code": "1537430",
+          "name": "Educação Especial",
+          "degree": "Licenciatura",
+          "mode": "a distância"
+        },
+        {
+          "code": "1268023",
+          "name": "Educação Física",
+          "degree": "Licenciatura",
+          "mode": "a distância"
+        },
+        {
+          "code": "1344490",
+          "name": "Engenharia Civil",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1575932",
+          "name": "Engenharia De Software",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1357883",
+          "name": "Engenharia Mecânica",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1575928",
+          "name": "Gerontologia",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "111094",
+          "name": "Gestão Ambiental",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1423128",
+          "name": "Gestão Comercial",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1357958",
+          "name": "Gestão Da Produção Industrial",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1576072",
+          "name": "Gestão Da Qualidade",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1576074",
+          "name": "Gestão Da Tecnologia Da Informação",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1576079",
+          "name": "Gestão De Negócios Imobiliários",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "97992",
+          "name": "Gestão De Recursos Humanos",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 9
+        },
+        {
+          "code": "1576073",
+          "name": "Gestão De Saúde Pública",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1596729",
+          "name": "Gestão De Segurança Privada",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1576076",
+          "name": "Gestão Do Agronegócio",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1268059",
+          "name": "Gestão Financeira",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1190157",
+          "name": "Gestão Pública",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "97986",
+          "name": "História",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1549930",
+          "name": "Investigação E Perícia Criminal",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 4
+        },
+        {
+          "code": "1576085",
+          "name": "Jornalismo",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "89379",
+          "name": "Letras - Português",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1420105",
+          "name": "Letras - Português E Inglês",
+          "degree": "Licenciatura",
+          "mode": "a distância"
+        },
+        {
+          "code": "1190158",
+          "name": "Logística",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 4
+        },
+        {
+          "code": "97329",
+          "name": "Marketing",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1382794",
+          "name": "Marketing Digital",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1190159",
+          "name": "Matemática",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "89380",
+          "name": "Pedagogia",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 19
+        },
+        {
+          "code": "1576080",
+          "name": "Podologia",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1596715",
+          "name": "Psicopedagogia",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1576082",
+          "name": "Radiologia",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1549929",
+          "name": "Redes De Computadores",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1377544",
+          "name": "Segurança Pública",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 4
+        },
+        {
+          "code": "97990",
+          "name": "Serviço Social",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 8
+        },
+        {
+          "code": "1596681",
+          "name": "Sistemas De Informação",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1455355",
+          "name": "Teologia",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "1576084",
+          "name": "Terapias Integrativas E Complementares",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        }
+      ]
+    },
+    {
+      "code": "490",
+      "name": "Centro Universitário de Valença",
+      "acronym": "UNIFAA",
+      "network": "privada",
+      "courses": [
+        {
+          "code": "1337056",
+          "name": "Administração",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 63
+        },
+        {
+          "code": "1441192",
+          "name": "Análise E Desenvolvimento De Sistemas",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 27
+        },
+        {
+          "code": "1489748",
+          "name": "Arquitetura E Urbanismo",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 65
+        },
+        {
+          "code": "1563764",
+          "name": "Biomedicina",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 172
+        },
+        {
+          "code": "1526594",
+          "name": "Ciências Biológicas",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 11
+        },
+        {
+          "code": "1487319",
+          "name": "Ciências Contábeis",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 24
+        },
+        {
+          "code": "1621361",
+          "name": "Defesa Cibernética",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 4
+        },
+        {
+          "code": "1526586",
+          "name": "Educação Física",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1514242",
+          "name": "Empreendedorismo",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1621284",
+          "name": "Engenharia De Software",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 21
+        },
+        {
+          "code": "1489753",
+          "name": "Engenharia Elétrica",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 17
+        },
+        {
+          "code": "1563766",
+          "name": "Estética E Cosmética",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 49
+        },
+        {
+          "code": "1576049",
+          "name": "Farmácia",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 105
+        },
+        {
+          "code": "1563765",
+          "name": "Fisioterapia",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 281
+        },
+        {
+          "code": "1489723",
+          "name": "Gestão Comercial",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 10
+        },
+        {
+          "code": "1489732",
+          "name": "Gestão Da Qualidade",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1441195",
+          "name": "Gestão De Recursos Humanos",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 50
+        },
+        {
+          "code": "1489725",
+          "name": "Gestão Financeira",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 11
+        },
+        {
+          "code": "1489728",
+          "name": "Gestão Hospitalar",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 4
+        },
+        {
+          "code": "1489731",
+          "name": "Gestão Pública",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 10
+        },
+        {
+          "code": "1516671",
+          "name": "História",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 19
+        },
+        {
+          "code": "1516670",
+          "name": "Letras",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 11
+        },
+        {
+          "code": "1441196",
+          "name": "Logística",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 9
+        },
+        {
+          "code": "1337053",
+          "name": "Marketing",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 14
+        },
+        {
+          "code": "1516669",
+          "name": "Matemática",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 4
+        },
+        {
+          "code": "1563767",
+          "name": "Nutrição",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 200
+        },
+        {
+          "code": "1337054",
+          "name": "Pedagogia",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 73
+        },
+        {
+          "code": "1337055",
+          "name": "Processos Gerenciais",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1630919",
+          "name": "Psicopedagogia",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 4
+        },
+        {
+          "code": "1441194",
+          "name": "Redes De Computadores",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1487325",
+          "name": "Serviço Social",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 44
+        },
+        {
+          "code": "1489721",
+          "name": "Sistemas De Informação",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 4
+        },
+        {
+          "code": "1166903",
+          "name": "Administração",
+          "degree": "Bacharelado",
+          "mode": "presencial",
+          "seats": 62,
+          "students": 80
+        },
+        {
+          "code": "10003",
+          "name": "Direito",
+          "degree": "Bacharelado",
+          "mode": "presencial",
+          "seats": 171,
+          "students": 412
+        },
+        {
+          "code": "1404862",
+          "name": "Educação Física",
+          "degree": "Bacharelado",
+          "mode": "presencial",
+          "seats": 86,
+          "students": 185
+        },
+        {
+          "code": "1404866",
+          "name": "Educação Física",
+          "degree": "Licenciatura",
+          "mode": "presencial",
+          "seats": 85,
+          "students": 2
+        },
+        {
+          "code": "114232",
+          "name": "Enfermagem",
+          "degree": "Bacharelado",
+          "mode": "presencial",
+          "seats": 173,
+          "students": 397
+        },
+        {
+          "code": "9996",
+          "name": "Medicina",
+          "degree": "Bacharelado",
+          "mode": "presencial",
+          "seats": 296,
+          "students": 1624
+        },
+        {
+          "code": "10006",
+          "name": "Medicina Veterinária",
+          "degree": "Bacharelado",
+          "mode": "presencial",
+          "seats": 90,
+          "students": 259
+        },
+        {
+          "code": "1516668",
+          "name": "Medicina Veterinária",
+          "degree": "Bacharelado",
+          "mode": "presencial",
+          "seats": 98,
+          "students": 269
+        },
+        {
+          "code": "10004",
+          "name": "Odontologia",
+          "degree": "Bacharelado",
+          "mode": "presencial",
+          "seats": 114,
+          "students": 240
+        },
+        {
+          "code": "10002",
+          "name": "Pedagogia",
+          "degree": "Licenciatura",
+          "mode": "presencial",
+          "seats": 60,
+          "students": 19
+        },
+        {
+          "code": "1321477",
+          "name": "Psicologia",
+          "degree": "Bacharelado",
+          "mode": "presencial",
+          "seats": 132,
+          "students": 225
+        }
+      ]
+    },
+    {
+      "code": "3649",
+      "name": "Centro Universitário Cidade Verde",
+      "acronym": "UniCV",
+      "network": "privada",
+      "courses": [
+        {
+          "code": "1323493",
+          "name": "Administração",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1620243",
+          "name": "Administração Pública",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "1323837",
+          "name": "Análise E Desenvolvimento De Sistemas",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1536331",
+          "name": "Biblioteconomia",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1323836",
+          "name": "Ciências Contábeis",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1598997",
+          "name": "Design De Interiores",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1598996",
+          "name": "Design Gráfico",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1465744",
+          "name": "Educação Física",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1465749",
+          "name": "Educação Física",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1541956",
+          "name": "Engenharia De Software",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1620247",
+          "name": "Gestão De Clínicas E Consultórios",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1465705",
+          "name": "Gestão De Recursos Humanos",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 6
+        },
+        {
+          "code": "1627524",
+          "name": "Gestão Do Agronegócio",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1632545",
+          "name": "Gestão Do Esporte",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1465708",
+          "name": "Gestão Pública",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1466020",
+          "name": "Letras - Português E Espanhol",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1536449",
+          "name": "Marketing Digital",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1323838",
+          "name": "Pedagogia",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1551132",
+          "name": "Psicomotricidade E Ludicidade Na Educação Infantil",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1467007",
+          "name": "Psicopedagogia",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1665800",
+          "name": "Psicopedagogia",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1620248",
+          "name": "Segurança No Trabalho",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1627532",
+          "name": "Segurança No Trânsito",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1465748",
+          "name": "Serviço Social",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1634705",
+          "name": "Teologia",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 2
+        }
+      ]
+    },
+    {
+      "code": "221",
+      "name": "Universidade Cruzeiro do Sul",
+      "acronym": "UNICSUL",
+      "network": "privada",
+      "courses": [
+        {
+          "code": "5001656",
+          "name": "Abi - Educação Física",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1258519",
+          "name": "Administração",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "1516587",
+          "name": "Ciência Política",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "1321294",
+          "name": "Ciências Econômicas",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1427657",
+          "name": "Design De Interiores",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1427662",
+          "name": "Design Gráfico",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1363750",
+          "name": "Engenharia Civil",
+          "degree": "Bacharelado",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1286009",
+          "name": "Engenharia De Produção",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "1285864",
+          "name": "Geografia",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1258531",
+          "name": "Gestão De Recursos Humanos",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1427660",
+          "name": "Gestão Desportiva E De Lazer",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1285865",
+          "name": "História",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1070572",
+          "name": "Marketing",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1285866",
+          "name": "Matemática",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 3
+        },
+        {
+          "code": "1427658",
+          "name": "Nutrição",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "1258528",
+          "name": "Pedagogia",
+          "degree": "Licenciatura",
+          "mode": "a distância",
+          "students": 2
+        },
+        {
+          "code": "1598958",
+          "name": "Podologia",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1427750",
+          "name": "Produção Cultural",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1382775",
+          "name": "Química",
+          "degree": "Licenciatura",
+          "mode": "a distância"
+        }
+      ]
+    },
+    {
+      "code": "671",
+      "name": "Universidade Anhanguera",
+      "acronym": "UNIDERP",
+      "network": "privada",
+      "courses": [
+        {
+          "code": "89309",
+          "name": "Ciências Contábeis",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "1382641",
+          "name": "Marketing Digital",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "1576147",
+          "name": "Radiologia",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        },
+        {
+          "code": "97573",
+          "name": "Serviço Social",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        }
+      ]
+    },
+    {
+      "code": "1775",
+      "name": "Centro Universitário Favip Wyden",
+      "acronym": "UniFavip Wyden",
+      "network": "privada",
+      "courses": [
+        {
+          "code": "1468653",
+          "name": "Análise E Desenvolvimento De Sistemas",
+          "degree": "Tecnólogo",
+          "mode": "a distância",
+          "students": 1
+        },
+        {
+          "code": "1438526",
+          "name": "Gestão Pública",
+          "degree": "Tecnólogo",
+          "mode": "a distância"
+        }
+      ]
+    },
+    {
+      "code": "1853",
+      "name": "Centro Universitário UNIBTA",
+      "network": "privada",
+      "courses": [
+        {
+          "code": "1514193",
+          "name": "Nutrição",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        },
+        {
+          "code": "1514195",
+          "name": "Serviço Social",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        }
+      ]
+    },
+    {
+      "code": "21757",
+      "name": "Fasul Educacional EaD",
+      "acronym": "FASUL EDUCACIONAL",
+      "network": "privada",
+      "courses": [
+        {
+          "code": "1477054",
+          "name": "Administração",
+          "degree": "Bacharelado",
+          "mode": "a distância"
+        }
+      ]
+    }
+  ]
+}
