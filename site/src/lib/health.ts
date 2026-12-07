@@ -25,3 +25,67 @@ export const groupAnchor: Record<HealthService['group'], string> = {
   clinica: 'clinicas',
   exames: 'exames',
 };
+
+/**
+ * "Pelo SUS": for the needs people search for (dentista, psicólogo...), the
+ * public way in, pointing at services of data/health.json by CNES code. The
+ * private offices of one professional are not listed (ADR 0060); this is the
+ * free path, and the Google Maps link stays for private ones.
+ * A code missing from the data just drops that service from the box.
+ */
+export interface SusPath {
+  id: string;
+  need: string;
+  how: string;
+  cnes: string[];
+  maps?: string;
+}
+
+export const SUS_PATHS: SusPath[] = [
+  {
+    id: 'dentista',
+    need: 'Dentista',
+    how: 'Comece pelo posto do seu bairro. Tratamentos especializados, como canal e prótese, são feitos no Centro de Especialidades Odontológicas, em geral com encaminhamento do posto.',
+    cnes: ['2292769'],
+    maps: 'dentista',
+  },
+  {
+    id: 'saude-mental',
+    need: 'Psicólogo e saúde mental',
+    how: 'O posto do bairro atende e encaminha. O CAPS é o serviço de saúde mental do SUS: o CAPS AD cuida de álcool e drogas, e o CAPSi de crianças e adolescentes.',
+    cnes: ['2697394', '6844022', '6839134'],
+    maps: 'psicólogo',
+  },
+  {
+    id: 'fisioterapia',
+    need: 'Fisioterapia',
+    how: 'Com o pedido do médico, no Centro Municipal de Fisioterapia.',
+    cnes: ['2292939'],
+    maps: 'fisioterapeuta',
+  },
+  {
+    id: 'exames',
+    need: 'Exames',
+    how: 'O médico do posto pede o exame, a Secretaria de Saúde marca e a coleta é no Laboratório Municipal.',
+    cnes: ['2295601'],
+  },
+  {
+    id: 'remedio',
+    need: 'Remédio',
+    how: 'Com receita do SUS, na Farmácia Municipal. À noite e no domingo, veja a farmácia de plantão.',
+    cnes: ['5935911'],
+  },
+  {
+    id: 'idoso',
+    need: 'Saúde do idoso',
+    how: 'Além do posto do bairro, o Centro de Atenção à Saúde do Idoso.',
+    cnes: ['5667585'],
+  },
+  {
+    id: 'crianca',
+    need: 'Consulta de criança',
+    how: 'No posto do bairro. À noite, no fim de semana ou com urgência, na UPA, aberta 24 horas.',
+    cnes: ['3032175'],
+    maps: 'pediatra',
+  },
+];
