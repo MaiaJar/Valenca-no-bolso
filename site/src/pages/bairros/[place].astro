@@ -107,7 +107,9 @@ const shortUrl = pageUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
       )
     }
 
-    <section class="place__card" aria-labelledby="emergencia">
+    {/* The same emergency numbers are on every bairro page; the search sends
+        those words to the Telefones page instead (ADR 0059). */}
+    <section class="place__card" aria-labelledby="emergencia" data-pagefind-ignore>
       <h2 id="emergencia"><Icon name="phone" size={22} /> Emergência</h2>
       <ul class="place__sos">
         {emergency.map((e) => e.phones.map((p) => (

@@ -27,7 +27,7 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
   description="Busque em todo o Valença no Bolso: oportunidades, Boletim Oficial, agenda, ônibus e farmácias."
   searchable={false}
 >
-  <div class="container search">
+  <div class="container search" data-search-config data-base={base} data-main={JSON.stringify(mainPages)}>
     <h1>Buscar no site</h1>
     <form class="search__form" role="search" action="" method="get">
       <label for="q">O que você procura?</label>
@@ -54,9 +54,10 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
       </ul>
     </div>
     <p class="search__status" role="status" aria-live="polite"></p>
+    <ol class="search__shortcuts" aria-label="Atalhos"></ol>
     <section class="search__empty" hidden aria-labelledby="vazio-titulo">
       <h2 id="vazio-titulo">Isso ainda não está no Valença no Bolso</h2>
-      <p>
+      <p class="search__empty-lead">
         O site reúne informações públicas da cidade. Lojas, restaurantes e outros comércios ainda não estão aqui,
         mas o Google Maps mostra os de Valença.
       </p>
@@ -93,6 +94,10 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
       </ul>
     </section>
     <ol class="search__results"></ol>
+    <details class="search__laws" hidden>
+      <summary></summary>
+      <ol class="search__results"></ol>
+    </details>
     <noscript><p>A busca precisa de JavaScript ligado no navegador.</p></noscript>
     <p class="search__note">
       A busca roda no seu navegador: o que você digita não é enviado a ninguém.
@@ -100,79 +105,109 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
   </div>
 </BaseLayout>
 
-<script is:inline define:vars={{ base, mainPages }}>
-  const input = document.getElementById('q');
-  const status = document.querySelector('.search__status');
-  const list = document.querySelector('.search__results');
-  const empty = document.querySelector('.search__empty');
-  const emptyTitle = document.getElementById('vazio-titulo');
-  const maps = document.querySelector('.search__maps');
-  const mapsLabel = maps.querySelector('span');
-  const wantBtn = document.querySelector('.search__want-btn');
-  const wantNote = document.querySelector('.search__want-note');
-  const wantDefault = wantNote ? wantNote.textContent : '';
-  const asked = new Set();
+<script>
+  import { fold, shortcutsFor } from '../lib/search-shortcuts';
+
+  type PagefindData = {
+    url: string;
+    content: string;
+    excerpt: string;
+    meta: { title?: string };
+    sub_results?: { url: string; title: string }[];
+  };
+  type Pagefind = {
+    options(o: object): Promise<void>;
+    search(q: string, o?: object): Promise<{ results: { id: string; data(): Promise<PagefindData> }[] }>;
+  };
+  type Counter = { count(o: { path: string; title: string; event: boolean }): void };
+
+  const root = document.querySelector<HTMLElement>('[data-search-config]')!;
+  const base = root.dataset.base!;
+  const mainPages = new Set(JSON.parse(root.dataset.main!) as string[]);
+  const input = document.querySelector<HTMLInputElement>('#q')!;
+  const status = document.querySelector<HTMLElement>('.search__status')!;
+  const shortcutList = document.querySelector<HTMLElement>('.search__shortcuts')!;
+  const list = document.querySelector<HTMLElement>('.search__results')!;
+  const laws = document.querySelector<HTMLDetailsElement>('.search__laws')!;
+  const lawsSummary = laws.querySelector<HTMLElement>('summary')!;
+  const lawList = laws.querySelector<HTMLElement>('ol')!;
+  const empty = document.querySelector<HTMLElement>('.search__empty')!;
+  const emptyTitle = document.querySelector<HTMLElement>('#vazio-titulo')!;
+  const emptyLead = document.querySelector<HTMLElement>('.search__empty-lead')!;
+  const emptyLeadDefault = emptyLead.textContent;
+  const maps = document.querySelector<HTMLAnchorElement>('.search__maps')!;
+  const mapsLabel = maps.querySelector<HTMLElement>('span')!;
+  const wantBtn = document.querySelector<HTMLButtonElement>('.search__want-btn');
+  const wantNote = document.querySelector<HTMLElement>('.search__want-note');
+  const wantDefault = wantNote?.textContent ?? '';
+  const asked = new Set<string>();
   let wantTerm = '';
 
   // The word goes to the visit counter as an event named "quero-no-site/<word>",
   // only on this tap and with nothing else about the visitor (ADR 0055).
-  function setWant(term) {
-    if (!wantBtn) return;
+  function setWant(term: string) {
+    if (!wantBtn || !wantNote) return;
     wantTerm = term;
     const done = asked.has(fold(term));
     wantBtn.disabled = done;
     wantBtn.textContent = done ? 'Pedido anotado' : 'Quero isso no site';
     wantNote.textContent = done ? 'Obrigada! Seu pedido foi anotado.' : wantDefault;
   }
-  if (wantBtn) {
-    wantBtn.addEventListener('click', () => {
-      const key = fold(wantTerm).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
-      if (!key) return;
-      if (!window.goatcounter || typeof window.goatcounter.count !== 'function') {
-        wantNote.textContent = 'Não deu para enviar agora. Confira a internet e tente de novo, ou peça pelo Instagram @maia.jar.';
-        return;
-      }
-      window.goatcounter.count({ path: `quero-no-site/${key}`, title: wantTerm.slice(0, 60), event: true });
-      asked.add(fold(wantTerm));
-      setWant(wantTerm);
-    });
-  }
-  let pagefind;
+  wantBtn?.addEventListener('click', () => {
+    const key = fold(wantTerm).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+    if (!key || !wantNote) return;
+    const counter = (window as unknown as { goatcounter?: Counter }).goatcounter;
+    if (!counter || typeof counter.count !== 'function') {
+      wantNote.textContent = 'Não deu para enviar agora. Confira a internet e tente de novo, ou peça pelo Instagram @maia.jar.';
+      return;
+    }
+    counter.count({ path: `quero-no-site/${key}`, title: wantTerm.slice(0, 60), event: true });
+    asked.add(fold(wantTerm));
+    setWant(wantTerm);
+  });
 
   // Pagefind forgives typos, so "sushi" brings pages about the SUS. A result
   // only counts as a real match when its text has a word starting like each
   // typed word (minus the last two letters, so plurals and accents still match).
-  const fold = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  function hasTerm(content, q) {
+  function hasTerm(content: string, q: string) {
     const words = new Set(fold(content).split(/[^a-z0-9]+/));
-    return fold(q).split(/[^a-z0-9]+/).filter((w) => w.length >= 3).every((w) => {
-      const stem = w.slice(0, Math.max(4, w.length - 2));
-      for (const x of words) if (x.startsWith(stem)) return true;
-      return false;
-    });
+    return fold(q)
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length >= 3)
+      .every((w) => {
+        const stem = w.slice(0, Math.max(4, w.length - 2));
+        for (const x of words) if (x.startsWith(stem)) return true;
+        return false;
+      });
   }
 
-  // Nothing found: say plainly that the site does not cover it yet and offer
-  // the same words on Google Maps, limited to Valença (ADR 0054).
-  function showEmpty(q) {
+  // Nothing practical found: say plainly that the site does not cover it yet
+  // and offer the same words on Google Maps, limited to Valença (ADR 0054).
+  // When the word only shows up in laws, say that too (ADR 0059).
+  function showEmpty(q: string, onlyLaws: boolean) {
     const term = q.trim();
-    emptyTitle.textContent = `"${term}" ainda não está no Valença no Bolso`;
+    emptyTitle.textContent = onlyLaws
+      ? `Não temos uma página sobre "${term}"`
+      : `"${term}" ainda não está no Valença no Bolso`;
+    emptyLead.textContent = onlyLaws
+      ? 'A palavra só aparece nas leis da cidade (mais abaixo). Para achar um lugar ou serviço, procure no mapa:'
+      : emptyLeadDefault;
     maps.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${term} em Valença - RJ`)}`;
     mapsLabel.textContent = `Procurar "${term}" em Valença no Google Maps`;
     setWant(term);
     empty.hidden = false;
   }
-  let latest = 0;
 
-  async function load() {
+  let pagefind: Pagefind | undefined;
+  async function load(): Promise<Pagefind> {
     if (!pagefind) {
-      pagefind = await import(`${base}pagefind/pagefind.js`);
+      pagefind = (await import(/* @vite-ignore */ `${base}pagefind/pagefind.js`)) as Pagefind;
       await pagefind.options({ baseUrl: base });
     }
     return pagefind;
   }
 
-  function item(data) {
+  function item(data: PagefindData) {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.href = data.url;
@@ -196,73 +231,116 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
     return li;
   }
 
-  async function run(q) {
+  function shortcut(s: { path: string; title: string; hint: string }) {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = `${base}${s.path.replace(/^\//, '')}`;
+    a.textContent = s.title;
+    const p = document.createElement('p');
+    p.textContent = s.hint;
+    li.append(a, p);
+    return li;
+  }
+
+  const LAW_FILTER = { filters: { secao: 'Pergunte às leis' } };
+  const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+  let latest = 0;
+
+  async function settle(results: { data(): Promise<PagefindData> }[]) {
+    const settled = await Promise.allSettled(results.map((r) => r.data()));
+    const data = settled.flatMap((s) => (s.status === 'fulfilled' ? [s.value] : []));
+    return { data, missing: settled.length - data.length };
+  }
+
+  async function run(q: string) {
     const id = ++latest;
-    list.replaceChildren();
+    for (const el of [shortcutList, list, lawList]) el.replaceChildren();
     empty.hidden = true;
+    laws.hidden = true;
     if (!q.trim()) {
       status.textContent = '';
       return;
     }
+    // Shortcuts come from a fixed list, so they show at once, even offline.
+    const shortcuts = shortcutsFor(q);
+    shortcutList.replaceChildren(...shortcuts.map(shortcut));
     status.textContent = 'Buscando…';
     try {
       const pf = await load();
-      const found = await pf.search(q);
-      // Without internet, law articles never searched before have no saved
-      // excerpt (ADR 0030): show the rest and say how many were left out.
-      const settled = await Promise.allSettled(found.results.slice(0, 15).map((r) => r.data()));
+      // Law articles are thousands of short pages and win on word counts, so
+      // they are searched apart and shown in their own block (ADR 0059).
+      const [all, lawOnly] = await Promise.all([pf.search(q), pf.search(q, LAW_FILTER)]);
+      const lawIds = new Set(lawOnly.results.map((r) => r.id));
+      const pages = all.results.filter((r) => !lawIds.has(r.id));
+      const [practical, legal] = await Promise.all([settle(pages.slice(0, 12)), settle(lawOnly.results.slice(0, 8))]);
       if (id !== latest) return;
-      const main = new Set(mainPages);
-      const isMain = (d) => main.has(d.url.split('#')[0]) && hasTerm(d.meta.title || '', q);
-      const data = settled.filter((s) => s.status === 'fulfilled').map((s) => s.value);
-      data.sort((a, b) => Number(isMain(b)) - Number(isMain(a)));
-      const missing = settled.length - data.length;
-      const n = found.results.length;
-      let text = n === 0 ? `Nada encontrado para "${q}".` : `${n} ${n === 1 ? 'página' : 'páginas'} com "${q}".`;
-      if (missing && !data.length) {
-        text = `Os resultados para "${q}" são artigos de lei, que só aparecem com internet. Tente de novo quando a conexão voltar.`;
-      } else if (missing) {
-        text += missing === 1
-          ? ' Sem internet, 1 artigo de lei ficou de fora; ele aparece quando a conexão voltar.'
-          : ` Sem internet, ${missing} artigos de lei ficaram de fora; eles aparecem quando a conexão voltar.`;
-      }
-      const exact = data.some((d) => hasTerm(d.content || '', q));
-      if (n > 0 && data.length && !exact) {
-        text = `Nada com "${q.trim()}" no site. Mais abaixo, páginas com palavras parecidas.`;
-      }
-      status.textContent = text;
+
+      const main = (d: PagefindData) => mainPages.has(d.url.split('#')[0]) && hasTerm(d.meta.title || '', q);
+      const shortcutUrls = new Set(shortcuts.map((s) => `${base}${s.path.replace(/^\//, '').split('#')[0]}`));
+      const data = practical.data
+        .filter((d) => !shortcutUrls.has(d.url.split('#')[0]))
+        .sort((a, b) => Number(main(b)) - Number(main(a)));
+      const exactPages = data.some((d) => hasTerm(d.content || '', q));
+      const exactLaws = legal.data.some((d) => hasTerm(d.content || '', q));
+
       list.replaceChildren(...data.map(item));
-      if (n === 0 || (data.length && !exact)) showEmpty(q);
+      if (legal.data.length || legal.missing) {
+        lawList.replaceChildren(...legal.data.map(item));
+        const n = lawOnly.results.length;
+        lawsSummary.textContent = `Nas leis da cidade: ${plural(n, 'artigo', 'artigos')} com "${q.trim()}"`;
+        if (legal.missing) {
+          lawsSummary.textContent += legal.data.length
+            ? ` (sem internet, ${legal.missing} ficaram de fora)`
+            : ' (aparecem quando a internet voltar)';
+        }
+        laws.hidden = false;
+        laws.open = !exactPages && !shortcuts.length;
+      }
+
+      const n = pages.length + lawOnly.results.length;
+      if (shortcuts.length || exactPages) {
+        status.textContent = shortcuts.length && !exactPages
+          ? `Atalho para "${q.trim()}".`
+          : `${plural(pages.length + shortcuts.length, 'página', 'páginas')} com "${q.trim()}".`;
+      } else if (exactLaws) {
+        status.textContent = `"${q.trim()}" só aparece nas leis da cidade.`;
+        showEmpty(q, true);
+      } else if (n === 0) {
+        status.textContent = `Nada encontrado para "${q.trim()}".`;
+        showEmpty(q, false);
+      } else {
+        status.textContent = `Nada com "${q.trim()}" no site. Mais abaixo, páginas com palavras parecidas.`;
+        showEmpty(q, false);
+      }
     } catch {
-      status.textContent = 'A busca não carregou. Tente recarregar a página.';
+      status.textContent = shortcuts.length ? 'Sem internet: só os atalhos acima.' : 'A busca não carregou. Tente recarregar a página.';
     }
   }
 
-  const params = new URLSearchParams(location.search);
-  const initial = params.get('q') || '';
-  input.value = initial;
-  if (initial) run(initial);
-  let timer;
-  input.addEventListener('input', () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => search(input.value), 250);
-  });
-  function search(q) {
+  function search(q: string) {
     const url = new URL(location.href);
     if (q) url.searchParams.set('q', q);
     else url.searchParams.delete('q');
     history.replaceState(null, '', url);
     run(q);
   }
-  document.querySelector('.search__form').addEventListener('submit', (e) => {
+  const initial = new URLSearchParams(location.search).get('q') || '';
+  input.value = initial;
+  if (initial) run(initial);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => search(input.value), 250);
+  });
+  document.querySelector('.search__form')!.addEventListener('submit', (e) => {
     e.preventDefault();
     search(input.value);
   });
   // Example words fill the box and search right away, without reloading.
-  for (const a of document.querySelectorAll('[data-example]')) {
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-example]')) {
     a.addEventListener('click', (e) => {
       e.preventDefault();
-      input.value = a.dataset.example;
+      input.value = a.dataset.example!;
       search(input.value);
     });
   }
@@ -316,6 +394,45 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
   }
   .search__status {
     color: var(--color-ink-soft);
+  }
+  .search__shortcuts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--s-3);
+    max-width: var(--measure);
+  }
+  .search__shortcuts:empty {
+    display: none;
+  }
+  .search__shortcuts > :global(li) {
+    display: grid;
+    gap: var(--s-1);
+    padding: var(--s-3) var(--s-4);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+  .search__shortcuts :global(a) {
+    font-weight: 700;
+    font-size: var(--text-md);
+  }
+  .search__shortcuts :global(p) {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .search__laws {
+    max-width: var(--measure);
+  }
+  .search__laws[hidden] {
+    display: none;
+  }
+  .search__laws summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    cursor: pointer;
   }
   .search__results {
     list-style: none;
