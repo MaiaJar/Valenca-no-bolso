@@ -1,0 +1,45 @@
+# Colleges and courses in Valença from the INEP Censo da Educação Superior (ADR 0061).
+#
+# The INEP publishes the Censo once a year, so this runs on demand:
+# Actions > Faculdades (Censo da Educação Superior) > Run workflow, with the
+# year. It commits data/colleges.json to the branch faculdades/atualizacao
+# for review (ADR 0004).
+name: Faculdades (Censo da Educação Superior)
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: Ano do Censo da Educação Superior
+        default: '2024'
+
+permissions:
+  contents: write
+
+jobs:
+  colleges:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      YEAR: ${{ inputs.year || '2024' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Download the microdata
+        working-directory: pipelines/boletim
+        run: ../../.github/scripts/inep-get.sh "$(uv run python -c "from boletim.colleges import zip_url; print(zip_url($YEAR))")" "$RUNNER_TEMP/superior.zip"
+      - name: Keep the courses in Valença
+        working-directory: pipelines/boletim
+        run: uv run python -m boletim.cli colleges --year "$YEAR" --zip "$RUNNER_TEMP/superior.zip" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - name: Check the data contract
+        run: npm ci && npm run validate
+      - name: Commit for review
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch=faculdades/atualizacao; git checkout -B "$branch"
+          git add data/colleges.json
+          if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
+          git commit -q -m "Faculdades: Censo da Educação Superior $YEAR"
+          git push --force-with-lease origin "HEAD:$branch"

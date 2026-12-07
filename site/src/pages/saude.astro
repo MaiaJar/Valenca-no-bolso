@@ -10,13 +10,15 @@ import Icon from '../components/common/Icon.astro';
 import raw from '../../../data/health.json';
 import { HealthSchema, HEALTH_GROUPS } from '../schemas/health';
 import { formatDate, href, mapUrl } from '../lib/format';
-import { groupAnchor, groupInfo, sectorLabel } from '../lib/health';
+import { groupAnchor, groupInfo, sectorLabel, SUS_PATHS } from '../lib/health';
 import { telHref } from '../lib/schools';
 
 const data = HealthSchema.parse(raw);
 const groups = HEALTH_GROUPS.map((g) => ({ id: g, ...groupInfo[g], anchor: groupAnchor[g], items: data.services.filter((s) => s.group === g) })).filter(
   (g) => g.items.length > 0,
 );
+const byCnes = new Map(data.services.map((s) => [s.cnes, s]));
+const paths = SUS_PATHS.map((p) => ({ ...p, services: p.cnes.flatMap((c) => byCnes.get(c) ?? []) })).filter((p) => p.services.length > 0);
 const MAPS = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${q} em Valença - RJ`)}`;
 ---
 <BaseLayout
@@ -35,7 +37,10 @@ const MAPS = (q: string) => `https://www.google.com/maps/search/?api=1&query=${e
         à noite ou no domingo: <a href={href('/farmacias/')}>farmácia de plantão</a>.
       </p>
       <nav class="health__jump" aria-label="Ir para">
-        <ul>{groups.map((g) => <li><a href={`#${g.anchor}`}>{g.title}</a></li>)}</ul>
+        <ul>
+          <li><a href="#pelo-sus">Pelo SUS: dentista, psicólogo e outros</a></li>
+          {groups.map((g) => <li><a href={`#${g.anchor}`}>{g.title}</a></li>)}
+        </ul>
       </nav>
       <p class="health__source">
         Fonte: <a href={data.source.url} target="_blank" rel="noopener">{data.source.label}</a>, conferido
@@ -43,6 +48,42 @@ const MAPS = (q: string) => `https://www.google.com/maps/search/?api=1&query=${e
         ir.
       </p>
     </header>
+
+    <section class="sus" aria-labelledby="pelo-sus">
+      <h2 id="pelo-sus">Pelo SUS: por onde começar</h2>
+      <p class="group__lead">
+        Para quase tudo, a porta de entrada é o <a href={`#${groupAnchor.posto}`}>posto de saúde do seu bairro</a>. Depois dele:
+      </p>
+      <dl class="sus__list">
+        {paths.map((p) => (
+          <div class="sus__item" id={`sus-${p.id}`}>
+            <dt>{p.need}</dt>
+            <dd>
+              <p>{p.how}</p>
+              <ul>
+                {p.services.map((s) => (
+                  <li>
+                    <strong>{s.name}</strong>
+                    {s.address && <>, {s.address}</>}
+                    {s.phone && (
+                      <>
+                        {' · '}
+                        <a href={telHref(s.phone)}>{s.phone}</a>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              {p.maps && (
+                <p class="sus__private">
+                  Particular: <a href={MAPS(p.maps)} target="_blank" rel="noopener">procurar {p.maps} em Valença no Google Maps</a>
+                </p>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
 
     {
       groups.map((g) => (
@@ -86,7 +127,8 @@ const MAPS = (q: string) => `https://www.google.com/maps/search/?api=1&query=${e
       <h2 id="outros">Dentista, médico ou psicólogo particular?</h2>
       <p>
         Consultórios de um profissional só não estão nesta lista: muitos levam o nome da pessoa e o endereço de casa.
-        Dá para procurar no Google Maps; só quando você toca o link, a busca vai para o Google.
+        Dá para procurar no Google Maps; só quando você toca o link, a busca vai para o Google. O caminho de graça está
+        em <a href="#pelo-sus">Pelo SUS</a>.
       </p>
       <ul class="health__maps">
         {['dentista', 'psicólogo', 'pediatra', 'fisioterapeuta'].map((q) => (
@@ -144,6 +186,52 @@ const MAPS = (q: string) => `https://www.google.com/maps/search/?api=1&query=${e
     border-radius: 999px;
     font-size: var(--text-sm);
     text-decoration: none;
+  }
+  .sus h2 {
+    font-size: var(--text-xl);
+    padding-top: var(--s-3);
+    border-top: var(--rule);
+    margin-bottom: var(--s-2);
+    scroll-margin-top: var(--s-6);
+  }
+  .sus__list {
+    display: grid;
+    gap: var(--s-3);
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    margin: 0;
+  }
+  .sus__item {
+    display: grid;
+    gap: var(--s-2);
+    align-content: start;
+    padding: var(--s-3) var(--s-4);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    font-size: var(--text-sm);
+    scroll-margin-top: var(--s-6);
+  }
+  .sus__item dt {
+    font-family: var(--font-display, inherit);
+    font-weight: 700;
+    font-size: var(--text-md);
+  }
+  .sus__item dd {
+    margin: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .sus__item ul {
+    margin: 0;
+    padding-left: var(--s-4);
+    display: grid;
+    gap: var(--s-1);
+  }
+  .sus__item a {
+    display: inline-block;
+    min-height: 24px;
+  }
+  .sus__private {
+    color: var(--color-ink-soft);
   }
   .group h2 {
     font-size: var(--text-xl);

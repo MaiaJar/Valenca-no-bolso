@@ -66,6 +66,17 @@ ACCENTS = {
     "cristao": "Cristão", "evangelico": "Evangélico", "catolico": "Católico", "patricia": "Patrícia",
     "marcia": "Márcia", "sergio": "Sérgio", "rogerio": "Rogério", "flavio": "Flávio", "fabio": "Fábio",
     "helio": "Hélio", "otavio": "Otávio", "vinicius": "Vinícius", "cicero": "Cícero", "elisio": "Elísio",
+    # courses (ADR 0061)
+    "administracao": "Administração", "contabeis": "Contábeis", "economicas": "Econômicas", "biologicas": "Biológicas",
+    "nutricao": "Nutrição", "computacao": "Computação", "gestao": "Gestão", "logistica": "Logística",
+    "matematica": "Matemática", "historia": "História", "quimica": "Química", "portugues": "Português",
+    "ingles": "Inglês", "espanhol": "Espanhol", "musica": "Música", "estetica": "Estética", "cosmetica": "Cosmética",
+    "veterinaria": "Veterinária", "comunicacao": "Comunicação", "seguranca": "Segurança", "mecanica": "Mecânica",
+    "eletrica": "Elétrica", "producao": "Produção", "informacao": "Informação", "ciencia": "Ciência",
+    "teologia": "Teologia", "analise": "Análise", "pedagogia": "Pedagogia", "publica": "Pública",
+    "politicas": "Políticas", "juridicos": "Jurídicos", "estatistica": "Estatística", "eletronica": "Eletrônica",
+    "automacao": "Automação", "fonoaudiologia": "Fonoaudiologia", "radiologia": "Radiologia",
+    "universitario": "Universitário", "tecnologica": "Tecnológica", "academia": "Academia",
     # health (ADR 0060)
     "saude": "Saúde", "farmacia": "Farmácia", "clinica": "Clínica", "clinicas": "Clínicas", "policlinica": "Policlínica", "medico": "Médico",
     "medica": "Médica", "medicos": "Médicos", "medicina": "Medicina", "odontologica": "Odontológica",
@@ -75,7 +86,7 @@ ACCENTS = {
     "psicologicos": "Psicológicos", "urgencia": "Urgência", "emergencia": "Emergência", "misericordia": "Misericórdia",
     "marques": "Marquês", "alcool": "Álcool", "regulacao": "Regulação", "fisica": "Física", "reabilitacao": "Reabilitação",
     "especializacao": "Especialização", "hospitalar": "Hospitalar", "imunizacao": "Imunização", "prevencao": "Prevenção",
-    "odontologicas": "Odontológicas", "analise": "Análise", "lider": "Líder", "familia": "Família", "estrategia": "Estratégia", "basica": "Básica", "irmandade": "Irmandade", "unica": "Única",
+    "odontologicas": "Odontológicas", "lider": "Líder", "familia": "Família", "estrategia": "Estratégia", "basica": "Básica", "irmandade": "Irmandade", "unica": "Única",
 }
 
 
@@ -87,8 +98,12 @@ def zip_url(year: int) -> str:
 def nice(text: str) -> str:
     """'ESCOLA MUNICIPAL DE JOAO BONITO' -> 'Escola Municipal de Joao Bonito'."""
     text = re.sub(r"\s+", " ", (text or "").strip())
-    if not text or not text.isupper():
+    if not text:
         return text
+    if not text.isupper():
+        # Already in mixed case ("Engenharia De Alimentos"): only lower the small words.
+        parts = text.split(" ")
+        return " ".join(w.lower() if i > 0 and w.lower() in LOWER and w[:1].isupper() and (len(w) == 1 or w[1:].islower()) else w for i, w in enumerate(parts))
     words = []
     tokens = text.split(" ")
     for i, word in enumerate(tokens):

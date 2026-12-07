@@ -20,6 +20,8 @@
         schools of Valença from the Censo Escolar microdata, into data/schools.json (ADR 0058)
     uv run python -m boletim.cli health --zip FILE --month 202610
         health services of Valença from the CNES, into data/health.json (ADR 0060)
+    uv run python -m boletim.cli colleges --year 2024 --zip FILE
+        colleges and courses in Valença from the Censo da Educação Superior, into data/colleges.json (ADR 0061)
         newest edition on the 2026 page, into data/boletim-source.json (ADR 0056)
     uv run python -m boletim.cli laws [--only SLUG] [--print]
         splits the city's main laws into articles (data/laws, ADR 0021)
@@ -41,7 +43,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import acts as acts_mod
-from . import discover, edition, fetch, laws, pdftext, health, questions, schools, source_status, year_laws
+from . import colleges, discover, edition, fetch, laws, pdftext, health, questions, schools, source_status, year_laws
 from .summarize import SUMMARIZED_KINDS, Gemini, RateLimited
 from .redact import redact
 
@@ -152,6 +154,18 @@ def cmd_health(args) -> int:
     for item in found:
         counts[item["group"]] = counts.get(item["group"], 0) + 1
     print(f"{len(found)} serviços: " + ", ".join(f"{n} {k}" for k, n in counts.items()))
+    return 0
+
+
+def cmd_colleges(args) -> int:
+    found = colleges.read_zip(Path(args.zip))
+    if not found:
+        print("Nenhum curso superior em Valença no arquivo; o arquivo fica como está.")
+        return 1
+    colleges.save(colleges.build(found, args.year, colleges.zip_url(args.year), datetime.now(TIMEZONE).date()))
+    print(f"{len(found)} instituições, {sum(len(i['courses']) for i in found)} cursos")
+    for item in found:
+        print(f"- {item['name']}: {len(item['courses'])} cursos")
     return 0
 
 
@@ -547,6 +561,10 @@ def main(argv=None) -> int:
     cnes.add_argument("--zip", required=True)
     cnes.add_argument("--month", required=True, help="AAAAMM of the CNES base")
     cnes.set_defaults(run=cmd_health)
+    college = sub.add_parser("colleges")
+    college.add_argument("--zip", required=True)
+    college.add_argument("--year", type=int, required=True)
+    college.set_defaults(run=cmd_colleges)
     law = sub.add_parser("laws")
     law.add_argument("--only")
     law.add_argument("--print", action="store_true")

@@ -1,0 +1,219 @@
+---
+/**
+ * Faculdades em Valença (ADR 0061): higher-education courses offered in the
+ * city, in person and at a distance through a local polo, from the INEP Censo
+ * da Educação Superior, plus the official ways in (Enem, Sisu, Prouni, Fies).
+ * Data: data/colleges.json, from the "Faculdades" workflow.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
+import raw from '../../../data/colleges.json';
+import { CollegesSchema } from '../schemas/colleges';
+import { formatDate, mapUrl } from '../lib/format';
+
+const data = CollegesSchema.parse(raw);
+const inPerson = data.institutions
+  .map((i) => ({ ...i, list: i.courses.filter((c) => c.mode === 'presencial') }))
+  .filter((i) => i.list.length > 0);
+const distance = data.institutions
+  .map((i) => ({ ...i, list: i.courses.filter((c) => c.mode === 'a distância') }))
+  .filter((i) => i.list.length > 0)
+  .sort((a, b) => b.list.length - a.list.length);
+const distanceTotal = distance.reduce((n, i) => n + i.list.length, 0);
+const label = (i: { name: string; acronym?: string }) => (i.acronym && !i.name.includes(i.acronym) ? `${i.name} (${i.acronym})` : i.name);
+const net = (n: string) => (n === 'publica' ? 'Pública, sem mensalidade' : 'Particular');
+---
+<BaseLayout
+  title="Faculdades em Valença"
+  description="Cursos de graduação em Valença (RJ), presenciais e a distância com polo na cidade, e como entrar pelo Enem, Sisu, Prouni e Fies."
+>
+  <div class="container colleges">
+    <header class="colleges__head">
+      <h1 data-pagefind-weight="10">Faculdades em Valença</h1>
+      <p class="colleges__lead">
+        Os cursos de graduação que dá para fazer morando aqui: presenciais, na cidade, e a distância, com polo em Valença.
+      </p>
+      <p class="colleges__source">
+        Fonte: <a href={data.source.url} target="_blank" rel="noopener">{data.source.label}</a>, conferido em
+        {' '}{formatDate(data.source.checkedAt)}. O Censo sai com um ano de atraso: confirme as vagas e o turno com a
+        instituição.
+      </p>
+    </header>
+
+    <section aria-labelledby="presencial">
+      <h2 id="presencial">Presencial, em Valença</h2>
+      <ul class="cards">
+        {
+          inPerson.map((i) => (
+            <li class="college">
+              <h3>{label(i)}</h3>
+              <p class="college__meta">{net(i.network)}</p>
+              {i.address && (
+                <p>
+                  <Icon name="pin" size={16} /> {[i.address, i.neighbourhood].filter(Boolean).join(', ')}
+                </p>
+              )}
+              <ul class="courses">
+                {i.list.map((c) => (
+                  <li>
+                    <strong>{c.name}</strong>
+                    <span class="courses__meta">
+                      {[c.degree, c.seats && `${c.seats} vagas no ano`, c.free && 'gratuito'].filter(Boolean).join(' · ')}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <a class="college__map" href={mapUrl(i.address ? `${i.name}, ${i.address}` : `${i.acronym ?? i.name} campus Valença`, 'Valença', 'RJ')} target="_blank" rel="noopener">
+                <Icon name="external" size={16} /> Ver no mapa
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="distancia">
+      <h2 id="distancia">A distância, com polo em Valença</h2>
+      <p class="colleges__text">
+        {distanceTotal} cursos de {distance.length} instituições. As aulas são pela internet, e provas e atividades
+        presenciais acontecem no polo da cidade. Confirme o endereço do polo com a instituição antes de se matricular.
+      </p>
+      <div class="distance">
+        {
+          distance.map((i) => (
+            <details class="distance__item">
+              <summary>
+                {label(i)} <span class="distance__count">({i.list.length} {i.list.length === 1 ? 'curso' : 'cursos'})</span>
+              </summary>
+              <ul>
+                {i.list.map((c) => (
+                  <li>
+                    {c.name}
+                    {c.degree && <span class="courses__meta"> · {c.degree}</span>}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="colleges__how" aria-labelledby="como-entrar">
+      <h2 id="como-entrar">Como entrar</h2>
+      <ul>
+        <li>
+          <strong>Enem:</strong> a nota serve para faculdade pública, bolsa e financiamento. A inscrição é na{' '}
+          <a href="https://enem.inep.gov.br/participante/" target="_blank" rel="noopener">Página do Participante</a>, com a conta gov.br.
+        </li>
+        <li>
+          <strong>Sisu, Prouni e Fies:</strong> vaga em faculdade pública (Sisu), bolsa em particular (Prouni) e financiamento
+          (Fies) ficam no <a href="https://acessounico.mec.gov.br/" target="_blank" rel="noopener">Acesso Único do MEC</a>.
+        </li>
+        <li>
+          <strong>Vestibular próprio:</strong> as particulares também fazem seleção própria; veja no site de cada uma.
+        </li>
+        <li>
+          Concursos, cursos gratuitos e editais da cidade estão em <a href={`${import.meta.env.BASE_URL}oportunidades/`}>Oportunidades</a>.
+        </li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .colleges {
+    padding-block: var(--s-6) var(--s-12);
+    display: grid;
+    gap: var(--s-8, var(--s-6));
+  }
+  .colleges__head {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .colleges__lead,
+  .colleges__source,
+  .colleges__text,
+  .colleges__how ul {
+    max-width: var(--measure);
+  }
+  .colleges__source {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .colleges h2 {
+    font-size: var(--text-xl);
+    padding-top: var(--s-3);
+    border-top: var(--rule);
+    margin-bottom: var(--s-3);
+  }
+  .cards {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-4);
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  }
+  .college {
+    display: grid;
+    gap: var(--s-2);
+    align-content: start;
+    padding: var(--s-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+  }
+  .college h3 {
+    font-size: var(--text-md);
+  }
+  .college__meta,
+  .courses__meta,
+  .distance__count {
+    color: var(--color-ink-soft);
+    font-weight: 400;
+  }
+  .courses {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .courses li {
+    display: grid;
+  }
+  .college__map {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: 44px;
+  }
+  .colleges__text {
+    margin-bottom: var(--s-3);
+  }
+  .distance {
+    display: grid;
+    gap: var(--s-2);
+    max-width: var(--measure);
+  }
+  .distance__item {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 0 var(--s-4);
+  }
+  .distance__item summary {
+    padding-block: var(--s-3);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .distance__item ul {
+    padding-left: var(--s-4);
+    padding-bottom: var(--s-3);
+    display: grid;
+    gap: var(--s-1);
+    font-size: var(--text-sm);
+  }
+  .colleges__how ul {
+    display: grid;
+    gap: var(--s-2);
+  }
+</style>

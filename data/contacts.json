@@ -10,13 +10,6 @@
       "checkedAt": "2026-12-03"
     },
     {
-      "id": "unidades-saude-2024",
-      "label": "Lista \"Unidades de Saúde: Atenção Básica\" da Prefeitura",
-      "url": "https://valenca.rj.gov.br/wp-content/uploads/2024/06/UNIDADES-DE-SAUDE-Atencao-basica.pdf",
-      "documentDate": "2024-06-03",
-      "checkedAt": "2026-12-03"
-    },
-    {
       "id": "emergencia-nacional",
       "label": "Números de emergência",
       "checkedAt": "2026-12-03",
@@ -35,6 +28,13 @@
       "url": "https://valenca.rj.gov.br/todas-as-noticias/e5d288f8-19ba-4a44-adaf-642480b2f2c6",
       "documentDate": "2026-12-04",
       "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "cnes-postos",
+      "label": "CNES (DATASUS), base de 10/2026",
+      "url": "https://cnes.datasus.gov.br/",
+      "documentDate": "2026-10-01",
+      "checkedAt": "2026-12-07"
     }
   ],
   "groups": [
@@ -353,51 +353,42 @@
     {
       "id": "saude",
       "title": "Postos de saúde (atenção básica)",
-      "intro": "Lista publicada pela Prefeitura em junho de 2024. Telefones e endereços podem ter mudado: ligue antes de ir.",
-      "sourceId": "unidades-saude-2024",
+      "intro": "Cadastro de cada posto no CNES, do Ministério da Saúde. Ligue antes de ir.",
+      "sourceId": "cnes-postos",
       "entries": [
         {
-          "name": "Casa de Saúde da Mulher",
-          "address": "Praça Balbina Fonseca, 162",
+          "name": "ESF Bairro de Fátima",
+          "address": "Rua Dom Rodolfo Penna, 156",
           "phones": [
             {
-              "number": "(24) 2453-3035"
+              "number": "(24) 3524-0083"
             }
           ]
         },
         {
-          "name": "EAP Passagem",
-          "address": "Estrada da Passagem, 2801",
+          "name": "ESF Barroso",
+          "address": "Travessa Larivouir, 81",
           "phones": [
             {
-              "number": "(24) 2452-9076"
+              "number": "(24) 3524-0086"
             }
           ]
         },
         {
-          "name": "EAP Canteiro",
-          "address": "Rua Nossa Senhora de Nazaré, s/n",
+          "name": "ESF Biquinha",
+          "address": "Joaquim Gabriel, 65 - Perto da Quadra",
           "phones": [
             {
-              "number": "(24) 2453-5470"
+              "number": "(24) 3524-0075"
             }
           ]
         },
         {
-          "name": "EAP Chacrinha",
-          "address": "Rua José Tabet, 177",
+          "name": "ESF Cambota",
+          "address": "Rua Pedro Ponciano, 122",
           "phones": [
             {
-              "number": "(24) 2452-9207"
-            }
-          ]
-        },
-        {
-          "name": "EAP Quirino",
-          "address": "Quirino, 21",
-          "phones": [
-            {
-              "number": "(24) 2452-8803"
+              "number": "(24) 3524-0076"
             }
           ]
         },
@@ -406,34 +397,25 @@
           "address": "Rua Dr. Figueiredo, 271",
           "phones": [
             {
-              "number": "(24) 2452-5528"
+              "number": "(24) 3524-0065"
             }
           ]
         },
         {
-          "name": "ESF João Dias",
-          "address": "Rua Pedro Mello Ferreira, 249",
+          "name": "ESF Conservatória",
+          "address": "Rua Monsenhor Paschoal Obreloto, s/n",
           "phones": [
             {
-              "number": "(24) 2452-9087"
+              "number": "(24) 3524-0081"
             }
           ]
         },
         {
-          "name": "ESF Spalla II",
-          "address": "Rua das Flores, s/n",
+          "name": "ESF Hildebrando Lopes",
+          "address": "Rua Felipe Tabet, 75",
           "phones": [
             {
-              "number": "(24) 2452-5145"
-            }
-          ]
-        },
-        {
-          "name": "Subunidade Carambita",
-          "address": "Rua 29 de Setembro, 860",
-          "phones": [
-            {
-              "number": "(24) 2452-9007"
+              "number": "(24) 3524-0084"
             }
           ]
         },
@@ -442,25 +424,72 @@
           "address": "Rua América Faria Machado, 13",
           "phones": [
             {
-              "number": "(24) 2453-3517"
+              "number": "(24) 3524-0069"
             }
           ]
         },
         {
           "name": "ESF João Bonito",
-          "address": "Rua Dois, 90, acesso António Rocha",
+          "address": "Rua Dois, 90",
           "phones": [
             {
-              "number": "(24) 2452-1498"
+              "number": "(24) 3524-0070"
             }
           ]
+        },
+        {
+          "name": "ESF João Dias",
+          "address": "Rua Pedro Mello Ferreira, 249",
+          "phones": [
+            {
+              "number": "(24) 99283-5567"
+            }
+          ]
+        },
+        {
+          "name": "ESF Juparanã",
+          "address": "Rua Bernardino Souza Rocha, 338",
+          "phones": [
+            {
+              "number": "(24) 3524-0079"
+            }
+          ]
+        },
+        {
+          "name": "ESF Juparanã Centro",
+          "address": "Rua Barão de Santa Mônica, s/n",
+          "phones": [
+            {
+              "number": "(24) 3524-0080"
+            }
+          ],
+          "note": "Bairro Barão de Juparanã"
         },
         {
           "name": "ESF Osório",
           "address": "Estrada Velha Valença-Pentagna, 4.995",
           "phones": [
             {
-              "number": "(24) 2453-2987"
+              "number": "(24) 3524-0071"
+            }
+          ],
+          "note": "Bairro Osorio"
+        },
+        {
+          "name": "ESF Parapeúna",
+          "address": "Rua Benjamin Ielpo, 15",
+          "phones": [
+            {
+              "number": "(24) 3524-0073"
+            }
+          ]
+        },
+        {
+          "name": "ESF Parque Pentagna",
+          "address": "Rua David Alves dos Santos, 375",
+          "phones": [
+            {
+              "number": "(24) 3524-0074"
             }
           ]
         },
@@ -469,52 +498,25 @@
           "address": "Praça Simões Correia, s/n",
           "phones": [
             {
-              "number": "(24) 2453-8960"
+              "number": "(24) 3524-0072"
             }
           ]
         },
         {
-          "name": "ESF Parapeúna",
-          "address": "Rua Benjamim Lelpo, 15",
+          "name": "ESF Santa Isabel",
+          "address": "Praca Tobias Lenzi, 75",
           "phones": [
             {
-              "number": "(24) 2453-9348"
+              "number": "(24) 3524-0082"
             }
           ]
         },
         {
-          "name": "ESF Parque Pentagna",
-          "address": "Rua David Alves, 375",
+          "name": "ESF Spalla II",
+          "address": "Rua das Flores, s/n",
           "phones": [
             {
-              "number": "(24) 2453-3664"
-            }
-          ]
-        },
-        {
-          "name": "ESF Biquinha",
-          "address": "Rua Edson Giesta, 90",
-          "phones": [
-            {
-              "number": "(24) 2452-6757"
-            }
-          ]
-        },
-        {
-          "name": "ESF Cambota",
-          "address": "Rua João Caulo, 169",
-          "phones": [
-            {
-              "number": "(24) 2453-0791"
-            }
-          ]
-        },
-        {
-          "name": "ESF Varginha",
-          "address": "Rua G, 485",
-          "phones": [
-            {
-              "number": "(24) 2452-8088"
+              "number": "(24) 3524-0067"
             }
           ]
         },
@@ -523,71 +525,77 @@
           "address": "Rua Dorcino Costa de Oliveira, 167",
           "phones": [
             {
-              "number": "(24) 2453-7974"
-            }
-          ]
-        },
-        {
-          "name": "ESF Juparanã CAIC",
-          "address": "Estrada RJ Cento e Vinte, 1060",
-          "note": "Sem telefone na lista oficial."
-        },
-        {
-          "name": "ESF Juparanã Centro",
-          "address": "Rua Pedro Correia de Macedo, 24",
-          "phones": [
-            {
-              "number": "(24) 2471-5136"
-            }
-          ]
-        },
-        {
-          "name": "ESF Conservatória",
-          "address": "Rua Dr. Oswaldo Fonseca, 05",
-          "phones": [
-            {
-              "number": "(24) 2438-1361"
-            }
-          ]
-        },
-        {
-          "name": "ESF Santa Isabel",
-          "address": "Rua Tobias Lenzi, 75",
-          "phones": [
-            {
-              "number": "(24) 2457-1161"
-            }
-          ]
-        },
-        {
-          "name": "ESF Bairro de Fátima",
-          "address": "Rua Dom Rodolfo Pena, 156",
-          "phones": [
-            {
-              "number": "(24) 2453-4174"
-            }
-          ]
-        },
-        {
-          "name": "ESF Hildebrando Lopes",
-          "address": "Rua Dom Rodolfo Pena, s/n",
-          "phones": [
-            {
-              "number": "(24) 2453-4174"
+              "number": "(24) 3524-0078"
             }
           ]
         },
         {
           "name": "ESF São José das Palmeiras",
           "address": "Rua Antonio Augusto Siqueira, s/n, Praça Arco Íris",
-          "note": "Sem telefone na lista oficial."
-        },
-        {
-          "name": "ESF Barroso",
-          "address": "Travessa Larivoir, 81",
           "phones": [
             {
-              "number": "(24) 2453-3043"
+              "number": "(24) 3524-0085"
+            }
+          ]
+        },
+        {
+          "name": "ESF Vadinho Fonseca",
+          "address": "Rua Pedro Ponciano, 122 - Anexo",
+          "phones": [],
+          "note": "Bairro Cambota"
+        },
+        {
+          "name": "ESF Varginha",
+          "address": "Rua G, 485",
+          "phones": [
+            {
+              "number": "(24) 3524-0077"
+            }
+          ]
+        },
+        {
+          "name": "EAP Canteiro",
+          "address": "Rua Nossa Sra de Nazare, s/n",
+          "phones": [
+            {
+              "number": "(24) 3524-0061"
+            }
+          ]
+        },
+        {
+          "name": "EAP Chacrinha",
+          "address": "Rua José Tabet, 177",
+          "phones": [
+            {
+              "number": "(24) 3524-0062"
+            }
+          ]
+        },
+        {
+          "name": "UBS Laranjeiras",
+          "address": "Rua Silva Jardim, 195",
+          "phones": [
+            {
+              "number": "(24) 3524-0063"
+            }
+          ],
+          "note": "Bairro Centro"
+        },
+        {
+          "name": "EAP Passagem",
+          "address": "Estrada da Passagem, 2801",
+          "phones": [
+            {
+              "number": "(24) 3524-0060"
+            }
+          ]
+        },
+        {
+          "name": "EAP Quirino",
+          "address": "Rodovia RJ 143, 2885",
+          "phones": [
+            {
+              "number": "(24) 3524-0064"
             }
           ]
         }

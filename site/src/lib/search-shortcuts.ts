@@ -39,10 +39,28 @@ export const SHORTCUTS: Shortcut[] = [
     words: ['laboratorio', 'exame de sangue', 'raio x', 'ultrassom', 'ultrasom', 'tomografia', 'ressonancia', 'mamografia'],
   },
   {
+    path: '/saude/#sus-dentista',
+    title: 'Dentista pelo SUS',
+    hint: 'posto do bairro e Centro de Especialidades Odontológicas, e particulares no mapa',
+    words: ['dentista', 'odonto', 'odontologia', 'dente', 'protese', 'aparelho dental'],
+  },
+  {
+    path: '/saude/#sus-saude-mental',
+    title: 'Psicólogo e saúde mental pelo SUS',
+    hint: 'posto, CAPS, CAPS AD e CAPSi',
+    words: ['psicologo', 'psicologa', 'psiquiatra', 'saude mental', 'caps', 'ansiedade', 'depressao', 'terapia'],
+  },
+  {
+    path: '/saude/#sus-fisioterapia',
+    title: 'Fisioterapia pelo SUS',
+    hint: 'Centro Municipal de Fisioterapia',
+    words: ['fisioterapia', 'fisioterapeuta', 'fisio'],
+  },
+  {
     path: '/saude/',
     title: 'Saúde em Valença',
     hint: 'UPA, hospitais, postos, serviços públicos, clínicas e laboratórios',
-    words: ['saude', 'clinica', 'dentista', 'odonto', 'psicologo', 'psiquiatra', 'fisioterapia', 'fisioterapeuta', 'caps', 'pediatra', 'ginecologista', 'cardiologista', 'ortopedista', 'oftalmologista', 'especialista', 'saude mental', 'idoso'],
+    words: ['saude', 'clinica', 'pediatra', 'ginecologista', 'cardiologista', 'ortopedista', 'oftalmologista', 'especialista', 'saude mental', 'idoso'],
   },
   {
     path: '/telefones/#saude',
@@ -85,6 +103,12 @@ export const SHORTCUTS: Shortcut[] = [
     title: 'Oportunidades',
     hint: 'concursos, processos seletivos e cursos gratuitos',
     words: ['emprego', 'vaga', 'estagio', 'jovem aprendiz', 'aprendiz', 'concurso', 'processo seletivo', 'seletivo', 'curso'],
+  },
+  {
+    path: '/faculdades/',
+    title: 'Faculdades em Valença',
+    hint: 'cursos presenciais e a distância, e como entrar pelo Enem, Sisu, Prouni e Fies',
+    words: ['faculdade', 'universidade', 'graduacao', 'curso superior', 'ead', 'enem', 'sisu', 'prouni', 'fies', 'vestibular', 'unifaa', 'cefet', 'polo'],
   },
   {
     path: '/escolas/',
