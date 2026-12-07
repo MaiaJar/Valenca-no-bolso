@@ -16,7 +16,7 @@ on:
         description: Censo mais recente que ainda traz endereço e telefone (o de 2025 não traz)
         default: '2024'
   push:
-    # First load only: runs on the branch that adds this workflow (remove before merging) .
+    # First load only: runs on the branch that adds this workflow (remove before merging).
     branches: [escolas]
     paths: [.github/workflows/schools.yml]
 
