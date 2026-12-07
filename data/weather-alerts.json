@@ -6,15 +6,15 @@
   },
   "alerts": [
     {
-      "id": 28830,
-      "event": "Tempestade",
+      "id": 28835,
+      "event": "Chuvas Intensas",
       "severity": "Perigo Potencial",
       "color": "#FFFE00",
-      "risks": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos.",
+      "risks": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h). Baixo risco de corte de energia elétrica, queda de galhos de árvores, alagamentos e de descargas elétricas.",
       "advice": "Em caso de rajadas de vento: (não se abrigue debaixo de árvores, pois há leve risco de queda e descargas elétricas e não estacione veículos próximos a torres de transmissão e placas de propaganda). Evite usar aparelhos eletrônicos ligados à tomada. Obtenha mais informações junto à Defesa Civil (telefone 199) e ao Corpo de Bombeiros (telefone 193).",
-      "start": "2026-12-07T00:00",
+      "start": "2026-12-07T09:00",
       "end": "2026-12-07T23:59",
-      "url": "https://alertas2.inmet.gov.br/28830"
+      "url": "https://alertas2.inmet.gov.br/28835"
     },
     {
       "id": 28832,
@@ -26,6 +26,17 @@
       "start": "2026-12-08T00:00",
       "end": "2026-12-08T23:59",
       "url": "https://alertas2.inmet.gov.br/28832"
+    },
+    {
+      "id": 28839,
+      "event": "Tempestade",
+      "severity": "Perigo Potencial",
+      "color": "#FFFE00",
+      "risks": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos.",
+      "advice": "Em caso de rajadas de vento: (não se abrigue debaixo de árvores, pois há leve risco de queda e descargas elétricas e não estacione veículos próximos a torres de transmissão e placas de propaganda). Evite usar aparelhos eletrônicos ligados à tomada. Obtenha mais informações junto à Defesa Civil (telefone 199) e ao Corpo de Bombeiros (telefone 193).",
+      "start": "2026-12-09T00:00",
+      "end": "2026-12-09T23:59",
+      "url": "https://alertas2.inmet.gov.br/28839"
     }
   ]
 }
