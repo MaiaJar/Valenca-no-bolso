@@ -94,6 +94,10 @@ def attractions_from_html(html: str) -> list[dict]:
             continue
         if re.match(r"(?i)^(©|todos os direitos|governo do estado|rj digital)", text):
             break
+    if not out:
+        print("Nenhuma atração reconhecida. Trechos depois do título:")
+        for c in chunks[start : start + 60]:
+            print("  ", repr(c[:120]))
     for item in out:
         item["free"] = bool(re.match(r"(?i)^gratuit", item["price"]))
         item["bookingRequired"] = bool(re.search(r"(?i)agend", " ".join(str(v) for v in item.values())))
