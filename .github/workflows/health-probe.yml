@@ -1,4 +1,4 @@
-# Temporary: look at the CNES file from OpenDataSUS (removed before merge).
+# Temporary: look at the CNES files (removed before merge).
 name: Saúde (sonda)
 on:
   push:
@@ -9,15 +9,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          mkdir out
+          curl -sS -m 60 --list-only ftp://ftp.datasus.gov.br/cnes/ | sort | tail -8
           curl -fsSL -m 600 https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/CNES/cnes_estabelecimentos.zip -o cnes.zip
-          ls -l cnes.zip; curl -sSI https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/CNES/cnes_estabelecimentos.zip | grep -i "last-modified\|content-length"
-          unzip -l cnes.zip
           unzip -o -q cnes.zip -d x
-          f=$(find x -type f | head -1); echo "FILE $f"; file "$f"
-          head -c 1500 "$f" | iconv -f latin1 -t utf8; echo
-          head -1 "$f" > out/valenca.csv; grep -a "330610" "$f" >> out/valenca.csv || true
-          iconv -f latin1 -t utf8 out/valenca.csv > out/valenca-utf8.csv || true
-          wc -l out/valenca.csv
-      - uses: actions/upload-artifact@v4
-        with: { name: cnes-valenca, path: out }
+          python3 - <<'PY'
+          import csv, collections
+          rows = [r for r in csv.DictReader(open('x/cnes_estabelecimentos.csv', encoding='latin-1'), delimiter=';') if r['CO_IBGE'] == '330610']
+          print(len(rows))
+          print(collections.Counter(r['TP_UNIDADE'] for r in rows))
+          for r in sorted(rows, key=lambda r: (int(r['TP_UNIDADE'] or 0), r['NO_FANTASIA'])):
+              print('|'.join([r['TP_UNIDADE'], r['NO_FANTASIA'][:45], r['DS_ESFERA_ADMINISTRATIVA'][:10], r['CO_NATUREZA_JUR'], r['NO_BAIRRO'][:18], r['NU_TELEFONE'], r['CO_TURNO_ATENDIMENTO'], r['ST_ATEND_AMBULATORIAL'], r.get('CO_MOTIVO_DESAB','')]))
+          PY
