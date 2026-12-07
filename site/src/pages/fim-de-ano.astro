@@ -1,0 +1,247 @@
+---
+/**
+ * Fim de ano em Valença (ADR 0057): the four days people ask about (24/12,
+ * 25/12, 31/12 and 01/01) with what the site already knows for each one
+ * (holiday, pharmacy on duty, bus timetable), the agenda from 15/12 to 06/01
+ * and the useful pages. Everything comes from data already on the site, so
+ * the page needs no new data to stay correct year after year.
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
+import holidaysRaw from '../../../data/holidays.json';
+import pharmacyRaw from '../../../data/pharmacy-duty.json';
+import { HolidaysSchema } from '../schemas/holidays';
+import { PharmacyDutySchema } from '../schemas/pharmacy-duty';
+import { holidayOn } from '../lib/holidays';
+import { dutyOn, pharmacyName } from '../lib/pharmacy';
+import { todayInValenca } from '../lib/dates';
+import { formatDate, href } from '../lib/format';
+import { dayParts, timeLabel } from '../lib/agenda';
+import { keyDays, seasonWindow, seasonYear } from '../lib/year-end';
+
+const today = todayInValenca();
+const year = seasonYear(today);
+const holidays = HolidaysSchema.parse(holidaysRaw);
+const pharmacy = PharmacyDutySchema.parse(pharmacyRaw);
+const WEEKDAYS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+const weekday = (iso: string) => WEEKDAYS[new Date(`${iso}T12:00:00Z`).getUTCDay()];
+const names = (ids: string[]) => ids.map((i) => pharmacyName(pharmacy, i)).join(', ').replace(/, ([^,]*)$/, ' e $1');
+
+const days = keyDays(year).map((d) => {
+  const holiday = holidayOn(holidays, d.date);
+  const sunday = weekday(d.date) === 'domingo';
+  return { ...d, holiday, sunday, duty: dutyOn(pharmacy, d.date), past: d.date < today };
+});
+
+const window = seasonWindow(year);
+const sessions = (await getCollection('events'))
+  .map((e) => e.data)
+  .flatMap((event) => event.sessions.map((s) => ({ ...s, event })))
+  .filter((s) => s.date >= window.from && s.date <= window.to && s.date >= today)
+  .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+
+const SESC_UNIT = 'https://www.sescrio.org.br/unidades/teatro-sesc-rosinha-de-valenca/';
+const SESC_NATAL = 'https://www.sescrio.org.br/natalsesc';
+---
+<BaseLayout
+  title="Fim de ano em Valença"
+  description={`Natal e Ano Novo ${year}/${year + 1} em Valença: feriados, farmácia de plantão, ônibus e o que tem na cidade entre 15/12 e 06/01.`}
+>
+  <div class="container yearend">
+    <header class="yearend__head">
+      <h1>Fim de ano em Valença</h1>
+      <p class="yearend__lead">
+        O que funciona nos dias de festa, qual farmácia fica de plantão, como ficam os ônibus e o que tem para fazer na
+        cidade até o Dia de Reis. Tudo com o link da fonte oficial.
+      </p>
+    </header>
+
+    <section aria-labelledby="dias">
+      <h2 id="dias">Os dias de festa</h2>
+      <ul class="days">
+        {
+          days.map((d) => (
+            <li class:list={['day', { 'is-past': d.past }]}>
+              <h3>
+                {d.label}
+                <span class="day__date">
+                  {weekday(d.date)}, {formatDate(d.date)}
+                  {d.date === today && ' (hoje)'}
+                </span>
+              </h3>
+              <p>
+                <strong>{d.holiday ? 'Feriado' : 'Não é feriado.'}</strong>
+                {d.holiday ? (
+                  <> ({d.holiday.name}). Repartições públicas, bancos e boa parte do comércio fecham.</>
+                ) : (
+                  <>
+                    {' '}
+                    Se a Prefeitura der ponto facultativo, o decreto sai no{' '}
+                    <a href={href('/boletim/')}>Boletim Oficial</a>.
+                  </>
+                )}
+              </p>
+              <p>
+                <Icon name="plus-square" size={16} /> <strong>Farmácia:</strong>{' '}
+                {d.duty.kind === 'sunday' && (
+                  <>
+                    24 horas na {names(d.duty.night)}; das 8h às 21h também {names(d.duty.day)}.
+                  </>
+                )}
+                {d.duty.kind === 'night' && <>de plantão à noite (21h às 8h): {names(d.duty.night)}.</>}
+                {d.duty.kind === 'none' && <>sem plantão especial na tabela da Prefeitura.</>}
+                {d.duty.kind === 'outside' && (
+                  <>
+                    a tabela de plantão assinada pela Prefeitura vai até {formatDate(pharmacy.period.to)}. A próxima ainda
+                    não saiu: ligue antes de ir.
+                  </>
+                )}{' '}
+                <a href={href('/farmacias/')}>Ver plantões</a>
+              </p>
+              <p>
+                <Icon name="bus" size={16} /> <strong>Ônibus:</strong>{' '}
+                {d.holiday
+                  ? 'valem os horários de feriado de cada linha.'
+                  : d.sunday
+                    ? 'valem os horários de domingo.'
+                    : 'horário normal do dia da semana.'}{' '}
+                <a href={href('/onibus/')}>Ver horários</a>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="agenda">
+      <h2 id="agenda">O que tem na cidade</h2>
+      <p class="yearend__note">
+        O <a href={SESC_NATAL} target="_blank" rel="noopener">Natal Sesc</a> vai até 6 de janeiro em várias cidades do
+        estado. O que acontecer no Teatro Sesc Rosinha de Valença aparece na{' '}
+        <a href={SESC_UNIT} target="_blank" rel="noopener">página do teatro</a>. Abaixo, o que já está na nossa{' '}
+        <a href={href('/agenda/')}>agenda</a> até o Dia de Reis.
+      </p>
+      {
+        sessions.length === 0 ? (
+          <p class="yearend__empty">Nada marcado até 06/01 nas fontes que acompanhamos.</p>
+        ) : (
+          <ol class="events">
+            {sessions.map((s) => {
+              const p = dayParts(s.date);
+              return (
+                <li class="event">
+                  <time class="event__date" datetime={`${s.date}T${s.time}`}>
+                    <span class="event__day">{p.day}</span>
+                    <span class="event__month">{p.month}</span>
+                  </time>
+                  <div>
+                    <a href={s.event.source.url} target="_blank" rel="noopener">{s.event.title}</a>
+                    <p class="event__meta">
+                      {s.event.category}, {p.weekday} {timeLabel(s.time)}, {s.event.venue.name}
+                      {s.event.free ? ', grátis' : s.event.price ? `, ${s.event.price}` : ''}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        )
+      }
+    </section>
+
+    <section aria-labelledby="mao">
+      <h2 id="mao">Para ter à mão</h2>
+      <ul class="handy">
+        <li><a href={href('/telefones/')}>Telefones de emergência e serviços</a>, que funcionam também sem internet se o site estiver instalado.</li>
+        <li>
+          <a href={href('/coleta/')}>Coleta de lixo</a>: a página da Prefeitura não traz horário para feriados. Se a coleta
+          mudar, o aviso costuma sair nas redes da Prefeitura.
+        </li>
+        <li><a href={href('/feriados/')}>Todos os feriados do ano</a>, com a lei de cada um.</li>
+        <li><a href={href('/chuva/')}>Chuva forte</a>: o que fazer e para quem ligar, porque o fim de ano é época de temporal.</li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .yearend {
+    padding-block: var(--s-6);
+    display: grid;
+    gap: var(--s-6);
+  }
+  .yearend__lead,
+  .yearend__note {
+    max-width: var(--measure);
+  }
+  .yearend h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--s-3);
+  }
+  .days {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-4);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+  .day {
+    padding: var(--s-4);
+    border: var(--rule);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    display: grid;
+    gap: var(--s-2);
+    align-content: start;
+  }
+  .day.is-past {
+    opacity: 0.7;
+  }
+  .day h3 {
+    font-size: var(--text-lg);
+    display: grid;
+  }
+  .day__date {
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--color-ink-soft);
+  }
+  .day p {
+    font-size: var(--text-sm);
+  }
+  .events {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-3);
+  }
+  .event {
+    display: flex;
+    gap: var(--s-3);
+    align-items: flex-start;
+  }
+  .event__date {
+    display: grid;
+    text-align: center;
+    min-width: 3.5rem;
+    padding: var(--s-1) var(--s-2);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    border: var(--rule);
+  }
+  .event__day {
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+  .event__month,
+  .event__meta {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .handy {
+    display: grid;
+    gap: var(--s-2);
+    max-width: var(--measure);
+  }
+</style>
