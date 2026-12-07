@@ -140,6 +140,17 @@ export async function validateBoletimSource(): Promise<string[]> {
   return data.data.latest.date > data.data.checkedAt ? ['boletim-source.json: latest.date is after checkedAt'] : [];
 }
 
+export async function validateSchools(): Promise<string[]> {
+  const { SchoolsSchema } = await import('../site/src/schemas/schools.ts');
+  const file = new URL('../data/schools.json', import.meta.url);
+  const raw = await readFile(file, 'utf8').catch(() => null);
+  if (raw === null) return []; // before the first run of the "Escolas" workflow
+  const result = SchoolsSchema.safeParse(JSON.parse(raw));
+  if (!result.success) return result.error.issues.map((i) => `schools.json: ${i.path.join('.')}: ${i.message}`);
+  const ids = result.data.schools.map((s) => s.inep);
+  return new Set(ids).size === ids.length ? [] : ['schools.json: repeated INEP code'];
+}
+
 export async function validateLaws(): Promise<string[]> {
   const dir = new URL('../data/laws/', import.meta.url).pathname;
   const errors: string[] = [];
@@ -175,7 +186,7 @@ export async function validateLawQuestions(): Promise<string[]> {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste()), ...(await validateFinances()), ...(await validateLaws()), ...(await validateLawQuestions()), ...(await validatePharmacyDuty()), ...(await validateWeatherAlerts()), ...(await validateNeighbours()), ...(await validateHolidays()), ...(await validateTenders()), ...(await validateRecentContracts()), ...(await validateBoletimSource())];
+  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste()), ...(await validateFinances()), ...(await validateLaws()), ...(await validateLawQuestions()), ...(await validatePharmacyDuty()), ...(await validateWeatherAlerts()), ...(await validateNeighbours()), ...(await validateHolidays()), ...(await validateTenders()), ...(await validateRecentContracts()), ...(await validateBoletimSource()), ...(await validateSchools())];
   if (errors.length) {
     console.error(`✗ ${errors.length} problem(s) in data/:\n  ` + errors.join('\n  '));
     process.exit(1);

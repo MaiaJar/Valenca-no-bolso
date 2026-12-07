@@ -1,0 +1,293 @@
+---
+/**
+ * Escolas em Valença (ADR 0058): every open school of basic education in the
+ * INEP Censo Escolar, public and private, with address, phone and a map link.
+ * Data: data/schools.json, from the "Escolas (Censo Escolar)" workflow.
+ * The filters work in the browser; without JavaScript the full list shows.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
+import raw from '../../../data/schools.json';
+import { SchoolsSchema, SCHOOL_NETWORKS, SCHOOL_STAGES } from '../schemas/schools';
+import { formatDate, mapUrl } from '../lib/format';
+import { networkTitle, placeOf, SEDE, stageLabel, telHref } from '../lib/schools';
+
+const data = SchoolsSchema.parse(raw);
+const groups = SCHOOL_NETWORKS.map((network) => ({
+  network,
+  title: networkTitle[network],
+  schools: data.schools.filter((s) => s.network === network),
+})).filter((g) => g.schools.length > 0);
+const stages = SCHOOL_STAGES.filter((st) => data.schools.some((s) => s.stages.includes(st)));
+const places = [...new Set(data.schools.map(placeOf))].sort((a, b) =>
+  a === SEDE ? -1 : b === SEDE ? 1 : a.localeCompare(b, 'pt-BR'),
+);
+const LANGUAGES = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('escola de idiomas em Valença - RJ')}`;
+---
+<BaseLayout
+  title="Escolas em Valença"
+  description={`As ${data.schools.length} escolas de Valença (RJ), municipais, estaduais e particulares, da creche ao ensino médio, com endereço, telefone e mapa.`}
+>
+  <div class="container schools">
+    <header class="schools__head">
+      <h1 data-pagefind-weight="10">Escolas em Valença</h1>
+      <p class="schools__lead">
+        As escolas da cidade e dos distritos, da creche ao ensino médio, incluindo EJA e cursos técnicos: municipais,
+        estaduais, federais e particulares, com endereço, telefone e o caminho no mapa.
+      </p>
+      <p class="schools__source">
+        Fonte: <a href={data.source.url} target="_blank" rel="noopener">{data.source.label}</a>, conferido em{' '}
+        {formatDate(data.source.checkedAt)}.
+        {data.source.contactsYear
+          ? ` Endereços e telefones são os que cada escola informou ao Censo de ${data.source.contactsYear}, o último que os publica; ligue antes de ir.`
+          : ' Endereços e telefones são os que cada escola informou ao Censo; ligue antes de ir.'}
+      </p>
+    </header>
+
+    <form class="filter" id="escolas-filtro" hidden>
+      <div class="filter__field">
+        <label for="filtro-rede">Rede</label>
+        <select id="filtro-rede" name="rede">
+          <option value="">Todas</option>
+          {groups.map((g) => <option value={g.network}>{g.title}</option>)}
+        </select>
+      </div>
+      <div class="filter__field">
+        <label for="filtro-etapa">Etapa</label>
+        <select id="filtro-etapa" name="etapa">
+          <option value="">Todas</option>
+          {stages.map((st) => <option value={st}>{stageLabel[st]}</option>)}
+        </select>
+      </div>
+      <div class="filter__field">
+        <label for="filtro-bairro">Distrito</label>
+        <select id="filtro-bairro" name="bairro">
+          <option value="">Todos</option>
+          {places.map((p) => <option value={p}>{p}</option>)}
+        </select>
+      </div>
+      <button type="reset" class="filter__clear">Limpar</button>
+      <p class="filter__status" role="status" aria-live="polite"></p>
+    </form>
+
+    {
+      groups.map((g) => (
+        <section class="group" data-network={g.network} aria-labelledby={`rede-${g.network}`}>
+          <h2 id={`rede-${g.network}`}>
+            {g.title} <span class="group__count">({g.schools.length})</span>
+          </h2>
+          <ul class="list">
+            {g.schools.map((s) => (
+              <li class="school" data-stages={s.stages.join(' ')} data-place={placeOf(s)}>
+                <h3>{s.name}</h3>
+                {placeOf(s) !== SEDE && <p class="school__district">Distrito de {placeOf(s)}</p>}
+                {s.stages.length > 0 && <p class="school__stages">{s.stages.map((st) => stageLabel[st]).join(' · ')}</p>}
+                {s.address && (
+                  <p>
+                    <Icon name="pin" size={16} /> {s.address}
+                    {s.neighbourhood && <>, {s.neighbourhood}</>}
+                    {s.area === 'rural' && <> (zona rural)</>}
+                  </p>
+                )}
+                <p class="school__links">
+                  {s.phone && (
+                    <a href={telHref(s.phone)}>
+                      <Icon name="phone" size={16} /> {s.phone}
+                    </a>
+                  )}
+                  <a href={mapUrl(s.address ? `${s.name}, ${s.address}${s.neighbourhood ? `, ${s.neighbourhood}` : ''}` : s.name, 'Valença', 'RJ')} target="_blank" rel="noopener">
+                    <Icon name="external" size={16} /> Ver no mapa
+                  </a>
+                </p>
+                <p class="school__inep">Código INEP {s.inep}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+
+    <aside class="schools__other" aria-labelledby="outras">
+      <h2 id="outras">Escola de idiomas, cursinho ou curso livre?</h2>
+      <p>
+        Esses não entram no Censo Escolar, então não estão aqui. Dá para procurar no Google Maps; só quando você toca o
+        link, a busca vai para o Google.
+      </p>
+      <a class="schools__maps" href={LANGUAGES} target="_blank" rel="noopener">
+        <Icon name="search" size={18} /> Procurar escolas de idiomas em Valença no Google Maps
+      </a>
+    </aside>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#escolas-filtro');
+  if (form) {
+    form.hidden = false;
+    const status = form.querySelector<HTMLElement>('.filter__status')!;
+    const params = new URLSearchParams(location.search);
+    for (const name of ['rede', 'etapa', 'bairro']) {
+      const value = params.get(name);
+      const field = form.elements.namedItem(name) as HTMLSelectElement | null;
+      if (value && field && [...field.options].some((o) => o.value === value)) field.value = value;
+    }
+    function apply(fromUser: boolean) {
+      const rede = (form!.elements.namedItem('rede') as HTMLSelectElement).value;
+      const etapa = (form!.elements.namedItem('etapa') as HTMLSelectElement).value;
+      const bairro = (form!.elements.namedItem('bairro') as HTMLSelectElement).value;
+      let shown = 0;
+      document.querySelectorAll<HTMLElement>('.group').forEach((group) => {
+        let inGroup = 0;
+        group.querySelectorAll<HTMLElement>('.school').forEach((school) => {
+          const ok =
+            (!rede || group.dataset.network === rede) &&
+            (!etapa || school.dataset.stages!.split(' ').includes(etapa)) &&
+            (!bairro || school.dataset.place === bairro);
+          school.hidden = !ok;
+          if (ok) inGroup += 1;
+        });
+        group.hidden = inGroup === 0;
+        shown += inGroup;
+      });
+      status.textContent = rede || etapa || bairro ? (shown ? `${shown} ${shown === 1 ? 'escola' : 'escolas'}.` : 'Nenhuma escola com esse filtro.') : '';
+      if (fromUser) {
+        const query = new URLSearchParams(Object.entries({ rede, etapa, bairro }).filter(([, v]) => v)).toString();
+        history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}`);
+      }
+    }
+    form.addEventListener('change', () => apply(true));
+    form.addEventListener('reset', () => setTimeout(() => apply(true)));
+    apply(false);
+  }
+</script>
+
+<style>
+  .schools {
+    padding-block: var(--s-6) var(--s-12);
+    display: grid;
+    gap: var(--s-6);
+  }
+  .schools__head {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .schools__lead,
+  .schools__source,
+  .schools__other p {
+    max-width: var(--measure);
+  }
+  .schools__source {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--s-3) var(--s-4);
+  }
+  .filter[hidden],
+  .group[hidden],
+  .school[hidden] {
+    display: none;
+  }
+  .filter__field {
+    display: grid;
+    gap: var(--s-1);
+    flex: 1 1 12rem;
+  }
+  .filter label {
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+  .filter select {
+    min-height: 44px;
+    padding-inline: var(--s-3);
+    font: inherit;
+    color: var(--color-ink);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+  .filter__clear {
+    min-height: 44px;
+    padding-inline: var(--s-4);
+    font: inherit;
+    font-weight: 700;
+    color: var(--color-ink);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .filter__status {
+    flex-basis: 100%;
+    font-size: var(--text-sm);
+  }
+  .group h2 {
+    font-size: var(--text-xl);
+    padding-top: var(--s-3);
+    border-top: var(--rule);
+    margin-bottom: var(--s-3);
+  }
+  .group__count {
+    font-weight: 400;
+    color: var(--color-ink-soft);
+  }
+  .list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-3);
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  }
+  .school {
+    display: grid;
+    gap: var(--s-1);
+    align-content: start;
+    padding: var(--s-3) var(--s-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+  }
+  .school h3 {
+    font-size: var(--text-md);
+  }
+  .school__district {
+    font-weight: 700;
+  }
+  .school__stages {
+    color: var(--color-ink-soft);
+  }
+  .school__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-4);
+  }
+  .school__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: 44px;
+  }
+  .school__inep {
+    color: var(--color-ink-soft);
+  }
+  .schools__other {
+    display: grid;
+    gap: var(--s-3);
+    padding: var(--s-4);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+  .schools__other h2 {
+    font-size: var(--text-lg);
+  }
+  .schools__maps {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 44px;
+    font-weight: 700;
+  }
+</style>

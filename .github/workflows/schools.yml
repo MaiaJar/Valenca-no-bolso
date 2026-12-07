@@ -1,0 +1,76 @@
+# Schools of Valença from the INEP Censo Escolar microdata (ADR 0058).
+#
+# The INEP publishes the Censo once a year (the 2025 file came out in 2026),
+# so this runs on demand: Actions > Escolas (Censo Escolar) > Run workflow,
+# with the year. It downloads the microdata zip, keeps the open schools of
+# Valença and commits data/schools.json to the branch escolas/atualizacao.
+# Nothing reaches the site until that pull request is merged (ADR 0004).
+name: Escolas (Censo Escolar)
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: Ano do Censo Escolar
+        default: '2025'
+      contacts_year:
+        description: Censo mais recente que ainda traz endereço e telefone (o de 2025 não traz)
+        default: '2024'
+
+permissions:
+  contents: write
+
+jobs:
+  schools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      YEAR: ${{ inputs.year || '2025' }}
+      CONTACTS_YEAR: ${{ inputs.contacts_year || '2024' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Download the microdata
+        working-directory: pipelines/boletim
+        run: |
+          url=$(uv run python -c "from boletim.schools import zip_url; print(zip_url($YEAR))")
+          echo "$url"
+          # download.inep.gov.br does not send its intermediate certificate
+          # (RNP ICPEdu), so curl cannot build the chain. Fetch the missing
+          # certificate from the address the server's own certificate names
+          # (AIA "CA Issuers") and verify against system roots plus it.
+          host=download.inep.gov.br
+          for try in 1 2 3 4 5 6; do
+            openssl s_client -connect "$host:443" -servername "$host" </dev/null 2>/dev/null \
+              | openssl x509 > "$RUNNER_TEMP/leaf.pem" 2>/dev/null && break
+            echo "conexão recusada ($try), tentando de novo"; sleep 10
+          done
+          aia=$(openssl x509 -in "$RUNNER_TEMP/leaf.pem" -noout -ext authorityInfoAccess | sed -n 's/.*CA Issuers - URI:\(.*\)/\1/p' | head -1)
+          echo "Intermediário: $aia"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/inter.crt" "$aia"
+          openssl x509 -inform DER -in "$RUNNER_TEMP/inter.crt" -out "$RUNNER_TEMP/inter.pem" 2>/dev/null || cp "$RUNNER_TEMP/inter.crt" "$RUNNER_TEMP/inter.pem"
+          cat /etc/ssl/certs/ca-certificates.crt "$RUNNER_TEMP/inter.pem" > "$RUNNER_TEMP/bundle.pem"
+          get() { curl -fsSL --cacert "$RUNNER_TEMP/bundle.pem" --retry 6 --retry-all-errors --retry-delay 10 -o "$2" "$1"; ls -lh "$2"; }
+          get "$url" "$RUNNER_TEMP/censo.zip"
+          if [ -n "$CONTACTS_YEAR" ]; then
+            get "$(uv run python -c "from boletim.schools import zip_url; print(zip_url($CONTACTS_YEAR))")" "$RUNNER_TEMP/contatos.zip"
+          fi
+      - name: Keep the schools of Valença
+        working-directory: pipelines/boletim
+        run: |
+          extra=()
+          if [ -f "$RUNNER_TEMP/contatos.zip" ]; then extra=(--contacts-zip "$RUNNER_TEMP/contatos.zip" --contacts-year "$CONTACTS_YEAR"); fi
+          uv run python -m boletim.cli schools --year "$YEAR" --zip "$RUNNER_TEMP/censo.zip" "${extra[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - name: Check the data contract
+        run: npm ci && npm run validate
+      - name: Commit for review
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch=escolas/atualizacao; git checkout -B "$branch"
+          git add data/schools.json
+          if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
+          git commit -q -m "Escolas: Censo Escolar $YEAR"
+          git push --force-with-lease origin "HEAD:$branch"
+          echo "Abra o PR: https://github.com/$GITHUB_REPOSITORY/compare/main...$branch?quick_pull=1" >> "$GITHUB_STEP_SUMMARY"
