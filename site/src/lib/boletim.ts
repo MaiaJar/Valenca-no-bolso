@@ -159,3 +159,14 @@ export function laws(editions: BoletimEdition[]): LawEntry[] {
   };
   return [...byNumber.values()].sort((a, b) => key(b.number) - key(a.number));
 }
+
+/**
+ * The Boletim usually comes out several times a week; after this many days
+ * without a new edition on the Prefeitura's page the site says so (ADR 0056).
+ */
+export const QUIET_DAYS = 14;
+
+/** Whole days between two ISO dates (YYYY-MM-DD), counted in calendar days. */
+export function daysBetween(from: string, to: string): number {
+  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
+}

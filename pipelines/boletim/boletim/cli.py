@@ -14,6 +14,8 @@
         redacted text in reading order, for building tests
     uv run python -m boletim.cli list
         edition URLs on the 2026 page
+    uv run python -m boletim.cli source-status
+        newest edition on the 2026 page, into data/boletim-source.json (ADR 0056)
     uv run python -m boletim.cli laws [--only SLUG] [--print]
         splits the city's main laws into articles (data/laws, ADR 0021)
     uv run python -m boletim.cli laws-new [--limit 40] [--print] [--report FILE]
@@ -34,7 +36,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import acts as acts_mod
-from . import discover, edition, fetch, laws, pdftext, questions, year_laws
+from . import discover, edition, fetch, laws, pdftext, questions, source_status, year_laws
 from .summarize import SUMMARIZED_KINDS, Gemini, RateLimited
 from .redact import redact
 
@@ -92,6 +94,28 @@ def cmd_list(_args) -> int:
     html = fetch.get(discover.YEAR_PAGES[2026]).decode("utf-8", "replace")
     for url in discover.pdf_urls(html):
         print(url)
+    return 0
+
+
+def cmd_source_status(_args) -> int:
+    today = datetime.now(TIMEZONE).date()
+    list_url = discover.YEAR_PAGES[2026]
+    html = fetch.get(list_url).decode("utf-8", "replace")
+
+    def read_head(url: str):
+        try:
+            head, _pages = read(url)
+        except Exception as error:  # a broken PDF on top must not hide the others
+            print(f"não consegui ler {url}: {error}")
+            return None
+        return (head.edition, head.date.isoformat()) if head else None
+
+    latest = source_status.newest(discover.pdf_urls(html), source_status.stored_heads(), read_head)
+    if latest is None:
+        print("Nenhuma edição encontrada na página; o arquivo fica como está.")
+        return 1
+    source_status.save(source_status.build(list_url, latest, today))
+    print(f"Edição mais recente na página: {latest['edition']}, de {latest['date']} (conferido em {today}).")
     return 0
 
 
@@ -476,6 +500,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="boletim")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("list").set_defaults(run=cmd_list)
+    sub.add_parser("source-status").set_defaults(run=cmd_source_status)
     law = sub.add_parser("laws")
     law.add_argument("--only")
     law.add_argument("--print", action="store_true")
