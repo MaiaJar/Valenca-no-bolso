@@ -11,10 +11,6 @@ on:
       year:
         description: Ano do Censo da Educação Superior
         default: '2024'
-  push:
-    # First load only: runs on the branch that adds this workflow (remove before merging) 
-    branches: [faculdades]
-    paths: [.github/workflows/colleges.yml]
 
 permissions:
   contents: write
@@ -42,7 +38,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "$GITHUB_EVENT_NAME" = push ]; then branch="$GITHUB_REF_NAME"; else branch=faculdades/atualizacao; git checkout -B "$branch"; fi
+          branch=faculdades/atualizacao; git checkout -B "$branch"
           git add data/colleges.json
           if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
           git commit -q -m "Faculdades: Censo da Educação Superior $YEAR"

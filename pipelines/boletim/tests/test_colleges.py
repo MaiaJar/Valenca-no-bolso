@@ -38,3 +38,7 @@ def test_courses_in_valenca_grouped_by_institution(tmp_path):
     assert [c["name"] for c in unifaa["courses"]] == ["Medicina", "Medicina Veterinária", "Pedagogia"]  # presencial first
     assert unifaa["courses"][1]["seats"] == 188 and unifaa["courses"][1]["students"] == 510  # two records, one line
     assert unifaa["courses"][2]["mode"] == "a distância"
+
+
+def test_mixed_case_small_words():
+    assert colleges.nice("Análise E Desenvolvimento De Sistemas") == "Análise e Desenvolvimento de Sistemas"

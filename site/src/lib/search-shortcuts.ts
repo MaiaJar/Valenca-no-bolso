@@ -105,6 +105,12 @@ export const SHORTCUTS: Shortcut[] = [
     words: ['emprego', 'vaga', 'estagio', 'jovem aprendiz', 'aprendiz', 'concurso', 'processo seletivo', 'seletivo', 'curso'],
   },
   {
+    path: '/faculdades/',
+    title: 'Faculdades em Valença',
+    hint: 'cursos presenciais e a distância, e como entrar pelo Enem, Sisu, Prouni e Fies',
+    words: ['faculdade', 'universidade', 'graduacao', 'curso superior', 'ead', 'enem', 'sisu', 'prouni', 'fies', 'vestibular', 'unifaa', 'cefet', 'polo'],
+  },
+  {
     path: '/escolas/',
     title: 'Escolas em Valença',
     hint: 'municipais, estaduais e particulares, da creche ao ensino médio',

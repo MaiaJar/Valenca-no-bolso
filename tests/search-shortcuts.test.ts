@@ -17,6 +17,8 @@ test('everyday words go to the page that answers them', () => {
   assert.equal(first('mapa da cidade'), '/bairros/');
   assert.equal(first('réveillon'), '/fim-de-ano/');
   assert.equal(first('UPA'), '/saude/#urgencia');
+  assert.equal(first('faculdade de enfermagem'), '/faculdades/');
+  assert.equal(first('ENEM'), '/faculdades/');
   assert.equal(first('dentista'), '/saude/#sus-dentista');
   assert.equal(first('psicóloga'), '/saude/#sus-saude-mental');
   assert.equal(first('exame de sangue'), '/saude/#exames');

@@ -103,7 +103,7 @@ def nice(text: str) -> str:
     if not text.isupper():
         # Already in mixed case ("Engenharia De Alimentos"): only lower the small words.
         parts = text.split(" ")
-        return " ".join(w.lower() if i > 0 and w.lower() in LOWER and w[:1].isupper() and w[1:].islower() else w for i, w in enumerate(parts))
+        return " ".join(w.lower() if i > 0 and w.lower() in LOWER and w[:1].isupper() and (len(w) == 1 or w[1:].islower()) else w for i, w in enumerate(parts))
     words = []
     tokens = text.split(" ")
     for i, word in enumerate(tokens):
