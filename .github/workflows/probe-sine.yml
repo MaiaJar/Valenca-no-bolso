@@ -1,0 +1,27 @@
+name: probe-sine
+on: { push: { branches: [probe-sine] } }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          u=https://valenca.rj.gov.br/todas-as-noticias/eacd499a-7409-4cb0-accb-23c81ba52b0c
+          curl -fsSL "$u" -o n.html; wc -c n.html
+          grep -o 'https\?://[a-zA-Z0-9./_-]*api[a-zA-Z0-9./_?=-]*' n.html | sort -u | head -30
+          grep -o '<script[^>]*src="[^"]*"' n.html | head
+          grep -o '__NEXT_DATA__\|__NUXT__\|window\.__[A-Z_]*' n.html | sort -u
+          python3 - <<'P'
+          import re,html
+          s=open('n.html',encoding='utf-8',errors='ignore').read()
+          t=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S)
+          t=html.unescape(re.sub(r'<[^>]+>','\n',t)); t=re.sub(r'\n\s*\n+','\n',t)
+          i=t.find('SINE'); print(t[max(0,i-200):i+3000])
+          P
+          curl -fsSL "https://valenca.rj.gov.br/todas-as-noticias/d2778f76-b6c0-411f-b50a-e1edbca1ba2c" -o b.html
+          python3 - <<'P'
+          import re,html
+          s=open('b.html',encoding='utf-8',errors='ignore').read()
+          t=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S)
+          t=html.unescape(re.sub(r'<[^>]+>','\n',t)); t=re.sub(r'\n\s*\n+','\n',t)
+          i=t.find('Transporte coletivo'); print(t[max(0,i-100):i+4000])
+          P
