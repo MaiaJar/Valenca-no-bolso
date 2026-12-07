@@ -151,6 +151,16 @@ export async function validateSchools(): Promise<string[]> {
   return new Set(ids).size === ids.length ? [] : ['schools.json: repeated INEP code'];
 }
 
+export async function validateHealth(): Promise<string[]> {
+  const { HealthSchema } = await import('../site/src/schemas/health.ts');
+  const raw = await readFile(new URL('../data/health.json', import.meta.url), 'utf8').catch(() => null);
+  if (raw === null) return []; // before the first run of the "Saúde (CNES)" workflow
+  const result = HealthSchema.safeParse(JSON.parse(raw));
+  if (!result.success) return result.error.issues.map((i) => `health.json: ${i.path.join('.')}: ${i.message}`);
+  const ids = result.data.services.map((s) => s.cnes);
+  return new Set(ids).size === ids.length ? [] : ['health.json: repeated CNES code'];
+}
+
 export async function validateLaws(): Promise<string[]> {
   const dir = new URL('../data/laws/', import.meta.url).pathname;
   const errors: string[] = [];
@@ -186,7 +196,7 @@ export async function validateLawQuestions(): Promise<string[]> {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste()), ...(await validateFinances()), ...(await validateLaws()), ...(await validateLawQuestions()), ...(await validatePharmacyDuty()), ...(await validateWeatherAlerts()), ...(await validateNeighbours()), ...(await validateHolidays()), ...(await validateTenders()), ...(await validateRecentContracts()), ...(await validateBoletimSource()), ...(await validateSchools())];
+  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste()), ...(await validateFinances()), ...(await validateLaws()), ...(await validateLawQuestions()), ...(await validatePharmacyDuty()), ...(await validateWeatherAlerts()), ...(await validateNeighbours()), ...(await validateHolidays()), ...(await validateTenders()), ...(await validateRecentContracts()), ...(await validateBoletimSource()), ...(await validateSchools()), ...(await validateHealth())];
   if (errors.length) {
     console.error(`✗ ${errors.length} problem(s) in data/:\n  ` + errors.join('\n  '));
     process.exit(1);

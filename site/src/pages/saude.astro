@@ -1,0 +1,224 @@
+---
+/**
+ * Saúde em Valença (ADR 0060): UPA, pronto-socorro, hospitals, postos, public
+ * specialised services, clinics and laboratories of the CNES, with address,
+ * phone and a map link. Data: data/health.json, from the "Saúde (CNES)"
+ * workflow. Individual offices and private pharmacies are left out on purpose.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
+import raw from '../../../data/health.json';
+import { HealthSchema, HEALTH_GROUPS } from '../schemas/health';
+import { formatDate, href, mapUrl } from '../lib/format';
+import { groupAnchor, groupInfo, sectorLabel } from '../lib/health';
+import { telHref } from '../lib/schools';
+
+const data = HealthSchema.parse(raw);
+const groups = HEALTH_GROUPS.map((g) => ({ id: g, ...groupInfo[g], anchor: groupAnchor[g], items: data.services.filter((s) => s.group === g) })).filter(
+  (g) => g.items.length > 0,
+);
+const MAPS = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${q} em Valença - RJ`)}`;
+---
+<BaseLayout
+  title="Saúde em Valença"
+  description="UPA, pronto-socorro, hospitais, postos de saúde, clínicas e laboratórios de Valença (RJ), com endereço, telefone e mapa."
+>
+  <div class="container health">
+    <header class="health__head">
+      <h1 data-pagefind-weight="10">Saúde em Valença</h1>
+      <p class="health__lead">
+        Onde ser atendido na cidade e nos distritos: urgência, hospitais, postos de saúde, serviços públicos, clínicas e
+        laboratórios.
+      </p>
+      <p class="health__sos">
+        <Icon name="phone" size={18} /> Emergência: <a href="tel:192">SAMU 192</a>, <a href="tel:193">Bombeiros 193</a>. Remédio
+        à noite ou no domingo: <a href={href('/farmacias/')}>farmácia de plantão</a>.
+      </p>
+      <nav class="health__jump" aria-label="Ir para">
+        <ul>{groups.map((g) => <li><a href={`#${g.anchor}`}>{g.title}</a></li>)}</ul>
+      </nav>
+      <p class="health__source">
+        Fonte: <a href={data.source.url} target="_blank" rel="noopener">{data.source.label}</a>, conferido
+        em {formatDate(data.source.checkedAt)}. É o cadastro que cada serviço mantém no Ministério da Saúde; ligue antes de
+        ir.
+      </p>
+    </header>
+
+    {
+      groups.map((g) => (
+        <section class="group" aria-labelledby={g.anchor}>
+          <h2 id={g.anchor}>
+            {g.title} <span class="group__count">({g.items.length})</span>
+          </h2>
+          {g.lead && <p class="group__lead">{g.lead}</p>}
+          <ul class="list">
+            {g.items.map((s) => (
+              <li class="service">
+                <h3>{s.name}</h3>
+                <p class="service__kind">
+                  {s.kind} · {sectorLabel[s.sector]}
+                  {s.open24h && <strong class="service__24h"> · Aberto 24 horas</strong>}
+                </p>
+                {(s.address || s.neighbourhood) && (
+                  <p>
+                    <Icon name="pin" size={16} /> {[s.address, s.neighbourhood].filter(Boolean).join(', ')}
+                  </p>
+                )}
+                <p class="service__links">
+                  {s.phone && (
+                    <a href={telHref(s.phone)}>
+                      <Icon name="phone" size={16} /> {s.phone}
+                    </a>
+                  )}
+                  <a href={mapUrl(s.address ? `${s.name}, ${s.address}` : s.name, 'Valença', 'RJ')} target="_blank" rel="noopener">
+                    <Icon name="external" size={16} /> Ver no mapa
+                  </a>
+                </p>
+                <p class="service__code">CNES {s.cnes}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+
+    <aside class="health__other" aria-labelledby="outros">
+      <h2 id="outros">Dentista, médico ou psicólogo particular?</h2>
+      <p>
+        Consultórios de um profissional só não estão nesta lista: muitos levam o nome da pessoa e o endereço de casa.
+        Dá para procurar no Google Maps; só quando você toca o link, a busca vai para o Google.
+      </p>
+      <ul class="health__maps">
+        {['dentista', 'psicólogo', 'pediatra', 'fisioterapeuta'].map((q) => (
+          <li>
+            <a href={MAPS(q)} target="_blank" rel="noopener">
+              <Icon name="search" size={16} /> {q[0].toUpperCase() + q.slice(1)} em Valença
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .health {
+    padding-block: var(--s-6) var(--s-12);
+    display: grid;
+    gap: var(--s-6);
+  }
+  .health__head {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .health__lead,
+  .health__sos,
+  .health__source,
+  .group__lead,
+  .health__other p {
+    max-width: var(--measure);
+  }
+  .health__sos {
+    padding: var(--s-3) var(--s-4);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    font-weight: 700;
+  }
+  .health__source {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .health__jump ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+  .health__jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--s-3);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+  .group h2 {
+    font-size: var(--text-xl);
+    padding-top: var(--s-3);
+    border-top: var(--rule);
+    margin-bottom: var(--s-2);
+    scroll-margin-top: var(--s-6);
+  }
+  .group__count {
+    font-weight: 400;
+    color: var(--color-ink-soft);
+  }
+  .group__lead {
+    margin-bottom: var(--s-3);
+    color: var(--color-ink-soft);
+  }
+  .list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-3);
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  }
+  .service {
+    display: grid;
+    gap: var(--s-1);
+    align-content: start;
+    padding: var(--s-3) var(--s-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+  }
+  .service h3 {
+    font-size: var(--text-md);
+  }
+  .service__kind,
+  .service__code {
+    color: var(--color-ink-soft);
+  }
+  .service__24h {
+    color: var(--color-ink);
+  }
+  .service__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-4);
+  }
+  .service__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: 44px;
+  }
+  .health__other {
+    display: grid;
+    gap: var(--s-3);
+    padding: var(--s-4);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+  .health__other h2 {
+    font-size: var(--text-lg);
+  }
+  .health__maps {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-4);
+  }
+  .health__maps a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: 44px;
+    font-weight: 700;
+  }
+</style>

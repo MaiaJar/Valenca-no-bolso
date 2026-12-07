@@ -19,6 +19,7 @@ export const THEMES: NavTheme[] = [
     id: 'saude',
     title: 'Saúde e emergência',
     links: [
+      { label: 'Saúde', path: '/saude/', hint: 'UPA, hospitais, postos, clínicas e laboratórios' },
       { label: 'Farmácia de plantão', path: '/farmacias/', hint: 'qual está aberta à noite' },
       { label: 'Telefones de emergência e postos', path: '/telefones/#emergencia', hint: '192, 193, 190 e unidades de saúde' },
       { label: 'Chuva forte: o que fazer', path: '/chuva/', hint: 'alertas no celular e o que fazer' },

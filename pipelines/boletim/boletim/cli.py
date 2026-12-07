@@ -18,6 +18,8 @@
         newest edition on the 2026 page, into data/boletim-source.json (ADR 0056)
     uv run python -m boletim.cli schools --year 2025 --zip FILE [--contacts-zip FILE --contacts-year 2024]
         schools of Valença from the Censo Escolar microdata, into data/schools.json (ADR 0058)
+    uv run python -m boletim.cli health --zip FILE --month 202610
+        health services of Valença from the CNES, into data/health.json (ADR 0060)
         newest edition on the 2026 page, into data/boletim-source.json (ADR 0056)
     uv run python -m boletim.cli laws [--only SLUG] [--print]
         splits the city's main laws into articles (data/laws, ADR 0021)
@@ -39,7 +41,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import acts as acts_mod
-from . import discover, edition, fetch, laws, pdftext, questions, schools, source_status, year_laws
+from . import discover, edition, fetch, laws, pdftext, health, questions, schools, source_status, year_laws
 from .summarize import SUMMARIZED_KINDS, Gemini, RateLimited
 from .redact import redact
 
@@ -136,6 +138,20 @@ def cmd_schools(args) -> int:
         counts[s["network"]] = counts.get(s["network"], 0) + 1
     print(f"{len(found)} escolas em atividade: " + ", ".join(f"{n} {k}" for k, n in counts.items()))
     print(f"{sum('address' in s for s in found)} com endereço, {sum('phone' in s for s in found)} com telefone")
+    return 0
+
+
+def cmd_health(args) -> int:
+    found = health.read_zip(Path(args.zip))
+    if not found:
+        print("Nenhum serviço de saúde de Valença na tabela; o arquivo fica como está.")
+        return 1
+    url = f"{health.FTP_DIR}BASE_DE_DADOS_CNES_{args.month}.ZIP"
+    health.save(health.build(found, args.month, url, datetime.now(TIMEZONE).date()))
+    counts: dict[str, int] = {}
+    for item in found:
+        counts[item["group"]] = counts.get(item["group"], 0) + 1
+    print(f"{len(found)} serviços: " + ", ".join(f"{n} {k}" for k, n in counts.items()))
     return 0
 
 
@@ -527,6 +543,10 @@ def main(argv=None) -> int:
     school.add_argument("--contacts-zip", help="older Censo zip with addresses and phones")
     school.add_argument("--contacts-year", type=int)
     school.set_defaults(run=cmd_schools)
+    cnes = sub.add_parser("health")
+    cnes.add_argument("--zip", required=True)
+    cnes.add_argument("--month", required=True, help="AAAAMM of the CNES base")
+    cnes.set_defaults(run=cmd_health)
     law = sub.add_parser("laws")
     law.add_argument("--only")
     law.add_argument("--print", action="store_true")
