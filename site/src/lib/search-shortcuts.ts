@@ -1,0 +1,166 @@
+/**
+ * Shortcuts of the site search (ADR 0059): everyday words that go straight to
+ * the page that answers them. Pagefind ranks by the words in each page, so a
+ * law article that says "polícia" twice beat the phone list; these words put
+ * the practical page first. Each keyword is matched as the start of a typed
+ * word, without accents ("bombeiro" matches "bombeiros").
+ * Tested in tests/search-shortcuts.test.ts.
+ */
+export interface Shortcut {
+  path: string;
+  title: string;
+  hint: string;
+  words: string[];
+}
+
+export const SHORTCUTS: Shortcut[] = [
+  {
+    path: '/telefones/#emergencia',
+    title: 'Telefones de emergência',
+    hint: 'SAMU, Bombeiros, Polícia Militar, Defesa Civil e pronto-socorro',
+    words: ['emergencia', 'samu', 'ambulancia', 'bombeiro', 'policia', 'delegacia', 'pronto socorro', 'socorro', 'defesa civil'],
+  },
+  {
+    path: '/telefones/#saude',
+    title: 'Postos de saúde',
+    hint: 'telefone e endereço do posto (ESF) de cada bairro',
+    words: ['posto de saude', 'posto medico', 'esf', 'ubs', 'postinho', 'medico', 'consulta'],
+  },
+  {
+    path: '/telefones/#saude-central',
+    title: 'Vacina, exames e serviços de saúde',
+    hint: 'Central de Imunização, marcação de exames e as Casas de Saúde',
+    words: ['vacina', 'vacinacao', 'imunizacao', 'exame', 'marcacao'],
+  },
+  {
+    path: '/telefones/#servicos-cidade',
+    title: 'Iluminação, limpeza, água e trânsito',
+    hint: 'para pedir conserto de poste, limpeza, falta de água e problemas no trânsito',
+    words: ['buraco', 'poste', 'iluminacao', 'lampada', 'falta de agua', 'sem agua', 'esgoto', 'transito', 'limpeza', 'capina'],
+  },
+  {
+    path: '/telefones/#assistencia',
+    title: 'Assistência social',
+    hint: 'CRAS, CREAS, Cadastro Único e Bolsa Família',
+    words: ['cras', 'creas', 'cadastro unico', 'cadunico', 'bolsa familia', 'assistencia social', 'cesta basica', 'auxilio'],
+  },
+  {
+    path: '/telefones/#outros',
+    title: 'Guarda Municipal e Câmara',
+    hint: 'telefones da Guarda, da Câmara de Vereadores e do Previ',
+    words: ['guarda', 'camara', 'vereador'],
+  },
+  {
+    path: '/telefones/',
+    title: 'Telefones e endereços',
+    hint: 'Prefeitura, secretarias, subprefeituras e Ouvidoria',
+    words: ['telefone', 'contato', 'endereco', 'ouvidoria', 'reclamacao', 'secretaria', 'subprefeitura', 'prefeito', 'gabinete', 'whatsapp'],
+  },
+  {
+    path: '/oportunidades/',
+    title: 'Oportunidades',
+    hint: 'concursos, processos seletivos e cursos gratuitos',
+    words: ['emprego', 'vaga', 'estagio', 'jovem aprendiz', 'aprendiz', 'concurso', 'processo seletivo', 'seletivo', 'curso'],
+  },
+  {
+    path: '/escolas/',
+    title: 'Escolas em Valença',
+    hint: 'municipais, estaduais e particulares, da creche ao ensino médio',
+    words: ['escola', 'colegio', 'creche', 'matricula', 'ensino medio', 'educacao infantil'],
+  },
+  {
+    path: '/farmacias/',
+    title: 'Farmácia de plantão',
+    hint: 'qual farmácia está aberta hoje à noite, domingo e feriado',
+    words: ['farmacia', 'drogaria', 'remedio', 'plantao'],
+  },
+  {
+    path: '/onibus/',
+    title: 'Ônibus',
+    hint: 'horários das linhas da cidade e dos distritos',
+    words: ['onibus', 'rodoviaria', 'linha', 'passagem', 'horario de onibus'],
+  },
+  {
+    path: '/coleta/',
+    title: 'Coleta de lixo',
+    hint: 'dia e turno da coleta no seu bairro',
+    words: ['lixo', 'coleta', 'reciclagem', 'reciclavel', 'entulho'],
+  },
+  {
+    path: '/bairros/',
+    title: 'Bairros e lugares',
+    hint: 'o essencial de cada bairro: posto, coleta e ônibus',
+    words: ['mapa', 'bairro', 'cep', 'rua'],
+  },
+  {
+    path: '/feriados/',
+    title: 'Feriados em Valença',
+    hint: 'nacionais, do estado e da cidade',
+    words: ['feriado', 'ponto facultativo', 'recesso'],
+  },
+  {
+    path: '/fim-de-ano/',
+    title: 'Fim de ano em Valença',
+    hint: 'plantões, ônibus e eventos de Natal e Ano Novo',
+    words: ['natal', 'reveillon', 'ano novo', 'fim de ano'],
+  },
+  {
+    path: '/agenda/',
+    title: 'Agenda cultural',
+    hint: 'teatro, shows e festas da cidade',
+    words: ['evento', 'show', 'festa', 'teatro', 'cultura', 'o que fazer', 'programacao', 'sesc'],
+  },
+  {
+    path: '/chuva/',
+    title: 'Chuva forte: o que fazer',
+    hint: 'avisos de temporal e para quem ligar',
+    words: ['chuva', 'enchente', 'alagamento', 'temporal', 'deslizamento', 'previsao do tempo'],
+  },
+  {
+    path: '/dinheiro/',
+    title: 'Para onde vai o dinheiro',
+    hint: 'gastos, contratos e salários da Prefeitura',
+    words: ['gasto', 'salario', 'dinheiro', 'contrato', 'orcamento', 'despesa'],
+  },
+  {
+    path: '/pergunte/',
+    title: 'Pergunte às leis',
+    hint: 'perguntas comuns sobre IPTU, obras, calçada e comércio, e busca nos artigos',
+    words: ['iptu', 'imposto', 'taxa', 'alvara', 'nota fiscal', 'iss', 'itbi', 'codigo de posturas', 'lei'],
+  },
+  {
+    path: '/pedir-informacao/',
+    title: 'Como pedir informação à Prefeitura',
+    hint: 'pela Lei de Acesso à Informação',
+    words: ['lei de acesso', 'lai', 'pedir informacao', 'transparencia'],
+  },
+];
+
+export const fold = (t: string) =>
+  t
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase();
+
+/**
+ * Shortcuts for a query, best first (at most `max`). A keyword matches when
+ * each of its words starts one of the typed words in order. Longer keywords
+ * win, so "posto de saúde" picks the posts, not the generic phone page.
+ */
+export function shortcutsFor(query: string, list: Shortcut[] = SHORTCUTS, max = 2): Shortcut[] {
+  const typed = fold(query).split(/[^a-z0-9]+/).filter(Boolean);
+  if (!typed.length) return [];
+  const score = (word: string) => {
+    const parts = fold(word).split(/[^a-z0-9]+/).filter(Boolean);
+    for (let i = 0; i + parts.length <= typed.length; i++) {
+      if (parts.every((p, j) => typed[i + j].startsWith(p) && typed[i + j].length - p.length <= 2)) return parts.join(' ').length;
+    }
+    return 0;
+  };
+  return list
+    .map((s, order) => ({ s, order, best: Math.max(...s.words.map(score)) }))
+    .filter((x) => x.best > 0)
+    .sort((a, b) => b.best - a.best || a.order - b.order)
+    .slice(0, max)
+    .map((x) => x.s);
+}
