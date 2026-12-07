@@ -18,6 +18,8 @@ export const SchoolsSchema = z.object({
     fileUrl: https,
     year: z.number().int().min(2020),
     checkedAt: z.iso.date(),
+    /** Address and phone come from this older Censo (2025 microdata no longer carry them). */
+    contactsYear: z.number().int().min(2020).optional(),
   }),
   schools: z
     .array(
@@ -27,6 +29,7 @@ export const SchoolsSchema = z.object({
         network: z.enum(SCHOOL_NETWORKS),
         stages: z.array(z.enum(SCHOOL_STAGES)),
         area: z.enum(['urbana', 'rural']).optional(),
+        district: text.optional(),
         address: text.optional(),
         neighbourhood: text.optional(),
         cep: z.string().regex(/^\d{5}-\d{3}$/).optional(),

@@ -16,7 +16,7 @@
         edition URLs on the 2026 page
     uv run python -m boletim.cli source-status
         newest edition on the 2026 page, into data/boletim-source.json (ADR 0056)
-    uv run python -m boletim.cli schools --year 2025 --zip FILE
+    uv run python -m boletim.cli schools --year 2025 --zip FILE [--contacts-zip FILE --contacts-year 2024]
         schools of Valença from the Censo Escolar microdata, into data/schools.json (ADR 0058)
         newest edition on the 2026 page, into data/boletim-source.json (ADR 0056)
     uv run python -m boletim.cli laws [--only SLUG] [--print]
@@ -125,15 +125,17 @@ def cmd_source_status(_args) -> int:
 def cmd_schools(args) -> int:
     url = schools.zip_url(args.year)
     raw = Path(args.zip).read_bytes() if args.zip else fetch.get(url, timeout=600)
-    found = schools.read_zip(raw)
+    contacts = schools.contacts_from(Path(args.contacts_zip).read_bytes()) if args.contacts_zip else None
+    found = schools.read_zip(raw, contacts)
     if not found:
         print("Nenhuma escola de Valença na tabela; o arquivo fica como está.")
         return 1
-    schools.save(schools.build(found, args.year, url, datetime.now(TIMEZONE).date()))
+    schools.save(schools.build(found, args.year, url, datetime.now(TIMEZONE).date(), args.contacts_year if contacts else None))
     counts: dict[str, int] = {}
     for s in found:
         counts[s["network"]] = counts.get(s["network"], 0) + 1
     print(f"{len(found)} escolas em atividade: " + ", ".join(f"{n} {k}" for k, n in counts.items()))
+    print(f"{sum('address' in s for s in found)} com endereço, {sum('phone' in s for s in found)} com telefone")
     return 0
 
 
@@ -522,6 +524,8 @@ def main(argv=None) -> int:
     school = sub.add_parser("schools")
     school.add_argument("--year", type=int, required=True)
     school.add_argument("--zip")
+    school.add_argument("--contacts-zip", help="older Censo zip with addresses and phones")
+    school.add_argument("--contacts-year", type=int)
     school.set_defaults(run=cmd_schools)
     law = sub.add_parser("laws")
     law.add_argument("--only")

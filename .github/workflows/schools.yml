@@ -12,8 +12,11 @@ on:
       year:
         description: Ano do Censo Escolar
         default: '2025'
+      contacts_year:
+        description: Censo mais recente que ainda traz endereço e telefone (o de 2025 não traz)
+        default: '2024'
   push:
-    # First load only: runs on the branch that adds this workflow (remove before merging).
+    # First load only: runs on the branch that adds this workflow (remove before merging) .
     branches: [escolas]
     paths: [.github/workflows/schools.yml]
 
@@ -26,6 +29,7 @@ jobs:
     timeout-minutes: 30
     env:
       YEAR: ${{ inputs.year || '2025' }}
+      CONTACTS_YEAR: ${{ inputs.contacts_year || '2024' }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -49,12 +53,17 @@ jobs:
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/inter.crt" "$aia"
           openssl x509 -inform DER -in "$RUNNER_TEMP/inter.crt" -out "$RUNNER_TEMP/inter.pem" 2>/dev/null || cp "$RUNNER_TEMP/inter.crt" "$RUNNER_TEMP/inter.pem"
           cat /etc/ssl/certs/ca-certificates.crt "$RUNNER_TEMP/inter.pem" > "$RUNNER_TEMP/bundle.pem"
-          curl -fsSL --cacert "$RUNNER_TEMP/bundle.pem" --retry 6 --retry-all-errors --retry-delay 10 \
-            -o "$RUNNER_TEMP/censo.zip" "$url"
-          ls -lh "$RUNNER_TEMP/censo.zip"
+          get() { curl -fsSL --cacert "$RUNNER_TEMP/bundle.pem" --retry 6 --retry-all-errors --retry-delay 10 -o "$2" "$1"; ls -lh "$2"; }
+          get "$url" "$RUNNER_TEMP/censo.zip"
+          if [ -n "$CONTACTS_YEAR" ]; then
+            get "$(uv run python -c "from boletim.schools import zip_url; print(zip_url($CONTACTS_YEAR))")" "$RUNNER_TEMP/contatos.zip"
+          fi
       - name: Keep the schools of Valença
         working-directory: pipelines/boletim
-        run: uv run python -m boletim.cli schools --year "$YEAR" --zip "$RUNNER_TEMP/censo.zip" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          extra=()
+          if [ -f "$RUNNER_TEMP/contatos.zip" ]; then extra=(--contacts-zip "$RUNNER_TEMP/contatos.zip" --contacts-year "$CONTACTS_YEAR"); fi
+          uv run python -m boletim.cli schools --year "$YEAR" --zip "$RUNNER_TEMP/censo.zip" "${extra[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/setup-node@v4
         with: { node-version-file: .nvmrc, cache: npm }
       - name: Check the data contract

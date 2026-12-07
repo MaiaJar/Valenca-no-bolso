@@ -63,3 +63,23 @@ def test_missing_columns_stop_the_run():
         assert "Colunas que faltam" in str(error)
     else:
         raise AssertionError("should stop")
+
+
+NEW_HEADER = "NU_ANO_CENSO;CO_MUNICIPIO;NO_DISTRITO;CO_ENTIDADE;NO_ENTIDADE;TP_DEPENDENCIA;TP_LOCALIZACAO;TP_SITUACAO_FUNCIONAMENTO;IN_COMUM_CRECHE;IN_COMUM_PRE;IN_COMUM_FUND_AI;IN_COMUM_FUND_AF;IN_COMUM_MEDIO_MEDIO;IN_PROFISSIONALIZANTE;IN_EJA;IN_ESPECIAL_EXCLUSIVA"
+
+
+def test_2025_layout_with_contacts_from_an_older_census():
+    new = io.BytesIO()
+    with zipfile.ZipFile(new, "w") as archive:
+        archive.writestr(
+            "dados/Tabela_Escola_2025_V2.csv",
+            (NEW_HEADER + "\n2025;3306107;CONSERVATORIA;33000001;ESCOLA MUNICIPAL JOSE DA SILVA;3;2;1;1;1;0;0;0;0;0;0\n").encode("latin-1"),
+        )
+    contacts = schools.contacts_from(make_zip(ROWS))
+    [found] = schools.read_zip(new.getvalue(), contacts)
+    assert found["district"] == "Conservatoria"
+    assert found["stages"] == ["creche", "pre-escola"]
+    assert found["address"] == "Rua dos Mineiros, 120"
+    assert found["phone"] == "(24) 2453-1234"
+    data = schools.build([found], 2025, "https://x.br/a.zip", __import__("datetime").date(2026, 12, 7), 2024)
+    assert data["source"]["contactsYear"] == 2024
