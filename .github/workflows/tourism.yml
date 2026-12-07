@@ -1,0 +1,39 @@
+# Tourism and leisure in Valença (ADR 0062): attractions from the Prefeitura's
+# page and lodging from the Cadastur (Ministério do Turismo). Runs on the 5th
+# of each month and on demand, and commits data/tourism.json to the branch
+# turismo/atualizacao for review only when something changed (ADR 0004).
+name: Turismo
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 10 5 * *'
+
+permissions:
+  contents: write
+
+jobs:
+  tourism:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Read the sources
+        working-directory: pipelines/boletim
+        run: uv sync --locked && uv run python -m boletim.cli tourism | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - name: Check the data contract
+        run: npm ci && npm run validate
+      - name: Commit for review
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch=turismo/atualizacao; git checkout -B "$branch"
+          git add data/tourism.json
+          if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
+          if [ "$(git diff --cached -- data/tourism.json | grep -c '^[+-] ')" -le 4 ] && git diff --cached -- data/tourism.json | grep -q checkedAt; then
+            echo "Só a data da conferência mudou."; exit 0
+          fi
+          git commit -q -m "Turismo: atrações e hospedagens conferidas"
+          git push --force-with-lease origin "HEAD:$branch"

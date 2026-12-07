@@ -1,0 +1,608 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "attractions": {
+      "label": "Página \"Atrações Turísticas de Valença\" da Prefeitura",
+      "url": "https://valenca.rj.gov.br/page/989fee6e-d6f4-4cde-a51c-e32663e06210/atracoes-turisticas-de-valenca",
+      "checkedAt": "2026-12-07"
+    },
+    "lodging": {
+      "label": "Cadastur, Ministério do Turismo (Terceiro Trimestre 2026)",
+      "url": "https://dados.turismo.gov.br/dataset/meios-de-hospedagem",
+      "fileUrl": "https://dados.turismo.gov.br/dataset/d2333d1b-db1e-438b-955a-028db80a031e/resource/fc27e819-6196-47c3-8929-07eac196f3e2/download/meio-de-hospedagem.xlsx",
+      "checkedAt": "2026-12-07"
+    }
+  },
+  "attractions": [
+    {
+      "name": "Catedral Nossa Senhora da Glória",
+      "district": "Valença (sede)",
+      "price": "Gratuito",
+      "address": "Praça Padre Gomes Leal, 365, Centro",
+      "contact": "(24) 2453-4248",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Mirante do Cruzeiro",
+      "district": "Valença (sede)",
+      "price": "Gratuito",
+      "address": "Rua Santa Rita de Cássia, Esplanada do Cruzeiro",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Serra dos Mascates",
+      "district": "Valença (sede)",
+      "price": "Gratuito",
+      "address": "Serra dos Mascates",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Praça Visconde do Rio Preto",
+      "district": "Valença (sede)",
+      "price": "Gratuito",
+      "address": "Praça Visconde do Rio Preto, 000 Centro",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Museu da Santa Casa de Misericórdia",
+      "district": "Valença (sede)",
+      "price": "Gratuito",
+      "address": "Rua Coronel Leite Pinto, 105, Centro",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Museu Capitão Pitaluga",
+      "district": "Valença (sede)",
+      "price": "Gratuito (com agendamento)",
+      "address": "Rua Comendador Antonio Jannuzzi, 415",
+      "contact": "(24) 2453-7363",
+      "free": true,
+      "bookingRequired": true
+    },
+    {
+      "name": "Casa Lea Pentagna",
+      "district": "Valença (sede)",
+      "price": "R$ 10,00 por pessoa",
+      "address": "Rua Vito Pentagna, 213, Benfica",
+      "contact": "(24) 2453-4178",
+      "free": false,
+      "bookingRequired": false
+    },
+    {
+      "name": "Obelisco do Centenário",
+      "district": "Valença (sede)",
+      "price": "Gratuito",
+      "address": "Rua Francisco Medeiros, 95, João Dias",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Praça XV de Novembro",
+      "district": "Valença (sede)",
+      "price": "Gratuito",
+      "address": "Praça XV de Novembro, 21, Centro",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Museu Ferroviário de Valença",
+      "district": "Valença (sede)",
+      "address": "Praça Doutor Paulo de Frontin 137, Rodoviária Princesa da Serra",
+      "contact": "(24) 2453-1645",
+      "free": false,
+      "bookingRequired": false
+    },
+    {
+      "name": "Fazenda Santo Antonio do Paiol",
+      "district": "Valença (sede)",
+      "price": "Precisa agendamento",
+      "address": "Rodovia RJ 145, 25532, Esteves",
+      "contact": "(24) 98114-0349",
+      "free": false,
+      "bookingRequired": true
+    },
+    {
+      "name": "Fazenda Vista Alegre",
+      "district": "Valença (sede)",
+      "price": "Precisa agendamento",
+      "address": "Estrada Valença x Conservatória, 2800, KM 18, Santa Terezinha",
+      "contact": "(21) 98817-0747 (whatsapp)",
+      "instagram": "@fazenda_vista_alegre_",
+      "free": false,
+      "bookingRequired": true
+    },
+    {
+      "name": "Queijaria Capril do Lago",
+      "district": "Valença (sede)",
+      "price": "Precisa agendamento",
+      "address": "R. Boa Ventura Soares, 463, Canteiro",
+      "contact": "(24) 99868-2332",
+      "instagram": "@caprildolago",
+      "free": false,
+      "bookingRequired": true
+    },
+    {
+      "name": "Queijaria Du Valle",
+      "district": "Valença (sede)",
+      "price": "Precisa agendamento",
+      "address": "Estrada Estadual Valença x Rio das Flores, KM 09, 1651",
+      "contact": "(24) 2452-6176 / 552424526176 (whatsapp)",
+      "site": "www.duvallequeijos.com.br",
+      "free": false,
+      "bookingRequired": true
+    },
+    {
+      "name": "Sitio Vale do Vento",
+      "district": "Valença (sede)",
+      "price": "Precisa agendamento",
+      "address": "Estrada Valença x Conservatória (RJ 143), nª 4200",
+      "contact": "2198053-6554",
+      "instagram": "@sitiovaledovento",
+      "free": false,
+      "bookingRequired": true
+    },
+    {
+      "name": "Apiário Serra da Concórdia",
+      "district": "Valença (sede)",
+      "price": "Precisa agendamento",
+      "address": "Estrada Valença x Conservatória, 560, Santa Terezinha",
+      "contact": "(24) 99941-6984",
+      "free": false,
+      "bookingRequired": true
+    },
+    {
+      "name": "Igreja Matriz São Sebastião",
+      "district": "Valença (sede)",
+      "price": "Gratuito",
+      "address": "Rua Padre José de Albuquerque, 120, Monte D'Ouro",
+      "contact": "(24) 2452-7267",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Parque Estadual da Serra da Concórdia",
+      "district": "Barão de Juparanã",
+      "price": "Gratuito",
+      "address": "Rua Barão de Santa Mônica, 700",
+      "contact": "(21) 98596-8763",
+      "instagram": "@serra_concordia",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Matriz Nossa Senhora do Patrocínio",
+      "district": "Barão de Juparanã",
+      "price": "Gratuito",
+      "address": "Rua Barão de Santa Mônica, 273, Barão de Juparanã",
+      "contact": "5524981335085 (whatsapp)",
+      "instagram": "@paroquia.nspatrocinio",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Estação Ferroviária de Barão de Juparanã",
+      "district": "Barão de Juparanã",
+      "price": "Gratuito",
+      "address": "RJ-115, 429 - Barão de Juparanã, Valença",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Cachoeira Rio Bonito",
+      "district": "Pentagna",
+      "price": "Gratuito",
+      "address": "Pentagna",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Fazenda Samara",
+      "district": "Pentagna",
+      "price": "Precisa agendamento",
+      "address": "Estrada do Paiolinho, nª 6000, Parapeúna",
+      "contact": "553284904337 (whatsapp)",
+      "instagram": "@fazendasamara",
+      "free": false,
+      "bookingRequired": true
+    },
+    {
+      "name": "Igreja Santa Teresinha do Menino Jesus",
+      "district": "Parapeúna",
+      "price": "Gratuito",
+      "address": "Rua São Pedro, 245, Parapeúna, RJ",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Estação Ferroviária de Parapeúna",
+      "district": "Parapeúna",
+      "price": "Gratuito",
+      "address": "RJ-151, 135 - Parapeúna, Valença",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Igreja Matriz Santa Isabel Rainha de Portugal",
+      "district": "Santa Isabel do Rio Preto",
+      "price": "Precisa agendamento",
+      "address": "Rua Professora Jovina Salles, 89, Santa Isabel do Rio Preto, Valença",
+      "contact": "(24) 2457-1151",
+      "free": false,
+      "bookingRequired": true
+    },
+    {
+      "name": "Mirante da Serra da Beleza",
+      "district": "Santa Isabel do Rio Preto",
+      "price": "Gratuito",
+      "address": "Rodovia Irmãos Freitas, 582 – Limite dos distritos Santa Isabel X Conservatória",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Quilombo São Jose da Serra",
+      "district": "Santa Isabel do Rio Preto",
+      "price": "Precisa agendamento",
+      "address": "Estrada Conservatória X Santa Isabel do Rio Preto (RJ-137), KM 57",
+      "contact": "(24) 2457-1130",
+      "free": false,
+      "bookingRequired": true
+    },
+    {
+      "name": "Igreja Matriz Santo Antonio",
+      "district": "Conservatória",
+      "price": "Gratuito",
+      "address": "Rua Santo Antônio, 07, Conservatória",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Casa da Cultura de Conservatória",
+      "district": "Conservatória",
+      "price": "Gratuito",
+      "address": "Rua Monsenhor Paschoal Libreloto, 307, Conservatória, Valença",
+      "contact": "(24) 2438-0060",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Museu Vicente Celestino",
+      "district": "Conservatória",
+      "price": "R$2,00 por pessoa",
+      "address": "R. Pedro Gomes, 50 - Conservatória",
+      "contact": "(24) 2438-1134",
+      "free": false,
+      "bookingRequired": false
+    },
+    {
+      "name": "Túnel que Chora",
+      "district": "Conservatória",
+      "price": "Gratuito",
+      "address": "Rua das Flores, Conservatória",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Locomotiva Histórica",
+      "district": "Conservatória",
+      "price": "Gratuito",
+      "address": "R. Pedro Gomes, 206 - Conservatória",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Ponte dos Arcos",
+      "district": "Conservatória",
+      "price": "Gratuito",
+      "address": "Rodovia Irmãos Freitas, 325 – Estrada Pedro Carlos X Conservatória",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Praça Getúlio Vargas",
+      "district": "Conservatória",
+      "price": "Gratuito",
+      "address": "Rua Oswaldo Fonseca, Conservatória",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Casa D'Arte",
+      "district": "Conservatória",
+      "price": "Gratuito",
+      "address": "R. Pedro Gomes, 26, Conservatória",
+      "contact": "(24) 99845-8740",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Cachoeira da Índia",
+      "district": "Conservatória",
+      "price": "Gratuito",
+      "address": "Balneário Municipal João Raposo, Conservatória",
+      "free": true,
+      "bookingRequired": false
+    },
+    {
+      "name": "Fazenda Florença",
+      "district": "Conservatória",
+      "address": "Estr. Cachoeira, 1560, Conservatória",
+      "contact": "(24) 99234-1958 (agendamento para visitas guiadas)",
+      "free": false,
+      "bookingRequired": true
+    },
+    {
+      "name": "Fazenda Ouro Verde",
+      "district": "Conservatória",
+      "price": "Precisa agendamento",
+      "address": "Rod. Irmãos Freitas, 5770, Conservatória, RJ",
+      "contact": "(24) 99857-1977",
+      "instagram": "@ouroverde.fazenda",
+      "free": false,
+      "bookingRequired": true
+    },
+    {
+      "name": "Cachaçaria Vilarejo",
+      "district": "Conservatória",
+      "price": "Precisa agendamento",
+      "address": "RJ-143, 1120, Conservatória",
+      "contact": "(24) 99981-6803 (whatsapp)",
+      "free": false,
+      "bookingRequired": true
+    },
+    {
+      "name": "Cine Centímetro",
+      "district": "Conservatória",
+      "address": "Rua José Ferreira Borges, 205, Conservatória",
+      "contact": "(24) 99997-6234",
+      "free": false,
+      "bookingRequired": false
+    },
+    {
+      "name": "Teatro Sonora",
+      "district": "Conservatória",
+      "address": "Rua Luiz de Almeida Pinto, 46, Centro, Conservatória, RJ",
+      "contact": "(24) 99228-8402",
+      "free": false,
+      "bookingRequired": false
+    },
+    {
+      "name": "Parada do Chocolate",
+      "district": "Conservatória",
+      "address": "Av. do Contorno, 11760, Conservatória",
+      "contact": "(24) 99857-1977",
+      "instagram": "@paradadochocolate",
+      "free": false,
+      "bookingRequired": false
+    },
+    {
+      "name": "Atrações Turísticas de Valença | Portal",
+      "district": "Conservatória",
+      "free": false,
+      "bookingRequired": false
+    }
+  ],
+  "lodging": [
+    {
+      "name": "Benedito 58 Suites",
+      "kind": "Pousada",
+      "rooms": 3
+    },
+    {
+      "name": "Chalés Verde Vida",
+      "kind": "Pousada",
+      "phone": "(21) 99505-0772",
+      "site": "https://www.chalesverdevida.com",
+      "rooms": 8
+    },
+    {
+      "name": "Conservatória Hotel",
+      "kind": "Hotel",
+      "phone": "(24) 2438-1220",
+      "site": "https://conservatotiahotel.com.br",
+      "rooms": 16
+    },
+    {
+      "name": "Estalagem Campesina",
+      "kind": "Hospedagem",
+      "phone": "(21) 98126-3233",
+      "rooms": 6
+    },
+    {
+      "name": "Hotel Fazenda Florença Conservatória",
+      "kind": "Hotel-fazenda",
+      "phone": "(24) 99869-4456",
+      "site": "https://www.hotelfazendaflorenca.com.br",
+      "rooms": 34
+    },
+    {
+      "name": "Hotel Fazenda Florença",
+      "kind": "Hotel-fazenda",
+      "phone": "(24) 99234-1958",
+      "site": "https://www.hotelfazendaflorenca.com.br",
+      "rooms": 37
+    },
+    {
+      "name": "Hotel Fazenda Vilarejo",
+      "kind": "Hotel-fazenda",
+      "phone": "(24) 2438-1266",
+      "site": "https://www.vilarejo.com.br",
+      "rooms": 115
+    },
+    {
+      "name": "Hotel Palmeira Imperial",
+      "kind": "Hotel",
+      "phone": "(24) 2453-1995",
+      "site": "https://www.palmeiraimperial.com.br",
+      "rooms": 32
+    },
+    {
+      "name": "Hotel Rochedo",
+      "kind": "Hotel-fazenda",
+      "phone": "(24) 2438-2500",
+      "site": "https://www.hotelrochedo.com.br",
+      "rooms": 67
+    },
+    {
+      "name": "Pousada & Camping Serras Verdes",
+      "kind": "Pousada",
+      "phone": "(24) 99261-1616",
+      "rooms": 11
+    },
+    {
+      "name": "Pousada 206",
+      "kind": "Pousada",
+      "phone": "(24) 2438-1398",
+      "site": "https://www.pousadalocomotiva206.com.br",
+      "rooms": 26
+    },
+    {
+      "name": "Pousada Cama e Café",
+      "kind": "Cama e café",
+      "rooms": 5
+    },
+    {
+      "name": "Pousada Castelinho Conservatória",
+      "kind": "Cama e café",
+      "phone": "(24) 99310-2814",
+      "site": "https://www.psdcastelinhoconservatoria.com.br",
+      "rooms": 5
+    },
+    {
+      "name": "Pousada Chácara Imperial",
+      "kind": "Pousada",
+      "phone": "(24) 98823-8866",
+      "rooms": 15
+    },
+    {
+      "name": "Pousada da Figueira de Conservatória",
+      "kind": "Pousada",
+      "phone": "(24) 99303-8181",
+      "rooms": 16
+    },
+    {
+      "name": "Pousada das Flores",
+      "kind": "Pousada",
+      "phone": "(24) 2453-4001",
+      "rooms": 6
+    },
+    {
+      "name": "Pousada das Hortencias",
+      "kind": "Cama e café",
+      "phone": "(24) 98857-0736",
+      "rooms": 13
+    },
+    {
+      "name": "Pousada de Santo Antônio",
+      "kind": "Pousada",
+      "phone": "(21) 99852-0078",
+      "site": "https://www.pousadadesantoantonio.com.br",
+      "rooms": 10
+    },
+    {
+      "name": "Pousada e Restaurante Arara",
+      "kind": "Pousada",
+      "phone": "(24) 99926-2881",
+      "site": "https://www.pousadaarara.com.br",
+      "rooms": 16
+    },
+    {
+      "name": "Pousada Eleni",
+      "kind": "Pousada",
+      "phone": "(24) 99996-2042",
+      "rooms": 10
+    },
+    {
+      "name": "Pousada Horizonte Verde",
+      "kind": "Hotel",
+      "phone": "(11) 96065-6995",
+      "rooms": 6
+    },
+    {
+      "name": "Pousada Jara",
+      "kind": "Pousada",
+      "phone": "(24) 99924-1594",
+      "site": "https://pousadajara.com.br/",
+      "rooms": 8
+    },
+    {
+      "name": "Pousada João de Barro",
+      "kind": "Pousada",
+      "phone": "(24) 2453-4001",
+      "rooms": 8
+    },
+    {
+      "name": "Pousada Liége",
+      "kind": "Pousada",
+      "phone": "(21) 99276-8714",
+      "site": "https://www.pousadaliege.com.br",
+      "rooms": 10
+    },
+    {
+      "name": "Pousada Luar da Serra",
+      "kind": "Pousada",
+      "phone": "(24) 99991-2840",
+      "site": "https://www.pousadaluardaserra.com.br",
+      "rooms": 16
+    },
+    {
+      "name": "Pousada Martinez",
+      "kind": "Pousada",
+      "phone": "(24) 2438-1260",
+      "site": "https://www.pousadamartinez.com.br",
+      "rooms": 30
+    },
+    {
+      "name": "Pousada Meu Cantinho",
+      "kind": "Pousada",
+      "rooms": 13
+    },
+    {
+      "name": "Pousada Oca Pora",
+      "kind": "Pousada",
+      "phone": "(24) 2438-1561",
+      "rooms": 10
+    },
+    {
+      "name": "Pousada Regina",
+      "kind": "Pousada",
+      "phone": "(24) 2438-1226",
+      "site": "http://pousada-regina.blogspot.com",
+      "rooms": 4
+    },
+    {
+      "name": "Pousada Rural Tres Lagos",
+      "kind": "Pousada",
+      "phone": "(24) 98100-9757",
+      "rooms": 12
+    },
+    {
+      "name": "Pousada seresteiro",
+      "kind": "Pousada",
+      "phone": "(24) 2438-1906",
+      "rooms": 6
+    },
+    {
+      "name": "Pousada São Manoel",
+      "kind": "Pousada",
+      "phone": "(24) 99231-9185",
+      "rooms": 33
+    },
+    {
+      "name": "Pousada Vovô Luiz",
+      "kind": "Pousada",
+      "phone": "(24) 2453-4001",
+      "rooms": 7
+    },
+    {
+      "name": "Sitio São Francisco de Assis",
+      "kind": "Hospedagem",
+      "site": "https://www.instagram.com/saofranciscodeassis_sitio",
+      "rooms": 6
+    }
+  ]
+}

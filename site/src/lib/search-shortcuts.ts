@@ -153,6 +153,18 @@ export const SHORTCUTS: Shortcut[] = [
     words: ['natal', 'reveillon', 'ano novo', 'fim de ano'],
   },
   {
+    path: '/turismo/#hospedagem',
+    title: 'Onde ficar',
+    hint: 'hotéis, pousadas e hotéis-fazenda com cadastro no Ministério do Turismo',
+    words: ['hotel', 'pousada', 'hospedagem', 'onde ficar', 'hotel fazenda', 'chale', 'cama e cafe'],
+  },
+  {
+    path: '/turismo/',
+    title: 'Turismo e passeios',
+    hint: 'o que visitar na cidade e nos distritos',
+    words: ['turismo', 'turistico', 'passeio', 'ponto turistico', 'cachoeira', 'museu', 'fazenda', 'mirante', 'serenata', 'seresta', 'tunel', 'queijaria', 'trilha', 'parque estadual', 'locomotiva', 'quilombo', 'catedral', 'visitar'],
+  },
+  {
     path: '/agenda/',
     title: 'Agenda cultural',
     hint: 'teatro, shows e festas da cidade',
