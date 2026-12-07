@@ -20,6 +20,9 @@ import {
   monthWeeks,
   nextMonths,
   openPeriod,
+  itemsOnDay,
+  periodLines,
+  shortDay,
   type CalCategory,
   type CalItem,
 } from '../../lib/calendar';
@@ -153,8 +156,14 @@ const categories = Object.entries(categoryInfo) as [CalCategory, (typeof categor
               <div class="week" style={`--lanes:${Math.max(w.lanes, 1)}`}>
                 {w.days.map((d, i) => (
                   <span
-                    class:list={['day', { 'day--out': !d.inMonth, 'day--today': d.isToday }]}
+                    class:list={[
+                      'day',
+                      { 'day--out': !d.inMonth, 'day--today': d.isToday, 'day--has': itemsOnDay(items, d.iso).length > 0 },
+                    ]}
                     style={`grid-column:${i + 1}`}
+                    data-day={d.iso}
+                    data-label={shortDay(d.iso)}
+                    data-items={itemsOnDay(items, d.iso).map((it) => it.id).join(' ')}
                   >
                     <span class="day__n">{Number(d.iso.slice(8, 10))}</span>
                   </span>
@@ -173,6 +182,7 @@ const categories = Object.entries(categoryInfo) as [CalCategory, (typeof categor
                     ]}
                     style={`grid-column:${s.colStart} / ${s.colEnd};grid-row:${s.lane + 2}`}
                     href={s.item.href}
+                    data-item={s.item.id}
                     tabindex="-1"
                     title={`${s.item.title} · ${when(s.item)}`}
                   >
@@ -207,8 +217,73 @@ const categories = Object.entries(categoryInfo) as [CalCategory, (typeof categor
         </section>
       ))
     }
+    <dialog class="pop" id="cal-pop" aria-labelledby="pop-title">
+      <div class="pop__head">
+        <h2 id="pop-title"></h2>
+        <button type="button" class="pop__close" data-close>
+          <Icon name="x" size={18} label="Fechar" />
+        </button>
+      </div>
+      <div class="pop__body"></div>
+    </dialog>
+    {
+      items.map((it) => (
+        <template data-tpl={it.id}>
+          <div class="pop__item">
+            <span class:list={['swatch', `cat-${it.category}`, { 'swatch--dashed': it.openStart || it.openEnd }]} aria-hidden="true">
+              <Icon name={categoryInfo[it.category].icon} size={14} />
+            </span>
+            <div>
+              <p class="pop__cat">{categoryInfo[it.category].label}</p>
+              <a href={it.href} {...(it.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{it.title}</a>
+              {periodLines(it).map((line) => (
+                <p class="pop__when">{line}</p>
+              ))}
+              {it.detail && <p class="pop__detail">{it.detail}</p>}
+            </div>
+          </div>
+        </template>
+      ))
+    }
   </div>
 </BaseLayout>
+
+<script>
+  // Pop-up of the calendar: a tap on a bar shows that item, a tap on a day shows
+  // everything on that day, with start and end. The grid is hidden from screen
+  // readers (the list under each month has the same content), so this is for
+  // pointer and touch; the dialog itself is a normal accessible dialog.
+  const pop = document.querySelector<HTMLDialogElement>('#cal-pop');
+  const body = pop?.querySelector<HTMLElement>('.pop__body');
+  const heading = pop?.querySelector<HTMLElement>('#pop-title');
+  function open(title: string, ids: string[]) {
+    if (!pop || !body || !heading || ids.length === 0 || typeof pop.showModal !== 'function') return false;
+    heading.textContent = title;
+    body.replaceChildren(
+      ...ids.flatMap((id) => {
+        const tpl = document.querySelector<HTMLTemplateElement>(`template[data-tpl="${CSS.escape(id)}"]`);
+        return tpl ? [tpl.content.cloneNode(true)] : [];
+      }),
+    );
+    pop.showModal();
+    return true;
+  }
+  document.querySelectorAll<HTMLElement>('.grid').forEach((grid) => {
+    grid.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      const bar = target.closest<HTMLElement>('.bar[data-item]');
+      if (bar) {
+        if (open('Detalhes', [bar.dataset.item!])) event.preventDefault();
+        return;
+      }
+      const day = target.closest<HTMLElement>('.day--has');
+      if (day) open(day.dataset.label!, day.dataset.items!.split(' '));
+    });
+  });
+  pop?.addEventListener('click', (event) => {
+    if (event.target === pop || (event.target as HTMLElement).closest('[data-close]')) pop.close();
+  });
+</script>
 
 <style>
   .cal {
@@ -371,6 +446,12 @@ const categories = Object.entries(categoryInfo) as [CalCategory, (typeof categor
     font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
+  .day--has {
+    cursor: pointer;
+  }
+  .day--has:hover {
+    background: var(--color-surface);
+  }
   .day--out .day__n {
     color: var(--color-ink-soft);
     font-weight: 400;
@@ -496,5 +577,59 @@ const categories = Object.entries(categoryInfo) as [CalCategory, (typeof categor
     .month__detail {
       grid-column: 2;
     }
+  }
+
+  .pop {
+    width: min(28rem, calc(100vw - 2 * var(--s-4)));
+    max-height: 80vh;
+    padding: var(--s-4);
+    border: var(--rule);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    color: var(--color-ink);
+  }
+  .pop::backdrop {
+    background: rgb(0 0 0 / 0.45);
+  }
+  .pop__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s-3);
+    margin-bottom: var(--s-3);
+  }
+  .pop__head h2 {
+    font-size: var(--text-lg);
+  }
+  .pop__close {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .pop__body {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .pop__item {
+    display: flex;
+    gap: var(--s-3);
+    align-items: flex-start;
+  }
+  .pop__item a {
+    font-weight: 700;
+  }
+  .pop__cat,
+  .pop__detail {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .pop__when {
+    font-size: var(--text-sm);
   }
 </style>

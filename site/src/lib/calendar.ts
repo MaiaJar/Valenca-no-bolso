@@ -117,3 +117,23 @@ export const categoryInfo: Record<CalCategory, { label: string; icon: 'doc' | 'f
   culture: { label: 'Cultura', icon: 'music' },
   festival: { label: 'Festas da cidade', icon: 'star' },
 };
+
+const SHORT_WEEKDAYS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+/** "qui, 24/12". */
+export function shortDay(iso: string): string {
+  return `${SHORT_WEEKDAYS[weekday(iso)]}, ${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+}
+
+/** Start and end as the pop-up shows them; open ends say so instead of a date. */
+export function periodLines(it: CalItem): string[] {
+  if (!it.openStart && !it.openEnd && it.start === it.end) return [`Dia ${shortDay(it.start)}`];
+  return [
+    it.openStart ? 'Começo: sem data divulgada' : `Começa ${shortDay(it.start)}`,
+    it.openEnd ? 'Fim: sem data divulgada' : `Termina ${shortDay(it.end)}`,
+  ];
+}
+
+/** Items that cover a day, in the order of the month list. */
+export function itemsOnDay(items: CalItem[], iso: string): CalItem[] {
+  return items.filter((it) => it.start <= iso && it.end >= iso).sort((a, b) => a.start.localeCompare(b.start));
+}
