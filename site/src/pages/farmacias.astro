@@ -11,8 +11,20 @@ import raw from '../../../data/pharmacy-duty.json';
 import { PharmacyDutySchema } from '../schemas/pharmacy-duty';
 import { dutyOn, pharmacyName, datesFrom, type Duty } from '../lib/pharmacy';
 import { todayInValenca } from '../lib/dates';
-import { formatDate } from '../lib/format';
+import { formatDate, href, mapUrl } from '../lib/format';
 import WhatsAppLink from '../components/common/WhatsAppLink.astro';
+import { telHref } from '../lib/schools';
+import { PharmaciesSchema, type Pharmacies } from '../schemas/pharmacies';
+
+// All pharmacies (ADR 0065), from data/pharmacies.json; absent before the
+// first run of the "Farmácias (CNPJ)" workflow.
+const allFiles = import.meta.glob<{ default: unknown }>('../../../data/pharmacies.json', { eager: true });
+const all: Pharmacies | null = Object.values(allFiles).length ? PharmaciesSchema.parse(Object.values(allFiles)[0].default) : null;
+const byPlace = new Map<string, Pharmacies['pharmacies']>();
+for (const p of all?.pharmacies ?? []) {
+  const key = p.neighbourhood ?? 'Sem bairro informado';
+  byPlace.set(key, [...(byPlace.get(key) ?? []), p]);
+}
 
 const data = PharmacyDutySchema.parse(raw);
 const today = todayInValenca();
@@ -128,6 +140,51 @@ const shareText = (when: string, d: typeof todayDuty) =>
       )
     }
 
+    {
+      all && (
+        <section aria-labelledby="todas" class="pharmacy__section">
+          <h2 id="todas">
+            Todas as farmácias de Valença <span class="pharmacy__count">({all.pharmacies.length})</span>
+          </h2>
+          <p class="pharmacy__small">
+            Farmácias com cadastro ativo na Receita Federal, por bairro. Horário de cada uma: ligue ou veja no mapa.
+          </p>
+          {[...byPlace.entries()].map(([place, items]) => (
+            <>
+              <h3 class="pharmacy__place">{place}</h3>
+              <ul class="pharmacy__all">
+                {items.map((p) => (
+                  <li class="pharmacy__card">
+                    <h4>{p.name}</h4>
+                    {p.kind !== 'Farmácia e drogaria' && <p class="pharmacy__kind">{p.kind}</p>}
+                    {p.address && (
+                      <p>
+                        <Icon name="pin" size={16} /> {p.address}
+                      </p>
+                    )}
+                    <p class="pharmacy__links">
+                      {p.phone && (
+                        <a href={telHref(p.phone)}>
+                          <Icon name="phone" size={16} /> {p.phone}
+                        </a>
+                      )}
+                      <a href={mapUrl(p.address ? `${p.name}, ${p.address}` : p.name, 'Valença', 'RJ')} target="_blank" rel="noopener">
+                        <Icon name="external" size={16} /> Ver no mapa
+                      </a>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))}
+          <p class="pharmacy__small">
+            Fonte: <a href={all.source.url} rel="noopener">{all.source.label}</a>, conferida em {formatDate(all.source.checkedAt)}.
+            Pelo SUS, remédio de graça na Farmácia Municipal e na Farmácia Popular: veja a <a href={href("/saude/#pelo-sus")}>página de Saúde</a>.
+          </p>
+        </section>
+      )
+    }
+
     <section aria-labelledby="dicas" class="pharmacy__section">
       <h2 id="dicas">Antes de sair de casa</h2>
       <ul class="pharmacy__list">
@@ -177,6 +234,47 @@ const shareText = (when: string, d: typeof todayDuty) =>
 </script>
 
 <style>
+  .pharmacy__count {
+    font-weight: normal;
+    color: var(--color-ink-soft);
+  }
+  .pharmacy__place {
+    margin-top: var(--s-4);
+    font-size: var(--text-md);
+  }
+  .pharmacy__all {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-3);
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  }
+  .pharmacy__card {
+    display: grid;
+    gap: var(--s-1);
+    align-content: start;
+    padding: var(--s-3) var(--s-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+  }
+  .pharmacy__card h4 {
+    font-size: var(--text-md);
+  }
+  .pharmacy__kind {
+    color: var(--color-ink-soft);
+  }
+  .pharmacy__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-4);
+  }
+  .pharmacy__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: 44px;
+  }
   .pharmacy {
     display: grid;
     gap: var(--s-12);
