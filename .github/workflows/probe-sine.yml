@@ -5,18 +5,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for u in eacd499a-7409-4cb0-accb-23c81ba52b0c d2778f76-b6c0-411f-b50a-e1edbca1ba2c; do
-            curl -fsSL "https://valenca.rj.gov.br/todas-as-noticias/$u" -o $u.html
-          done
+          curl -fsSL "https://valenca.rj.gov.br/todas-as-noticias/d2778f76-b6c0-411f-b50a-e1edbca1ba2c" -o bus.html
+          curl -fsSL "https://valenca.rj.gov.br/todas-as-noticias" -o list.html
+          curl -fsSL "https://valenca.rj.gov.br/todas-as-noticias?search=sine" -o sine.html || true
           python3 - <<'P'
-          import re,glob,json
-          for f in glob.glob('*.html'):
+          import re,json,html
+          def payload(f):
               s=open(f,encoding='utf-8',errors='ignore').read()
-              chunks=re.findall(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)',s,flags=re.S)
-              text=''.join(json.loads('"'+c+'"') for c in chunks)
-              print('=====',f,len(text))
-              for m in re.finditer(r'https?://[^"\s]*api[^"\s]*',text): print('API',m.group(0)[:150])
-              for k in ('vaga','hor','Vaga','Conservat'):
-                  i=text.find(k)
-                  if i>=0: print('--',k, text[max(0,i-300):i+2500].replace('\\n','\n')); break
+              return ''.join(json.loads('"'+c+'"') for c in re.findall(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)',s,flags=re.S))
+          t=payload('bus.html')
+          i=t.find('"queries"'); seg=t[i:i+9000]
+          print('BUS', re.sub(r'<[^>]+>',' ',html.unescape(seg))[:7000])
+          for f in ('list.html','sine.html'):
+              t=payload(f); print('=====',f,len(t))
+              for m in re.finditer(r'"queryKey":\[[^\]]*\]',t): print(m.group(0))
+              for m in re.finditer(r'"id":"([0-9a-f-]{36})","slug":"[^"]*","title":"([^"]*)"',t): print(m.group(1),m.group(2))
+              for m in re.finditer(r'"(created_at|published_at|date|createdAt|publishedAt)":"([^"]*)"',t): print(m.group(0)); break
           P
