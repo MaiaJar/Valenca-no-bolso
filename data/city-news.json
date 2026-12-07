@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "label": "Notícias da Prefeitura de Valença",
+    "url": "https://valenca.rj.gov.br/todas-as-noticias",
+    "checkedAt": "2026-12-07"
+  },
+  "jobs": {
+    "title": "SINE Valença atualiza lista de vagas e realiza entrevistas para nova empresa",
+    "date": "2026-10-06",
+    "url": "https://valenca.rj.gov.br/todas-as-noticias/b23acc9f-8695-46ca-8f69-7432ff099e72",
+    "text": [
+      "O SINE Valença está com novas oportunidades de emprego disponíveis nesta terça-feira, dia 6 de outubro. As vagas contemplam homens, mulheres, ambos os gêneros e pessoas com deficiência (PCD), em diferentes áreas profissionais.",
+      "Entre as oportunidades estão vagas para auxiliar de serviços gerais, estoquista, caixa, jardineiro, mecânico de manutenção, motorista de caminhão, operador de empilhadeira, pedreiro, trabalhador rural, atendente de balcão, auxiliar de limpeza, babá, gerente administrativo, empregada doméstica, vendedora, assistente de TI, auxiliar de controle de qualidade, líder de expedição e vendedor no comércio, entre outras.",
+      "Nesta quarta-feira, dia 7, o SINE também receberá uma nova empresa que está chegando a Valença, a Ótica, para entrevistas destinadas às vagas de vendedor(a) e gerente administrativo. Os interessados devem comparecer ao SINE nesta terça-feira para realizar o cadastro e agendar previamente o horário da entrevista. Não haverá agendamento no dia da realização das entrevistas.",
+      "O atendimento é realizado de segunda a sexta-feira, das 8h30 às 16h30, sem fechamento para almoço. Para o cadastro, é necessário apresentar RG, CPF, Carteira de Trabalho Digital e currículo profissional. O SINE Valença funciona na Rua Comendador Araújo Leite, nº 242, Centro."
+    ]
+  },
+  "bus": [
+    {
+      "title": "Transporte coletivo entre Valença, Conservatória e Santa Isabel terá horários temporariamente alterados",
+      "date": "2026-12-07",
+      "url": "https://valenca.rj.gov.br/todas-as-noticias/d2778f76-b6c0-411f-b50a-e1edbca1ba2c",
+      "summary": "Em razão da interdição de um trecho da estrada que liga Valença a Conservatória, devido às condições da via após as fortes chuvas, os horários dos ônibus da linha Valença x Conservatória/Santa Isabel foram temporariamente alterados."
+    }
+  ]
+}

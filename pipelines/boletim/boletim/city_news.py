@@ -8,7 +8,7 @@ apart, as "ID:T<hex length>,<text>" lines, and referenced as "$ID".
 Kept:
 - jobs: the latest post of the SINE with its list of vacancies (the
   Prefeitura publishes one every week or two, without a fixed day).
-- bus: posts of the last 60 days about bus timetables (detours, changes).
+- bus: posts of the last 30 days about bus timetables (detours, changes).
 
     uv run python -m boletim.cli city-news
 """
@@ -28,7 +28,7 @@ SITE = "https://valenca.rj.gov.br"
 OUT = Path(__file__).resolve().parents[3] / "data" / "city-news.json"
 SCHEMA_VERSION = 1
 SEARCHES = {"jobs": ["sine"], "bus": ["ônibus", "transporte coletivo"]}
-BUS_DAYS = 60
+BUS_DAYS = 30
 
 
 def fold(text: str) -> str:

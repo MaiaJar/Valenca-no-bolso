@@ -161,6 +161,14 @@ export async function validateHealth(): Promise<string[]> {
   return new Set(ids).size === ids.length ? [] : ['health.json: repeated CNES code'];
 }
 
+export async function validateCityNews(): Promise<string[]> {
+  const { CityNewsSchema } = await import('../site/src/schemas/city-news.ts');
+  const raw = await readFile(new URL('../data/city-news.json', import.meta.url), 'utf8').catch(() => null);
+  if (raw === null) return [];
+  const result = CityNewsSchema.safeParse(JSON.parse(raw));
+  return result.success ? [] : result.error.issues.map((i) => `city-news.json: ${i.path.join('.')}: ${i.message}`);
+}
+
 export async function validateColleges(): Promise<string[]> {
   const { CollegesSchema } = await import('../site/src/schemas/colleges.ts');
   const raw = await readFile(new URL('../data/colleges.json', import.meta.url), 'utf8').catch(() => null);
@@ -218,7 +226,7 @@ export async function validateLawQuestions(): Promise<string[]> {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste()), ...(await validateFinances()), ...(await validateLaws()), ...(await validateLawQuestions()), ...(await validatePharmacyDuty()), ...(await validateWeatherAlerts()), ...(await validateNeighbours()), ...(await validateHolidays()), ...(await validateTenders()), ...(await validateRecentContracts()), ...(await validateBoletimSource()), ...(await validateSchools()), ...(await validateHealth()), ...(await validateColleges()), ...(await validateTourism()), ...(await validateWhereTo())];
+  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste()), ...(await validateFinances()), ...(await validateLaws()), ...(await validateLawQuestions()), ...(await validatePharmacyDuty()), ...(await validateWeatherAlerts()), ...(await validateNeighbours()), ...(await validateHolidays()), ...(await validateTenders()), ...(await validateRecentContracts()), ...(await validateBoletimSource()), ...(await validateSchools()), ...(await validateHealth()), ...(await validateCityNews()), ...(await validateColleges()), ...(await validateTourism()), ...(await validateWhereTo())];
   if (errors.length) {
     console.error(`✗ ${errors.length} problem(s) in data/:\n  ` + errors.join('\n  '));
     process.exit(1);

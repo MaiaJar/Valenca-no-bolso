@@ -1,0 +1,150 @@
+---
+/**
+ * Emprego (ADR 0066): the latest list of vacancies of the SINE Valença, as
+ * the Prefeitura published it, and the official ways to look for work.
+ * Data: data/city-news.json, from the "Avisos da Prefeitura" workflow.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
+import raw from '../../../data/city-news.json';
+import { CityNewsSchema, daysBetween } from '../schemas/city-news';
+import { formatDate, href } from '../lib/format';
+import { todayInValenca } from '../lib/dates';
+import WhatsAppLink from '../components/common/WhatsAppLink.astro';
+
+const data = CityNewsSchema.parse(raw);
+const jobs = data.jobs;
+const age = jobs ? daysBetween(jobs.date, todayInValenca()) : null;
+const SINE_NEWS = 'https://valenca.rj.gov.br/todas-as-noticias?search=sine';
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+---
+<BaseLayout
+  title="Emprego em Valença"
+  description="Vagas do SINE Valença, como se cadastrar, carteira de trabalho digital, seguro-desemprego e concursos abertos na cidade."
+>
+  <div class="container job">
+    <header class="job__head">
+      <h1 data-pagefind-weight="10">Emprego em Valença</h1>
+      <p class="job__lead">
+        Vagas de emprego passam pelo SINE, o balcão de empregos da Prefeitura. Aqui está a última lista que a Prefeitura
+        publicou e os caminhos oficiais para procurar trabalho.
+      </p>
+      <WhatsAppLink text={`Vagas de emprego em Valença: ${pageUrl}`} label="Mandar esta página no WhatsApp" size="small" />
+    </header>
+
+    <section class="job__box" aria-labelledby="sine">
+      <h2 id="sine">Vagas do SINE Valença</h2>
+      {
+        jobs ? (
+          <>
+            <p class="job__when">
+              Última lista publicada em <time datetime={jobs.date}>{formatDate(jobs.date)}</time>
+              {age !== null && age > 14 && <>, há {age} dias. As vagas podem já ter sido preenchidas: confirme no SINE.</>}
+            </p>
+            <div class="job__text">
+              {jobs.text.map((t) => <p>{t}</p>)}
+            </div>
+            <p class="job__links">
+              <a href={jobs.url} target="_blank" rel="noopener">
+                <Icon name="external" size={16} /> Ver a notícia da Prefeitura
+              </a>
+              <a href={SINE_NEWS} target="_blank" rel="noopener">
+                <Icon name="external" size={16} /> Todas as listas do SINE
+              </a>
+            </p>
+          </>
+        ) : (
+          <p>
+            A Prefeitura não publicou lista de vagas recente.{' '}
+            <a href={SINE_NEWS} target="_blank" rel="noopener">Veja as listas anteriores do SINE</a>.
+          </p>
+        )
+      }
+    </section>
+
+    <section aria-labelledby="como">
+      <h2 id="como">Como procurar trabalho</h2>
+      <ul class="job__ways">
+        <li>
+          <strong>Cadastro no SINE.</strong> Leve RG, CPF, a carteira de trabalho (pode ser a digital) e um currículo. O
+          endereço e o horário estão na última notícia do SINE, acima.
+        </li>
+        <li>
+          <strong>Pela internet:</strong>{' '}
+          <a href="https://empregabrasil.mte.gov.br" target="_blank" rel="noopener">vagas no Emprega Brasil</a>, o portal
+          do SINE no país todo.
+        </li>
+        <li>
+          <strong>Carteira de trabalho digital:</strong>{' '}
+          <a href="https://www.gov.br/pt-br/servicos/obter-a-carteira-de-trabalho" target="_blank" rel="noopener">como obter (gov.br)</a>.
+        </li>
+        <li>
+          <strong>Perdeu o emprego?</strong>{' '}
+          <a href="https://www.gov.br/pt-br/servicos/solicitar-o-seguro-desemprego" target="_blank" rel="noopener">pedir o seguro-desemprego (gov.br)</a>.
+        </li>
+        <li>
+          <strong>Concursos, processos seletivos e cursos</strong> com inscrição aberta na cidade:{' '}
+          <a href={href('/oportunidades/')}>Oportunidades</a>.
+        </li>
+      </ul>
+    </section>
+
+    <p class="job__source">
+      Fonte: <a href={data.source.url} rel="noopener">{data.source.label}</a>, conferidas em {formatDate(data.source.checkedAt)}.
+      A lista é copiada da notícia como a Prefeitura publicou.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .job {
+    padding-block: var(--s-6) var(--s-12);
+    display: grid;
+    gap: var(--s-6);
+  }
+  .job__head {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .job__lead,
+  .job__text,
+  .job__ways,
+  .job__source {
+    max-width: var(--measure);
+  }
+  .job__box {
+    display: grid;
+    gap: var(--s-3);
+    padding: var(--s-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+  .job__when {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .job__text {
+    display: grid;
+    gap: var(--s-2);
+  }
+  .job__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-4);
+  }
+  .job__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: 44px;
+  }
+  .job__ways {
+    display: grid;
+    gap: var(--s-2);
+    margin-top: var(--s-3);
+  }
+  .job__source {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+</style>
