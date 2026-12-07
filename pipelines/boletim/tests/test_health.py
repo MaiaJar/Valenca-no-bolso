@@ -18,13 +18,13 @@ def row(cnes, name, tp, nat, **kw):
 ROWS = [
     row("7000001", "SES RJ UPA 24H VALENCA", "73", "1023", NO_LOGRADOURO="RUA DOS MINEIROS", NU_ENDERECO="10", NO_BAIRRO="BENFICA",
         NU_TELEFONE="21 33869000", CO_TURNO_ATENDIMENTO="06"),
-    row("7000002", "ESF CONSERVATORIA", "2", "1244", NO_BAIRRO="CONSERVATORIA", NU_TELEFONE="(24) 99271-3415"),
+    row("7000002", "ESF CONSERVATORIA", "02", "1244", NO_BAIRRO="CONSERVATORIA", NU_TELEFONE="(24) 99271-3415"),
     row("7000003", "PRONTO SOCORRO ADULTO MUNICIPAL", "20", "1244", CO_MOTIVO_DESAB="10"),
     row("7000004", "FULANA DE TAL", "22", "4000"),
     row("7000005", "DROGA MAIS", "43", "2062"),
     row("7000006", "FARMACIA MUNICIPAL", "43", "1244", NU_TELEFONE="2453-1234"),
     row("7000007", "LABORATORIO ALVIM", "39", "2135", NU_TELEFONE="22 22222222"),
-    row("7000008", "IRMANDADE DA SANTA CASA DA MISERICORDIA DE VALENCA", "5", "3999"),
+    row("7000008", "IRMANDADE DA SANTA CASA DA MISERICORDIA DE VALENCA", "05", "3999"),
     row("7000009", "RESIDENCIA TERAPEUTICA", "70", "1244"),
     row("7000010", "CAPS II VALENCA", "70", "1244"),
     row("7000011", "CLINICA DR SAUDE", "36", "2062"),
@@ -62,6 +62,19 @@ def test_kept_services_and_groups(tmp_path):
     assert by["7000008"]["sector"] == "filantropico"
     assert by["7000010"]["group"] == "publico"
     assert by["7000011"]["group"] == "clinica" and by["7000011"]["sector"] == "particular"
+
+
+def test_phones():
+    assert health.phone("0242429814") is None  # mixed-up digits
+    assert health.phone("24 92930213") is None  # old mobile without the 9
+    assert health.phone("2424534191") == "(24) 2453-4191"
+    assert health.phone("(24) 99271-3415") == "(24) 99271-3415"
+
+
+def test_names():
+    assert health.nice("C E V O CENTRO DE ESTUDOS LTDA") == "C E V O Centro de Estudos LTDA"
+    assert health.nice("CENTRO DE REFERENCIA EM ECOLOGIA") == "Centro de Referência em Ecologia"
+    assert health.nice("EM PROFESSORA ANA") == "EM Professora Ana"
 
 
 def test_never_writes_cpf(tmp_path):

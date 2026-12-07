@@ -78,13 +78,16 @@ def phone(raw: str) -> str | None:
     if len(digits) not in (10, 11) or not digits.startswith("24"):
         return None
     local = digits[2:]
+    # Landlines have 8 digits starting with 2-5; mobiles 9 digits starting with 9.
+    if not ((len(local) == 8 and local[0] in "2345") or (len(local) == 9 and local[0] == "9")):
+        return None
     if len(set(local)) <= 2:  # 22222222, 99999999...
         return None
     return f"(24) {local[:-4]}-{local[-4:]}"
 
 
 def service(row: dict) -> dict | None:
-    code = (row.get("TP_UNIDADE") or "").strip()
+    code = (row.get("TP_UNIDADE") or "").strip().lstrip("0")  # the base writes "02", "05"...
     kind = TYPES.get(code)
     if kind is None:
         return None

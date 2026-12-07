@@ -15,7 +15,7 @@ on:
   schedule:
     - cron: '23 9 20 * *'
   push:
-    # First load only: runs on the branch that adds this workflow (remove before merging).
+    # First load only: runs on the branch that adds this workflow (remove before merging)
     branches: [saude]
     paths: [.github/workflows/health.yml]
 
