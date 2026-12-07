@@ -16,7 +16,7 @@ export const TourismSchema = z.object({
       z.object({
         name: text,
         district: text,
-        price: text,
+        price: text.optional(),
         free: z.boolean(),
         bookingRequired: z.boolean(),
         address: text.optional(),

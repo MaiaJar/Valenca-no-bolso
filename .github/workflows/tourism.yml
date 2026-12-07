@@ -8,7 +8,7 @@ on:
   schedule:
     - cron: '41 10 5 * *'
   push:
-    # First load only: runs on the branch that adds this workflow (remove before merging) 
+    # First load only: runs on the branch that adds this workflow (remove before merging)
     branches: [turismo]
     paths: [.github/workflows/tourism.yml]
 

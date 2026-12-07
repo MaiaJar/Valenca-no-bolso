@@ -37,7 +37,7 @@ DISTRICTS = {
     "conservatória": "Conservatória",
     "osório": "Osório",
 }
-FIELDS = {"endereço": "address", "contato": "contact", "telefone": "contact", "agendamento": "booking", "horário": "hours",
+FIELDS = {"email": "email", "e-mail": "email", "endereço": "address", "contato": "contact", "telefone": "contact", "agendamento": "booking", "horário": "hours",
           "funcionamento": "hours", "site": "site", "instagram": "instagram", "observação": "note", "valor": "price"}
 
 
@@ -72,34 +72,45 @@ def attractions_from_html(html: str) -> list[dict]:
     out: list[dict] = []
     district = None
     label = None
+    want_price = False
     for text in chunks[start:]:
         low = text.lower().strip(" :")
+        if re.match(r"(?i)^(©|todos os direitos|governo do estado|rj digital)", text):
+            break
         if low in DISTRICTS:
-            district, label = DISTRICTS[low], None
+            district, label, want_price = DISTRICTS[low], None, False
             continue
         if district is None:
             continue
         if text.endswith(":") and low in FIELDS:
-            label = FIELDS[low]
+            label, want_price = FIELDS[low], False
             continue
-        m = re.match(r"^(.+?)\s+[–-]\s+(.+)$", text)
-        if label is None and m and len(text) < 140:
-            name, price = m.group(1).strip(), m.group(2).strip()
-            out.append({"name": name, "district": district, "price": price})
-            continue
-        if label and out:
-            item = out[-1]
-            item[label] = (item.get(label, "") + " " + text).strip() if label in item else text
+        if label:
+            if label != "email":  # e-mails are not shown on the site
+                out[-1][label] = text if label not in out[-1] else f"{out[-1][label]} {text}"
             label = None
             continue
-        if re.match(r"(?i)^(©|todos os direitos|governo do estado|rj digital)", text):
-            break
+        if want_price:
+            out[-1]["price"] = text
+            want_price = False
+            continue
+        # A name, sometimes with the price on the same line ("Nome – Gratuito"),
+        # usually ending in a dash with the price in the next block.
+        m = re.match(r"^(.+?)\s+[–-]\s*(.*)$", text)
+        if m:
+            out.append({"name": m.group(1).strip(), "district": district})
+            if m.group(2).strip():
+                out[-1]["price"] = m.group(2).strip()
+            else:
+                want_price = True
+        else:
+            out.append({"name": text.strip(), "district": district})
     if not out:
         print("Nenhuma atração reconhecida. Trechos depois do título:")
         for c in chunks[start : start + 60]:
             print("  ", repr(c[:120]))
     for item in out:
-        item["free"] = bool(re.match(r"(?i)^gratuit", item["price"]))
+        item["free"] = bool(re.match(r"(?i)^gratuit", item.get("price", "")))
         item["bookingRequired"] = bool(re.search(r"(?i)agend", " ".join(str(v) for v in item.values())))
         if item.get("address"):
             item["address"] = re.sub(r",?\s*Valença,?\s*RJ\.?$", "", item["address"]).strip(" ,")

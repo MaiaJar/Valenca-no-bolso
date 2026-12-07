@@ -11,7 +11,10 @@ HTML = """<html><body><h1>Atrações Turísticas Organizadas por Distrito</h1>
 <div><strong>Contato:</strong> (24) 2453-4248</div>
 <div>Casa Lea Pentagna – R$10,00 por pessoa</div>
 <div><strong>Endereço:</strong> Rua Padre Luna, 99, Centro, Valença, RJ</div>
-<div>Fazenda Vista Alegre – Visitação mediante agendamento</div>
+<div>Fazenda Vista Alegre –</div><div>Precisa agendamento</div>
+<div>Museu Ferroviário de Valença</div>
+<div><strong>Endereço:</strong> Praça Doutor Paulo de Frontin 137, Valença, RJ</div>
+<div><strong>Email:</strong> museu@exemplo.com</div>
 <div>Conservatória</div>
 <div>Túnel que Chora – Gratuito</div>
 <div><strong>Endereço:</strong> Rua das Flores, Conservatória, Valença, RJ</div>
@@ -21,8 +24,9 @@ HTML = """<html><body><h1>Atrações Turísticas Organizadas por Distrito</h1>
 
 def test_attractions():
     found = tourism.attractions_from_html(HTML)
-    assert [a["name"] for a in found] == ["Catedral Nossa Senhora da Glória", "Casa Lea Pentagna", "Fazenda Vista Alegre", "Túnel que Chora"]
-    cat, casa, fazenda, tunel = found
+    assert [a["name"] for a in found] == ["Catedral Nossa Senhora da Glória", "Casa Lea Pentagna", "Fazenda Vista Alegre", "Museu Ferroviário de Valença", "Túnel que Chora"]
+    cat, casa, fazenda, museu, tunel = found
+    assert "price" not in museu and "museu@exemplo.com" not in repr(museu)
     assert cat == {"name": "Catedral Nossa Senhora da Glória", "district": "Valença (sede)", "price": "Gratuito",
                    "address": "Praça Padre Gomes Leal, 365, Centro", "contact": "(24) 2453-4248", "free": True, "bookingRequired": False}
     assert casa["free"] is False and casa["price"] == "R$10,00 por pessoa"
