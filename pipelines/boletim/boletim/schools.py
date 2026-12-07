@@ -132,10 +132,12 @@ def school_table(archive: zipfile.ZipFile) -> str:
 def read_zip(raw: bytes) -> list[dict]:
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         name = school_table(archive)
+        print("Arquivos CSV: " + ", ".join(n for n in archive.namelist() if n.lower().endswith(".csv")))
         print(f"Tabela: {name}")
         with archive.open(name) as handle:
             text = io.TextIOWrapper(handle, encoding="latin-1", newline="")
             reader = csv.DictReader(text, delimiter=";")
+            print("Colunas: " + ";".join(reader.fieldnames or []))
             missing = [c for c in REQUIRED if c not in (reader.fieldnames or [])]
             if missing:
                 raise SystemExit(f"Colunas que faltam: {missing}. Colunas do arquivo: {reader.fieldnames}")
