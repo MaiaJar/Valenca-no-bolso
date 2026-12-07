@@ -15,10 +15,6 @@ on:
       contacts_year:
         description: Censo mais recente que ainda traz endereço e telefone (o de 2025 não traz)
         default: '2024'
-  push:
-    # First load only: runs on the branch that adds this workflow (remove before merging).
-    branches: [escolas]
-    paths: [.github/workflows/schools.yml]
 
 permissions:
   contents: write
@@ -72,7 +68,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "$GITHUB_EVENT_NAME" = push ]; then branch="$GITHUB_REF_NAME"; else branch=escolas/atualizacao; git checkout -B "$branch"; fi
+          branch=escolas/atualizacao; git checkout -B "$branch"
           git add data/schools.json
           if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
           git commit -q -m "Escolas: Censo Escolar $YEAR"

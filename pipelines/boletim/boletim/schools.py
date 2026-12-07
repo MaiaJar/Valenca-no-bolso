@@ -105,7 +105,7 @@ def address(row: dict) -> str | None:
     street = nice(row.get("DS_ENDERECO") or "")
     if not street:
         return None
-    number = (row.get("NU_ENDERECO") or "").strip()
+    number = re.sub(r"\s+", " ", (row.get("NU_ENDERECO") or "").strip())
     extra = nice(row.get("DS_COMPLEMENTO") or "")
     parts = [street + (f", {number}" if number and number.upper() not in {"S/N", "SN", "0"} else ", s/n")]
     if extra:

@@ -40,6 +40,7 @@ export const THEMES: NavTheme[] = [
       { label: 'Seu bairro', path: '/bairros/', hint: 'coleta, posto de saúde e emergência' },
       { label: 'Telefones e endereços', path: '/telefones/', hint: 'secretarias, distritos, Guarda, Câmara' },
       { label: 'Feriados', path: '/feriados/', hint: 'nacionais, do estado e da cidade' },
+      { label: 'Escolas', path: '/escolas/', hint: 'municipais, estaduais e particulares' },
     ],
   },
   {

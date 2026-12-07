@@ -16,7 +16,11 @@ const base = import.meta.env.BASE_URL;
 // "Quero isso no site" sends the word only when tapped, as a GoatCounter
 // event (ADR 0055), so it exists only where the counter is switched on.
 const canAsk = Boolean(GOATCOUNTER_CODE);
-const EXAMPLES = ['farmácia', 'Conservatória', 'concurso', 'coleta', 'feriado'];
+const EXAMPLES = ['farmácia', 'escola', 'Conservatória', 'concurso', 'coleta', 'feriado'];
+// The menu pages are the main page of each subject: when one of them has the
+// searched word in its title, it goes first ("escolas" shows the Escolas page
+// before the bairro "Hospital Escola", ADR 0058).
+const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.path.split('#')[0]))))];
 ---
 <BaseLayout
   title="Buscar"
@@ -96,7 +100,7 @@ const EXAMPLES = ['farmácia', 'Conservatória', 'concurso', 'coleta', 'feriado'
   </div>
 </BaseLayout>
 
-<script is:inline define:vars={{ base }}>
+<script is:inline define:vars={{ base, mainPages }}>
   const input = document.getElementById('q');
   const status = document.querySelector('.search__status');
   const list = document.querySelector('.search__results');
@@ -208,7 +212,10 @@ const EXAMPLES = ['farmácia', 'Conservatória', 'concurso', 'coleta', 'feriado'
       // excerpt (ADR 0030): show the rest and say how many were left out.
       const settled = await Promise.allSettled(found.results.slice(0, 15).map((r) => r.data()));
       if (id !== latest) return;
+      const main = new Set(mainPages);
+      const isMain = (d) => main.has(d.url.split('#')[0]) && hasTerm(d.meta.title || '', q);
       const data = settled.filter((s) => s.status === 'fulfilled').map((s) => s.value);
+      data.sort((a, b) => Number(isMain(b)) - Number(isMain(a)));
       const missing = settled.length - data.length;
       const n = found.results.length;
       let text = n === 0 ? `Nada encontrado para "${q}".` : `${n} ${n === 1 ? 'página' : 'páginas'} com "${q}".`;
