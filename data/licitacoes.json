@@ -4,21 +4,8 @@
     "label": "Portal Nacional de Contratações Públicas (PNCP)",
     "url": "https://pncp.gov.br/app/editais?status=recebendo_proposta&municipios=3306107"
   },
-  "checkedOn": "2026-12-06",
+  "checkedOn": "2026-12-07",
   "tenders": [
-    {
-      "id": "29076130000190-1-000381/2026",
-      "buyer": "Prefeitura de Valença",
-      "modality": "Pregão - Eletrônico",
-      "object": "Aquisição de equipamentos e materiais de consumo destinados ao Centro de Especialidades Odontológicos (CEO), visando atender às necessidades de funcionamento, manutenção e continuidade dos serviços odontológicos.",
-      "estimatedBRL": 1535899.86,
-      "priceRegistry": true,
-      "opens": "2026-11-23T08:00",
-      "closes": "2026-12-07T13:00",
-      "status": "Suspensa",
-      "pncpUrl": "https://pncp.gov.br/app/editais/29076130000190/2026/381",
-      "systemUrl": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=98592105003282026"
-    },
     {
       "id": "29076130000190-1-000387/2026",
       "buyer": "Prefeitura de Valença",
