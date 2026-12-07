@@ -161,6 +161,14 @@ export async function validateHealth(): Promise<string[]> {
   return new Set(ids).size === ids.length ? [] : ['health.json: repeated CNES code'];
 }
 
+export async function validateColleges(): Promise<string[]> {
+  const { CollegesSchema } = await import('../site/src/schemas/colleges.ts');
+  const raw = await readFile(new URL('../data/colleges.json', import.meta.url), 'utf8').catch(() => null);
+  if (raw === null) return []; // before the first run of the "Faculdades" workflow
+  const result = CollegesSchema.safeParse(JSON.parse(raw));
+  return result.success ? [] : result.error.issues.map((i) => `colleges.json: ${i.path.join('.')}: ${i.message}`);
+}
+
 export async function validateLaws(): Promise<string[]> {
   const dir = new URL('../data/laws/', import.meta.url).pathname;
   const errors: string[] = [];
@@ -196,7 +204,7 @@ export async function validateLawQuestions(): Promise<string[]> {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste()), ...(await validateFinances()), ...(await validateLaws()), ...(await validateLawQuestions()), ...(await validatePharmacyDuty()), ...(await validateWeatherAlerts()), ...(await validateNeighbours()), ...(await validateHolidays()), ...(await validateTenders()), ...(await validateRecentContracts()), ...(await validateBoletimSource()), ...(await validateSchools()), ...(await validateHealth())];
+  const errors = [...(await validateOpportunities()), ...(await validateContacts()), ...(await validateWaste()), ...(await validateFinances()), ...(await validateLaws()), ...(await validateLawQuestions()), ...(await validatePharmacyDuty()), ...(await validateWeatherAlerts()), ...(await validateNeighbours()), ...(await validateHolidays()), ...(await validateTenders()), ...(await validateRecentContracts()), ...(await validateBoletimSource()), ...(await validateSchools()), ...(await validateHealth()), ...(await validateColleges())];
   if (errors.length) {
     console.error(`✗ ${errors.length} problem(s) in data/:\n  ` + errors.join('\n  '));
     process.exit(1);
