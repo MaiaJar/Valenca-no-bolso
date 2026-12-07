@@ -1,0 +1,20 @@
+# Temporary: look at the CNES open-data API from a runner (removed before merge).
+name: Saúde (sonda)
+on:
+  push:
+    branches: [saude]
+    paths: [.github/workflows/health-probe.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir out
+          for off in 0 20 40 60 80 100 120 140 160 180 200 220 240 260 280 300; do
+            curl -sS --retry 4 --retry-all-errors -m 60 -H 'accept: application/json' \
+              "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=330610&limit=20&offset=$off" -o "out/p$off.json" -w "$off %{http_code}\n" || true
+            head -c 300 "out/p$off.json"; echo
+          done
+          curl -sS -m 60 "https://apidadosabertos.saude.gov.br/cnes/tipounidades" -o out/tipos.json -w "tipos %{http_code}\n" || true
+      - uses: actions/upload-artifact@v4
+        with: { name: cnes, path: out }
