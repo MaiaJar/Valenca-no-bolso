@@ -16,6 +16,9 @@
         edition URLs on the 2026 page
     uv run python -m boletim.cli source-status
         newest edition on the 2026 page, into data/boletim-source.json (ADR 0056)
+    uv run python -m boletim.cli schools --year 2025 --zip FILE
+        schools of Valença from the Censo Escolar microdata, into data/schools.json (ADR 0058)
+        newest edition on the 2026 page, into data/boletim-source.json (ADR 0056)
     uv run python -m boletim.cli laws [--only SLUG] [--print]
         splits the city's main laws into articles (data/laws, ADR 0021)
     uv run python -m boletim.cli laws-new [--limit 40] [--print] [--report FILE]
@@ -36,7 +39,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import acts as acts_mod
-from . import discover, edition, fetch, laws, pdftext, questions, source_status, year_laws
+from . import discover, edition, fetch, laws, pdftext, questions, schools, source_status, year_laws
 from .summarize import SUMMARIZED_KINDS, Gemini, RateLimited
 from .redact import redact
 
@@ -116,6 +119,21 @@ def cmd_source_status(_args) -> int:
         return 1
     source_status.save(source_status.build(list_url, latest, today))
     print(f"Edição mais recente na página: {latest['edition']}, de {latest['date']} (conferido em {today}).")
+    return 0
+
+
+def cmd_schools(args) -> int:
+    url = schools.zip_url(args.year)
+    raw = Path(args.zip).read_bytes() if args.zip else fetch.get(url, timeout=600)
+    found = schools.read_zip(raw)
+    if not found:
+        print("Nenhuma escola de Valença na tabela; o arquivo fica como está.")
+        return 1
+    schools.save(schools.build(found, args.year, url, datetime.now(TIMEZONE).date()))
+    counts: dict[str, int] = {}
+    for s in found:
+        counts[s["network"]] = counts.get(s["network"], 0) + 1
+    print(f"{len(found)} escolas em atividade: " + ", ".join(f"{n} {k}" for k, n in counts.items()))
     return 0
 
 
@@ -501,6 +519,10 @@ def main(argv=None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("list").set_defaults(run=cmd_list)
     sub.add_parser("source-status").set_defaults(run=cmd_source_status)
+    school = sub.add_parser("schools")
+    school.add_argument("--year", type=int, required=True)
+    school.add_argument("--zip")
+    school.set_defaults(run=cmd_schools)
     law = sub.add_parser("laws")
     law.add_argument("--only")
     law.add_argument("--print", action="store_true")

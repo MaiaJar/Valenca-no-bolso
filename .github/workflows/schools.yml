@@ -1,0 +1,55 @@
+# Schools of Valença from the INEP Censo Escolar microdata (ADR 0058).
+#
+# The INEP publishes the Censo once a year (the 2025 file came out in 2026),
+# so this runs on demand: Actions > Escolas (Censo Escolar) > Run workflow,
+# with the year. It downloads the microdata zip, keeps the open schools of
+# Valença and commits data/schools.json to the branch escolas/atualizacao.
+# Nothing reaches the site until that pull request is merged (ADR 0004).
+name: Escolas (Censo Escolar)
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: Ano do Censo Escolar
+        default: '2025'
+  push:
+    # First load only: runs on the branch that adds this workflow.
+    branches: [escolas]
+    paths: [.github/workflows/schools.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  schools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      YEAR: ${{ inputs.year || '2025' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Download the microdata
+        working-directory: pipelines/boletim
+        run: |
+          url=$(uv run python -c "from boletim.schools import zip_url; print(zip_url($YEAR))")
+          echo "$url"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/censo.zip" "$url"
+          ls -lh "$RUNNER_TEMP/censo.zip"
+      - name: Keep the schools of Valença
+        working-directory: pipelines/boletim
+        run: uv run python -m boletim.cli schools --year "$YEAR" --zip "$RUNNER_TEMP/censo.zip" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - name: Check the data contract
+        run: npm ci && npm run validate
+      - name: Commit for review
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$GITHUB_EVENT_NAME" = push ]; then branch="$GITHUB_REF_NAME"; else branch=escolas/atualizacao; git checkout -B "$branch"; fi
+          git add data/schools.json
+          if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
+          git commit -q -m "Escolas: Censo Escolar $YEAR"
+          git push --force-with-lease origin "HEAD:$branch"
+          echo "Abra o PR: https://github.com/$GITHUB_REPOSITORY/compare/main...$branch?quick_pull=1" >> "$GITHUB_STEP_SUMMARY"
