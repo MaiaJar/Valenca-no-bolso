@@ -34,10 +34,19 @@ jobs:
         run: |
           url=$(uv run python -c "from boletim.schools import zip_url; print(zip_url($YEAR))")
           echo "$url"
-          # The INEP server sometimes resets the first connections.
-          curl -fsSL --http1.1 --tlsv1.2 -A "Mozilla/5.0 (ValencaNoBolso; +https://github.com/MaiaJar/Valenca-no-bolso)" \
-            --retry 6 --retry-all-errors --retry-delay 10 -o "$RUNNER_TEMP/censo.zip" "$url" \
-            || { curl -sv --http1.1 -o /dev/null "$url" 2>&1 | tail -20; exit 1; }
+          # download.inep.gov.br does not send its intermediate certificate
+          # (RNP ICPEdu), so curl cannot build the chain. Fetch the missing
+          # certificate from the address the server's own certificate names
+          # (AIA "CA Issuers") and verify against system roots plus it.
+          host=download.inep.gov.br
+          openssl s_client -connect "$host:443" -servername "$host" </dev/null 2>/dev/null | openssl x509 > "$RUNNER_TEMP/leaf.pem"
+          aia=$(openssl x509 -in "$RUNNER_TEMP/leaf.pem" -noout -ext authorityInfoAccess | sed -n 's/.*CA Issuers - URI:\(.*\)/\1/p' | head -1)
+          echo "Intermediário: $aia"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/inter.crt" "$aia"
+          openssl x509 -inform DER -in "$RUNNER_TEMP/inter.crt" -out "$RUNNER_TEMP/inter.pem" 2>/dev/null || cp "$RUNNER_TEMP/inter.crt" "$RUNNER_TEMP/inter.pem"
+          cat /etc/ssl/certs/ca-certificates.crt "$RUNNER_TEMP/inter.pem" > "$RUNNER_TEMP/bundle.pem"
+          curl -fsSL --cacert "$RUNNER_TEMP/bundle.pem" --retry 6 --retry-all-errors --retry-delay 10 \
+            -o "$RUNNER_TEMP/censo.zip" "$url"
           ls -lh "$RUNNER_TEMP/censo.zip"
       - name: Keep the schools of Valença
         working-directory: pipelines/boletim
