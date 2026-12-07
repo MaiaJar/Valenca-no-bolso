@@ -13,6 +13,8 @@ export interface Shortcut {
   words: string[];
 }
 
+import whereToRaw from '../../../data/where-to.json';
+
 export const SHORTCUTS: Shortcut[] = [
   {
     path: '/telefones/#emergencia',
@@ -196,6 +198,16 @@ export const SHORTCUTS: Shortcut[] = [
   },
 ];
 
+/** "Onde resolver" items bring their own words (data/where-to.json, ADR 0063). */
+const WHERE_TO: Shortcut[] = whereToRaw.items.map((i) => ({
+  path: `/onde-resolver/#${i.id}`,
+  title: i.title,
+  hint: i.summary.split('. ')[0],
+  words: i.words,
+}));
+
+export const ALL_SHORTCUTS: Shortcut[] = [...SHORTCUTS, ...WHERE_TO];
+
 export const fold = (t: string) =>
   t
     .normalize('NFD')
@@ -207,7 +219,7 @@ export const fold = (t: string) =>
  * each of its words starts one of the typed words in order. Longer keywords
  * win, so "posto de saúde" picks the posts, not the generic phone page.
  */
-export function shortcutsFor(query: string, list: Shortcut[] = SHORTCUTS, max = 2): Shortcut[] {
+export function shortcutsFor(query: string, list: Shortcut[] = ALL_SHORTCUTS, max = 2): Shortcut[] {
   const typed = fold(query).split(/[^a-z0-9]+/).filter(Boolean);
   if (!typed.length) return [];
   const score = (word: string) => {
