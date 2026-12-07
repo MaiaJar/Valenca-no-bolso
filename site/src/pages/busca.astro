@@ -6,7 +6,13 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/common/Icon.astro';
+import { THEMES } from '../lib/nav';
+import { href } from '../lib/format';
 const base = import.meta.env.BASE_URL;
+
+// Words that always find something here, shown as ready-made searches so the
+// visitor sees at a glance what kind of thing the site covers (ADR 0054).
+const EXAMPLES = ['farmácia', 'Conservatória', 'concurso', 'coleta', 'feriado'];
 ---
 <BaseLayout
   title="Buscar"
@@ -17,17 +23,60 @@ const base = import.meta.env.BASE_URL;
     <h1>Buscar no site</h1>
     <form class="search__form" role="search" action="" method="get">
       <label for="q">O que você procura?</label>
+      <p class="search__scope" id="q-scope">
+        Aqui você acha informações públicas da cidade: concursos e cursos, ônibus, farmácia de plantão, telefones,
+        coleta de lixo, agenda, leis e o Boletim Oficial. Lojas e restaurantes ainda não estão no site.
+      </p>
       <div class="search__row">
-        <input id="q" name="q" type="search" autocomplete="off" placeholder="Ex.: professor, Conservatória, matrícula" />
+        <input
+          id="q"
+          name="q"
+          type="search"
+          autocomplete="off"
+          aria-describedby="q-scope"
+          placeholder="Ex.: farmácia, ônibus, concurso"
+        />
         <button type="submit"><Icon name="search" size={18} /> Buscar</button>
       </div>
     </form>
+    <div class="search__examples">
+      <span>Experimente:</span>
+      <ul>
+        {EXAMPLES.map((w) => <li><a href={`?q=${encodeURIComponent(w)}`} data-example={w}>{w}</a></li>)}
+      </ul>
+    </div>
     <p class="search__status" role="status" aria-live="polite"></p>
+    <section class="search__empty" hidden aria-labelledby="vazio-titulo">
+      <h2 id="vazio-titulo">Isso ainda não está no Valença no Bolso</h2>
+      <p>
+        O site reúne informações públicas da cidade. Lojas, restaurantes e outros comércios ainda não estão aqui,
+        mas o Google Maps mostra os de Valença.
+      </p>
+      <a class="search__maps" href="https://www.google.com/maps/search/?api=1&query=Valen%C3%A7a%20-%20RJ" target="_blank" rel="noopener">
+        <Icon name="search" size={18} /> <span>Procurar no Google Maps</span>
+      </a>
+      <p class="search__maps-note">Abre o Google Maps. Só quando você toca, o que você digitou vai para o Google.</p>
+      <h3>O que tem no site</h3>
+      <ul class="search__themes">
+        {
+          THEMES.map((t) => (
+            <li>
+              <strong>{t.title}:</strong>{' '}
+              {t.links.map((l, i) => (
+                <>
+                  {i > 0 && ', '}
+                  <a href={href(l.path)}>{l.label}</a>
+                </>
+              ))}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
     <ol class="search__results"></ol>
     <noscript><p>A busca precisa de JavaScript ligado no navegador.</p></noscript>
     <p class="search__note">
-      A busca roda no seu navegador: o que você digita não é enviado a ninguém. Ela cobre oportunidades, o Boletim
-      Oficial, a agenda, os ônibus e as farmácias.
+      A busca roda no seu navegador: o que você digita não é enviado a ninguém.
     </p>
   </div>
 </BaseLayout>
@@ -36,7 +85,34 @@ const base = import.meta.env.BASE_URL;
   const input = document.getElementById('q');
   const status = document.querySelector('.search__status');
   const list = document.querySelector('.search__results');
+  const empty = document.querySelector('.search__empty');
+  const emptyTitle = document.getElementById('vazio-titulo');
+  const maps = document.querySelector('.search__maps');
+  const mapsLabel = maps.querySelector('span');
   let pagefind;
+
+  // Pagefind forgives typos, so "sushi" brings pages about the SUS. A result
+  // only counts as a real match when its text has a word starting like each
+  // typed word (minus the last two letters, so plurals and accents still match).
+  const fold = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  function hasTerm(content, q) {
+    const words = new Set(fold(content).split(/[^a-z0-9]+/));
+    return fold(q).split(/[^a-z0-9]+/).filter((w) => w.length >= 3).every((w) => {
+      const stem = w.slice(0, Math.max(4, w.length - 2));
+      for (const x of words) if (x.startsWith(stem)) return true;
+      return false;
+    });
+  }
+
+  // Nothing found: say plainly that the site does not cover it yet and offer
+  // the same words on Google Maps, limited to Valença (ADR 0054).
+  function showEmpty(q) {
+    const term = q.trim();
+    emptyTitle.textContent = `"${term}" ainda não está no Valença no Bolso`;
+    maps.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${term} em Valença - RJ`)}`;
+    mapsLabel.textContent = `Procurar "${term}" em Valença no Google Maps`;
+    empty.hidden = false;
+  }
   let latest = 0;
 
   async function load() {
@@ -74,6 +150,7 @@ const base = import.meta.env.BASE_URL;
   async function run(q) {
     const id = ++latest;
     list.replaceChildren();
+    empty.hidden = true;
     if (!q.trim()) {
       status.textContent = '';
       return;
@@ -97,8 +174,13 @@ const base = import.meta.env.BASE_URL;
           ? ' Sem internet, 1 artigo de lei ficou de fora; ele aparece quando a conexão voltar.'
           : ` Sem internet, ${missing} artigos de lei ficaram de fora; eles aparecem quando a conexão voltar.`;
       }
+      const exact = data.some((d) => hasTerm(d.content || '', q));
+      if (n > 0 && data.length && !exact) {
+        text = `Nada com "${q.trim()}" no site. Mais abaixo, páginas com palavras parecidas.`;
+      }
       status.textContent = text;
       list.replaceChildren(...data.map(item));
+      if (n === 0 || (data.length && !exact)) showEmpty(q);
     } catch {
       status.textContent = 'A busca não carregou. Tente recarregar a página.';
     }
@@ -111,18 +193,27 @@ const base = import.meta.env.BASE_URL;
   let timer;
   input.addEventListener('input', () => {
     clearTimeout(timer);
-    timer = setTimeout(() => {
-      const url = new URL(location.href);
-      if (input.value) url.searchParams.set('q', input.value);
-      else url.searchParams.delete('q');
-      history.replaceState(null, '', url);
-      run(input.value);
-    }, 250);
+    timer = setTimeout(() => search(input.value), 250);
   });
+  function search(q) {
+    const url = new URL(location.href);
+    if (q) url.searchParams.set('q', q);
+    else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+    run(q);
+  }
   document.querySelector('.search__form').addEventListener('submit', (e) => {
     e.preventDefault();
-    run(input.value);
+    search(input.value);
   });
+  // Example words fill the box and search right away, without reloading.
+  for (const a of document.querySelectorAll('[data-example]')) {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      input.value = a.dataset.example;
+      search(input.value);
+    });
+  }
 </script>
 
 <style>
@@ -201,6 +292,94 @@ const base = import.meta.env.BASE_URL;
     margin: var(--s-1) 0 0;
     padding-left: var(--s-4);
     font-size: var(--text-sm);
+  }
+  .search__scope {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+    margin: 0;
+  }
+  .search__examples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2);
+    max-width: var(--measure);
+    margin-top: calc(-1 * var(--s-3));
+  }
+  .search__examples span {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .search__examples ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .search__examples a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding-inline: var(--s-3);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .search__examples a:hover {
+    border-color: var(--color-primary);
+  }
+  .search__empty {
+    min-width: 0;
+    box-sizing: border-box;
+    display: grid;
+    gap: var(--s-3);
+    max-width: var(--measure);
+    padding: var(--s-6);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+  .search__empty[hidden] {
+    display: none;
+  }
+  .search__empty h2 {
+    font-size: var(--text-xl);
+  }
+  .search__empty h3 {
+    font-size: var(--text-md);
+    margin-top: var(--s-2);
+  }
+  .search__empty p {
+    margin: 0;
+  }
+  .search__maps {
+    max-width: 100%;
+    padding-block: var(--s-2);
+    line-height: 1.3;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    justify-self: start;
+    min-height: 48px;
+    padding-inline: var(--s-4);
+    font-weight: 700;
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+  }
+  .search__maps-note {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .search__themes {
+    display: grid;
+    gap: var(--s-2);
+    margin: 0;
+    padding-left: var(--s-4);
   }
   .search__note {
     font-size: var(--text-sm);
