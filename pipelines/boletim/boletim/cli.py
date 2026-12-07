@@ -172,6 +172,18 @@ def cmd_city_news(_args) -> int:
     return 0
 
 
+def cmd_pharmacies(args) -> int:
+    from . import pharmacies
+
+    found = pharmacies.read(Path(args.municipios), [Path(f) for f in args.files])
+    if not found:
+        print("Nenhuma farmácia de Valença nos arquivos; o arquivo fica como está.")
+        return 1
+    pharmacies.save(pharmacies.build(found, args.month, datetime.now(TIMEZONE).date()))
+    print(f"{len(found)} farmácias")
+    return 0
+
+
 def cmd_colleges(args) -> int:
     found = colleges.read_zip(Path(args.zip))
     if not found:
@@ -593,6 +605,11 @@ def main(argv=None) -> int:
     cnes.add_argument("--month", required=True, help="AAAAMM of the CNES base")
     cnes.set_defaults(run=cmd_health)
     sub.add_parser("city-news").set_defaults(run=cmd_city_news)
+    pharm = sub.add_parser("pharmacies")
+    pharm.add_argument("--month", required=True, help="AAAA-MM of the CNPJ base")
+    pharm.add_argument("--municipios", required=True, help="Municipios.zip")
+    pharm.add_argument("files", nargs="+", help="Estabelecimentos*.zip")
+    pharm.set_defaults(run=cmd_pharmacies)
     college = sub.add_parser("colleges")
     college.add_argument("--zip", required=True)
     college.add_argument("--year", type=int, required=True)
