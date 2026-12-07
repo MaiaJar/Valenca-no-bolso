@@ -101,10 +101,16 @@ export const SHORTCUTS: Shortcut[] = [
     words: ['telefone', 'contato', 'endereco', 'ouvidoria', 'reclamacao', 'secretaria', 'subprefeitura', 'prefeito', 'gabinete', 'whatsapp'],
   },
   {
+    path: '/emprego/',
+    title: 'Emprego em Valença',
+    hint: 'vagas do SINE e como se cadastrar',
+    words: ['emprego', 'vaga', 'vagas de emprego', 'sine', 'balcao de empregos', 'trabalho', 'curriculo', 'desempregado'],
+  },
+  {
     path: '/oportunidades/',
     title: 'Oportunidades',
     hint: 'concursos, processos seletivos e cursos gratuitos',
-    words: ['emprego', 'vaga', 'estagio', 'jovem aprendiz', 'aprendiz', 'concurso', 'processo seletivo', 'seletivo', 'curso'],
+    words: ['estagio', 'jovem aprendiz', 'aprendiz', 'concurso', 'processo seletivo', 'seletivo', 'curso'],
   },
   {
     path: '/faculdades/',

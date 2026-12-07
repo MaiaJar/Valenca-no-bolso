@@ -49,6 +49,7 @@ export const THEMES: NavTheme[] = [
     id: 'trabalho',
     title: 'Trabalho e estudo',
     links: [
+      { label: 'Emprego', path: '/emprego/', hint: 'vagas do SINE e como se cadastrar' },
       { label: 'Concursos, cursos e editais', path: '/oportunidades/', hint: 'o que está com inscrição aberta' },
       { label: 'Faculdades', path: '/faculdades/', hint: 'cursos presenciais e a distância na cidade' },
       { label: 'Licitações abertas', path: '/licitacoes/', hint: 'o que os órgãos públicos estão comprando' },

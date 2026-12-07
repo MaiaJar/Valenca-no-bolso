@@ -12,7 +12,7 @@ test('everyday words go to the page that answers them', () => {
   assert.equal(first('posto de saúde'), '/telefones/#saude');
   assert.equal(first('vacina da gripe'), '/telefones/#saude-central');
   assert.equal(first('buraco na rua'), '/telefones/#servicos-cidade');
-  assert.equal(first('vagas de emprego'), '/oportunidades/');
+  assert.equal(first('vagas de emprego'), '/emprego/');
   assert.equal(first('Escolas'), '/escolas/');
   assert.equal(first('mapa da cidade'), '/bairros/');
   assert.equal(first('réveillon'), '/fim-de-ano/');
@@ -85,4 +85,9 @@ test('words must appear together in one passage', async () => {
 test('city-rule words lead to Pergunte às leis', () => {
   assert.equal(shortcutsFor('calçada')[0]?.path, '/pergunte/');
   assert.equal(shortcutsFor('som alto')[0]?.path, '/pergunte/');
+});
+
+test('job words lead to the Emprego page', () => {
+  assert.equal(shortcutsFor('vagas de emprego')[0]?.path, '/emprego/');
+  assert.equal(shortcutsFor('sine')[0]?.path, '/emprego/');
 });

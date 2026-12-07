@@ -1,0 +1,47 @@
+# Notices from the Prefeitura's news site (ADR 0066): the latest list of
+# vacancies of the SINE and recent changes in bus timetables.
+#
+# Every day (and on demand: Actions > Avisos da Prefeitura > Run workflow)
+# this reads the news search of valenca.rj.gov.br and commits
+# data/city-news.json to the branch avisos/atualizacao when something changed.
+# Nothing reaches the site until that pull request is merged (ADR 0004).
+name: Avisos da Prefeitura
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 11,20 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: city-news
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Read the news
+        working-directory: pipelines/boletim
+        run: uv run python -m boletim.cli city-news | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - name: Check the data contract
+        run: npm ci && npm run validate
+      - name: Commit for review
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch=avisos/atualizacao; git checkout -B "$branch"
+          git add data/city-news.json
+          if git diff --cached --quiet -- data/city-news.json; then echo "Nada mudou."; exit 0; fi
+          if [ "$(git diff --cached -- data/city-news.json | grep -c '^[+-] ')" -le 2 ] && git diff --cached -- data/city-news.json | grep -q checkedAt; then
+            echo "Só a data da conferência mudou."; exit 0
+          fi
+          git commit -q -m "Avisos da Prefeitura: SINE e ônibus"
+          git push --force-with-lease origin "HEAD:$branch"
+          echo "Abra o PR: https://github.com/$GITHUB_REPOSITORY/compare/main...$branch?quick_pull=1" >> "$GITHUB_STEP_SUMMARY"
