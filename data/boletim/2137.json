@@ -23,5 +23,7 @@
       "subject": "Aquisição de teste rápido de gravidez, destinados à Atenção Primária à Saúde da Secretaria Municipal de Valença.",
       "amountBRL": 4802.4
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-06",
+  "summaryModel": "gemini-flash-lite-latest"
 }

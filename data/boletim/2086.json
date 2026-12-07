@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "edition": 2086,
+  "date": "2026-05-08",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2086.pdf",
+  "otherUrls": [],
+  "pages": 11,
+  "readAt": "2026-12-06",
+  "acts": [
+    {
+      "id": "2086-001",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de bobinas de papel para dispenser de senhas, destinadas a Divisão de Assistência Farmacêutica."
+    },
+    {
+      "id": "2086-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Prestação de serviços de locação, montagem, operação, manutenção e desmontagem de estrutura de SONORIZAÇÃO DE GRANDE PORTE, ILUMINAÇÃO DE GRANDE PORTE e PAINEL DE LED, para a realização da 19ª EXPOSIÇÃO AGROPECUÁRIA DE VALENÇA, que será realizada no período de 14 à 17 de maio de 2026 no Município…",
+      "amountBRL": 12000.0
+    },
+    {
+      "id": "2086-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2086-004",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 2530.0
+    },
+    {
+      "id": "2086-005",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de empresa especializada para execução de serviços de instalação de tachões refletivos em vias urbanas do Município de Valença/RJ.",
+      "amountBRL": 29900.0
+    },
+    {
+      "id": "2086-006",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE APOSTILAMENTO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE INSTRUMENTO CONTRATUAL TEM COMO OBJETIVO INCLUIR AO TERMO DE CONVÊNIO N° 00732051/2025 – ID 00758124 DE COOPERAÇÃO TÉCNICA E FINANCEIRA, CELEBRADO NO PA 020508/000486/2025, REGISTRADO E PUBLICADO POR PARTE DA ADMINISTRAÇÃO, VISANDO À INCLUSÃO DA FUNCIONAL PROGRAMÁTICA CITADA ABAIXO NO…"
+    },
+    {
+      "id": "2086-007",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE RECONHECIMENTO DE DÍVIDA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO O RECONHECIMENTO FORMAL DA DÍVIDA CONTRAÍDA PELO MUNICÍPIO EM RAZÃO DA PRESTAÇÃO DE SERVIÇOS DE ENFERMAGEM DOMICILIAR (HOME CARE) PELO CREDOR, EM FAVOR DA PACIENTE JUDICIAL SELMA DA GRAÇA MACHADO, DEVIDAMENTE COMPROVADOS MEDIANTE NOTAS FISCAIS EMITIDAS E DE ATESTO…",
+      "amountBRL": 43808.58
+    },
+    {
+      "id": "2086-008",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE NOTIFICAÇÃO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2086-009",
+      "page": 8,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2086-010",
+      "page": 9,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2086-011",
+      "page": 10,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2086-012",
+      "page": 11,
+      "kind": "procurement",
+      "title": "AVISO DE CONTRATAÇÃO DIRETA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de seguro automotivo anual, com cobertura contra colisão, incêndio, roubo/furto, danos a terceiros, assistência 24 horas e demais garantias previstas em apólice, destinado ao veículo oficial Fiat Cronos Precision 1.3 8V CVT Flex, ano/modelo 2023/2024, placa SRA5G74, integrante da frota…",
+      "amountBRL": 6965.42
+    }
+  ]
+}

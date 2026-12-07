@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "edition": 2095,
+  "date": "2026-05-25",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2095.pdf",
+  "otherUrls": [],
+  "pages": 19,
+  "readAt": "2026-12-05",
+  "acts": [
+    {
+      "id": "2095-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "amountBRL": 2711.0
+    },
+    {
+      "id": "2095-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE APOSTILAMENTO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE INSTRUMENTO CONTRATUAL TEM COMO OBJETIVO INCLUIR AO TERMO ADITIVO DE PRESTAÇÃO DE SERVIÇOS N° 066/2026 – ADESÃO À ATA DE REGISTRO DE PREÇOS N° 041/2025, CELEBRADO NO PA 1182/2025, REGISTRADO E PUBLICADO POR PARTE DA ADMINISTRAÇÃO, VISANDO À INCLUSÃO DAS FUNCIONAIS PROGRAMÁTICAS CITADAS…",
+      "amountBRL": 1468340.0
+    },
+    {
+      "id": "2095-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Locação de equipamentos de oxigenoterapia e fornecimento de oxigênio medicinal, com instalação domiciliar e atendimento à Central de Ambulância, abrangendo todo o território do Município de Valença/RJ, destinada a atender aos pacientes hipossuficientes e judiciais, assistidos pelo Centro…",
+      "amountBRL": 27600.0
+    },
+    {
+      "id": "2095-004",
+      "page": 3,
+      "kind": "procurement",
+      "title": "EXTRATO DE DISPENSA ELETRÔNICA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de cordão girassol com porta-crachá para identificação de pessoas com deficiência invisíveis.",
+      "amountBRL": 4130.0
+    },
+    {
+      "id": "2095-005",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 7000.0
+    },
+    {
+      "id": "2095-006",
+      "page": 4,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 022/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Locação de equipamentos de oxigenoterapia e fornecimento de oxigênio"
+    },
+    {
+      "id": "2095-007",
+      "page": 4,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 024/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada para realização de procedimentos urológicos.",
+      "amountBRL": 1150.0
+    },
+    {
+      "id": "2095-008",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 405, DE 21 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2095-009",
+      "page": 5,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA,, EDITAL N.º 002/PMV/2026 CLASSIFICAÇÃO PRELIMINAR",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2095-010",
+      "page": 8,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA,, EDITAL N.º 002/PMV/2026 CLASSIFICAÇÃO PRELIMINAR",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2095-011",
+      "page": 9,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA,, EDITAL N.º 002/PMV/2026 CLASSIFICAÇÃO PRELIMINAR",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2095-012",
+      "page": 10,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA,, EDITAL N.º 002/PMV/2026 CLASSIFICAÇÃO PRELIMINAR",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2095-013",
+      "page": 10,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA,, EDITAL N.º 002/PMV/2026 CLASSIFICAÇÃO PRELIMINAR",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2095-014",
+      "page": 11,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA,, EDITAL N.º 002/PMV/2026 CLASSIFICAÇÃO PRELIMINAR",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2095-015",
+      "page": 12,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA,, EDITAL N.º 002/PMV/2026 CLASSIFICAÇÃO PRELIMINAR",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2095-016",
+      "page": 13,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA,, EDITAL N.º 002/PMV/2026 CLASSIFICAÇÃO PRELIMINAR",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2095-017",
+      "page": 13,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA,, EDITAL N.º 002/PMV/2026 CLASSIFICAÇÃO PRELIMINAR",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2095-018",
+      "page": 14,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL, EDITAL N.º 002/PMV/2026 CLASSIFICAÇÃO PRELIMINAR",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2095-019",
+      "page": 15,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA,, EDITAL N.º 002/PMV/2026 CLASSIFICAÇÃO PRELIMINAR",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2095-020",
+      "page": 17,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA,, EDITAL N.º 002/PMV/2026 CLASSIFICAÇÃO PRELIMINAR",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2095-021",
+      "page": 18,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL, EDITAL N.º 002/PMV/2026 CLASSIFICAÇÃO PRELIMINAR",
+      "section": "PROCESSOS SELETIVOS"
+    }
+  ]
+}

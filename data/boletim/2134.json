@@ -90,7 +90,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 200, DE 14 DE AGOSTO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 2.500.000,00 para o pagamento de profissionais do ensino fundamental pelo FUNDEB. O recurso tem origem no excesso de arrecadação apurado pela Secretaria Municipal de Planejamento e Gestão.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2134-012",
@@ -98,7 +100,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 201, DE 14 DE AGOSTO DE 2026",
       "section": "DECRETOS",
-      "subject": "nº. 3.855, de 27 de novembro de 2025. CUMPRA-SE. Ementa: “Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando providências correlatas."
+      "subject": "nº. 3.855, de 27 de novembro de 2025. CUMPRA-SE. Ementa: “Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 135.464,30 para a manutenção e ampliação dos serviços de iluminação pública. Os recursos são provenientes de excesso de arrecadação.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2134-013",
@@ -108,5 +112,7 @@
       "section": "CONTRATOS E CONVÊNIOS",
       "amountBRL": 24000.0
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-06",
+  "summaryModel": "gemini-flash-lite-latest"
 }

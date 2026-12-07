@@ -12,7 +12,9 @@
       "page": 3,
       "kind": "selection",
       "title": "CONVOCAÇÃO Nº 01/2026 CONCESSÃO DE LICENÇA",
-      "section": "ATOS DO PODER EXECUTIVO"
+      "section": "ATOS DO PODER EXECUTIVO",
+      "summary": "O Departamento de Trânsito convoca todos os permissionários de táxi para uma reunião pública sobre o uso de taxímetro no dia 04 de setembro de 2026, às 14 horas, na Secretaria de Ordem Pública. A Secretaria Municipal de Meio Ambiente também concedeu licenças ambientais para troca de tanques em posto de combustível, implantação de loteamento e execução de passarela para pedestres.",
+      "topic": "transito-e-transporte"
     },
     {
       "id": "2140-002",
@@ -239,7 +241,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 213, DE 27 DE AGOSTO DE 2026",
       "section": "DECRETOS",
-      "subject": "ALTERA O DECRETO Nº. 46, DE 25 DE FEVEREIRO DE 2025 QUE, ““REGULAMENTA O SISTEMA DE REGISTRO DE PREÇOS-SRP, NO ÂMBITO DA ADMINISTRAÇÃO PÚBLICA MUNICIPAL DIRETA, AUTÁRQUICA E FUNDACIONAL E DÁ OUTRAS PROVIDÊNCIAS."
+      "subject": "ALTERA O DECRETO Nº. 46, DE 25 DE FEVEREIRO DE 2025 QUE, ““REGULAMENTA O SISTEMA DE REGISTRO DE PREÇOS-SRP, NO ÂMBITO DA ADMINISTRAÇÃO PÚBLICA MUNICIPAL DIRETA, AUTÁRQUICA E FUNDACIONAL E DÁ OUTRAS PROVIDÊNCIAS.",
+      "summary": "Este decreto altera a norma sobre o Sistema de Registro de Preços municipal, permitindo que a administração pública adira a atas de consórcios públicos de outros estados ou do Distrito Federal. A medida entra em vigor na data de sua publicação em 27 de agosto de 2026.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2140-032",
@@ -255,7 +259,9 @@
       "kind": "decree",
       "title": "DECRETO Nº. 216, DE 27 DE AGOSTO",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre correlatas."
+      "subject": "Dispõe sobre correlatas.",
+      "summary": "O decreto abre um crédito especial no valor de R$ 1.700.000,00 para despesas com o custeio dos serviços de atenção primária à saúde. Os recursos são provenientes da Portaria GM/MS nº 11.414.",
+      "topic": "saude"
     },
     {
       "id": "2140-034",
@@ -263,7 +269,9 @@
       "kind": "decree",
       "title": "DECRETO Nº. 217, DE 27 DE AGOSTO",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre correlatas."
+      "subject": "Dispõe sobre correlatas.",
+      "summary": "Este decreto abre um crédito especial no valor de R$ 2.900.000,00 para custeio da atenção especializada em saúde. Os recursos são provenientes de portaria federal.",
+      "topic": "saude"
     },
     {
       "id": "2140-035",
@@ -271,7 +279,9 @@
       "kind": "decree",
       "title": "DECRETO Nº. 218, DE 27 DE AGOSTO",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre correlatas."
+      "subject": "Dispõe sobre correlatas.",
+      "summary": "O decreto abre um crédito especial no valor de R$ 2.900.000,00 para custeio da atenção especializada à saúde. Os recursos são provenientes da Portaria GM/MS nº 11.570 de 2026.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2140-036",
@@ -279,7 +289,9 @@
       "kind": "decree",
       "title": "DECRETO Nº. 219, DE 27 DE AGOSTO",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre correlatas."
+      "subject": "Dispõe sobre correlatas.",
+      "summary": "Este decreto abre um crédito especial no valor de R$ 141.253,00 para a estruturação da rede municipal de saúde. Os recursos são provenientes da Resolução SES-RJ nº 4.185 de 26 de junho de 2026.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2140-037",
@@ -303,7 +315,9 @@
       "kind": "decree",
       "title": "DECRETO Nº. 222, DE 27 DE AGOSTO",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre correlatas."
+      "subject": "Dispõe sobre correlatas.",
+      "summary": "Este decreto abre um crédito especial no valor de R$ 1.000.000,00 para o custeio de ações e serviços de média e alta complexidade em saúde. Os recursos são provenientes de repasse federal.",
+      "topic": "saude"
     },
     {
       "id": "2140-040",
@@ -319,7 +333,9 @@
       "kind": "law",
       "title": "LEI N.º 4.004/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 141.253,00 (cento e quarenta e um mil, duzentos e cinquenta e três reais), e dá outras providências."
+      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 141.253,00 (cento e quarenta e um mil, duzentos e cinquenta e três reais), e dá outras providências.",
+      "summary": "Esta lei autoriza a abertura de crédito especial no valor de R$ 141.253,00 para a estruturação da rede municipal de saúde. Os recursos são provenientes da Resolução SES-RJ nº 4.185/2026.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2140-042",
@@ -327,7 +343,9 @@
       "kind": "law",
       "title": "LEI N.º 4.005/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Dispõe R$ 3.000.000,00 sobre abertura de Crédito Especial até o valor de (três milhões de reais), e dá outras providências."
+      "subject": "Dispõe R$ 3.000.000,00 sobre abertura de Crédito Especial até o valor de (três milhões de reais), e dá outras providências.",
+      "summary": "A lei autoriza a abertura de um crédito especial de três milhões de reais para o custeio de serviços de média e alta complexidade na saúde. O recurso é proveniente de repasse federal.",
+      "topic": "saude"
     },
     {
       "id": "2140-043",
@@ -335,7 +353,9 @@
       "kind": "law",
       "title": "LEI N.º 4.006/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 2.000.000,00 (dois milhões de reais), e dá outras providências."
+      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 2.000.000,00 (dois milhões de reais), e dá outras providências.",
+      "summary": "Esta lei autoriza a abertura de crédito especial no valor de R$ 2.000.000,00 para custeio de ações e serviços públicos de saúde em média e alta complexidade. Os recursos provêm de repasse federal fundo a fundo.",
+      "topic": "saude"
     },
     {
       "id": "2140-044",
@@ -343,7 +363,9 @@
       "kind": "law",
       "title": "LEI N.º 4.007/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 1.000.000,00 (um milhão de reais), e dá outras providências."
+      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 1.000.000,00 (um milhão de reais), e dá outras providências.",
+      "summary": "A lei autoriza a abertura de crédito especial de R$ 1.000.000,00 para custeio de média e alta complexidade em saúde. Os recursos são provenientes de repasse federal.",
+      "topic": "saude"
     },
     {
       "id": "2140-045",
@@ -351,7 +373,9 @@
       "kind": "law",
       "title": "LEI N.º 4.008/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "PREFEITO Ementa: “Dispõe sobre abertura de Crédito Especial até o valor de R$ 1.000.000,00 (um milhão de reais), e dá outras providências."
+      "subject": "PREFEITO Ementa: “Dispõe sobre abertura de Crédito Especial até o valor de R$ 1.000.000,00 (um milhão de reais), e dá outras providências.",
+      "summary": "Esta lei autoriza a abertura de crédito especial no valor de R$ 1.000.000,00 para custeio de ações e serviços públicos de saúde. Os recursos são provenientes de repasse federal da Portaria GM/MS nº 11.699/2026.",
+      "topic": "saude"
     },
     {
       "id": "2140-046",
@@ -359,7 +383,9 @@
       "kind": "law",
       "title": "LEI N.º 4.009/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 1.700.000,00 (um milhão e setecentos mil reais), e dá outras providências."
+      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 1.700.000,00 (um milhão e setecentos mil reais), e dá outras providências.",
+      "summary": "A lei autoriza a abertura de um crédito especial de R$ 1.700.000,00 para custear serviços de atenção primária à saúde. Os recursos são provenientes da Portaria GM/MS nº 11.414.",
+      "topic": "saude"
     },
     {
       "id": "2140-047",
@@ -367,7 +393,9 @@
       "kind": "law",
       "title": "LEI N.º 4.010/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "PREFEITO Ementa: “Dispõe sobre abertura de Crédito Especial até o valor de R$ 2.900.000,00 (dois milhões e novecentos mil reais), e dá outras providências."
+      "subject": "PREFEITO Ementa: “Dispõe sobre abertura de Crédito Especial até o valor de R$ 2.900.000,00 (dois milhões e novecentos mil reais), e dá outras providências.",
+      "summary": "Esta lei autoriza a abertura de crédito especial no valor de R$ 2.900.000,00 para custeio de serviços de atenção especializada à saúde. Os recursos são provenientes da Portaria GM/MS nº 11.570/2026.",
+      "topic": "saude"
     },
     {
       "id": "2140-048",
@@ -375,7 +403,9 @@
       "kind": "law",
       "title": "LEI N.º 4.011/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "PREFEITO Ementa: “Dispõe sobre abertura de Crédito Especial até o valor de R$ 2.900.000,00 (dois milhões e novecentos mil reais), e dá outras providências."
+      "subject": "PREFEITO Ementa: “Dispõe sobre abertura de Crédito Especial até o valor de R$ 2.900.000,00 (dois milhões e novecentos mil reais), e dá outras providências.",
+      "summary": "Esta lei autoriza a abertura de um crédito especial no valor de R$ 2.900.000,00 para custeio dos serviços de atenção especializada à saúde. Os recursos são provenientes da Portaria GM/MS nº 11.570 de 2026.",
+      "topic": "saude"
     },
     {
       "id": "2140-049",
@@ -392,5 +422,7 @@
       "title": "LEI N.º 4.013/2026",
       "section": "ATOS DO PODER LEGISLATIVO"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-06",
+  "summaryModel": "gemini-flash-lite-latest"
 }

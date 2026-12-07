@@ -119,42 +119,54 @@
       "page": 9,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital divulga o resultado de convocações do processo seletivo para o cargo de motorista de transporte escolar da Secretaria Municipal de Educação. Há candidatos aprovados e desclassificados.",
+      "topic": "educacao"
     },
     {
       "id": "2133-015",
       "page": 10,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Divulga o resultado da pós-convocação e convoca candidato para o cargo de auxiliar de serviços gerais no processo seletivo da prefeitura. Os convocados devem comparecer à Secretaria Municipal de Educação em 17 de agosto de 2026, às 9h15min, levando os documentos exigidos em edital.",
+      "topic": "administracao"
     },
     {
       "id": "2133-016",
       "page": 12,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "O edital divulga o resultado de aprovação e desclassificação de candidatos em pós-convocação do processo seletivo da Secretaria Municipal de Educação. A medida afeta os concorrentes aos cargos de professor, auxiliar de serviços educacionais e monitor de creche.",
+      "topic": "educacao"
     },
     {
       "id": "2133-017",
       "page": 14,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "O edital divulga o resultado de aprovação e desclassificação de candidatos em convocações do processo seletivo simplificado para a Secretaria Municipal de Educação. As listas abrangem cargos como professor, auxiliar de serviços educacionais e monitor de creche.",
+      "topic": "educacao"
     },
     {
       "id": "2133-018",
       "page": 16,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Divulga o resultado de desistências e desclassificações de candidatos no processo seletivo da Secretaria Municipal de Educação. Informa também que uma vaga para Professor II no Centro de Educação Infantil Theresinha Souza do Vale não foi preenchida.",
+      "topic": "educacao"
     },
     {
       "id": "2133-019",
       "page": 17,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação de processo seletivo chama candidatos para os cargos de monitor de creche, professor e auxiliar na Secretaria Municipal de Educação em 17 de agosto de 2026. Os convocados devem apresentar documentos obrigatórios na sede da secretaria sob risco de eliminação.",
+      "topic": "educacao"
     },
     {
       "id": "2133-020",
@@ -162,7 +174,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 199, DE 14 DE AGOSTO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "O decreto abre um crédito adicional suplementar no valor de R$ 1.600.000,00 para a Secretaria de Ordem Pública, Defesa Civil e Transporte. Os recursos são obtidos por meio da anulação de dotações de outras secretarias e da reserva de contingência.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2133-021",
@@ -170,7 +184,9 @@
       "kind": "law",
       "title": "LEI N.º 3.973/2026",
       "section": "PORTARIAS",
-      "subject": "Autoriza o Poder Executivo a implementar mecanismos de transparência e acompanhamento das filas de espera para consultas, exames, cirurgias e demais procedimentos da rede pública municipal de saúde no Município de Valença, e dá outras providências."
+      "subject": "Autoriza o Poder Executivo a implementar mecanismos de transparência e acompanhamento das filas de espera para consultas, exames, cirurgias e demais procedimentos da rede pública municipal de saúde no Município de Valença, e dá outras providências.",
+      "summary": "Esta lei autoriza a Prefeitura a criar ferramentas digitais para acompanhar filas de consultas, exames e cirurgias na rede pública de saúde. Os pacientes poderão consultar dados como posição na fila e tempo estimado de espera pelo portal da Prefeitura.",
+      "topic": "saude"
     },
     {
       "id": "2133-022",
@@ -178,7 +194,9 @@
       "kind": "law",
       "title": "LEI N 0 3.991/2026",
       "section": "PORTARIAS",
-      "subject": "Insere o parágrafo segundo no artigo quarto da lei n03.902/2026, que dispõe sobre a proibição do uso de escapamentos de motocicletas em desacordo com as normas vigentes, estabelece sanções administrativas por poluição sonora e dá outras providências no Município de Valença."
+      "subject": "Insere o parágrafo segundo no artigo quarto da lei n03.902/2026, que dispõe sobre a proibição do uso de escapamentos de motocicletas em desacordo com as normas vigentes, estabelece sanções administrativas por poluição sonora e dá outras providências no Município de Valença.",
+      "summary": "A Lei número 3.991/2026 estabelece que empresas contratantes podem ser responsabilizadas solidariamente por multas de poluição sonora causada por escapamentos irregulares de motos, se comprovada a participação.",
+      "topic": "transito-e-transporte"
     },
     {
       "id": "2133-023",
@@ -186,7 +204,11 @@
       "kind": "law",
       "title": "LEI N.º 3.993/2026",
       "section": "PORTARIAS",
-      "subject": "Autoriza a abertura de Crédito Adicional Suplementar ao Orçamento vigente e dá outras providências."
+      "subject": "Autoriza a abertura de Crédito Adicional Suplementar ao Orçamento vigente e dá outras providências.",
+      "summary": "Esta lei autoriza a abertura de crédito adicional suplementar no valor de R$ 1.600.000,00 para reforçar o orçamento da Secretaria de Ordem Pública, Defesa Civil e Transporte.",
+      "topic": "financas-e-orcamento"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-06",
+  "summaryModel": "gemini-flash-lite-latest"
 }

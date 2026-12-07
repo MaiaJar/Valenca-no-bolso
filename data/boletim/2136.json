@@ -170,7 +170,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 204, DE 18 DE AGOSTO DE 2026",
       "section": "DECRETOS",
-      "subject": "DECRETA PONTO FACULTATIVO NOS SETORES DA PREFEITURA DE VALENÇA, DANDO OUTRAS PROVIDÊNCIAS CORRELATAS."
+      "subject": "DECRETA PONTO FACULTATIVO NOS SETORES DA PREFEITURA DE VALENÇA, DANDO OUTRAS PROVIDÊNCIAS CORRELATAS.",
+      "summary": "Decreto decreta ponto facultativo nos órgãos da Prefeitura, escolas, creches e no instituto de previdência municipal no dia 16 de outubro de 2026, devido ao aniversário da cidade. A medida exclui serviços essenciais, como saúde e defesa civil, que continuarão funcionando.",
+      "topic": "administracao"
     },
     {
       "id": "2136-022",
@@ -178,7 +180,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 205, DE 19 DE AGOSTO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 42.000,00 para a manutenção de programas de proteção social básica e do GSUAS IGDSUAS. Os recursos vêm da anulação de outras dotações do orçamento em vigor.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2136-023",
@@ -186,7 +190,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 206, DE 19 DE AGOSTO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando providências correlatas.",
+      "summary": "Este decreto abre crédito adicional suplementar no valor de R$ 124.821,25 para o Programa Alimentação Escolar do Ensino Fundamental. Os recursos vêm do excesso de arrecadação apurado pela Secretaria Municipal de Planejamento e Gestão.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2136-024",
@@ -202,14 +208,18 @@
       "kind": "decree",
       "title": "DECRETO Nº 209, DE 21 DE AGOSTO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "O decreto abre um crédito adicional suplementar de R$ 3.100.000,00 para o pagamento de profissionais do ensino fundamental e da Secretaria de Educação. Os recursos vêm da anulação de dotações destinadas à pré-escola e creches.",
+      "topic": "educacao"
     },
     {
       "id": "2136-026",
       "page": 11,
       "kind": "selection",
       "title": "AVISO DE PRORROGAÇÃO DE PRAZOS – EDITAL DE CONVOCAÇÃO Nº 01/2026 ELEIÇÃO DOS REPRESENTANTES DA SOCIEDADE CIVIL NO CONSELHO MUNICIPAL DE CULTURA DE VALENÇA/RJ",
-      "section": "DECRETOS"
+      "section": "DECRETOS",
+      "summary": "Este aviso prorroga por sete dias os prazos do edital para a eleição do Conselho Municipal de Cultura. As inscrições de candidatos vão até 28 de agosto de 2026 e a votação presencial foi transferida para 10 de setembro de 2026.",
+      "topic": "cultura-e-turismo"
     },
     {
       "id": "2136-027",
@@ -223,14 +233,18 @@
       "page": 16,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital divulga o resultado de pós-convocação e convoca novos candidatos para cargos na Secretaria Municipal de Educação. Os convocados devem comparecer no dia 24/08/2026 com os documentos exigidos para evitar a eliminação.",
+      "topic": "educacao"
     },
     {
       "id": "2136-029",
       "page": 18,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação do processo seletivo da Secretaria Municipal de Educação exige a apresentação de documentos pessoais e comprovantes exigidos no edital sob pena de eliminação. Os candidatos convocados devem entregar itens como identidade, comprovante de residência recente e diplomas de escolaridade.",
+      "topic": "educacao"
     },
     {
       "id": "2136-030",
@@ -268,5 +282,7 @@
       "subject": "Aquisição de 16 (dezesseis) pneus na medida 185/60 R15 e 4 (quatro) pneus na medida 195/55 R16, totalizando 20 (vinte) unidades, e prestação dos serviços de balanceamento (20 unidades), alinhamento (5 unidades) e montagem (20 unidades), destinados à manutenção dos veículos oficiais integrantes da…",
       "amountBRL": 10810.0
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-06",
+  "summaryModel": "gemini-flash-lite-latest"
 }

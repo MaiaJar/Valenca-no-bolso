@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "edition": 2088,
+  "date": "2026-05-12",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2088.pdf",
+  "otherUrls": [],
+  "pages": 7,
+  "readAt": "2026-12-06",
+  "acts": [
+    {
+      "id": "2088-001",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 1265.0
+    },
+    {
+      "id": "2088-002",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada para realização de exames diversos - Diagnóstico por Imagem."
+    },
+    {
+      "id": "2088-003",
+      "page": 3,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 355, DE 6 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2088-004",
+      "page": 3,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 356, DE 6 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2088-005",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 359, DE 08 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2088-006",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 362, DE 11 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2088-007",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 365, DE 12 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2088-008",
+      "page": 5,
+      "kind": "resolution",
+      "title": "RESOLUÇÃO Nº 003/SME/2026, DE 28 DE ABRIL DE 2026",
+      "section": "RESOLUÇÕES",
+      "subject": "Regulamenta as ações a serem seguidas para identificação e atuação em casos de infrequência Parágrafo único - A Unidade Escolar deverá monitorar a frequência e comunicar ao Conselho Tutelar nos casos de frequência inferior ao mínimo estabelecido no caput deste artigo."
+    },
+    {
+      "id": "2088-009",
+      "page": 6,
+      "kind": "decree",
+      "title": "DECRETO Nº 102, DE 11 DE MAIO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "edition": 2098,
+  "date": "2026-05-29",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_20981.pdf",
+  "otherUrls": [],
+  "pages": 6,
+  "readAt": "2026-12-05",
+  "acts": [
+    {
+      "id": "2098-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "amountBRL": 3089.94
+    },
+    {
+      "id": "2098-002",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 4000.0
+    },
+    {
+      "id": "2098-003",
+      "page": 3,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 4000.0
+    },
+    {
+      "id": "2098-004",
+      "page": 4,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 2570.0
+    },
+    {
+      "id": "2098-005",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 414, DE 25 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2098-006",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 415, DE 27 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2098-007",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 417, DE 27 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2098-008",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 420, DE 27 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2098-009",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 421, DE 27 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2098-010",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 422, DE 27 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2098-011",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 427, DE 29 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2098-012",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 027, DE 29 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    }
+  ]
+}

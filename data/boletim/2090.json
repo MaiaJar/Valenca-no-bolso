@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "edition": 2090,
+  "date": "2026-05-14",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2090.pdf",
+  "otherUrls": [],
+  "pages": 15,
+  "readAt": "2026-12-06",
+  "acts": [
+    {
+      "id": "2090-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "amountBRL": 2692.88
+    },
+    {
+      "id": "2090-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE FOMENTO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "amountBRL": 84240.0
+    },
+    {
+      "id": "2090-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO, RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO NA PROPOSTA N° 36000710546202500, CADASTRADA NO SISTEMA OFICIAL INVESTSUS/MS E APROVADA POR…",
+      "amountBRL": 158617.43
+    },
+    {
+      "id": "2090-004",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO, RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO NA PROPOSTA N° 36000710529202500, CADASTRADA NO SISTEMA OFICIAL INVESTSUS/MS E APROVADA POR…",
+      "amountBRL": 298832.18
+    },
+    {
+      "id": "2090-005",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO, RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO NA PROPOSTA N° 36000711461202500, CADASTRADA NO SISTEMA OFICIAL INVESTSUS/MS E APROVADA POR…",
+      "amountBRL": 61338.54
+    },
+    {
+      "id": "2090-006",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO, RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO NA PROPOSTA N° 36000707678202500, CADASTRADA NO SISTEMA OFICIAL INVESTSUS/MS E APROVADA POR…",
+      "amountBRL": 49964.14
+    },
+    {
+      "id": "2090-007",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO, RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO NA PROPOSTA N° 36000710533202500, CADASTRADA NO SISTEMA OFICIAL INVESTSUS/MS E APROVADA POR…",
+      "amountBRL": 40007.04
+    },
+    {
+      "id": "2090-008",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "REPASSE DE RECURSOS ORIUNDOS DA PORTARIA GM/MS N° 10.965 DE 27 DE ABRIL DE 2026, DESTINADOS A ASSISTÊNCIA FINANCEIRA COMPLEMANTAR DA UNIÃO DESTINADA AO CUMPRIMENTO DO PISO SALARIAL NACIONAL DE ENFERMEIROS TÉCNICOS E AUXILIARES DE ENFERMAGEM E PARTEIRAS.",
+      "amountBRL": 23103.0
+    },
+    {
+      "id": "2090-009",
+      "page": 4,
+      "kind": "procurement",
+      "title": "EXTRATO DA DISPENSA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição de empresa especializada em fornecimento de alimentação e serviço de catering para o suporte das atividades da 19° Exposição Agropecuária de Valença/RJ que acontecerá nos dias 14 à 17 de maio, garantindo a alimentação adequada para a equipe de apoio, segurança e demais profissionais…",
+      "amountBRL": 21000.0
+    },
+    {
+      "id": "2090-010",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Instituição de operação especial de transporte público coletivo urbano com gratuidade tarifária durante a realização da Exposição Agropecuária do Município de Valença/RJ, incluindo a disponibilização de linhas especiais para atendimento da demanda do evento.",
+      "amountBRL": 49500.0
+    },
+    {
+      "id": "2090-011",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2090-012",
+      "page": 5,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de empresa especializada em",
+      "amountBRL": 1265.0
+    },
+    {
+      "id": "2090-013",
+      "page": 5,
+      "kind": "correction",
+      "title": "ERRATA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Errata para corrigir erro material no texto de divulgação, referentes as Oficinas de Revisão do Plano Diretor Participativo de Valença, publicado no Boletim Oficial Edição Nº. 2081, datado de 27 de Abril de 2026 (27/04/2026), página 03 (Três)"
+    },
+    {
+      "id": "2090-014",
+      "page": 6,
+      "kind": "selection",
+      "title": "EDITAL DE CONVOCAÇÃO Nº 01/2026/SMPG PREFEITURA MUNICIPAL DE VALENÇA SECRETARIA MUNICIPAL DE PLANEJAMENTO E GESTÃO AUDIÊNCIAS PÚBLICAS VIRTUAIS PARA APRESENTAÇÃO DA REVISÃO DO PLANO MUNICIPAL DE SANEAMENTO BÁSICO (PMSB) DO MUNICÍPIO DE VALENÇA/RJ",
+      "section": "EDITAIS"
+    },
+    {
+      "id": "2090-015",
+      "page": 15,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 379, DE 14 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2090-016",
+      "page": 15,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 380, DE 14 DE MAIO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2090-017",
+      "page": 15,
+      "kind": "correction",
+      "title": "ERRATA À LEI ORÇAMENTÁRIA ANUAL – EXERCÍCIO 2026",
+      "section": "PORTARIAS",
+      "subject": "Considerando equívoco ocorrido na elaboração e publicação da Lei Orçamentária Anual para o exercício de 2026-Lei 3.855 de 2025, especificamente no Projeto/Atividade 2437 – Fiscalização do Transporte Escolar e Coletivo na Zona"
+    }
+  ]
+}
