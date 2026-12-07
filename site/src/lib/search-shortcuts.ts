@@ -21,6 +21,30 @@ export const SHORTCUTS: Shortcut[] = [
     words: ['emergencia', 'samu', 'ambulancia', 'bombeiro', 'policia', 'delegacia', 'pronto socorro', 'socorro', 'defesa civil'],
   },
   {
+    path: '/saude/#urgencia',
+    title: 'UPA e pronto-socorro',
+    hint: 'onde ser atendido com urgência, aberto 24 horas',
+    words: ['upa', 'pronto atendimento', 'urgencia', 'plantao medico'],
+  },
+  {
+    path: '/saude/#hospitais',
+    title: 'Hospitais',
+    hint: 'endereço e telefone dos hospitais da cidade e dos distritos',
+    words: ['hospital', 'internacao', 'maternidade', 'santa casa'],
+  },
+  {
+    path: '/saude/#exames',
+    title: 'Laboratórios e exames de imagem',
+    hint: 'exame de sangue, raio X e ultrassom',
+    words: ['laboratorio', 'exame de sangue', 'raio x', 'ultrassom', 'ultrasom', 'tomografia', 'ressonancia', 'mamografia'],
+  },
+  {
+    path: '/saude/',
+    title: 'Saúde em Valença',
+    hint: 'UPA, hospitais, postos, serviços públicos, clínicas e laboratórios',
+    words: ['saude', 'clinica', 'dentista', 'odonto', 'psicologo', 'psiquiatra', 'fisioterapia', 'fisioterapeuta', 'caps', 'pediatra', 'ginecologista', 'cardiologista', 'ortopedista', 'oftalmologista', 'especialista', 'saude mental', 'idoso'],
+  },
+  {
     path: '/telefones/#saude',
     title: 'Postos de saúde',
     hint: 'telefone e endereço do posto (ESF) de cada bairro',
@@ -30,7 +54,7 @@ export const SHORTCUTS: Shortcut[] = [
     path: '/telefones/#saude-central',
     title: 'Vacina, exames e serviços de saúde',
     hint: 'Central de Imunização, marcação de exames e as Casas de Saúde',
-    words: ['vacina', 'vacinacao', 'imunizacao', 'exame', 'marcacao'],
+    words: ['vacina', 'vacinacao', 'imunizacao', 'marcacao de exame', 'marcar exame', 'marcacao'],
   },
   {
     path: '/telefones/#servicos-cidade',
