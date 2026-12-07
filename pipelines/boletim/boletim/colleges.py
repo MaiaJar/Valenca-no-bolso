@@ -66,17 +66,39 @@ def course(row: dict) -> dict:
     return data
 
 
+def col(row: dict, name: str) -> str:
+    """The IES table names its columns with an _IES suffix (CO_MUNICIPIO_IES); older ones did not."""
+    return (row.get(f"{name}_IES") or row.get(name) or "").strip()
+
+
+def merge(items) -> list[dict]:
+    """One line per course name, degree and mode: the Censo has a record per shift and curriculum."""
+    merged: dict[tuple, dict] = {}
+    for c in items:
+        key = (c["name"].lower(), c.get("degree"), c["mode"])
+        if key not in merged:
+            merged[key] = dict(c)
+            continue
+        m = merged[key]
+        for k in ("seats", "students"):
+            if k in c:
+                m[k] = m.get(k, 0) + c[k]
+        if c.get("free"):
+            m["free"] = True
+    return sorted(merged.values(), key=lambda c: (c["mode"] != "presencial", c["name"]))
+
+
 def institution(row: dict) -> dict:
     data = {"code": row["CO_IES"].strip(), "name": nice(row.get("NO_IES") or "")}
     if sigla := (row.get("SG_IES") or "").strip():
         data["acronym"] = sigla
     data["network"] = NETWORK.get((row.get("TP_REDE") or "").strip(), "privada")
-    if (row.get("CO_MUNICIPIO") or "").strip() == VALENCA_IBGE:
-        street = nice(row.get("DS_ENDERECO") or "")
-        number = (row.get("NU_ENDERECO") or "").strip()
+    if col(row, "CO_MUNICIPIO") == VALENCA_IBGE:
+        street = nice(col(row, "DS_ENDERECO"))
+        number = col(row, "DS_NUMERO_ENDERECO") or col(row, "NU_ENDERECO")
         if street:
             data["address"] = street + (f", {number}" if number and number.upper() not in {"S/N", "SN", "0"} else ", s/n")
-        if bairro := nice(row.get("NO_BAIRRO") or ""):
+        if bairro := nice(col(row, "NO_BAIRRO")):
             data["neighbourhood"] = bairro
     return data
 
@@ -93,12 +115,12 @@ def read_zip(path: Path) -> list[dict]:
         ies = {
             r["CO_IES"].strip(): r
             for r in rows(archive, find(archive, r"ED_SUP_IES"))
-            if r["CO_IES"].strip() in wanted or (r.get("CO_MUNICIPIO") or "").strip() == VALENCA_IBGE
+            if r["CO_IES"].strip() in wanted or col(r, "CO_MUNICIPIO") == VALENCA_IBGE
         }
     out = []
     for code, row in ies.items():
         item = institution(row)
-        mine = sorted((course(r) for r in courses if r["CO_IES"].strip() == code), key=lambda c: (c["mode"], c["name"]))
+        mine = merge(course(r) for r in courses if r["CO_IES"].strip() == code)
         if not mine:
             continue
         item["courses"] = mine
