@@ -8,7 +8,9 @@
 name: Avisos do INMET
 on:
   schedule:
-    - cron: '41 * * * *'
+    # Every 30 minutes at off-peak minutes: GitHub drops many scheduled runs,
+    # especially at the top of the hour, so two chances an hour (ADR 0034).
+    - cron: '11,41 * * * *'
   workflow_dispatch:
 
 permissions:

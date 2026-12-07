@@ -8,7 +8,10 @@
 name: Licitações abertas
 on:
   schedule:
+    # Twice a day (06:23 and 14:47 in Brasília): GitHub sometimes skips a
+    # scheduled run, and a second chance keeps new purchases from waiting a day.
     - cron: '23 9 * * *'
+    - cron: '47 17 * * *'
   workflow_dispatch:
   push:
     branches: [main]
