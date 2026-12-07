@@ -19,14 +19,29 @@ jobs:
           body = re.sub(r'<(script|style)[^>]*>.*?</\1>', '', body, flags=re.S)
           body = re.sub(r'<(/?)(h[1-6]|p|li|strong|b|br|div)[^>]*>', lambda m: f'\n[{m.group(1)}{m.group(2)}]', body)
           body = re.sub(r'<a [^>]*href="([^"]+)"[^>]*>', r'[a \1]', body)
+          body = re.sub(r'<img[^>]*>', '', body)
           body = re.sub(r'<[^>]+>', '', body)
           body = html.unescape(body)
+          body = re.sub(r'\[/?(div|strong|b|br|p|li)\]', '', body)
           body = re.sub(r'\n\s*\n+', '\n', body)
-          print(body[:20000])
+          j = body.find('Organizadas por Distrito'); print(body[j:j+30000])
           PY
           curl -sS -m 60 "https://dados.turismo.gov.br/api/3/action/package_show?id=meios-de-hospedagem" | python3 -c "
           import json,sys
           d=json.load(sys.stdin)['result']
           for r in sorted(d['resources'], key=lambda r: r.get('created',''))[-5:]: print(r['name'], r.get('created'), r['url'])
           " || echo "cadastur falhou"
-          curl -sS -m 60 "https://dados.turismo.gov.br/api/3/action/package_list" | head -c 1500; echo
+          curl -fsSL -m 120 "https://dados.turismo.gov.br/dataset/d2333d1b-db1e-438b-955a-028db80a031e/resource/fc27e819-6196-47c3-8929-07eac196f3e2/download/meio-de-hospedagem.xlsx" -o mh.xlsx
+          pip install -q openpyxl
+          python3 - <<'PY'
+          import openpyxl
+          wb = openpyxl.load_workbook('mh.xlsx', read_only=True)
+          ws = wb.active
+          rows = ws.iter_rows(values_only=True)
+          head = next(rows)
+          print(head)
+          for r in rows:
+              line = ' | '.join(str(x) for x in r)
+              if 'Valen' in line and ('RJ' in line or 'Rio de Janeiro' in line):
+                  print(line[:400])
+          PY
