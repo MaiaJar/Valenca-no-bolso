@@ -1,0 +1,32 @@
+# Temporary: look at the tourism sources from a runner (removed before merge).
+name: Turismo (sonda)
+on:
+  push:
+    branches: [turismo]
+    paths: [.github/workflows/tourism-probe.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsSL -m 60 "https://valenca.rj.gov.br/page/989fee6e-d6f4-4cde-a51c-e32663e06210/atracoes-turisticas-de-valenca" -o page.html
+          wc -c page.html
+          python3 - <<'PY'
+          import re, html
+          s = open('page.html', encoding='utf-8', errors='replace').read()
+          i = s.find('Organizadas por Distrito')
+          body = s[i-2000:i+60000]
+          body = re.sub(r'<(script|style)[^>]*>.*?</\1>', '', body, flags=re.S)
+          body = re.sub(r'<(/?)(h[1-6]|p|li|strong|b|br|div)[^>]*>', lambda m: f'\n[{m.group(1)}{m.group(2)}]', body)
+          body = re.sub(r'<a [^>]*href="([^"]+)"[^>]*>', r'[a \1]', body)
+          body = re.sub(r'<[^>]+>', '', body)
+          body = html.unescape(body)
+          body = re.sub(r'\n\s*\n+', '\n', body)
+          print(body[:20000])
+          PY
+          curl -sS -m 60 "https://dados.turismo.gov.br/api/3/action/package_show?id=meios-de-hospedagem" | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['result']
+          for r in sorted(d['resources'], key=lambda r: r.get('created',''))[-5:]: print(r['name'], r.get('created'), r['url'])
+          " || echo "cadastur falhou"
+          curl -sS -m 60 "https://dados.turismo.gov.br/api/3/action/package_list" | head -c 1500; echo
