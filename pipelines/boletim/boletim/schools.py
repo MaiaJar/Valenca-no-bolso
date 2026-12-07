@@ -44,7 +44,7 @@ REQUIRED = ["CO_MUNICIPIO", "CO_ENTIDADE", "NO_ENTIDADE", "TP_DEPENDENCIA", "TP_
 # Small words kept lowercase when names are converted from CAPITALS.
 LOWER = {"a", "as", "o", "os", "e", "de", "da", "das", "do", "dos", "em", "na", "no", "com"}
 # Abbreviations kept in capitals.
-UPPER = {"RJ", "BR", "CIEP", "CE", "EM", "EMEI", "CEI", "CMEI", "ETEC", "FAETEC", "IFRJ", "SESI", "SENAI", "SESC", "SENAC", "APAE", "II", "III", "IV", "CEDERJ", "UNIFAA", "UNIFRAN"}
+UPPER = {"UPA", "CAPS", "ESF", "UBS", "SAMU", "CEO", "TFD", "SAD", "SES", "AMI", "LTDA", "ME", "EPP", "CEMAC", "NASF", "AD", "RJ", "BR", "CIEP", "CE", "EM", "EMEI", "CEI", "CMEI", "ETEC", "FAETEC", "IFRJ", "SESI", "SENAI", "SESC", "SENAC", "APAE", "II", "III", "IV", "CEDERJ", "UNIFAA", "UNIFRAN"}
 
 
 # The Censo writes names without accents. Common words get them back; a name
@@ -66,6 +66,16 @@ ACCENTS = {
     "cristao": "Cristão", "evangelico": "Evangélico", "catolico": "Católico", "patricia": "Patrícia",
     "marcia": "Márcia", "sergio": "Sérgio", "rogerio": "Rogério", "flavio": "Flávio", "fabio": "Fábio",
     "helio": "Hélio", "otavio": "Otávio", "vinicius": "Vinícius", "cicero": "Cícero", "elisio": "Elísio",
+    # health (ADR 0060)
+    "saude": "Saúde", "farmacia": "Farmácia", "clinica": "Clínica", "clinicas": "Clínicas", "policlinica": "Policlínica", "medico": "Médico",
+    "medica": "Médica", "medicos": "Médicos", "medicina": "Medicina", "odontologica": "Odontológica",
+    "odontologico": "Odontológico", "laboratorio": "Laboratório", "analises": "Análises", "diagnostico": "Diagnóstico",
+    "diagnosticos": "Diagnósticos", "servicos": "Serviços", "servico": "Serviço", "referencia": "Referência",
+    "atencao": "Atenção", "ortopedico": "Ortopédico", "ambulatorio": "Ambulatório", "psicologico": "Psicológico",
+    "psicologicos": "Psicológicos", "urgencia": "Urgência", "emergencia": "Emergência", "misericordia": "Misericórdia",
+    "marques": "Marquês", "alcool": "Álcool", "regulacao": "Regulação", "fisica": "Física", "reabilitacao": "Reabilitação",
+    "especializacao": "Especialização", "hospitalar": "Hospitalar", "imunizacao": "Imunização", "prevencao": "Prevenção",
+    "familia": "Família", "estrategia": "Estratégia", "basica": "Básica", "irmandade": "Irmandade", "unica": "Única",
 }
 
 

@@ -1,0 +1,68 @@
+# Health services of Valença from the CNES (ADR 0060).
+#
+# The DATASUS publishes the full CNES every month on its FTP server. Once a
+# month (and on demand: Actions > Saúde (CNES) > Run workflow) this downloads
+# the newest base (about 750 MB), keeps the services of Valença and commits
+# data/health.json to the branch saude/atualizacao when something changed.
+# Nothing reaches the site until that pull request is merged (ADR 0004).
+name: Saúde (CNES)
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: Mês da base do CNES (AAAAMM). Vazio = a mais recente.
+        required: false
+  schedule:
+    - cron: '23 9 20 * *'
+  push:
+    # First load only: runs on the branch that adds this workflow (remove before merging).
+    branches: [saude]
+    paths: [.github/workflows/health.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Download the CNES base
+        env:
+          MONTH: ${{ inputs.month }}
+        run: |
+          dir=ftp://ftp.datasus.gov.br/cnes/
+          if [ -z "$MONTH" ]; then
+            MONTH=$(curl -fsS --retry 3 -m 120 --list-only "$dir" | sed -n 's/^BASE_DE_DADOS_CNES_\([0-9]\{6\}\)\.ZIP$/\1/p' | sort | tail -1)
+          fi
+          echo "Base: $MONTH"
+          echo "MONTH=$MONTH" >> "$GITHUB_ENV"
+          curl -fsS --retry 3 -m 2400 -o "$RUNNER_TEMP/cnes.zip" "${dir}BASE_DE_DADOS_CNES_${MONTH}.ZIP"
+          ls -lh "$RUNNER_TEMP/cnes.zip"
+      - name: Keep the services of Valença
+        working-directory: pipelines/boletim
+        run: uv run python -m boletim.cli health --zip "$RUNNER_TEMP/cnes.zip" --month "$MONTH" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - name: Check the data contract
+        run: npm ci && npm run validate
+      - name: Commit for review
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$GITHUB_EVENT_NAME" = push ]; then branch="$GITHUB_REF_NAME"; else branch=saude/atualizacao; git checkout -B "$branch"; fi
+          git add data/health.json
+          if git diff --cached --quiet -- data/health.json; then echo "Nada mudou."; exit 0; fi
+          # Only the check date changed: nothing to review.
+          if [ "$(git diff --cached -- data/health.json | grep -c '^[+-] ')" -le 4 ] && git diff --cached -- data/health.json | grep -q checkedAt; then
+            echo "Só a data da conferência mudou."; exit 0
+          fi
+          git commit -q -m "Saúde: CNES $MONTH"
+          git push --force-with-lease origin "HEAD:$branch"
+          echo "Abra o PR: https://github.com/$GITHUB_REPOSITORY/compare/main...$branch?quick_pull=1" >> "$GITHUB_STEP_SUMMARY"
