@@ -34,7 +34,10 @@ jobs:
         run: |
           url=$(uv run python -c "from boletim.schools import zip_url; print(zip_url($YEAR))")
           echo "$url"
-          curl -fsSL --retry 3 -o "$RUNNER_TEMP/censo.zip" "$url"
+          # The INEP server sometimes resets the first connections.
+          curl -fsSL --http1.1 --tlsv1.2 -A "Mozilla/5.0 (ValencaNoBolso; +https://github.com/MaiaJar/Valenca-no-bolso)" \
+            --retry 6 --retry-all-errors --retry-delay 10 -o "$RUNNER_TEMP/censo.zip" "$url" \
+            || { curl -sv --http1.1 -o /dev/null "$url" 2>&1 | tail -20; exit 1; }
           ls -lh "$RUNNER_TEMP/censo.zip"
       - name: Keep the schools of Valença
         working-directory: pipelines/boletim
