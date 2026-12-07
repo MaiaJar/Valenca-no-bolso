@@ -45,3 +45,13 @@ test('next months roll over the year', () => {
     { year: 2026, month: 11 }, { year: 2026, month: 12 }, { year: 2027, month: 1 },
   ]);
 });
+
+test('pop-up lines: one day, a period and open ends', async () => {
+  const { periodLines, itemsOnDay, openPeriod: op } = await import('../site/src/lib/calendar.ts');
+  assert.deepEqual(periodLines(item('a', '2026-12-18', '2026-12-18')), ['Dia sex, 18/12']);
+  assert.deepEqual(periodLines(item('b', '2026-12-04', '2026-12-18')), ['Começa sex, 04/12', 'Termina sex, 18/12']);
+  assert.deepEqual(periodLines(item('c', '', '', op('2026-12-01', null))), ['Começa ter, 01/12', 'Fim: sem data divulgada']);
+  const all = [item('x', '2026-12-10', '2026-12-20'), item('y', '2026-12-18', '2026-12-18'), item('z', '2026-12-21', '2026-12-21')];
+  assert.deepEqual(itemsOnDay(all, '2026-12-18').map((i) => i.id), ['x', 'y']);
+  assert.deepEqual(itemsOnDay(all, '2026-12-01'), []);
+});
