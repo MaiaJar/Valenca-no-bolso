@@ -56,6 +56,7 @@ export const THEMES: NavTheme[] = [
     links: [
       { label: 'Agenda', path: '/agenda/', hint: 'shows e eventos da cidade' },
       { label: 'Calendário do mês', path: '/agenda/calendario/' },
+      { label: 'Fim de ano', path: '/fim-de-ano/', hint: 'Natal e Ano Novo: plantões, ônibus e eventos' },
     ],
   },
   {
