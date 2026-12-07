@@ -413,13 +413,7 @@
       "rooms": 6
     },
     {
-      "name": "Grupo Mama Africa Comercio e Serviços",
-      "kind": "Pousada",
-      "site": "https://www.pousadamamaafrica.com.br",
-      "rooms": 10
-    },
-    {
-      "name": "Hotel Fazenda Florenca Conservatória",
+      "name": "Hotel Fazenda Florença Conservatória",
       "kind": "Hotel-fazenda",
       "phone": "(24) 99869-4456",
       "site": "https://www.hotelfazendaflorenca.com.br",
@@ -603,11 +597,6 @@
       "kind": "Pousada",
       "phone": "(24) 2453-4001",
       "rooms": 7
-    },
-    {
-      "name": "Roberta Pereira Gonçalves",
-      "kind": "Pousada",
-      "rooms": 5
     },
     {
       "name": "Sitio São Francisco de Assis",

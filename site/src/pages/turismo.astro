@@ -1,0 +1,229 @@
+---
+/**
+ * Turismo e passeios (ADR 0062): what to visit in each district, from the
+ * Prefeitura's attractions page, and where to stay, from the Cadastur
+ * (Ministério do Turismo). Data: data/tourism.json, from the "Turismo" workflow.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
+import raw from '../../../data/tourism.json';
+import { TourismSchema } from '../schemas/tourism';
+import { formatDate, href, mapUrl } from '../lib/format';
+import { telHref } from '../lib/schools';
+import { contactPhone, DISTRICT_ORDER, districtSlug, instagramUrl, siteUrl } from '../lib/tourism';
+
+const data = TourismSchema.parse(raw);
+const names = [...new Set(data.attractions.map((a) => a.district))].sort(
+  (a, b) => (DISTRICT_ORDER.indexOf(a) + 1 || 99) - (DISTRICT_ORDER.indexOf(b) + 1 || 99),
+);
+const districts = names.map((name) => ({ name, slug: districtSlug(name), items: data.attractions.filter((a) => a.district === name) }));
+const free = data.attractions.filter((a) => a.free).length;
+---
+<BaseLayout
+  title="Turismo e passeios em Valença"
+  description="O que visitar em Valença e nos distritos, de Conservatória à Serra da Beleza, e onde se hospedar, com endereço, telefone e mapa."
+>
+  <div class="container tourism">
+    <header class="tourism__head">
+      <h1 data-pagefind-weight="10">Turismo e passeios</h1>
+      <p class="tourism__lead">
+        {data.attractions.length} lugares para visitar na cidade e nos distritos, {free} deles de graça, e onde se hospedar.
+        Fazendas, queijarias e alguns museus só recebem com agendamento: ligue antes.
+      </p>
+      <nav class="tourism__jump" aria-label="Ir para">
+        <ul>
+          {districts.map((d) => <li><a href={`#${d.slug}`}>{d.name}</a></li>)}
+          <li><a href="#hospedagem">Onde ficar</a></li>
+        </ul>
+      </nav>
+      <p class="tourism__more">
+        Shows, serestas e festas estão na <a href={href('/agenda/')}>Agenda</a>. Para ir aos distritos de ônibus, veja os{' '}
+        <a href={href('/onibus/')}>horários</a>.
+      </p>
+    </header>
+
+    {
+      districts.map((d) => (
+        <section class="district" aria-labelledby={d.slug}>
+          <h2 id={d.slug}>{d.name}</h2>
+          <ul class="cards">
+            {d.items.map((a) => {
+              const tel = a.contact ? contactPhone(a.contact) : null;
+              const ig = a.instagram ? instagramUrl(a.instagram) : null;
+              return (
+                <li class="place">
+                  <h3>{a.name}</h3>
+                  {a.price && (
+                    <p class:list={['place__price', { 'is-free': a.free }]}>
+                      {a.free ? <Icon name="check" size={14} /> : a.bookingRequired ? <Icon name="calendar" size={14} /> : null} {a.price}
+                    </p>
+                  )}
+                  {a.address && (
+                    <p>
+                      <Icon name="pin" size={16} /> {a.address}
+                    </p>
+                  )}
+                  <p class="place__links">
+                    {tel && (
+                      <a href={tel.href}>
+                        <Icon name="phone" size={16} /> {tel.label}
+                        {tel.whatsapp && ' (WhatsApp)'}
+                      </a>
+                    )}
+                    {a.contact && !tel && <span>{a.contact}</span>}
+                    {ig && (
+                      <a href={ig} target="_blank" rel="noopener">
+                        <Icon name="instagram" size={16} /> Instagram
+                      </a>
+                    )}
+                    {a.site && (
+                      <a href={siteUrl(a.site)} target="_blank" rel="noopener">
+                        <Icon name="external" size={16} /> Site
+                      </a>
+                    )}
+                    <a href={mapUrl(a.address ? `${a.name}, ${a.address}` : a.name, 'Valença', 'RJ')} target="_blank" rel="noopener">
+                      <Icon name="external" size={16} /> Ver no mapa
+                    </a>
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))
+    }
+    <p class="tourism__source">
+      Fonte: <a href={data.sources.attractions.url} target="_blank" rel="noopener">{data.sources.attractions.label}</a>,
+      conferida em {formatDate(data.sources.attractions.checkedAt)}.
+    </p>
+
+    <section class="district" aria-labelledby="hospedagem">
+      <h2 id="hospedagem">Onde ficar</h2>
+      <p class="tourism__text">
+        Hotéis, pousadas e hotéis-fazenda com cadastro em dia no Cadastur, o registro oficial do Ministério do Turismo. Há
+        outros lugares na cidade que não estão no cadastro.
+      </p>
+      <ul class="cards">
+        {
+          data.lodging.map((l) => (
+            <li class="place">
+              <h3>{l.name}</h3>
+              <p class="place__price">
+                {l.kind}
+                {l.rooms && ` · ${l.rooms} ${l.rooms === 1 ? 'quarto' : 'quartos'}`}
+              </p>
+              <p class="place__links">
+                {l.phone && (
+                  <a href={telHref(l.phone)}>
+                    <Icon name="phone" size={16} /> {l.phone}
+                  </a>
+                )}
+                {l.site && (
+                  <a href={l.site} target="_blank" rel="noopener">
+                    <Icon name="external" size={16} /> Site
+                  </a>
+                )}
+                <a href={mapUrl(l.name, 'Valença', 'RJ')} target="_blank" rel="noopener">
+                  <Icon name="external" size={16} /> Ver no mapa
+                </a>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="tourism__source">
+        Fonte: <a href={data.sources.lodging.url} target="_blank" rel="noopener">{data.sources.lodging.label}</a>,
+        conferido em {formatDate(data.sources.lodging.checkedAt)}.
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .tourism {
+    padding-block: var(--s-6) var(--s-12);
+    display: grid;
+    gap: var(--s-6);
+  }
+  .tourism__head {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .tourism__lead,
+  .tourism__more,
+  .tourism__text,
+  .tourism__source {
+    max-width: var(--measure);
+  }
+  .tourism__source {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .tourism__jump ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+  .tourism__jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--s-3);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+  .district h2 {
+    font-size: var(--text-xl);
+    padding-top: var(--s-3);
+    border-top: var(--rule);
+    margin-bottom: var(--s-3);
+    scroll-margin-top: var(--s-6);
+  }
+  .tourism__text {
+    margin-bottom: var(--s-3);
+  }
+  .cards {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-3);
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  }
+  .place {
+    display: grid;
+    gap: var(--s-1);
+    align-content: start;
+    padding: var(--s-3) var(--s-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+  }
+  .place h3 {
+    font-size: var(--text-md);
+  }
+  .place__price {
+    display: flex;
+    align-items: center;
+    gap: var(--s-1);
+    color: var(--color-ink-soft);
+  }
+  .place__price.is-free {
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .place__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-4);
+  }
+  .place__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: 44px;
+  }
+</style>

@@ -57,6 +57,7 @@ export const THEMES: NavTheme[] = [
     id: 'cultura',
     title: 'Cultura e lazer',
     links: [
+      { label: 'Turismo e passeios', path: '/turismo/', hint: 'o que visitar e onde ficar' },
       { label: 'Agenda', path: '/agenda/', hint: 'shows e eventos da cidade' },
       { label: 'Calendário do mês', path: '/agenda/calendario/' },
       { label: 'Fim de ano', path: '/fim-de-ano/', hint: 'Natal e Ano Novo: plantões, ônibus e eventos' },

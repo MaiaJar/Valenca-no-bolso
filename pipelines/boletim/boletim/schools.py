@@ -73,7 +73,7 @@ ACCENTS = {
     "ingles": "Inglês", "espanhol": "Espanhol", "musica": "Música", "estetica": "Estética", "cosmetica": "Cosmética",
     "veterinaria": "Veterinária", "comunicacao": "Comunicação", "seguranca": "Segurança", "mecanica": "Mecânica",
     "eletrica": "Elétrica", "producao": "Produção", "informacao": "Informação", "ciencia": "Ciência",
-    "teologia": "Teologia", "analise": "Análise", "pedagogia": "Pedagogia", "publica": "Pública",
+    "teologia": "Teologia", "florenca": "Florença", "analise": "Análise", "pedagogia": "Pedagogia", "publica": "Pública",
     "politicas": "Políticas", "juridicos": "Jurídicos", "estatistica": "Estatística", "eletronica": "Eletrônica",
     "automacao": "Automação", "fonoaudiologia": "Fonoaudiologia", "radiologia": "Radiologia",
     "universitario": "Universitário", "tecnologica": "Tecnológica", "academia": "Academia",

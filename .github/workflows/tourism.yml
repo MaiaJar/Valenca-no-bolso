@@ -7,10 +7,6 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '41 10 5 * *'
-  push:
-    # First load only: runs on the branch that adds this workflow (remove before merging)
-    branches: [turismo]
-    paths: [.github/workflows/tourism.yml]
 
 permissions:
   contents: write
@@ -33,7 +29,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "$GITHUB_EVENT_NAME" = push ]; then branch="$GITHUB_REF_NAME"; else branch=turismo/atualizacao; git checkout -B "$branch"; fi
+          branch=turismo/atualizacao; git checkout -B "$branch"
           git add data/tourism.json
           if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
           if [ "$(git diff --cached -- data/tourism.json | grep -c '^[+-] ')" -le 4 ] && git diff --cached -- data/tourism.json | grep -q checkedAt; then

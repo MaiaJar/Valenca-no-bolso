@@ -75,7 +75,7 @@ def attractions_from_html(html: str) -> list[dict]:
     want_price = False
     for text in chunks[start:]:
         low = text.lower().strip(" :")
-        if re.match(r"(?i)^(©|todos os direitos|governo do estado|rj digital)", text):
+        if re.match(r"(?i)^(©|todos os direitos|governo do estado|rj digital|atrações turísticas de valença)", text):
             break
         if low in DISTRICTS:
             district, label, want_price = DISTRICTS[low], None, False
@@ -138,6 +138,7 @@ def website(raw) -> str | None:
     return text
 
 
+LODGING_WORD = re.compile(r"(?i)pousada|hotel|chal[eé]|su[ií]te|s[ií]tio|estalagem|hostel|albergue|cama|camping|fazenda|recanto|casa|hospedagem|chácara|chacara|refúgio|refugio")
 LODGING_KINDS = {"Pousada": "Pousada", "Hotel": "Hotel", "Hotel Fazenda": "Hotel-fazenda", "Cama e Café": "Cama e café"}
 
 
@@ -161,6 +162,10 @@ def lodging_from_xlsx(raw: bytes) -> list[dict]:
             continue
         name = nice(str(get("Nome Fantasia") or "").strip())
         name = re.sub(r"^(Pousada)\s+\1\b", r"\1", name, flags=re.I)
+        # A business registered under the owner's own name is left out: the
+        # page would show a person's name, not a place to stay.
+        if not LODGING_WORD.search(name):
+            continue
         item = {"name": name, "kind": LODGING_KINDS.get(str(get("Tipo de Hospedagem") or "").strip(), "Hospedagem")}
         if tel := phone(str(get("Telefone Comercial") or "")):
             item["phone"] = tel

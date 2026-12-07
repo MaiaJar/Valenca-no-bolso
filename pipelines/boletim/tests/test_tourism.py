@@ -19,6 +19,7 @@ HTML = """<html><body><h1>Atrações Turísticas Organizadas por Distrito</h1>
 <div>Túnel que Chora – Gratuito</div>
 <div><strong>Endereço:</strong> Rua das Flores, Conservatória, Valença, RJ</div>
 <script>var x = "Pentagna";</script>
+<div>Atrações Turísticas de Valença</div><div>Portal</div>
 <footer>© 2026 Governo do Estado</footer></body></html>"""
 
 
@@ -41,6 +42,7 @@ def test_lodging():
                "Telefone Comercial", "E-mail Comercial", "Website", "Tipo de Hospedagem", "Unidade Habitacionais"])
     ws.append(["Meio de Hospedagem", "Pousada Pousada São Manoel", "Regular", "Operação", "RJ", "Valença", "(24)99231-9185", "a@b.com", "-", "Pousada", 33])
     ws.append(["Meio de Hospedagem", "HOTEL PALMEIRA IMPERIAL", "Regular", "Operação", "RJ", "Valença", "(24)2453-1995", "x@y.com", "WWW.PALMEIRAIMPERIAL.COM.BR", "Hotel", 32])
+    ws.append(["Meio de Hospedagem", "FULANA DE TAL", "Regular", "Operação", "RJ", "Valença", "", "", "", "Pousada", 5])
     ws.append(["Meio de Hospedagem", "POUSADA FECHADA", "Cancelado", "Operação", "RJ", "Valença", "", "", "", "Pousada", 3])
     ws.append(["Meio de Hospedagem", "POUSADA BAHIA", "Regular", "Operação", "BA", "Valença", "", "", "", "Pousada", 3])
     buf = io.BytesIO()
