@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "slug": "inauguracao-caps-infantil",
+  "title": "Inauguração do CAPS Infantil",
+  "category": "Saúde",
+  "summary": "Abertura do Centro de Atenção Psicossocial Infantil, para a saúde mental de crianças e adolescentes. A população está convidada.",
+  "venue": {
+    "name": "CAPS Infantil",
+    "address": "Rua Dom José Costa Campos, 58, Centro"
+  },
+  "sessions": [
+    {
+      "date": "2026-12-11",
+      "time": "11:00"
+    }
+  ],
+  "free": true,
+  "source": {
+    "publisher": "Prefeitura de Valença",
+    "url": "https://valenca.rj.gov.br/todas-as-noticias/2edaedca-60d6-4801-914f-92de16384019",
+    "kind": "official"
+  },
+  "verifiedAt": "2026-12-07"
+}
