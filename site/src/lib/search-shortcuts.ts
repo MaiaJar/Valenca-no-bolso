@@ -188,7 +188,7 @@ export const SHORTCUTS: Shortcut[] = [
     path: '/pergunte/',
     title: 'Pergunte às leis',
     hint: 'perguntas comuns sobre IPTU, obras, calçada e comércio, e busca nos artigos',
-    words: ['iptu', 'imposto', 'taxa', 'alvara', 'nota fiscal', 'iss', 'itbi', 'codigo de posturas', 'lei'],
+    words: ['iptu', 'imposto', 'taxa', 'alvara', 'nota fiscal', 'iss', 'itbi', 'codigo de posturas', 'lei', 'calcada', 'som alto', 'barulho', 'terreno baldio', 'muro', 'ambulante', 'cortar arvore', 'queimada', 'habite-se', 'licenca de obra', 'multa'],
   },
   {
     path: '/pedir-informacao/',
@@ -235,4 +235,54 @@ export function shortcutsFor(query: string, list: Shortcut[] = ALL_SHORTCUTS, ma
     .sort((a, b) => b.best - a.best || a.order - b.order)
     .slice(0, max)
     .map((x) => x.s);
+}
+
+/**
+ * Words of shops and private services (ADR 0064). The site lists public
+ * services, so for these the Google Maps search comes first and what the site
+ * has (a law, the Academia da Saúde) comes below it.
+ */
+export const COMMERCE_WORDS = [
+  'loja', 'academia', 'restaurante', 'lanchonete', 'pizzaria', 'pizza', 'hamburgueria', 'hamburguer', 'sushi', 'acai',
+  'bar', 'padaria', 'mercado', 'supermercado', 'acougue', 'hortifruti', 'sorveteria', 'cafeteria', 'doceria', 'salao',
+  'cabeleireiro', 'barbearia', 'manicure', 'otica', 'oculos', 'pet shop', 'petshop', 'oficina', 'mecanico',
+  'borracharia', 'autopecas', 'auto pecas', 'posto de gasolina', 'loterica', 'banco', 'caixa eletronico', 'papelaria',
+  'livraria', 'floricultura', 'material de construcao', 'celular', 'assistencia tecnica', 'costureira', 'lavanderia',
+  'chaveiro', 'uber', 'taxi', 'mototaxi', 'delivery', 'shopping', 'magazine', 'boutique', 'roupa', 'sapato', 'calcado',
+  'presente', 'brinquedo', 'moveis', 'eletrodomestico', 'construtora', 'imobiliaria', 'aluguel', 'buffet', 'festa infantil',
+];
+
+/** True when the query looks like a search for a shop or private service. */
+export function looksLikeCommerce(query: string): boolean {
+  const probe: Shortcut = { path: '/', title: '', hint: '', words: COMMERCE_WORDS };
+  return shortcutsFor(query, [probe], 1).length > 0;
+}
+
+/** Small words that say nothing about what is searched. */
+const STOP = new Set(['de', 'da', 'do', 'das', 'dos', 'em', 'no', 'na', 'nos', 'nas', 'com', 'para', 'pra', 'por', 'uma', 'um', 'the', 'onde', 'qual', 'como', 'tem', 'que']);
+
+/** Typed words that matter, folded ("Loja da Cem" -> ["loja", "cem"]). */
+export function keyWords(query: string): string[] {
+  return fold(query)
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length >= 2 && !STOP.has(w));
+}
+
+/**
+ * Whether every typed word shows up in this piece of text, matching the start
+ * of a word with up to two letters of slack ("escolas" finds "escola"). Used on
+ * one passage at a time (the excerpt Pagefind shows, a section title), so the
+ * words have to appear together: "loja cem" no longer matches a page that has
+ * "loja" at the top and "Cem" in a laboratory name far below (ADR 0064).
+ */
+export function hasAllWords(text: string, query: string): boolean {
+  const words = new Set(fold(text).split(/[^a-z0-9]+/));
+  const wanted = keyWords(query);
+  if (!wanted.length) return false;
+  return wanted.every((w) => {
+    if (w.length <= 3) return words.has(w);
+    const stem = w.slice(0, Math.max(4, w.length - 2));
+    for (const x of words) if (x.startsWith(stem) && x.length - stem.length <= 4) return true;
+    return false;
+  });
 }

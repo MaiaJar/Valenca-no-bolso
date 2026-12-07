@@ -60,3 +60,29 @@ test('every shortcut points to a page that exists', () => {
   }
   assert.ok(readdirSync(pages).length > 0);
 });
+
+test('commerce words put Google Maps first, unless the site has a shortcut', async () => {
+  const { looksLikeCommerce } = await import('../site/src/lib/search-shortcuts.ts');
+  assert.ok(looksLikeCommerce('Academia'));
+  assert.ok(looksLikeCommerce('Loja cem'));
+  assert.ok(looksLikeCommerce('pizzaria'));
+  assert.ok(looksLikeCommerce('salão de beleza'));
+  assert.ok(!looksLikeCommerce('farmácia'));
+  assert.ok(!looksLikeCommerce('concurso'));
+});
+
+test('words must appear together in one passage', async () => {
+  const { hasAllWords, keyWords } = await import('../site/src/lib/search-shortcuts.ts');
+  assert.deepEqual(keyWords('Loja da Cem'), ['loja', 'cem']);
+  assert.ok(!hasAllWords('Ultramed Cem. Laboratório ou exames de imagem · Particular', 'Loja cem'));
+  assert.ok(hasAllWords('A Loja Cem fica no Centro', 'loja cem'));
+  assert.ok(hasAllWords('Escolas em Valença', 'escola'));
+  assert.ok(hasAllWords('Concurso de professores', 'concursos'));
+  assert.ok(!hasAllWords('Sistema Único de Saúde (SUS)', 'sushi'));
+  assert.ok(!hasAllWords('qualquer coisa', 'de da'));
+});
+
+test('city-rule words lead to Pergunte às leis', () => {
+  assert.equal(shortcutsFor('calçada')[0]?.path, '/pergunte/');
+  assert.equal(shortcutsFor('som alto')[0]?.path, '/pergunte/');
+});
