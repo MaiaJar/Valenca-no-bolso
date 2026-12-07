@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "label": "Censo Escolar 2025, microdados do INEP",
+    "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar",
+    "fileUrl": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2025_.zip",
+    "year": 2025,
+    "checkedAt": "2026-12-07"
+  },
+  "schools": [
+    {
+      "inep": "33097208",
+      "name": "CIEP Municipal Professor Costa Junior",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035415",
+      "name": "CIEP Municipal Professor Luciano Gomes Ribeiro",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33101477",
+      "name": "Centro Integrado Municipal de Educacao Especial Marcia Leite de Almeida",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33200661",
+      "name": "Centro Municipal de Educacao Infantil Theresinha Souza do Valle",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035555",
+      "name": "Creche Mul Paulo Demarchi Gomes",
+      "network": "municipal",
+      "stages": [],
+      "area": "rural"
+    },
+    {
+      "inep": "33035539",
+      "name": "Creche Mun Odilon Gomes",
+      "network": "municipal",
+      "stages": [],
+      "area": "rural"
+    },
+    {
+      "inep": "33223807",
+      "name": "Creche Municipal Caic Djalma Macedo",
+      "network": "municipal",
+      "stages": [],
+      "area": "rural"
+    },
+    {
+      "inep": "33035504",
+      "name": "Creche Municipal Doutor Alfredo Souza Lemos",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035520",
+      "name": "Creche Municipal Maria Margarida Cardoso Macedo",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035512",
+      "name": "Creche Municipal Maria da Conceicao de Souza Mattos",
+      "network": "municipal",
+      "stages": [],
+      "area": "rural"
+    },
+    {
+      "inep": "33035547",
+      "name": "Creche Municipal Paulina Porto Silva",
+      "network": "municipal",
+      "stages": [],
+      "area": "rural"
+    },
+    {
+      "inep": "33178712",
+      "name": "Creche Municipal Policial Militar Fabiana Aparecida de Souza",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33150010",
+      "name": "Creche Municipal Professor Lelio Amaral",
+      "network": "municipal",
+      "stages": [],
+      "area": "rural"
+    },
+    {
+      "inep": "33444307",
+      "name": "Creche Municipal Professora Lia Coutinho da Silveira Sousa",
+      "network": "municipal",
+      "stages": [],
+      "area": "rural"
+    },
+    {
+      "inep": "33035385",
+      "name": "Creche Municipal Sao Jose",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33138826",
+      "name": "Creche Municipal Vo Domingas",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33036535",
+      "name": "E M Antonio Alves Moreira",
+      "network": "municipal",
+      "stages": [],
+      "area": "rural"
+    },
+    {
+      "inep": "33154600",
+      "name": "E M Arlindo da Silva Nogueira",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035784",
+      "name": "E M Eduardo Leite Pinto",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035822",
+      "name": "E M Fernando de Oliveira Castro",
+      "network": "municipal",
+      "stages": [],
+      "area": "rural"
+    },
+    {
+      "inep": "33035857",
+      "name": "E M Marcos Esteves",
+      "network": "municipal",
+      "stages": [],
+      "area": "rural"
+    },
+    {
+      "inep": "33036128",
+      "name": "E M Maria Medianeira",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035890",
+      "name": "E M Pres Tancredo de Almeida Neves",
+      "network": "municipal",
+      "stages": [],
+      "area": "rural"
+    },
+    {
+      "inep": "33035903",
+      "name": "E M Prof Maria da Gloria Giffoni",
+      "network": "municipal",
+      "stages": [],
+      "area": "rural"
+    },
+    {
+      "inep": "33035970",
+      "name": "E M de Ensino Fundamental Deputado Luiz Pinto",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035652",
+      "name": "EM Daura Silva Barbosa",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035636",
+      "name": "Escola Municipal Associacao Balbina Fonseca",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33159807",
+      "name": "Escola Municipal Deputado Luiz Pinto",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035849",
+      "name": "Escola Municipal Henrique de Oliveira Conceicao",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33154619",
+      "name": "Escola Municipal Joao Baptista Gomes",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33036470",
+      "name": "Escola Municipal Joao Esteves",
+      "network": "municipal",
+      "stages": [
+        "eja"
+      ],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035865",
+      "name": "Escola Municipal Maria Ielpo Capobianco",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035660",
+      "name": "Escola Municipal Maria do Carmo Osorio Campos",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035725",
+      "name": "Escola Municipal Marieta Lopes Ielpo",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035873",
+      "name": "Escola Municipal Nossa Senhora Aparecida",
+      "network": "municipal",
+      "stages": [
+        "eja"
+      ],
+      "area": "urbana"
+    },
+    {
+      "inep": "33036012",
+      "name": "Escola Municipal Pedro Paulo",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33102031",
+      "name": "Escola Municipal Pingo de Mel",
+      "network": "municipal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33094179",
+      "name": "Escola Municipal Professora Regina Coeli Amorim",
+      "network": "municipal",
+      "stages": [
+        "eja"
+      ],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035938",
+      "name": "Escola Municipal Santo Antonio",
+      "network": "municipal",
+      "stages": [],
+      "area": "rural"
+    },
+    {
+      "inep": "33036071",
+      "name": "CE Alfredo Gomes",
+      "network": "estadual",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035628",
+      "name": "CE Almirante Rodrigues Silva",
+      "network": "estadual",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33036209",
+      "name": "CE Arnor Silvestre Vieira",
+      "network": "estadual",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33036004",
+      "name": "CE Barao de Juparana",
+      "network": "estadual",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035644",
+      "name": "CE Coronel Benjamin Guimaraes Brasil-africa do Sul",
+      "network": "estadual",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33036519",
+      "name": "CE Doutor Guilherme Milward",
+      "network": "estadual",
+      "stages": [
+        "eja"
+      ],
+      "area": "rural"
+    },
+    {
+      "inep": "33035679",
+      "name": "CE Doutor Oswaldo Terra",
+      "network": "estadual",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035458",
+      "name": "CE Jose Fonseca",
+      "network": "estadual",
+      "stages": [
+        "eja"
+      ],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035962",
+      "name": "CE Padre Sebastiao da Silva Pereira",
+      "network": "estadual",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035466",
+      "name": "CE Theodorico Fonseca",
+      "network": "estadual",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33145199",
+      "name": "Ceja Doutor Osvaldo da Cunha Fonseca",
+      "network": "estadual",
+      "stages": [
+        "eja"
+      ],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035407",
+      "name": "Cia Monsenhor Tomas Tejerina de Prado",
+      "network": "estadual",
+      "stages": [],
+      "area": "rural"
+    },
+    {
+      "inep": "33164223",
+      "name": "Cefet-rj - Uned Valenca",
+      "network": "federal",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035733",
+      "name": "APAE Valenca",
+      "network": "privada",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33157561",
+      "name": "Centro Educ Caminho do Saber",
+      "network": "privada",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33112134",
+      "name": "Centro Educ Passo a Passo Ltda",
+      "network": "privada",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33178291",
+      "name": "Centro Educacional Arca de Noe",
+      "network": "privada",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33196737",
+      "name": "Centro Educacional Caminho do Saber - Valenca",
+      "network": "privada",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33177538",
+      "name": "Centro Educacional Pedacinho do Ceu",
+      "network": "privada",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33035482",
+      "name": "Colegio Arcoverde",
+      "network": "privada",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33139024",
+      "name": "Colegio Laf",
+      "network": "privada",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33170355",
+      "name": "Colegio Lider",
+      "network": "privada",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33526230",
+      "name": "Educandario Nos Passos de Jesus",
+      "network": "privada",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33167311",
+      "name": "Escola Tecnica Moreira e Nery",
+      "network": "privada",
+      "stages": [],
+      "area": "urbana"
+    },
+    {
+      "inep": "33175080",
+      "name": "SENAI Valenca",
+      "network": "privada",
+      "stages": [],
+      "area": "urbana"
+    }
+  ]
+}
