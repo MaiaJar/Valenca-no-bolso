@@ -39,7 +39,11 @@ jobs:
           # certificate from the address the server's own certificate names
           # (AIA "CA Issuers") and verify against system roots plus it.
           host=download.inep.gov.br
-          openssl s_client -connect "$host:443" -servername "$host" </dev/null 2>/dev/null | openssl x509 > "$RUNNER_TEMP/leaf.pem"
+          for try in 1 2 3 4 5 6; do
+            openssl s_client -connect "$host:443" -servername "$host" </dev/null 2>/dev/null \
+              | openssl x509 > "$RUNNER_TEMP/leaf.pem" 2>/dev/null && break
+            echo "conexão recusada ($try), tentando de novo"; sleep 10
+          done
           aia=$(openssl x509 -in "$RUNNER_TEMP/leaf.pem" -noout -ext authorityInfoAccess | sed -n 's/.*CA Issuers - URI:\(.*\)/\1/p' | head -1)
           echo "Intermediário: $aia"
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/inter.crt" "$aia"
