@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, existsSync } from 'node:fs';
-import { SHORTCUTS, shortcutsFor } from '../site/src/lib/search-shortcuts.ts';
+import { ALL_SHORTCUTS as SHORTCUTS, shortcutsFor } from '../site/src/lib/search-shortcuts.ts';
 
 const first = (q: string) => shortcutsFor(q)[0]?.path;
 
@@ -27,9 +27,14 @@ test('everyday words go to the page that answers them', () => {
   assert.equal(first('exame de sangue'), '/saude/#exames');
   assert.equal(first('marcar exame'), '/telefones/#saude-central');
   assert.equal(first('posto de saúde'), '/telefones/#saude');
-  assert.equal(first('segunda via IPTU'), '/pergunte/');
+  assert.equal(first('segunda via IPTU'), '/onde-resolver/#prefeitura');
+  assert.equal(first('IPTU'), '/pergunte/');
+  assert.equal(first('tirar RG'), '/onde-resolver/#identidade');
+  assert.equal(first('título de eleitor'), '/onde-resolver/#titulo');
+  assert.equal(first('aposentadoria'), '/onde-resolver/#inss');
+  assert.equal(first('advogado de graça'), '/onde-resolver/#defensoria');
   assert.equal(first('salário prefeitura'), '/dinheiro/');
-  assert.equal(first('carteira de trabalho'), undefined);
+  assert.equal(first('carteira de trabalho'), '/onde-resolver/#trabalho');
 });
 
 test('no shortcut for words the site does not cover', () => {

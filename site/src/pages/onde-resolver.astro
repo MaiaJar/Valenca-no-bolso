@@ -1,0 +1,146 @@
+---
+/**
+ * Onde resolver (ADR 0063): the official way to get documents and services
+ * (RG, CNH, título, CPF, INSS, trabalho, Procon, Defensoria, Justiça,
+ * certidões, Prefeitura), online first. Data: data/where-to.json.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
+import raw from '../../../data/where-to.json';
+import { WhereToSchema } from '../schemas/where-to';
+import { formatDate, href } from '../lib/format';
+
+const data = WhereToSchema.parse(raw);
+const KIND = { online: 'Pela internet', telefone: 'Por telefone', presencial: 'Pessoalmente', site: 'Aqui no site' } as const;
+---
+<BaseLayout
+  title="Onde resolver"
+  description="Como tirar RG, CNH, título de eleitor, CPF e carteira de trabalho, pedir benefício do INSS, reclamar no Procon e falar com a Defensoria, em Valença (RJ)."
+>
+  <div class="container where">
+    <header class="where__head">
+      <h1 data-pagefind-weight="10">Onde resolver</h1>
+      <p class="where__lead">{data.intro}</p>
+      <nav class="where__jump" aria-label="Ir para">
+        <ul>{data.items.map((i) => <li><a href={`#${i.id}`}>{i.title}</a></li>)}</ul>
+      </nav>
+    </header>
+
+    <ul class="items">
+      {
+        data.items.map((i) => (
+          <li class="item" id={i.id}>
+            <h2>{i.title}</h2>
+            <p>{i.summary}</p>
+            <ul class="ways">
+              {i.ways.map((w) => (
+                <li>
+                  <span class="ways__kind">{KIND[w.kind]}</span>
+                  {w.url && (
+                    <a href={w.url} target="_blank" rel="noopener">
+                      <Icon name="external" size={16} /> {w.label}
+                    </a>
+                  )}
+                  {w.path && <a href={href(w.path)}>{w.label}</a>}
+                  {w.phone && (
+                    <a href={`tel:${w.phone.replace(/\D/g, '')}`}>
+                      <Icon name="phone" size={16} /> {w.label}: {w.phone}
+                    </a>
+                  )}
+                  {!w.url && !w.path && !w.phone && <span>{w.label}</span>}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="where__source">
+      Links conferidos em {formatDate(data.checkedAt)}. Os endereços das unidades ficam nos sites de cada órgão, que mostram
+      sempre o mais atual.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .where {
+    padding-block: var(--s-6) var(--s-12);
+    display: grid;
+    gap: var(--s-6);
+  }
+  .where__head {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .where__lead,
+  .where__source {
+    max-width: var(--measure);
+  }
+  .where__source {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+  }
+  .where__jump ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+  .where__jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--s-3);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+  .items {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-4);
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  }
+  .item {
+    display: grid;
+    gap: var(--s-2);
+    align-content: start;
+    padding: var(--s-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    scroll-margin-top: var(--s-6);
+  }
+  .item h2 {
+    font-size: var(--text-lg);
+  }
+  .item > p {
+    font-size: var(--text-sm);
+  }
+  .ways {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+    font-size: var(--text-sm);
+  }
+  .ways li {
+    display: grid;
+  }
+  .ways__kind {
+    font-size: var(--text-xs, 0.8rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-soft);
+  }
+  .ways a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: 44px;
+  }
+</style>

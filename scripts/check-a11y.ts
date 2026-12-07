@@ -10,7 +10,7 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 
 const BASE = 'http://localhost:4321/valenca-no-bolso';
-const PAGES = ['/', '/oportunidades/', '/oportunidades/gamecraft-valenca-2026/', '/oportunidades/concurso-professores-valenca-2026/', '/oportunidades/pss-educacao-valenca-2027/', '/privacidade/', '/sobre/', '/onibus/', '/agenda/', '/agenda/calendario/', '/boletim/', '/boletim/o-que-e/', '/farmacias/', '/busca/', '/leis/', '/telefones/', '/telefones/imprimir/', '/coleta/', '/dinheiro/', '/pergunte/', '/instalar/', '/pedir-informacao/', '/chuva/', '/chegou/', '/licitacoes/', '/contratos/', '/feriados/', '/escolas/', '/saude/', '/faculdades/', '/turismo/', '/fim-de-ano/', '/bairros/', '/bairros/cambota/', '/offline/', '/pergunte/codigo-de-posturas/', '/pergunte/codigo-de-posturas/art-18/', '/404.html'];
+const PAGES = ['/', '/oportunidades/', '/oportunidades/gamecraft-valenca-2026/', '/oportunidades/concurso-professores-valenca-2026/', '/oportunidades/pss-educacao-valenca-2027/', '/privacidade/', '/sobre/', '/onibus/', '/agenda/', '/agenda/calendario/', '/boletim/', '/boletim/o-que-e/', '/farmacias/', '/busca/', '/leis/', '/telefones/', '/telefones/imprimir/', '/coleta/', '/dinheiro/', '/pergunte/', '/instalar/', '/pedir-informacao/', '/chuva/', '/chegou/', '/licitacoes/', '/contratos/', '/feriados/', '/escolas/', '/saude/', '/faculdades/', '/turismo/', '/onde-resolver/', '/fim-de-ano/', '/bairros/', '/bairros/cambota/', '/offline/', '/pergunte/codigo-de-posturas/', '/pergunte/codigo-de-posturas/art-18/', '/404.html'];
 const shots = process.env.SCREENSHOTS;
 if (shots) await mkdir(shots, { recursive: true });
 

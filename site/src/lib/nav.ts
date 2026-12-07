@@ -42,6 +42,7 @@ export const THEMES: NavTheme[] = [
       { label: 'Telefones e endereços', path: '/telefones/', hint: 'secretarias, distritos, Guarda, Câmara' },
       { label: 'Feriados', path: '/feriados/', hint: 'nacionais, do estado e da cidade' },
       { label: 'Escolas', path: '/escolas/', hint: 'municipais, estaduais e particulares' },
+      { label: 'Onde resolver', path: '/onde-resolver/', hint: 'RG, CNH, título, CPF, INSS, Procon e Defensoria' },
     ],
   },
   {
