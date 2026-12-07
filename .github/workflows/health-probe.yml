@@ -9,14 +9,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl -sS -m 60 --list-only ftp://ftp.datasus.gov.br/cnes/ | sort | tail -8
-          curl -fsSL -m 600 https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/CNES/cnes_estabelecimentos.zip -o cnes.zip
-          unzip -o -q cnes.zip -d x
-          python3 - <<'PY'
-          import csv, collections
-          rows = [r for r in csv.DictReader(open('x/cnes_estabelecimentos.csv', encoding='latin-1'), delimiter=';') if r['CO_IBGE'] == '330610']
-          print(len(rows))
-          print(collections.Counter(r['TP_UNIDADE'] for r in rows))
-          for r in sorted(rows, key=lambda r: (int(r['TP_UNIDADE'] or 0), r['NO_FANTASIA'])):
-              print('|'.join([r['TP_UNIDADE'], r['NO_FANTASIA'][:45], r['DS_ESFERA_ADMINISTRATIVA'][:10], r['CO_NATUREZA_JUR'], r['NO_BAIRRO'][:18], r['NU_TELEFONE'], r['CO_TURNO_ATENDIMENTO'], r['ST_ATEND_AMBULATORIAL'], r.get('CO_MOTIVO_DESAB','')]))
-          PY
+          curl -sS -m 60 --list-only ftp://ftp.datasus.gov.br/cnes/ | grep -i base | sort | tail -4
+          f=$(curl -sS -m 60 --list-only ftp://ftp.datasus.gov.br/cnes/ | grep -i "^BASE_DE_DADOS_CNES_" | sort | tail -1)
+          echo "LATEST $f"
+          curl -sSI -m 60 "ftp://ftp.datasus.gov.br/cnes/$f" | head -5
+          time curl -fsS -m 1500 "ftp://ftp.datasus.gov.br/cnes/$f" -o base.zip
+          ls -l base.zip
+          unzip -l base.zip | grep -i "estabelecimento\|tbTipoUnidade" | head
+          t=$(unzip -Z1 base.zip | grep -i "^tbEstabelecimento" | head -1)
+          unzip -p base.zip "$t" | head -1 | iconv -f latin1 -t utf8
+          unzip -p base.zip "$t" | iconv -f latin1 -t utf8 | grep -c '"330610"' || true
+          unzip -p base.zip "$t" | iconv -f latin1 -t utf8 | grep '"330610"' | grep -i "UPA\|PRONTO\|CORONEL CARDOSO" | head -5
