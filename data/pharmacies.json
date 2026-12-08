@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "label": "Cadastro Nacional da Pessoa Jurídica (Receita Federal), base de 11/2026",
+    "url": "https://dados.gov.br/dados/conjuntos-dados/cadastro-nacional-da-pessoa-juridica---cnpj",
+    "fileUrl": "https://arquivos.receitafederal.gov.br/index.php/s/YggdBLfdninEJX9",
+    "month": "2026-11",
+    "checkedAt": "2026-12-07"
+  },
+  "pharmacies": [
+    {
+      "name": "Benfica",
+      "kind": "Farmácia e drogaria",
+      "address": "Avenida Nilo Peçanha, 265 - Loja B",
+      "neighbourhood": "Centro",
+      "phone": "(24) 2453-4614"
+    },
+    {
+      "name": "Droga Mais",
+      "kind": "Farmácia e drogaria",
+      "address": "Rua dos Mineiros, 42",
+      "neighbourhood": "Centro"
+    },
+    {
+      "name": "Drogaria Benfica",
+      "kind": "Farmácia e drogaria",
+      "address": "Avenida Nilo Peçanha, 199 - 203 209",
+      "neighbourhood": "Centro",
+      "phone": "(24) 2453-4614"
+    },
+    {
+      "name": "Drogaria Jardim de Baixo",
+      "kind": "Farmácia e drogaria",
+      "address": "Rua Visconde de Ipiabas, 20 - Loja A",
+      "neighbourhood": "Centro"
+    },
+    {
+      "name": "Drogaria Mega Farma",
+      "kind": "Farmácia e drogaria",
+      "address": "Praça Dr. Paulo de Frontin, 249",
+      "neighbourhood": "Centro",
+      "phone": "(24) 2453-4707"
+    },
+    {
+      "name": "Drogaria Moderna",
+      "kind": "Farmácia e drogaria",
+      "address": "Avenida dos Mineiros, 7 e 11 - Anexos",
+      "neighbourhood": "Centro"
+    },
+    {
+      "name": "Drogaria Pacheco",
+      "kind": "Farmácia e drogaria",
+      "address": "Avenida Nilo Peçanha, 166 - Loja",
+      "neighbourhood": "Centro"
+    },
+    {
+      "name": "Drogaria São Rafael",
+      "kind": "Farmácia e drogaria",
+      "address": "Rua dos Mineiros, 16 - Loja B",
+      "neighbourhood": "Centro",
+      "phone": "(24) 2452-1127"
+    },
+    {
+      "name": "Drogaria Tamoio",
+      "kind": "Farmácia e drogaria",
+      "address": "Avenida Nilo Peçanha, 319 - Loja A",
+      "neighbourhood": "Centro"
+    },
+    {
+      "name": "Farmácia São José",
+      "kind": "Farmácia e drogaria",
+      "address": "Rua dos Mineiros, 51",
+      "neighbourhood": "Centro"
+    },
+    {
+      "name": "Gaia Farmácia de Manipulação",
+      "kind": "Farmácia de manipulação",
+      "address": "Avenida Nilo Peçanha, 284",
+      "neighbourhood": "Centro",
+      "phone": "(24) 2453-8740"
+    },
+    {
+      "name": "Gaia Homeopatia",
+      "kind": "Farmácia de manipulação",
+      "address": "Rua XV de Novembro esquina com Visconde de Ipiabas, 131",
+      "neighbourhood": "Centro",
+      "phone": "(24) 2453-4302"
+    },
+    {
+      "name": "Macadamia Farmácia de Manipulação",
+      "kind": "Farmácia de manipulação",
+      "address": "Rua Padre Luna, 30 - Loja B",
+      "neighbourhood": "Centro",
+      "phone": "(24) 2453-3941"
+    },
+    {
+      "name": "Novafarma",
+      "kind": "Farmácia e drogaria",
+      "address": "Avenida Nilo Peçanha, 380 - Loja A",
+      "neighbourhood": "Centro",
+      "phone": "(24) 2453-4707"
+    },
+    {
+      "name": "Drogamais",
+      "kind": "Farmácia e drogaria",
+      "address": "Rua Nilo Peçanha, 201",
+      "neighbourhood": "Barão de Juparanã"
+    },
+    {
+      "name": "Drogaria Bem Estar",
+      "kind": "Farmácia e drogaria",
+      "address": "Rua Barão de Juparanã, 20 - Loja A",
+      "neighbourhood": "Barão de Juparanã",
+      "phone": "(24) 2452-4354"
+    },
+    {
+      "name": "Farmácia Volpi",
+      "kind": "Farmácia e drogaria",
+      "address": "Rua do Barroso esquina com Avenida Geraldo de Lima Bastos, 573 - C",
+      "neighbourhood": "Barroso",
+      "phone": "(24) 2452-2727"
+    },
+    {
+      "name": "Pontofarma",
+      "kind": "Farmácia e drogaria",
+      "address": "Rua Nossa Sra. Aparecida, 2012 - A",
+      "neighbourhood": "Chacrinha",
+      "phone": "(24) 2453-4707"
+    },
+    {
+      "name": "Farmácia Conservatória",
+      "kind": "Farmácia e drogaria",
+      "address": "Rua Oswaldo Fonseca, 15",
+      "neighbourhood": "Conservatória",
+      "phone": "(24) 2457-1157"
+    },
+    {
+      "name": "Farmácia Nova do Murilo",
+      "kind": "Farmácia e drogaria",
+      "address": "Rua São Pedro, 75 - Loja C",
+      "neighbourhood": "Parapeúna"
+    },
+    {
+      "name": "Farmácia Rio Minas",
+      "kind": "Farmácia e drogaria",
+      "address": "Praça Álvaro de Oliveira, 221 - Loja A",
+      "neighbourhood": "Parapeúna",
+      "phone": "(24) 2452-1105"
+    },
+    {
+      "name": "Hm Farma",
+      "kind": "Farmácia e drogaria",
+      "address": "Rua Deputado Ismar Tavares, 78 - A",
+      "neighbourhood": "Santa Isabel do Rio Preto",
+      "phone": "(24) 2457-1242"
+    }
+  ]
+}

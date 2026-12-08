@@ -33,3 +33,10 @@ def test_keeps_active_pharmacies_of_valenca_only():
     assert out[1]["kind"] == "Farmácia de manipulação"
     assert out[2]["neighbourhood"] == "Santa Isabel do Rio Preto" and out[2]["phone"] == "(24) 2457-1143"
     assert "@" not in repr(out)
+
+
+def test_tidy_names_and_addresses():
+    assert ph.tidy("Praca DR. Paulo de Frontin, 249 - Loja a") == "Praça Dr. Paulo de Frontin, 249 - Loja A"
+    assert ph.tidy("Rua do Barroso C/AV. Geraldo") == "Rua do Barroso esquina com Avenida Geraldo"
+    out = ph.from_rows([est("FARMACIA VOLPI - ONDE O PRECO E COMPRIMIDO")], CODES)
+    assert out[0]["name"] == "Farmácia Volpi"

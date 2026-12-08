@@ -15,8 +15,6 @@ on:
         required: false
   schedule:
     - cron: '41 10 22 * *'
-  push:
-    branches: [farmacias]
 
 permissions:
   contents: write
@@ -55,17 +53,11 @@ jobs:
       - name: Keep the pharmacies of Valença
         working-directory: pipelines/boletim
         run: uv run python -m boletim.cli pharmacies --month "$MONTH" --municipios "$RUNNER_TEMP/Municipios.zip" "$RUNNER_TEMP"/Estabelecimentos*.zip | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Show the result (bootstrap)
-        if: github.event_name == 'push'
-        run: cat data/pharmacies.json
       - uses: actions/setup-node@v4
-        if: github.event_name != 'push'
         with: { node-version-file: .nvmrc, cache: npm }
       - name: Check the data contract
-        if: github.event_name != 'push'
         run: npm ci && npm run validate
       - name: Commit for review
-        if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

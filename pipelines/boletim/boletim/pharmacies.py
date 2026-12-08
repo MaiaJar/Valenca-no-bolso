@@ -60,12 +60,24 @@ def neighbourhood(raw: str) -> str | None:
     return name or None
 
 
+FIXES = [(r"\bPecanha\b", "Peçanha"), (r"\bManipulacao\b", "Manipulação"), (r"\bPreco\b", "Preço"),
+         (r"\bDR\.", "Dr."), (r"\bSRA\.", "Sra."), (r"\bXv\b", "XV"), (r"\bC/\s*", "esquina com "),
+         (r"\bAV\.", "Avenida "), (r"(\d) E (\d)", r"\1 e \2"), (r"\bPraca\b", "Praça"), (r"\bAlvaro\b", "Álvaro"),
+         (r"\bLoja ([a-z])\b", lambda m: f"Loja {m.group(1).upper()}"), (r"\s+", " ")]
+
+
+def tidy(text: str) -> str:
+    for pattern, repl in FIXES:
+        text = re.sub(pattern, repl, text)
+    return text.strip()
+
+
 def pharmacy(row: list[str], codes: set[str]) -> dict | None:
     if len(row) <= TEL2 or row[UF].strip() != "RJ" or row[MUNICIPIO].strip() not in codes:
         return None
     if row[SITUACAO].strip() != "02" or (kind := KINDS.get(row[CNAE].strip())) is None:
         return None
-    name = nice(row[FANTASIA])
+    name = tidy(nice(row[FANTASIA])).split(" - ")[0]  # "Farmácia Volpi - Onde o Preço..." keeps the name
     if not name:
         return None
     data: dict = {"name": name, "kind": kind}
@@ -74,7 +86,7 @@ def pharmacy(row: list[str], codes: set[str]) -> dict | None:
         number = re.sub(r"\s+", " ", row[NUMERO].strip())
         address = street + (f", {number}" if number and number.upper() not in {"S/N", "SN", "0"} else ", s/n")
         extra = nice(row[COMPLEMENTO])
-        data["address"] = address + (f" - {extra}" if extra else "")
+        data["address"] = tidy(address + (f" - {extra}" if extra else ""))
     if bairro := neighbourhood(row[BAIRRO]):
         data["neighbourhood"] = bairro
     for ddd, tel in ((DDD1, TEL1), (DDD2, TEL2)):
