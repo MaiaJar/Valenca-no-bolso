@@ -6,5 +6,7 @@
   "otherUrls": [],
   "pages": 60,
   "readAt": "2026-12-04",
-  "acts": []
+  "acts": [],
+  "summarizedAt": "2026-12-08",
+  "summaryModel": "gemini-flash-lite-latest"
 }

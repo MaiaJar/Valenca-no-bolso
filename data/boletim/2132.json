@@ -62,14 +62,18 @@
       "page": 4,
       "kind": "selection",
       "title": "PÓS-CONVOCAÇÃO N.º 005/SMAEES/2026 AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Prefeitura convocou dois candidatos aprovados no cargo de auxiliar de serviços diversos e gerais. Os convocados ocupam a sexta e a sétima colocação.",
+      "topic": "administracao"
     },
     {
       "id": "2132-008",
       "page": 4,
       "kind": "notice",
       "title": "EDITAL Nº 002/PMV/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o Edital número 002/PMV/2026 pela Prefeitura.",
+      "topic": "administracao"
     },
     {
       "id": "2132-009",
@@ -83,14 +87,18 @@
       "page": 4,
       "kind": "notice",
       "title": "EDITAL Nº 002/PMV/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o Edital número 002/PMV/2026 pela Prefeitura.",
+      "topic": "administracao"
     },
     {
       "id": "2132-011",
       "page": 4,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 006/SMAEES/2026 DA CONVOCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação exige que candidatos apresentem documentos originais e cópias, como comprovante de residência e certidões, sob pena de eliminação.",
+      "topic": "administracao"
     },
     {
       "id": "2132-012",
@@ -168,7 +176,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 195, DE 11 DE AGOSTO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 38.000,00 para despesas com benefícios eventuais, utilizando recursos de anulação de outras dotações do orçamento vigente.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2132-023",
@@ -176,7 +186,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 196, DE 11 DE AGOSTO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas.",
+      "summary": "Este decreto abre um crédito especial no valor de R$ 120.000,00 para atender a despesas específicas. O recurso é proveniente da anulação de dotações do orçamento em vigor.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2132-024",
@@ -184,7 +196,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 197, DE 11 DE AGOSTO DE 2026",
       "section": "DECRETOS",
-      "subject": "TORNA SEM EFEITO O DECRETO MUNICIPAL Nº 167, DE 9 DE JULHO DE 2026, QUE DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR POR EXCESSO DE."
+      "subject": "TORNA SEM EFEITO O DECRETO MUNICIPAL Nº 167, DE 9 DE JULHO DE 2026, QUE DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR POR EXCESSO DE.",
+      "summary": "Este decreto torna sem efeito a abertura de crédito adicional suplementar feita pelo decreto anterior. A medida anula o ato de julho de 2026.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2132-025",
@@ -192,7 +206,11 @@
       "kind": "decree",
       "title": "DECRETO Nº 198, DE 11 DE AGOSTO DE 2026",
       "section": "DECRETOS",
-      "subject": "TORNA SEM EFEITO O DECRETO MUNICIPAL Nº 180, DE 21 DE JULHO DE 2026, QUE DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR POR EXCESSO DE ARRECADAÇÃO.” ARRECADAÇÃO."
+      "subject": "TORNA SEM EFEITO O DECRETO MUNICIPAL Nº 180, DE 21 DE JULHO DE 2026, QUE DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR POR EXCESSO DE ARRECADAÇÃO.” ARRECADAÇÃO.",
+      "summary": "Este decreto torna sem efeito os decretos municipais anteriores que tratavam da abertura de créditos adicionais suplementares devido a erros formais nas informações dos processos. A medida cancela os valores de R$ 110.980,88 e R$ 3.385.993,65.",
+      "topic": "financas-e-orcamento"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-08",
+  "summaryModel": "gemini-flash-lite-latest"
 }

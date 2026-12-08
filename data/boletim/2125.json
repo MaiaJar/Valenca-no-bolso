@@ -106,14 +106,18 @@
       "kind": "decree",
       "title": "DECRETO Nº 187, DE 29 DE JULHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 500.000,00 para reformas e manutenção de próprios municipais. O recurso vem da anulação de dotações destinadas à construção, ampliação e reforma de escolas.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2125-015",
       "page": 9,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação de processo seletivo chama candidatos aos cargos de professor e auxiliar de serviços educacionais para comparecerem no dia 31 de julho de 2026, às 9h30, na Secretaria Municipal de Educação. Os convocados devem apresentar documentos obrigatórios sob pena de eliminação.",
+      "topic": "educacao"
     },
     {
       "id": "2125-016",
@@ -122,5 +126,7 @@
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
       "section": "PROCESSOS SELETIVOS"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-08",
+  "summaryModel": "gemini-flash-lite-latest"
 }

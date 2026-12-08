@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "edition": 2073,
+  "date": "2026-04-08",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2073.pdf",
+  "otherUrls": [],
+  "pages": 12,
+  "readAt": "2026-12-08",
+  "acts": [
+    {
+      "id": "2073-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE DECISÃO ADMINISTRATIVA",
+      "section": "ATOS DO PODER EXECUTIVO"
+    },
+    {
+      "id": "2073-002",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de itens para monitoramento de glicose de pacientes em tratamento de Diabetes Mellitus, assistidos pelo Município de Valença – RJ, por meio do Centro Assistencial e de Mandado por vias administrativas e judiciais."
+    },
+    {
+      "id": "2073-003",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO ADITIVO AO CONTRATO Nº 079/2025",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ACRÉSCIMO QUANTITATIVO DE 25% (VINTE E CINCO POR CENTO) AO CONTRATO ADMINISTRATIVO Nº 079/2025, QUE TEM POR OBJETO A PRESTAÇÃO DE SERVIÇOS DE MANUTENÇÃO PREVENTIVA E CORRETIVA DE VEÍCULOS E MÁQUINAS PERTENCENTES À FROTA DA SECRETARIA MUNICIPAL DE SERVIÇOS PÚBLICOS, COM FORNECIMENTO DE PEÇAS E…",
+      "amountBRL": 190516.0
+    },
+    {
+      "id": "2073-004",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO ADITIVO -RENOVAÇÃO DE LOCAÇÃO DE IMÓVEL",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "TERMO ADITIVO DE RENOVAÇÃO CONTRATO LOCAÇÃO DO IMÓVEL SITO À RUA COMENDADOR ANTÔNIO JANNUZI, Nº 115, BAIRRO BELO HORIZONTE, NESTA CIDADE, DESTINADO AO FUNCIONAMENTO DO ARQUIVO DA SECRETARIA MUNICIPAL DE SAÚDE",
+      "amountBRL": 4168.84
+    },
+    {
+      "id": "2073-005",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO ADITIVO AO CONTRATO Nº 087/2025",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ACRÉSCIMO QUANTITATIVO DE 25% (VINTE E CINCO POR CENTO) SOBRE O VALOR INICIAL ATUALIZADO DO CONTRATO Nº 087/2025, CUJA VIGÊNCIA ENCONTRA-SE PRORROGADA POR MEIO DO CONTRATO Nº 007/2025/SMSP, REFERENTE À PRESTAÇÃO DE SERVIÇOS DE ENGENHARIA ESPECIALIZADA EM LIMPEZA URBANA, COMPREENDENDO ROÇAGEM…",
+      "amountBRL": 1292812.33
+    },
+    {
+      "id": "2073-006",
+      "page": 4,
+      "kind": "correction",
+      "title": "ERRATA",
+      "section": "PORTARIAS",
+      "subject": "Errata para corrigir erro material na Portaria nº. 148, de 12 de fevereiro de 2026, publicada no Boletim Oficial Edição Nº. 2072, datado de 06/04/2026, página 50. ONDE SE LÊ: NOMEAR, a partir do dia 2 de março de 2026."
+    },
+    {
+      "id": "2073-007",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 148, DE 12 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2073-008",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 213, DE 16 DE MARÇO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2073-009",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 230, DE 23 DE MARÇO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2073-010",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 263, DE 6 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2073-011",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 264, DE 6 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2073-012",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 265, DE 6 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2073-013",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 266, DE 6 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2073-014",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 267, DE 6 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2073-015",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 268, DE 6 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2073-016",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV, Nº. 269, DE 6 ABRIL DE 2026.",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2073-017",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 270, DE 7 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2073-018",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 271, DE 7 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2073-019",
+      "page": 8,
+      "kind": "decree",
+      "title": "DECRETO Nº 79, DE 7 DE ABRIL DE 2026",
+      "section": "DECRETOS",
+      "subject": "DISPÕE SOBRE TRANSFERÊNCIA DE PERMISSÃO DE USO PARA EXPLORAÇÃO DO SERVIÇO DE TÁXI NO MUNICÍPIO DE VALENÇA, E DÁ OUTRAS PROVIDÊNCIAS CORRELATAS."
+    },
+    {
+      "id": "2073-020",
+      "page": 8,
+      "kind": "decree",
+      "title": "DECRETO Nº 80, DE 7 DE ABRIL DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2073-021",
+      "page": 9,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA SOCIAL",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2073-022",
+      "page": 9,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2073-023",
+      "page": 11,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    }
+  ]
+}

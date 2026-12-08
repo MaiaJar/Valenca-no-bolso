@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "edition": 2078,
+  "date": "2026-04-17",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2078.pdf",
+  "otherUrls": [],
+  "pages": 18,
+  "readAt": "2026-12-08",
+  "acts": [
+    {
+      "id": "2078-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais - pela Secretaria de Cultura e Turismo.",
+      "amountBRL": 3500.0
+    },
+    {
+      "id": "2078-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO RETIFICADOR DE PUBLICAÇÃO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO A PRORROGAÇÃO DO PRAZO DE VIGÊNCIA DO CONTRATO n° 175/2021, RELATIVO À PRESTAÇÃO DE SERVIÇOS CONTÍNUOS E ESPECIALIZADOS EM SOLUÇÃO DE TECNOLOGIA DA INFORMAÇÃO - TI INTEGRADA PARA GESTÃO PÚBLICA – ATENÇÃO PRIMÁRIA, ATRAVÉS DE SOFTWARES PARA IMPLANTAÇÃO DE AUTOMAÇÃO…",
+      "amountBRL": 216450.0
+    },
+    {
+      "id": "2078-003",
+      "page": 3,
+      "kind": "procurement",
+      "title": "EXTRATO DE DISPENSA ELETRÔNICA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada para prestação de serviço de seguro veicular, visando a cobertura de veículo pertencente à Secretaria Municipal de Saúde.",
+      "amountBRL": 6690.46
+    },
+    {
+      "id": "2078-004",
+      "page": 4,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO LICENÇAS AMBIENTAIS",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada para realização de exames de ressonância, angiotomografia, holter e exames de PAFF."
+    },
+    {
+      "id": "2078-005",
+      "page": 4,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de serviços de rádio destinados a atender as necessidades da Assessoria de Comunicação, especialmente para a veiculação de informações de interesse público relativas às ações, programas, obras, serviços e demais atividades desenvolvidas pela Prefeitura Municipal de Valença."
+    },
+    {
+      "id": "2078-006",
+      "page": 4,
+      "kind": "correction",
+      "title": "ERRATA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Trata-se de erro material na área reservada às LICENÇAS AMBIENTAIS , publicada no Boletim Oficial edição nº 2046, do dia 09/02/2026, página 3. ONDE SE LÊ: “ L.O. nº 013/2025 a São Fernando Indústria de Alimentos LTDA – CNPJ nº"
+    },
+    {
+      "id": "2078-007",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 291, DE 15 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2078-008",
+      "page": 4,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "PORTARIAS",
+      "subject": "Contratação de empresa especializada para realização de procedimentos urológicos."
+    },
+    {
+      "id": "2078-009",
+      "page": 7,
+      "kind": "decree",
+      "title": "DECRETO Nº 84, DE 9 DE ABRIL DE 2026",
+      "section": "DECRETOS",
+      "subject": "APROVA O REGIMENTO INTERNO DA OUVIDORIA DA GUARDA MUNICIPAL DE VALENÇA."
+    },
+    {
+      "id": "2078-010",
+      "page": 9,
+      "kind": "decree",
+      "title": "DECRETO Nº 93, DE 17 DE ABRIL DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2078-011",
+      "page": 9,
+      "kind": "procurement",
+      "title": "EXTRATO DE INEXIGIBILIDADE DE LICITAÇÃO EXTRATO DE INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Revisão do veículo de placa TTF0G37/RJ, pertencentes Objeto: Revisão do veículo de placa SRA5G74RJ, pertencente a frota oficial da Câmara Municipal de Valença. a frota oficial da Câmara Municipal de Valença.",
+      "amountBRL": 644.0
+    },
+    {
+      "id": "2078-012",
+      "page": 10,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    }
+  ]
+}
