@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "edition": 2077,
+  "date": "2026-04-16",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2077.pdf",
+  "otherUrls": [],
+  "pages": 17,
+  "readAt": "2026-12-08",
+  "acts": [
+    {
+      "id": "2077-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO ADITIVO AO CONTRATO Nº 075/2025",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O presente termo aditivo tem por objeto a prorrogação do prazo contratual por mais 12 meses, com vigência de 16/04/2026 a 15/04/2027."
+    },
+    {
+      "id": "2077-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "REPASSE DE RECURSOS ORIUNDOS DA PORTARIA GM/MS N° 10.414 DE 23 DE MARÇO DE 2026, DESTINADOS A ASSISTÊNCIA FINANCEIRA COMPLEMANTAR DA UNIÃO DESTINADA AO CUMPRIMENTO DO PISO SALARIAL NACIONAL DE ENFERMEIROS TÉCNICOS E AUXILIARES DE ENFERMAGEM E PARTEIRAS.",
+      "amountBRL": 2843.0
+    },
+    {
+      "id": "2077-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO ADITIVO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO A PRORROGAÇÃO DO PRAZO DE VIGÊNCIA DO CONTRATO n° 175/2021, RELATIVO À PRESTAÇÃO DE SERVIÇOS CONTÍNUOS E ESPECIALIZADOS EM SOLUÇÃO DE TECNOLOGIA DA INFORMAÇÃO - TI INTEGRADA PARA GESTÃO PÚBLICA – ATENÇÃO PRIMÁRIA, ATRAVÉS DE SOFTWARES PARA IMPLANTAÇÃO DE AUTOMAÇÃO…",
+      "amountBRL": 216450.0
+    },
+    {
+      "id": "2077-004",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "A aquisição de fórmulas alimentares e suplementos tem como objetivo atender pacientes hipossuficientes e cumprir demandas judiciais, assegurando a continuidade do tratamento nutricional de pessoas com patologias que exigem suporte alimentar específico ou suplementação especializada."
+    },
+    {
+      "id": "2077-005",
+      "page": 3,
+      "kind": "procurement",
+      "title": "EXTRATO DE TERMO DE CONTRATO DE ADESÃO A ATA DE REGISTRO DE PREÇOS DO CONSÓRCIO REGIONAL DE SANEAMENTO BÁSICO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de serviços de instalação e manutenção de ares condicionados, serviços de manutenção de refrigeradores, bebedouros e freezers e, locação de ares condicionados.",
+      "amountBRL": 1065705.0
+    },
+    {
+      "id": "2077-006",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 287, DE 14 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2077-007",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 290, DE 15 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2077-008",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 293, DE 15 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2077-009",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 292, DE 15 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2077-010",
+      "page": 5,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO ADITIVO",
+      "section": "PORTARIAS",
+      "subject": "Prestação de Serviços de Consultoria de Investimentos."
+    },
+    {
+      "id": "2077-011",
+      "page": 5,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO ADITIVO",
+      "section": "PORTARIAS",
+      "subject": "Prorrogação da vigência do Contrato nº 02/2022 por mais 12 (doze) meses, pelo período de 01/04/2026 a Art. 5 º. Esta Portaria entra em vigor na data de sua 31/03/2027, sem reajuste para o período.",
+      "amountBRL": 50901.84
+    },
+    {
+      "id": "2077-012",
+      "page": 6,
+      "kind": "decree",
+      "title": "DECRETO Nº 91, DE 15 DE ABRIL DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2077-013",
+      "page": 7,
+      "kind": "correction",
+      "title": "ERRATA À LEI ORÇAMENTÁRIA ANUAL – EXERCÍCIO 2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Considerando equívoco ocorrido na elaboração e publicação da Lei Orçamentária Anual para o exercício de 2026 - Lei 3.855 de 2025, especificamente no Projeto/Atividade 2437 – Fiscalização do Transporte Escolar e Coletivo na Zona"
+    },
+    {
+      "id": "2077-014",
+      "page": 7,
+      "kind": "law",
+      "title": "LEI N.º 3.913/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Institui e dispõe sobre o Programa Escola Forte – PEF nas unidades escolares e instituições educacionais do município de Valença/RJ, e dá outras providências."
+    }
+  ]
+}

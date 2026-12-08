@@ -139,7 +139,11 @@
       "kind": "decree",
       "title": "DECRETO Nº 170, DE 13 DE JULHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 51.000,00 para reforçar programas de alimentação escolar. Os recursos vêm da anulação de outras dotações do orçamento em vigor.",
+      "topic": "educacao"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-08",
+  "summaryModel": "gemini-flash-lite-latest"
 }

@@ -251,28 +251,36 @@
       "page": 9,
       "kind": "notice",
       "title": "EDITAL Nº 001/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o edital número 001/PMV/2025 pela Prefeitura de Valença sem informações detalhadas no texto disponível.",
+      "topic": "administracao"
     },
     {
       "id": "2118-033",
       "page": 9,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 043/SME/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação chama candidatos aprovados em cargos da educação para comparecerem no dia 17 de julho de 2026, a partir das 9h30, na Secretaria Municipal de Educação. O não comparecimento e a falta de apresentação dos documentos obrigatórios resultarão na eliminação do candidato.",
+      "topic": "educacao"
     },
     {
       "id": "2118-034",
       "page": 10,
       "kind": "notice",
       "title": "EDITAL Nº 001/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o edital número 001/PMV/2025 pela Prefeitura de Valença sem informações detalhadas no texto disponível.",
+      "topic": "administracao"
     },
     {
       "id": "2118-035",
       "page": 10,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 043/PMV/2026 DA CONVOCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação exige a apresentação de documentos pessoais, diplomas e declarações para evitar a eliminação do processo.",
+      "topic": "administracao"
     },
     {
       "id": "2118-036",
@@ -328,5 +336,7 @@
       "section": "COMPRAS E LICITAÇÕES",
       "amountBRL": 63119.5
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-08",
+  "summaryModel": "gemini-flash-lite-latest"
 }

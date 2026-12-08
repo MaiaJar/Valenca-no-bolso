@@ -227,7 +227,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 190, DE 4 DE AGOSTO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 1.700.000,00 para atender a despesas com bolsas de estudo, encargos e a Secretaria de Serviços Públicos. Os recursos são obtidos por meio de anulação de dotações do orçamento em vigor.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2128-029",
@@ -235,7 +237,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 191, DE 5 DE AGOSTO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 150.000,00 para a manutenção da Câmara Municipal, utilizando recursos de anulação de dotações do orçamento em vigor.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2128-030",
@@ -257,14 +261,18 @@
       "page": 13,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Secretaria Municipal de Educação convoca candidatos classificados do processo seletivo para apresentação de documentos no dia 07 de agosto de 2026. O não comparecimento resultará na eliminação do candidato.",
+      "topic": "educacao"
     },
     {
       "id": "2128-033",
       "page": 14,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Secretaria Municipal de Educação convoca candidatos do processo seletivo para a apresentação de documentos originais e cópias. A não apresentação implica em eliminação sumária.",
+      "topic": "educacao"
     },
     {
       "id": "2128-034",
@@ -278,7 +286,9 @@
       "page": 14,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Secretaria Municipal de Educação convoca candidatos aprovados em processo seletivo para a apresentação de documentos pessoais e comprovantes de escolaridade. O não comparecimento com os originais e cópias exigidos resulta na eliminação sumária do concurso.",
+      "topic": "educacao"
     },
     {
       "id": "2128-036",
@@ -287,5 +297,7 @@
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
       "section": "PROCESSOS SELETIVOS"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-08",
+  "summaryModel": "gemini-flash-lite-latest"
 }
