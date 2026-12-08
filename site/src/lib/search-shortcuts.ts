@@ -128,7 +128,7 @@ export const SHORTCUTS: Shortcut[] = [
     path: '/farmacias/',
     title: 'Farmácia de plantão',
     hint: 'qual farmácia está aberta hoje à noite, domingo e feriado',
-    words: ['farmacia', 'drogaria', 'remedio', 'plantao'],
+    words: ['farmacia', 'drogaria', 'remedio', 'plantao', 'manipulacao', 'homeopatia', 'farmacia de manipulacao'],
   },
   {
     path: '/onibus/',

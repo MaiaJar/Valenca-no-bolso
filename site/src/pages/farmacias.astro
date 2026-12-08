@@ -11,7 +11,10 @@ import raw from '../../../data/pharmacy-duty.json';
 import { PharmacyDutySchema } from '../schemas/pharmacy-duty';
 import { dutyOn, pharmacyName, datesFrom, type Duty } from '../lib/pharmacy';
 import { todayInValenca } from '../lib/dates';
-import { formatDate } from '../lib/format';
+import { formatDate, href, mapUrl } from '../lib/format';
+import { telHref } from '../lib/schools';
+import allRaw from '../../../data/pharmacies.json';
+import { PharmaciesSchema } from '../schemas/pharmacies';
 import WhatsAppLink from '../components/common/WhatsAppLink.astro';
 
 const data = PharmacyDutySchema.parse(raw);
@@ -21,6 +24,13 @@ const WEEKDAYS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', '
 const MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const weekday = (iso: string) => WEEKDAYS[new Date(`${iso}T12:00:00Z`).getUTCDay()];
 const label = (iso: string) => `${weekday(iso)}, ${formatDate(iso).slice(0, 5)}`;
+// All pharmacies of Valença (ADR 0065), grouped by neighbourhood.
+const all = PharmaciesSchema.parse(allRaw);
+const byPlace = new Map<string, typeof all.pharmacies>();
+for (const p of all.pharmacies) {
+  const key = p.neighbourhood ?? 'Sem bairro informado';
+  byPlace.set(key, [...(byPlace.get(key) ?? []), p]);
+}
 const names = (ids: string[]) => ids.map((i) => pharmacyName(data, i)).join(', ').replace(/, ([^,]*)$/, ' e $1');
 const upcoming = datesFrom(data, today).map((d) => dutyOn(data, d));
 const byMonth = new Map<string, Duty[]>();
@@ -128,6 +138,46 @@ const shareText = (when: string, d: typeof todayDuty) =>
       )
     }
 
+    <section aria-labelledby="todas" class="pharmacy__section">
+      <h2 id="todas">
+        Todas as farmácias de Valença <span class="pharmacy__count">({all.pharmacies.length})</span>
+      </h2>
+      <p class="pharmacy__small">
+        Farmácias com cadastro ativo na Receita Federal, por bairro e distrito. O horário de cada uma não está no cadastro:
+        ligue ou veja no mapa.
+      </p>
+      {
+        [...byPlace.entries()].map(([place, items]) => (
+          <>
+            <h3 class="pharmacy__place">{place}</h3>
+            <ul class="pharmacy__all">
+              {items.map((p) => (
+                <li class="pharmacy__card">
+                  <h4>{p.name}</h4>
+                  {p.kind !== 'Farmácia e drogaria' && <p class="pharmacy__kind">{p.kind}</p>}
+                  {p.address && <p>{p.address}</p>}
+                  <p class="pharmacy__links">
+                    {p.phone && (
+                      <a href={telHref(p.phone)}>
+                        <Icon name="phone" size={16} /> {p.phone}
+                      </a>
+                    )}
+                    <a href={mapUrl(p.address ? `${p.name}, ${p.address}` : p.name, 'Valença', 'RJ')} target="_blank" rel="noopener">
+                      <Icon name="external" size={16} /> Ver no mapa
+                    </a>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </>
+        ))
+      }
+      <p class="pharmacy__small">
+        Fonte: <a href={all.source.url} rel="noopener">{all.source.label}</a>, conferida em {formatDate(all.source.checkedAt)}.
+        Remédio de graça pelo SUS: veja a <a href={href('/saude/#pelo-sus')}>página de Saúde</a>.
+      </p>
+    </section>
+
     <section aria-labelledby="dicas" class="pharmacy__section">
       <h2 id="dicas">Antes de sair de casa</h2>
       <ul class="pharmacy__list">
@@ -177,6 +227,50 @@ const shareText = (when: string, d: typeof todayDuty) =>
 </script>
 
 <style>
+  .pharmacy__count {
+    font-weight: normal;
+    color: var(--color-ink-soft);
+  }
+  .pharmacy__place {
+    margin-top: var(--s-4);
+    font-size: var(--text-md);
+  }
+  .pharmacy__all {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-3);
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  }
+  .pharmacy__card {
+    display: grid;
+    gap: var(--s-1);
+    align-content: start;
+    padding: var(--s-3) var(--s-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+  }
+  .pharmacy__card > * {
+    margin: 0;
+  }
+  .pharmacy__card h4 {
+    font-size: var(--text-md);
+  }
+  .pharmacy__kind {
+    color: var(--color-ink-soft);
+  }
+  .pharmacy__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-4);
+  }
+  .pharmacy__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: 44px;
+  }
   .pharmacy {
     display: grid;
     gap: var(--s-12);
