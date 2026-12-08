@@ -4,21 +4,8 @@
     "label": "Portal Nacional de Contratações Públicas (PNCP)",
     "url": "https://pncp.gov.br/app/editais?status=recebendo_proposta&municipios=3306107"
   },
-  "checkedOn": "2026-12-07",
+  "checkedOn": "2026-12-08",
   "tenders": [
-    {
-      "id": "29076130000190-1-000387/2026",
-      "buyer": "Prefeitura de Valença",
-      "modality": "Pregão - Eletrônico",
-      "object": "Aquisição de insumos, equipamentos e medicamentos voltados ao cuidado com o paciente, bem como de materiais de expediente para atender o Programa em Casa, através do Serviço de Atendimento Domiciliar - SAD.",
-      "estimatedBRL": 128146.46,
-      "priceRegistry": true,
-      "opens": "2026-11-24T08:00",
-      "closes": "2026-12-08T13:00",
-      "status": "Suspensa",
-      "pncpUrl": "https://pncp.gov.br/app/editais/29076130000190/2026/387",
-      "systemUrl": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=98592105003292026"
-    },
     {
       "id": "00394452000103-1-022097/2026",
       "buyer": "Exército Brasileiro",
@@ -31,6 +18,19 @@
       "status": "Divulgada no PNCP",
       "pncpUrl": "https://pncp.gov.br/app/editais/00394452000103/2026/22097",
       "systemUrl": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=16033805000902026"
+    },
+    {
+      "id": "29076130000190-1-000402/2026",
+      "buyer": "Prefeitura de Valença",
+      "modality": "Dispensa",
+      "object": "Aquisição de papel A4, na cor branca, destinado ao atendimento das necessidades pedagógicas das escolas, creches e setores administrativos da Secretaria Municipal de Educação de Valença/RJ.",
+      "estimatedBRL": 34080,
+      "priceRegistry": false,
+      "opens": "2026-12-07T12:00",
+      "closes": "2026-12-10T08:00",
+      "status": "Divulgada no PNCP",
+      "pncpUrl": "https://pncp.gov.br/app/editais/29076130000190/2026/402",
+      "systemUrl": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=98592106003512026"
     },
     {
       "id": "29076130000190-1-000388/2026",
@@ -57,6 +57,19 @@
       "status": "Divulgada no PNCP",
       "pncpUrl": "https://pncp.gov.br/app/editais/39756648000128/2026/3",
       "systemUrl": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=93117505000032026"
+    },
+    {
+      "id": "29076130000190-1-000387/2026",
+      "buyer": "Prefeitura de Valença",
+      "modality": "Pregão - Eletrônico",
+      "object": "Aquisição de insumos, equipamentos e medicamentos voltados ao cuidado com o paciente, bem como de materiais de expediente para atender o Programa em Casa, através do Serviço de Atendimento Domiciliar - SAD.",
+      "estimatedBRL": 128146.46,
+      "priceRegistry": true,
+      "opens": "2026-12-09T08:00",
+      "closes": "2026-12-22T13:00",
+      "status": "Divulgada no PNCP",
+      "pncpUrl": "https://pncp.gov.br/app/editais/29076130000190/2026/387",
+      "systemUrl": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=98592105003292026"
     }
   ]
 }
