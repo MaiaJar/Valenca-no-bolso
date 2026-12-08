@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "edition": 2079,
+  "date": "2026-04-20",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2079.pdf",
+  "otherUrls": [],
+  "pages": 6,
+  "readAt": "2026-12-08",
+  "acts": [
+    {
+      "id": "2079-001",
+      "page": 3,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 300, DE 17 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2079-002",
+      "page": 4,
+      "kind": "procurement",
+      "title": "EXTRATO DE DISPENSA ELETRÔNICA EXTRATO DE DISPENSA ELETRÔNICA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de medicamentos e insumos",
+      "amountBRL": 3761.54
+    },
+    {
+      "id": "2079-003",
+      "page": 5,
+      "kind": "procurement",
+      "title": "EXTRATO DE DISPENSA ELETRÔNICA CONTRATOS E CONVÊNIOS",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de medicamentos e insumos voltados ao cuidado com o paciente, bem como de materiais de expediente para atender o Programa em Casa, através do Serviço de Atendimento Domiciliar - SAD.",
+      "amountBRL": 767.3
+    },
+    {
+      "id": "2079-004",
+      "page": 5,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de equipamentos para atender o Centro Municipal de fisioterapia."
+    },
+    {
+      "id": "2079-005",
+      "page": 5,
+      "kind": "procurement",
+      "title": "AVISO DE SUSPENSÃO DE CONCORRÊNCIA ELETRÔNICA",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2079-006",
+      "page": 5,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE RECONHECIMENTO DE DÍVIDA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO O RECONHECIMENTO FORMAL DA DÍVIDA CONTRAÍDA PELO MUNICÍPIO EM RAZÃO DA PRESTAÇÃO DE SERVIÇOS DE ENFERMAGEM DOMICILIAR (HOME CARE) PELO CREDOR, EM FAVOR DA PACIENTE JUDICIAL ANGELA MARIA MONTEIRO LIMA, DEVIDAMENTE COMPROVADOS MEDIANTE NOTAS FISCAIS EMITIDAS E DE…",
+      "amountBRL": 29929.27
+    },
+    {
+      "id": "2079-007",
+      "page": 5,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE RECONHECIMENTO DE DÍVIDA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO O RECONHECIMENTO FORMAL DA DÍVIDA CONTRAÍDA PELO MUNICÍPIO EM RAZÃO DA PRESTAÇÃO DE SERVIÇOS DE ENFERMAGEM DOMICILIAR (HOME CARE) PELO CREDOR, EM FAVOR DA PACIENTE JUDICIAL MARIA ALICE LASNAU ANTONIO, DEVIDAMENTE COMPROVADOS MEDIANTE NOTAS FISCAIS EMITIDAS E DE…",
+      "amountBRL": 22864.2
+    },
+    {
+      "id": "2079-008",
+      "page": 6,
+      "kind": "procurement",
+      "title": "AVISO DE CONTRATAÇÃO DIRETA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de 01 (um) aparelho de ar-condicionado tipo split, modelo Dual Inverter, com capacidade de 12.000 BTUs, destinado à instalação na cozinha da Câmara Municipal de Valença/RJ.",
+      "amountBRL": 2410.0
+    },
+    {
+      "id": "2079-009",
+      "page": 6,
+      "kind": "procurement",
+      "title": "AVISO DE CONTRATAÇÃO DIRETA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de materiais destinados à manutenção dos aparelhos de ar-condicionado da Câmara Municipal de Valença/RJ, compreendendo o fornecimento de gases refrigerantes R410A, R32 e R22, conforme especificações constantes no pro cesso administrativo.",
+      "amountBRL": 4900.99
+    }
+  ]
+}

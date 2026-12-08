@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "edition": 2076,
+  "date": "2026-04-15",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2076.pdf",
+  "otherUrls": [],
+  "pages": 20,
+  "readAt": "2026-12-08",
+  "acts": [
+    {
+      "id": "2076-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2076-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE RECONHECIMENTO DE DÍVIDA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO O RECONHECIMENTO FORMAL DA DÍVIDA CONTRAÍDA PELO MUNICÍPIO EM RAZÃO DA PRESTAÇÃO DE SERVIÇOS MÉDICOS E HOSPITALARES, PROVENIENTES DO PROGRAMA NACIONAL DE REUNIÃO DE FILAS DE CIRURGIA.",
+      "amountBRL": 714112.28
+    },
+    {
+      "id": "2076-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais - pela Secretaria de Cultura e Turismo.",
+      "amountBRL": 1500.0
+    },
+    {
+      "id": "2076-004",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais - pela Secretaria de Cultura e Turismo.",
+      "amountBRL": 1500.0
+    },
+    {
+      "id": "2076-005",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição de câmara fria para conservação de imunobiológicos, destinada às unidades da ESF e APS, garantindo a adequada manutenção da cadeia de frio.",
+      "amountBRL": 121117.0
+    },
+    {
+      "id": "2076-006",
+      "page": 3,
+      "kind": "notice",
+      "title": "EDITAL Nº 001/2026",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2076-007",
+      "page": 4,
+      "kind": "correction",
+      "title": "ERRATA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "ONDE SE LÊ"
+    },
+    {
+      "id": "2076-008",
+      "page": 4,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 019/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de gêneros alimentícios destinados à composição da merenda escolar, a alunos da Rede Municipal de Ensino de Valença/RJ, no exercício de 2026."
+    },
+    {
+      "id": "2076-009",
+      "page": 4,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 019/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de gêneros alimentícios destinados à composição da merenda escolar, a alunos da Rede Municipal de Ensino de Valença/RJ, no exercício de 2026.",
+      "amountBRL": 18.3
+    },
+    {
+      "id": "2076-010",
+      "page": 5,
+      "kind": "correction",
+      "title": "ERRATA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Errata para corrigir erro material na Portaria nº. 255, de 31 de março de 2026, publicada no Boletim Oficial Edição Nº. 2072, datado de 06/04/2026, página 56. ONDE SE LÊ: (...) Cargo Comissionado de Chefe da Seção de"
+    },
+    {
+      "id": "2076-011",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 255, DE 31 DE MARÇO DE 2026",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2076-012",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 278, DE 10 DE ABRIL DE 2026",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2076-013",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 279, DE 10 DE ABRIL DE 2026",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2076-014",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 281, DE 10 DE ABRIL DE 2026",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2076-015",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 280, DE 10 DE ABRIL DE 2026",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2076-016",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 282, DE 8 DE ABRIL DE 2026",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2076-017",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 284, DE 13 DE ABRIL DE 2026",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2076-018",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 285, DE 13 DE ABRIL DE 2026",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2076-019",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 288, DE 14 DE ABRIL DE 2026",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2076-020",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 289, DE 15 DE ABRIL DE 2026",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2076-021",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 22, DE 01 DE ABRIL DE 2026",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2076-022",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 23, DE 01 DE ABRAIL DE 2026",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2076-023",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 24, DE 01 DE ABRIL DE 2026",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2076-024",
+      "page": 9,
+      "kind": "contract",
+      "title": "EXTRATO DE DECISÃO ADMINISTRATIVA",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2076-025",
+      "page": 10,
+      "kind": "decree",
+      "title": "DECRETO Nº 85, DE 10 DE ABRIL DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre correlatas."
+    },
+    {
+      "id": "2076-026",
+      "page": 10,
+      "kind": "decree",
+      "title": "DECRETO Nº 87, DE 10 DE ABRIL DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre correlatas."
+    },
+    {
+      "id": "2076-027",
+      "page": 11,
+      "kind": "decree",
+      "title": "DECRETO Nº 88, DE 13 DE ABRIL DE 2026",
+      "section": "DECRETOS",
+      "subject": "Regulamenta os procedimentos de análise dos processos administrativos de §2º. A dispensa de análise deverá ser registrada nos autos mediante despacho fundamentado da Comissão. §3º . Quando houver indícios de divergência entre o valor declarado e o valor de mercado a Comissão deverá realizar ITBI, a…"
+    },
+    {
+      "id": "2076-028",
+      "page": 12,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2076-029",
+      "page": 14,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2076-030",
+      "page": 15,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO DE ESTAGIÁRIO TERMO 001/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Estágio Obrigatório de Estudante",
+      "amountBRL": 1200.0
+    },
+    {
+      "id": "2076-031",
+      "page": 15,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO DE ESTAGIÁRIO TERMO 002/2026",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Estágio Obrigatório de Estudante",
+      "amountBRL": 1200.0
+    },
+    {
+      "id": "2076-032",
+      "page": 18,
+      "kind": "law",
+      "title": "LEI N.º 3.904/2026",
+      "section": "PORTARIAS",
+      "subject": "Complementar mencionada no caput deste artigo. § 2°. É vedado ao referido cargo o desempenho de qualquer função-fim de representação judicial e extrajudicial da autarquia previdenciária."
+    },
+    {
+      "id": "2076-033",
+      "page": 19,
+      "kind": "law",
+      "title": "LEI N.º 3.907/2026",
+      "section": "PORTARIAS",
+      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 960.000,00 (novecentos e sessenta mil reais), e dá outras providências."
+    },
+    {
+      "id": "2076-034",
+      "page": 19,
+      "kind": "law",
+      "title": "LEI N.º 3.908/2026",
+      "section": "PORTARIAS",
+      "subject": "Autoriza o Município de Valença/ RJ a estabelecer, firmar e celebrar Termo de Convênio de Cooperação ou Consórcio com o Município atividades ou serviços decorrentes do Termo de Convênio de Cooperação ou Consórcio de que trata esta Lei, os Municipios poderão promover a celebração de termos aditivos…"
+    },
+    {
+      "id": "2076-035",
+      "page": 20,
+      "kind": "law",
+      "title": "LEI N.º 3.912/2026",
+      "section": "PORTARIAS",
+      "subject": "Altera o símbolo de referência do cargo em comissão de Subprefeito dos distritos previsto na estrutura administrativa trazida pela Lei Delegada nº. 21/2025."
+    },
+    {
+      "id": "2076-036",
+      "page": 20,
+      "kind": "law",
+      "title": "LEI N.º 3.914/2026",
+      "section": "PORTARIAS",
+      "subject": "Dispõe sobre a forma de provimento dos cargos de Direção Geral e Direção Adjunta do Centro Integrado Municipal de Educação Especial – CIMEE e altera a Lei Municipal nº 3.559, de 19 de dezembro de 2023, dando outras providências."
+    }
+  ]
+}
