@@ -52,7 +52,11 @@
       "kind": "decree",
       "title": "DECRETO Nº 194, DE 11 DE AGOSTO DE 2026",
       "section": "DECRETOS",
-      "subject": "Prorroga, excepcionalmente, os prazos de vencimento de tributos, tarifas, preços públicos, parcelamentos e demais receitas municipais, e dá outras providências."
+      "subject": "Prorroga, excepcionalmente, os prazos de vencimento de tributos, tarifas, preços públicos, parcelamentos e demais receitas municipais, e dá outras providências.",
+      "summary": "Este decreto prorroga para 17 de agosto de 2026 o vencimento de tributos, tarifas e outras receitas municipais que venceriam entre 3 e 16 de agosto de 2026. A medida ocorre devido a instabilidades no sistema de arrecadação e garante o pagamento sem cobrança de multas ou juros.",
+      "topic": "financas-e-orcamento"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-08",
+  "summaryModel": "gemini-flash-lite-latest"
 }

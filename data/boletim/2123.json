@@ -216,7 +216,9 @@
       "page": 9,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação chama candidatos do processo seletivo da Secretaria Municipal de Educação para comparecerem na SME no dia 28 de julho de 2026, com a documentação obrigatória. O não comparecimento resultará na eliminação do candidato.",
+      "topic": "educacao"
     },
     {
       "id": "2123-027",
@@ -240,7 +242,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 184, DE 23 DE JULHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas.",
+      "summary": "Este decreto abre um crédito especial no valor de R$ 4.306.992,00 para obras de pavimentação, recapagem de vias, calçadas, drenagem e sinalização viária. Os recursos vêm de um contrato de repasse com o Ministério das Cidades e a Caixa.",
+      "topic": "obras-e-urbanismo"
     },
     {
       "id": "2123-030",
@@ -256,7 +260,9 @@
       "kind": "law",
       "title": "LEI N.º 3.982/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 1.300.000,00 (um milhão e trezentos mil reais), e dá outras providências."
+      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 1.300.000,00 (um milhão e trezentos mil reais), e dá outras providências.",
+      "summary": "Esta lei autoriza a abertura de crédito especial no valor de R$ 1.300.000,00 para custeio de ações e serviços públicos de saúde. Os recursos são provenientes de transferência fundo a fundo da Portaria GM/MS nº 11.493/2026.",
+      "topic": "saude"
     },
     {
       "id": "2123-032",
@@ -264,7 +270,11 @@
       "kind": "law",
       "title": "LEI N.º 3.983/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 4.306.992,00 (quatro milhões, trezentos e seis mil, novecentos e noventa e dois reais), e dá outras providências."
+      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 4.306.992,00 (quatro milhões, trezentos e seis mil, novecentos e noventa e dois reais), e dá outras providências.",
+      "summary": "A lei autoriza a abertura de crédito especial de R$ 4.306.992,00 para obras de pavimentação, recapagem de vias, calçadas, drenagem e sinalização viária. Os recursos são provenientes de contrato de repasse com o Ministério das Cidades e a Caixa.",
+      "topic": "obras-e-urbanismo"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-08",
+  "summaryModel": "gemini-flash-lite-latest"
 }

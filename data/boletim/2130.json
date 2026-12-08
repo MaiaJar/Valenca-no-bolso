@@ -66,35 +66,47 @@
       "page": 4,
       "kind": "notice",
       "title": "EDITAL Nº 01/2026",
-      "section": "COMPRAS E LICITAÇÕES"
+      "section": "COMPRAS E LICITAÇÕES",
+      "summary": "O edital convoca os segmentos não governamentais para a eleição dos novos membros do Conselho Municipal de Saúde para o período de 2026 a 2029. As inscrições ocorrem na sede do conselho, localizada na Praça Balbina Fonseca, das 08h às 13h.",
+      "topic": "saude"
     },
     {
       "id": "2130-008",
       "page": 7,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital convoca candidatos para os cargos de monitor de creche, professor de ciências, auxiliar de serviços educacionais I e II da Secretaria Municipal de Educação. Os convocados devem comparecer no dia 11 de agosto de 2026, às 14h, na sede da Secretaria, levando todos os documentos exigidos.",
+      "topic": "educacao"
     },
     {
       "id": "2130-009",
       "page": 9,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital convoca candidato para apresentação de documentos em processo seletivo da Prefeitura Municipal de Valença. O comparecimento deve ocorrer na SME em 11 de agosto de 2026, às 15h15min.",
+      "topic": "administracao"
     },
     {
       "id": "2130-010",
       "page": 10,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital convoca candidatos aprovados para os cargos de monitor de creche, professor de ciências, auxiliar de serviços educacionais I e II para comparecerem à Secretaria Municipal de Educação no dia 11 de agosto de 2026, levando documentos originais e cópias. O não comparecimento resulta na eliminação do processo seletivo.",
+      "topic": "educacao"
     },
     {
       "id": "2130-011",
       "page": 11,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Prefeitura convoca candidatos remanescentes para o cargo de Professor II para a escolha de vaga no dia 12 de agosto de 2026, às 9h, na Secretaria Municipal de Educação. Os convocados devem apresentar documentos obrigatórios originais e cópias no local.",
+      "topic": "educacao"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-08",
+  "summaryModel": "gemini-flash-lite-latest"
 }

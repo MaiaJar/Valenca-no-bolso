@@ -156,7 +156,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 176, DE 20 DE JULHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 8.565.035,19 para atender despesas de saúde, utilizando anulação de dotações do orçamento vigente.",
+      "topic": "saude"
     },
     {
       "id": "2122-021",
@@ -164,7 +166,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 179, DE 21 DE JULHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 756.000,00 para cobrir despesas com encargos, dívida interna e programas educacionais. O recurso é obtido por meio da anulação de outras dotações do orçamento vigente.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2122-022",
@@ -172,7 +176,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 180, DE 21 DE JULHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 3.385.993,65 para o pagamento de profissionais do ensino fundamental pelo Fundeb. Os recursos vêm do excesso de arrecadação apurado pela Secretaria Municipal de Planejamento e Gestão.",
+      "topic": "educacao"
     },
     {
       "id": "2122-023",
@@ -202,7 +208,11 @@
       "kind": "law",
       "title": "LEI N.º 3.964/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Dispõe sobre a criação do Programa Municipal de Praças Sensoriais no Município de Valença/RJ e dá outras providências."
+      "subject": "Dispõe sobre a criação do Programa Municipal de Praças Sensoriais no Município de Valença/RJ e dá outras providências.",
+      "summary": "Esta lei cria o Programa Municipal de Praças Sensoriais para promover inclusão social, acessibilidade e bem-estar em espaços públicos. A implantação ocorrerá de forma gradual, conforme a disponibilidade do orçamento.",
+      "topic": "obras-e-urbanismo"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-08",
+  "summaryModel": "gemini-flash-lite-latest"
 }
