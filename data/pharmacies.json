@@ -38,8 +38,7 @@
       "name": "Drogaria Mega Farma",
       "kind": "Farmácia e drogaria",
       "address": "Praça Dr. Paulo de Frontin, 249",
-      "neighbourhood": "Centro",
-      "phone": "(24) 2453-4707"
+      "neighbourhood": "Centro"
     },
     {
       "name": "Drogaria Moderna",
@@ -97,8 +96,7 @@
       "name": "Novafarma",
       "kind": "Farmácia e drogaria",
       "address": "Avenida Nilo Peçanha, 380 - Loja A",
-      "neighbourhood": "Centro",
-      "phone": "(24) 2453-4707"
+      "neighbourhood": "Centro"
     },
     {
       "name": "Drogamais",
@@ -124,8 +122,7 @@
       "name": "Pontofarma",
       "kind": "Farmácia e drogaria",
       "address": "Rua Nossa Sra. Aparecida, 2012 - A",
-      "neighbourhood": "Chacrinha",
-      "phone": "(24) 2453-4707"
+      "neighbourhood": "Chacrinha"
     },
     {
       "name": "Farmácia Conservatória",

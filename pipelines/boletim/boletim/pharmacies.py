@@ -104,6 +104,14 @@ def from_rows(rows, codes: set[str]) -> list[dict]:
         if key not in seen:
             seen.add(key)
             out.append(p)
+    # A phone in three or more registers is usually the accountant's, not the shop's.
+    counts: dict[str, int] = {}
+    for p in out:
+        if "phone" in p:
+            counts[p["phone"]] = counts.get(p["phone"], 0) + 1
+    for p in out:
+        if counts.get(p.get("phone", ""), 0) >= 3:
+            del p["phone"]
     return sorted(out, key=lambda p: (p.get("neighbourhood") != "Centro", fold(p.get("neighbourhood") or "ZZ"), fold(p["name"])))
 
 

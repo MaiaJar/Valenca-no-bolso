@@ -40,3 +40,9 @@ def test_tidy_names_and_addresses():
     assert ph.tidy("Rua do Barroso C/AV. Geraldo") == "Rua do Barroso esquina com Avenida Geraldo"
     out = ph.from_rows([est("FARMACIA VOLPI - ONDE O PRECO E COMPRIMIDO")], CODES)
     assert out[0]["name"] == "Farmácia Volpi"
+
+
+def test_phone_shared_by_three_registers_is_dropped():
+    rows = [est(n, ddd1="24", tel1="24534707") for n in ("A", "B", "C")] + [est("D", ddd1="24", tel1="24531048")]
+    out = ph.from_rows(rows, CODES)
+    assert ["phone" in p for p in out] == [False, False, False, True]
