@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "edition": 2063,
+  "date": "2026-03-18",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_20631.pdf",
+  "otherUrls": [],
+  "pages": 9,
+  "readAt": "2026-12-09",
+  "acts": [
+    {
+      "id": "2063-001",
+      "page": 3,
+      "kind": "procurement",
+      "title": "EXTRATO DE DISPENSA ELETRÔNICA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição do medicamento Itraconazol 100mg destinado ao Centro de Aconselhamento e Testagem de Valença.",
+      "amountBRL": 1800.0
+    },
+    {
+      "id": "2063-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de empresa especializada para prestação de serviço continuado de firewall de próxima geração (NGFW) gerenciado, com fornecimento de equipamentos em alta disponibilidade, incluindo implantação da solução, migração de regras, administração, monitoramento contínuo, atualização de sistemas…",
+      "amountBRL": 36000.0
+    },
+    {
+      "id": "2063-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2063-004",
+      "page": 3,
+      "kind": "procurement",
+      "title": "EXTRATO DE DISPENSA ELETRÔNICA PRESTAÇÃO DE SERVIÇO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição de próteses mamárias específicas destinadas a paciente submetida a mastectomia bilateral (Prótese mamária – prótese alta, medida 350 ml, prótese GCA).",
+      "amountBRL": 4800.0
+    },
+    {
+      "id": "2063-005",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ANULAÇÃO DO CONVÊNIO N° 015/2026, CELEBRADO ENTRE O MUNICÍPIO DE VALENÇA – RJ, POR INTERMÉDIO DO FUNDO MUNICIPAL DE SAÚDE, E A FUNDAÇÃO EDUCACIONAL D. ANDRE ARCO VERDE, EM RAZÃO DE ERRO IDENTIFICADO NA INSTRUÇÃO PROCESSUAL PARA EVENTUAL FORMALIZAÇÃO DE NOVO INSTRUMENTO."
+    },
+    {
+      "id": "2063-006",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE PRESTAÇÃO DE SERVIÇO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "TERMO RE-RATIFICATÓRIO AO TERMO ADITIVO DE CONTRATO Nº 176/SME/2022 QUE TEM POR OBJETO A PRESTAÇÃO DOS SERVIÇOS DE TRANSPORTE ESCOLAR, ROTAS 01 e 05, GARANTINDO IGUALDADE DE CONDIÇÕES PARA O ACESSO E PERMANÊNCIA DOS ALUNOS, NAS ESCOLAS DA REDE MUNICIPAL DE ENSINO DE VALENÇA/RJ."
+    },
+    {
+      "id": "2063-007",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2063-008",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "TERMO RE-RATIFICATÓRIO AO TERMO ADITIVO DE CONTRATO Nº 176/SME/2022 QUE TEM POR OBJETO A PRESTAÇÃO DOS SERVIÇOS DE TRANSPORTE ESCOLAR, ROTA 03, GARANTINDO IGUALDADE DE CONDIÇÕES PARA O ACESSO E PERMANÊNCIA DOS ALUNOS, NAS ESCOLAS DA REDE MUNICIPAL DE ENSINO DE VALENÇA/RJ."
+    },
+    {
+      "id": "2063-009",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DO 3º TERMO ADITIVO AO CONTRATO Nº 0131/2023",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Prorrogação da vigência ao Contrato nº 0131/2023, referente à Prestação de Serviços Técnicos, em Tecnologia de Informação e Comunicação - TIC, para Instalação, Hospedagem em Nuvem/Data-Center, Migração, Implantação, Customização de Demandas e Melhorias, Treinamento aos Usuários, Suporte Técnico,…",
+      "amountBRL": 118900.0
+    },
+    {
+      "id": "2063-010",
+      "page": 4,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de veículo de 7 (sete) lugares, tipo SUV, conforme condições e especificações contidas no Termo de Referência."
+    },
+    {
+      "id": "2063-011",
+      "page": 4,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa realizar serviços gráficos de publicidade com a confecção de diversos materiais que serão usados em eventos e divulgações, para atender a Assessoria de Comunicação e outros setores, do Município de Valença – RJ."
+    },
+    {
+      "id": "2063-012",
+      "page": 5,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada para realização do procedimento Enteroscopia por Capsula Endoscópica, em atendimento a determinação judicial.",
+      "amountBRL": 6234.69
+    },
+    {
+      "id": "2063-013",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 012, DE 16 DE MARÇO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2063-014",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 013, DE 16 DE MARÇO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2063-015",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 014, DE 16 DE MARÇO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2063-016",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 015, DE 16 DE MARÇO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2063-017",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 211, DE 16 DE MARÇO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2063-018",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 215, DE 16 DE MARÇO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2063-019",
+      "page": 9,
+      "kind": "decree",
+      "title": "DECRETO Nº 44, DE 16 DE MARÇO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    }
+  ]
+}

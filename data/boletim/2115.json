@@ -317,5 +317,7 @@
       "section": "COMPRAS E LICITAÇÕES",
       "amountBRL": 63119.5
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-09",
+  "summaryModel": "gemini-flash-lite-latest"
 }

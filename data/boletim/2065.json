@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "edition": 2065,
+  "date": "2026-03-23",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2065.pdf",
+  "otherUrls": [],
+  "pages": 64,
+  "readAt": "2026-12-09",
+  "acts": [
+    {
+      "id": "2065-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO, RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO EM PROPOSTAS, CADASTRADAS NO SISTEMA OFICIAL INVESTSUS/MS E APROVADAS POR ÁREAS TÉCNICAS…",
+      "amountBRL": 1100065.64
+    },
+    {
+      "id": "2065-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO, RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO EM PROPOSTAS, CADASTRADAS NO SISTEMA OFICIAL INVESTSUS/MS E APROVADAS POR ÁREAS TÉCNICAS…",
+      "amountBRL": 1862.56
+    },
+    {
+      "id": "2065-003",
+      "page": 3,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 012/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de EMPRESA ESPECIALIZADA NA REALIZAÇÃO DE EXAMES LABORATORIAIS, visando atender as necessidades da",
+      "amountBRL": 200000.0
+    },
+    {
+      "id": "2065-004",
+      "page": 3,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 012/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de EMPRESA ESPECIALIZADA NA REALIZAÇÃO DE EXAMES LABORATORIAIS, visando atender as necessidades da",
+      "amountBRL": 13000.0
+    },
+    {
+      "id": "2065-005",
+      "page": 62,
+      "kind": "decree",
+      "title": "DECRETO Nº 47, DE 18 DE MARÇO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+    },
+    {
+      "id": "2065-006",
+      "page": 62,
+      "kind": "decree",
+      "title": "DECRETO Nº 48, DE 18 DE MARÇO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+    },
+    {
+      "id": "2065-007",
+      "page": 63,
+      "kind": "decree",
+      "title": "DECRETO Nº 49, DE 18 DE MARÇO DE 2026",
+      "section": "DECRETOS",
+      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS”. VALENÇA , ESTADO DO RIO DE JANEIRO, ELEITO E EMPOSSADO, USANDO DE SUAS ATRIBUIÇÕES LEGAIS E CONSIDERANDO O QUE DISPÕE A LEI Nº. 3.855, DE 27 DE NOVEMBRO DE 2025 E,."
+    },
+    {
+      "id": "2065-008",
+      "page": 63,
+      "kind": "decree",
+      "title": "DECRETO Nº 50, DE 18 DE MARÇO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+    },
+    {
+      "id": "2065-009",
+      "page": 64,
+      "kind": "decree",
+      "title": "DECRETO Nº 51, DE 18 DE MARÇO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+    },
+    {
+      "id": "2065-010",
+      "page": 64,
+      "kind": "decree",
+      "title": "DECRETO Nº 52, DE 18 DE MARÇO DE 2026",
+      "section": "DECRETOS",
+      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS."
+    }
+  ]
+}
