@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "edition": 2070,
+  "date": "2026-03-31",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2070.pdf",
+  "otherUrls": [],
+  "pages": 4,
+  "readAt": "2026-12-09",
+  "acts": [
+    {
+      "id": "2070-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "amountBRL": 327600.0
+    },
+    {
+      "id": "2070-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "REGISTRO DE PREÇOS PARA EVENTUAL E FUTURA CONTRATAÇÃO DE EMPRESA PARA FORNECIMENTO DE MATERIAIS DE LIMPEZA, HIGIENE E DESCARTÁVEIS.",
+      "amountBRL": 1040521.96
+    },
+    {
+      "id": "2070-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO DE CONFISSÃO DE DÍVIDA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "RECONHECIMENTO DE OBRIGAÇÃO INDENIZATÓRIA DECORRENTE DA PRESTAÇÃO EFETIVA E CONTÍNUA DOS SERVIÇOS DE LIMPEZA URBANA E MANEJO DE RESÍDUOS SÓLIDOS NO MUNICÍPIO DE VALENÇA, REALIZADOS NO PERÍODO DE 24/02/2026 A 25/03/2026, COM FUNDAMENTO NO ART. 149 DA LEI Nº 14.133/2021."
+    },
+    {
+      "id": "2070-004",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição de Gás de Cozinha 13 KG P13 (GLP), e Gás de Cozinha 45 KG P45 (GLP), destinados a atender todos os dispositivos da Secretaria Municipal de Assistência, Esporte, e Envelhecimento Saudável, e também à Casa da Criança.",
+      "amountBRL": 7540.5
+    },
+    {
+      "id": "2070-005",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE SUSPENSÂO CHAMADA PÚBLICA",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2070-006",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição de medicamentos e insumos voltados ao cuidado com o paciente, bem como de materiais de expediente para atender o Programa em Casa, através do Serviço de Atendimento Domiciliar - SAD."
+    },
+    {
+      "id": "2070-007",
+      "page": 4,
+      "kind": "decree",
+      "title": "DECRETO Nº. 74, DE 30 DE MARÇO",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre DE 2026 a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    }
+  ]
+}

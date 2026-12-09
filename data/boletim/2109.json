@@ -237,7 +237,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 145, DE 18 DE JUNHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a alteração do sentido de circulação de vias públicas no Município de Valença e dá outras providências."
+      "subject": "Dispõe sobre a alteração do sentido de circulação de vias públicas no Município de Valença e dá outras providências.",
+      "summary": "Este decreto altera o sentido de circulação de várias ruas do município para mão única de direção. A mudança afeta motoristas e pedestres que circulam pelas vias mencionadas e passa a valer após a instalação da nova sinalização.",
+      "topic": "transito-e-transporte"
     },
     {
       "id": "2109-030",
@@ -253,7 +255,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 151, DE 23 DE JUNHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 1.295.321,69 para a manutenção e ampliação dos serviços de iluminação pública. Os recursos são provenientes de excesso de arrecadação.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2109-032",
@@ -261,7 +265,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 152, DE 23 DE JUNHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 300.000,00 para a promoção do turismo, usando recursos obtidos por anulação de dotações anteriores. A medida entra em vigor em 23 de junho de 2026.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2109-033",
@@ -269,7 +275,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 154, DE 24 DE JUNHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas.",
+      "summary": "Este decreto abre um crédito especial no valor de R$ 500.000,00 para despesas com atenção especializada, com recursos federais da Portaria GM/MS nº 9.392/2025. A medida entra em vigor em 24 de junho de 2026.",
+      "topic": "saude"
     },
     {
       "id": "2109-034",
@@ -277,7 +285,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 155, DE 24 DE JUNHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas.",
+      "summary": "Este decreto abre um crédito especial no valor de R$ 682.171,15 para repasses a hospitais locais. Os recursos são provenientes do Ministério da Saúde para o fortalecimento do Programa Agora tem Especialista.",
+      "topic": "saude"
     },
     {
       "id": "2109-035",
@@ -285,7 +295,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 156, DE 24 DE JUNHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas.",
+      "summary": "O decreto abre um crédito especial no valor de R$ 500.000,00 para despesas com cirurgias, utilizando recursos federais da Portaria GM/MS nº 8.886/2025. A medida entra em vigor na data de sua publicação em 24 de junho de 2026.",
+      "topic": "saude"
     },
     {
       "id": "2109-036",
@@ -313,7 +325,9 @@
       "page": 38,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital divulga o resultado de pós-convocação do processo seletivo da Secretaria Municipal de Educação e convoca novos candidatos para apresentação de documentos em 26 de junho de 2026. O não comparecimento acarretará a eliminação do candidato.",
+      "topic": "educacao"
     },
     {
       "id": "2109-040",
@@ -330,7 +344,9 @@
       "kind": "law",
       "title": "LEI N.º 3.960/2026",
       "section": "CONTRATOS E CONVÊNIOS",
-      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 500.000,00 (quinhentos mil reais), e dá outras providências."
+      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 500.000,00 (quinhentos mil reais), e dá outras providências.",
+      "summary": "A lei autoriza a abertura de crédito especial no valor de R$ 500.000,00 para despesas com o componente cirurgia. Os recursos são de origem federal, conforme portaria do Ministério da Saúde.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2109-042",
@@ -346,7 +362,9 @@
       "kind": "law",
       "title": "LEI N.º 3.962/2026",
       "section": "CONTRATOS E CONVÊNIOS",
-      "subject": "PREFEITO Dispõe sobre abertura de Crédito Especial até o valor de R$ 682.171,15 (seiscentos e oitenta e dois mil, cento e setenta e um reais e quinze centavos), e dá outras providências."
+      "subject": "PREFEITO Dispõe sobre abertura de Crédito Especial até o valor de R$ 682.171,15 (seiscentos e oitenta e dois mil, cento e setenta e um reais e quinze centavos), e dá outras providências.",
+      "summary": "A lei autoriza a abertura de crédito especial no valor de R$ 682.171,15 para repasse a hospitais do município, conforme portaria federal. Os recursos são destinados ao fortalecimento da atenção especializada em saúde.",
+      "topic": "saude"
     },
     {
       "id": "2109-044",
@@ -354,7 +372,9 @@
       "kind": "law",
       "title": "LEI N.º 3.970/2026",
       "section": "CONTRATOS E CONVÊNIOS",
-      "subject": "Dispõe sobre a aprovação da revisão do Plano Municipal de Saneamento Básico do Município de Valença e dá outras providências."
+      "subject": "Dispõe sobre a aprovação da revisão do Plano Municipal de Saneamento Básico do Município de Valença e dá outras providências.",
+      "summary": "Esta lei aprova a revisão do Plano Municipal de Saneamento Básico de Valência, atualizando as diretrizes de planejamento e gestão dos serviços. A medida foi debatida em audiências públicas virtuais e presenciais realizadas em maio de 2026.",
+      "topic": "obras-e-urbanismo"
     },
     {
       "id": "2109-045",
@@ -362,7 +382,9 @@
       "kind": "law",
       "title": "LEI N.º 3.971/2026",
       "section": "CONTRATOS E CONVÊNIOS",
-      "subject": "Dispõe sobre o pagamento das diferenças remuneratórias retroativas decorrentes da revisão geral anual de que trata a Lei Delegada nº 31/2025 aos servidores efetivos do Município de Valença e dá outras providências."
+      "subject": "Dispõe sobre o pagamento das diferenças remuneratórias retroativas decorrentes da revisão geral anual de que trata a Lei Delegada nº 31/2025 aos servidores efetivos do Município de Valença e dá outras providências.",
+      "summary": "Esta lei autoriza o pagamento retroativo da revisão geral anual aos servidores efetivos, empregados públicos, aposentados e pensionistas em duas parcelas pagas em junho e julho de 2026. A medida exclui os ocupantes exclusivamente de cargos em comissão.",
+      "topic": "financas-e-orcamento"
     }
   ]
 }
