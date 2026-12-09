@@ -73,21 +73,27 @@
       "page": 6,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Secretaria Municipal de Educação convoca candidatos aprovados para os cargos de Professor I de Geografia e Matemática. O comparecimento deve ocorrer na sede da SME em 02/07/2023, sendo obrigatória a apresentação dos documentos exigidos em edital sob pena de eliminação.",
+      "topic": "educacao"
     },
     {
       "id": "2111-009",
       "page": 6,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital convoca candidatos aprovados no processo seletivo da Secretaria Municipal de Educação a apresentarem documentos pessoais, comprovantes e certidões. A ausência da entrega causará a eliminação sumária do candidato.",
+      "topic": "educacao"
     },
     {
       "id": "2111-010",
       "page": 7,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Divulga o resultado da pós-convocação e convoca novo candidato para o cargo de auxiliar de serviços diversos e gerais, com apresentação obrigatória de documentos em 02/07/2026 na Secretaria Municipal de Educação. O não comparecimento resulta em eliminação.",
+      "topic": "administracao"
     },
     {
       "id": "2111-011",
@@ -103,5 +109,7 @@
       "title": "PORTARIA PMV Nº 481, DE 18 DE JUNHO DE 2026",
       "section": "PORTARIAS"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-09",
+  "summaryModel": "gemini-flash-lite-latest"
 }
