@@ -112,7 +112,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 160, DE 2 DE JULHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas.",
+      "summary": "Este decreto abre um crédito especial no valor de R$ 1.005.021,42 para atender hospitais e prestadores de serviços de saúde em procedimentos ambulatoriais e cirúrgicos. Os recursos são provenientes da Portaria GM/MS nº 9.810 de 2025.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2113-013",
@@ -120,7 +122,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 161, DE 2 DE JULHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas.",
+      "summary": "O decreto abre um crédito especial no valor de R$ 6.682.572,63 para custear ações e serviços de saúde. Os recursos são provenientes de repasse estadual para o apoio financeiro ao município em 2026.",
+      "topic": "saude"
     },
     {
       "id": "2113-014",
@@ -211,7 +215,9 @@
       "page": 27,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "O edital divulga resultados, desclassificações, desistências e convocações para cargos da Secretaria Municipal de Educação. Os convocados devem comparecer no dia 06 de julho de 2026, a partir das 9h30min, na sede da Secretaria para entrega de documentos.",
+      "topic": "educacao"
     },
     {
       "id": "2113-027",
@@ -219,7 +225,9 @@
       "kind": "law",
       "title": "LEI N.º 3.980/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "55 Dispõe sobre abertura de Crédito Especial até o valor de R$ 1.005.021,42 (um milhão, cinco mil, vinte e um reais e quarenta e dois centavos), e dá outras providências."
+      "subject": "55 Dispõe sobre abertura de Crédito Especial até o valor de R$ 1.005.021,42 (um milhão, cinco mil, vinte e um reais e quarenta e dois centavos), e dá outras providências.",
+      "summary": "Esta lei autoriza a abertura de crédito especial no valor de R$ 1.005.021,42 para atendimento de hospitais e prestadores de serviços de saúde. Os recursos são provenientes de repasse federal destinado a procedimentos ambulatoriais e cirúrgicos.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2113-028",
@@ -227,7 +235,11 @@
       "kind": "law",
       "title": "LEI N.º 3.981/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "RJ Dispõe sobre abertura de Crédito Especial até o valor de R$ 6.682.572,63 (seis milhões, seiscentos e oitenta e dois mil, quinhentos e setenta e dois reais e sessenta e três centavos), e dá outras providências."
+      "subject": "RJ Dispõe sobre abertura de Crédito Especial até o valor de R$ 6.682.572,63 (seis milhões, seiscentos e oitenta e dois mil, quinhentos e setenta e dois reais e sessenta e três centavos), e dá outras providências.",
+      "summary": "A lei autoriza a abertura de crédito especial no valor de R$ 6.682.572,63 para ações e serviços de saúde. Os recursos são provenientes de programa de apoio financeiro do Estado.",
+      "topic": "saude"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-09",
+  "summaryModel": "gemini-flash-lite-latest"
 }

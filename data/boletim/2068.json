@@ -1,0 +1,1761 @@
+{
+  "schemaVersion": 1,
+  "edition": 2068,
+  "date": "2026-03-27",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_20681.pdf",
+  "otherUrls": [],
+  "pages": 34,
+  "readAt": "2026-12-09",
+  "acts": [
+    {
+      "id": "2068-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição de Veículos para Secretaria Municipal de Saúde.",
+      "amountBRL": 444500.0
+    },
+    {
+      "id": "2068-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO – ERRATA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Locação do imóvel localizado à Rua Comendador Araújo Leite, 373, centro, Valença-RJ, para fins não residenciais e com destinação específica de manter instalada a SECRETARIA DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL."
+    },
+    {
+      "id": "2068-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE INSTRUMENTO CONTRATUAL TEM COMO OBJETIVO INCLUIR AO 5° TERMO ADITIVO DO CONVÊNIO N° 414/2023, CELEBRADO NO PA 020508/000065/2026, REGISTRADO E PUBLICADO POR PARTE DA ADMINISTRAÇÃO, VISANDO À INCLUSÃO DA FUNCIONAL PROGRAMÁTICA CITADA ABAIXO À CLÁUSULA SEGUNDA DO TERMO SUPRAMENCIONADO"
+    },
+    {
+      "id": "2068-004",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO ADITIVO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O INSTRUMENTO TEM POR OBJETO O ADITAMENTO DO TERMO 146/2025, O QUE EQUIVALE A 25% DO VALOR INICIAL ATUALIZADO DO CONTRATO.",
+      "amountBRL": 33432.0
+    },
+    {
+      "id": "2068-005",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO ADITIVO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O INSTRUMENTO TEM POR OBJETO O ADITAMENTO DO TERMO 154/2025, O QUE EQUIVALE A 25% DO VALOR INICIAL ATUALIZADO DO CONTRATO.",
+      "amountBRL": 18264.75
+    },
+    {
+      "id": "2068-006",
+      "page": 3,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-007",
+      "page": 3,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-008",
+      "page": 4,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-009",
+      "page": 4,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-010",
+      "page": 4,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-011",
+      "page": 4,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-012",
+      "page": 4,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-013",
+      "page": 4,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-014",
+      "page": 4,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-015",
+      "page": 4,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-016",
+      "page": 4,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-017",
+      "page": 4,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-018",
+      "page": 5,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-019",
+      "page": 5,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-020",
+      "page": 5,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-021",
+      "page": 5,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-022",
+      "page": 5,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-023",
+      "page": 5,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-024",
+      "page": 5,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-025",
+      "page": 5,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-026",
+      "page": 5,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-027",
+      "page": 5,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-028",
+      "page": 6,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-029",
+      "page": 6,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-030",
+      "page": 6,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-031",
+      "page": 6,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-032",
+      "page": 6,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-033",
+      "page": 6,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-034",
+      "page": 6,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-035",
+      "page": 6,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-036",
+      "page": 6,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-037",
+      "page": 6,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-038",
+      "page": 7,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-039",
+      "page": 7,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-040",
+      "page": 7,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-041",
+      "page": 7,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-042",
+      "page": 7,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-043",
+      "page": 7,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-044",
+      "page": 7,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-045",
+      "page": 7,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-046",
+      "page": 7,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-047",
+      "page": 7,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-048",
+      "page": 8,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-049",
+      "page": 8,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-050",
+      "page": 8,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-051",
+      "page": 8,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-052",
+      "page": 8,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-053",
+      "page": 8,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-054",
+      "page": 8,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-055",
+      "page": 8,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-056",
+      "page": 8,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-057",
+      "page": 8,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-058",
+      "page": 9,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-059",
+      "page": 9,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-060",
+      "page": 9,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-061",
+      "page": 9,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-062",
+      "page": 9,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-063",
+      "page": 9,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-064",
+      "page": 9,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-065",
+      "page": 9,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-066",
+      "page": 9,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-067",
+      "page": 9,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-068",
+      "page": 10,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-069",
+      "page": 10,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-070",
+      "page": 10,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-071",
+      "page": 10,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-072",
+      "page": 10,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-073",
+      "page": 10,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-074",
+      "page": 10,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-075",
+      "page": 10,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-076",
+      "page": 10,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-077",
+      "page": 10,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-078",
+      "page": 11,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-079",
+      "page": 11,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-080",
+      "page": 11,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-081",
+      "page": 11,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-082",
+      "page": 11,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-083",
+      "page": 11,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-084",
+      "page": 11,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-085",
+      "page": 11,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-086",
+      "page": 11,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-087",
+      "page": 11,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-088",
+      "page": 12,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-089",
+      "page": 12,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-090",
+      "page": 12,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-091",
+      "page": 12,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-092",
+      "page": 12,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-093",
+      "page": 12,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-094",
+      "page": 12,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-095",
+      "page": 12,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-096",
+      "page": 12,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-097",
+      "page": 12,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-098",
+      "page": 13,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-099",
+      "page": 13,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-100",
+      "page": 13,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-101",
+      "page": 13,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-102",
+      "page": 13,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-103",
+      "page": 13,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-104",
+      "page": 13,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-105",
+      "page": 13,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-106",
+      "page": 13,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-107",
+      "page": 13,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-108",
+      "page": 14,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-109",
+      "page": 14,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-110",
+      "page": 14,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-111",
+      "page": 14,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-112",
+      "page": 14,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-113",
+      "page": 14,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-114",
+      "page": 14,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-115",
+      "page": 14,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-116",
+      "page": 14,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-117",
+      "page": 14,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-118",
+      "page": 15,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-119",
+      "page": 15,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-120",
+      "page": 15,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-121",
+      "page": 15,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-122",
+      "page": 15,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-123",
+      "page": 15,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-124",
+      "page": 15,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-125",
+      "page": 15,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-126",
+      "page": 15,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-127",
+      "page": 15,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-128",
+      "page": 16,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-129",
+      "page": 16,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-130",
+      "page": 16,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-131",
+      "page": 16,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-132",
+      "page": 16,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-133",
+      "page": 16,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-134",
+      "page": 16,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-135",
+      "page": 16,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-136",
+      "page": 16,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-137",
+      "page": 16,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-138",
+      "page": 17,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-139",
+      "page": 17,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-140",
+      "page": 17,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-141",
+      "page": 17,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-142",
+      "page": 17,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-143",
+      "page": 17,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-144",
+      "page": 17,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-145",
+      "page": 17,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-146",
+      "page": 17,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-147",
+      "page": 17,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-148",
+      "page": 18,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-149",
+      "page": 18,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-150",
+      "page": 18,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-151",
+      "page": 18,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-152",
+      "page": 18,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-153",
+      "page": 18,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-154",
+      "page": 18,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-155",
+      "page": 18,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-156",
+      "page": 18,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-157",
+      "page": 18,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-158",
+      "page": 19,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-159",
+      "page": 19,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-160",
+      "page": 19,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-161",
+      "page": 19,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-162",
+      "page": 19,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-163",
+      "page": 19,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-164",
+      "page": 19,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-165",
+      "page": 19,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-166",
+      "page": 19,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-167",
+      "page": 19,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-168",
+      "page": 20,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-169",
+      "page": 20,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-170",
+      "page": 20,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-171",
+      "page": 20,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-172",
+      "page": 20,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-173",
+      "page": 20,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-174",
+      "page": 20,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-175",
+      "page": 20,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-176",
+      "page": 20,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-177",
+      "page": 20,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-178",
+      "page": 21,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-179",
+      "page": 21,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-180",
+      "page": 21,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-181",
+      "page": 21,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-182",
+      "page": 21,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-183",
+      "page": 21,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-184",
+      "page": 21,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-185",
+      "page": 21,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-186",
+      "page": 21,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-187",
+      "page": 21,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-188",
+      "page": 22,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-189",
+      "page": 22,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-190",
+      "page": 22,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-191",
+      "page": 22,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-192",
+      "page": 22,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-193",
+      "page": 22,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-194",
+      "page": 22,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-195",
+      "page": 22,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-196",
+      "page": 22,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-197",
+      "page": 22,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-198",
+      "page": 23,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-199",
+      "page": 23,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-200",
+      "page": 23,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-201",
+      "page": 23,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-202",
+      "page": 23,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-203",
+      "page": 23,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-204",
+      "page": 23,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-205",
+      "page": 23,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-206",
+      "page": 23,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-207",
+      "page": 23,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-208",
+      "page": 24,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-209",
+      "page": 24,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-210",
+      "page": 24,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-211",
+      "page": 24,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-212",
+      "page": 24,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-213",
+      "page": 24,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-214",
+      "page": 24,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-215",
+      "page": 24,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-216",
+      "page": 24,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-217",
+      "page": 24,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-218",
+      "page": 25,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-219",
+      "page": 25,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-220",
+      "page": 25,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-221",
+      "page": 25,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-222",
+      "page": 25,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-223",
+      "page": 25,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-224",
+      "page": 25,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-225",
+      "page": 25,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-226",
+      "page": 25,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-227",
+      "page": 25,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-228",
+      "page": 26,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-229",
+      "page": 26,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-230",
+      "page": 26,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-231",
+      "page": 26,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-232",
+      "page": 26,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-233",
+      "page": 26,
+      "kind": "contract",
+      "title": "EXTRATO TERMO DE PERMISSÃO DE USO DE BEM IMÓVEL",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2068-234",
+      "page": 27,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 014/2026 ( PUBLICAÇÃO – ERRATA)",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de aparelho manual para desobstrução de rede de esgoto.",
+      "amountBRL": 2750.0
+    },
+    {
+      "id": "2068-235",
+      "page": 27,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 014/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de aparelho manual para desobstrução de rede de esgoto.",
+      "amountBRL": 2750.0
+    },
+    {
+      "id": "2068-236",
+      "page": 27,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2068-237",
+      "page": 28,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2068-238",
+      "page": 29,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2068-239",
+      "page": 30,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO PARA PREFEITURA MUNICIPAL DE VALENÇA HIDRÁULICO, SOLDADOR E PINTOR",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2068-240",
+      "page": 30,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2068-241",
+      "page": 31,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 016, DE 26 DE MARÇO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2068-242",
+      "page": 32,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 017, DE 26 DE MARÇO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2068-243",
+      "page": 32,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 131, DE 10 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2068-244",
+      "page": 32,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV. NO. 207. DE 6 DE MARCO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2068-245",
+      "page": 32,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 233, DE 25 DE MARÇO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2068-246",
+      "page": 33,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 234, DE 25 DE MARÇO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2068-247",
+      "page": 33,
+      "kind": "decree",
+      "title": "DECRETO Nº 23, DE 26 DE FEVEREIRO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre Permissão de Uso, a título precário, de imóvel."
+    },
+    {
+      "id": "2068-248",
+      "page": 34,
+      "kind": "decree",
+      "title": "DECRETO Nº 73, DE 25 DE MARÇO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
+    }
+  ]
+}

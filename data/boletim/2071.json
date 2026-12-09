@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "edition": 2071,
+  "date": "2026-04-01",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2071.pdf",
+  "otherUrls": [],
+  "pages": 13,
+  "readAt": "2026-12-09",
+  "acts": [
+    {
+      "id": "2071-001",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA REALIZAÇÃO DO PROCEDIMENTO POR CÁPSULA ENDOSCÓPICA, EM ATENDIMENTO A DETERMINAÇÃO JUDICIAL."
+    },
+    {
+      "id": "2071-002",
+      "page": 3,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 015/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de materiais de limpeza, para atendimento à social em decorrência de fortes chuvas.",
+      "amountBRL": 13.0
+    },
+    {
+      "id": "2071-003",
+      "page": 3,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 015/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de materiais de limpeza, para atendimento à social em decorrência de fortes chuvas."
+    },
+    {
+      "id": "2071-004",
+      "page": 4,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 015/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de materiais de limpeza, para atendimento à população que poderá vivenciar situação de vulnerabilidade e risco social em decorrência de fortes chuvas.",
+      "amountBRL": 3.1
+    },
+    {
+      "id": "2071-005",
+      "page": 4,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 015/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de materiais de limpeza, para atendimento à população que poderá vivenciar situação de vulnerabilidade e risco social em decorrência de fortes chuvas.",
+      "amountBRL": 3.24
+    },
+    {
+      "id": "2071-006",
+      "page": 4,
+      "kind": "decree",
+      "title": "DECRETO Nº 76, DE 31 DE MARÇO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2071-007",
+      "page": 5,
+      "kind": "decree",
+      "title": "DECRETO Nº 77, DE 1º DE ABRIL DE 2026",
+      "section": "DECRETOS",
+      "subject": "DECRETA PONTO FACULTATIVO NOS SETORES DA PREFEITURA DE VALENÇA, DANDO OUTRAS PROVIDÊNCIAS CORRELATAS."
+    },
+    {
+      "id": "2071-008",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 241, DE 30 DE MARÇO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2071-009",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 256, DE 31 DE MARÇO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2071-010",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 247, DE 31 DE MARÇO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2071-011",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 257, DE 31 DE MARÇO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2071-012",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 258, DE 1º DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2071-013",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 019, DE 01 DE ABRIL DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2071-014",
+      "page": 8,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2071-015",
+      "page": 10,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2071-016",
+      "page": 11,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2071-017",
+      "page": 12,
+      "kind": "law",
+      "title": "LEI N.º 3.894/2026",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Cria a Secretaria Municipal de Parques, Jardins, Urbanismo e Patrimônio Histórico (SMPJUPH) na estrutura administrativa do Poder Executivo Municipal, e dá outras providências."
+    }
+  ]
+}
