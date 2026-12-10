@@ -10,6 +10,12 @@ import { THEMES } from '../lib/nav';
 import { href } from '../lib/format';
 import { GOATCOUNTER_CODE } from '../config';
 const base = import.meta.env.BASE_URL;
+import questionsRaw from '../../../data/law-questions.json';
+
+// Ready answers from Pergunte às leis (ADR 0068).
+const answers = (questionsRaw as { questions: { id: string; question: string; answer: string }[] }).questions.map(
+  ({ id, question, answer }) => ({ id, question, answer }),
+);
 
 // Words that always find something here, shown as ready-made searches so the
 // visitor sees at a glance what kind of thing the site covers (ADR 0054).
@@ -27,7 +33,7 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
   description="Busque em todo o Valença no Bolso: oportunidades, Boletim Oficial, agenda, ônibus e farmácias."
   searchable={false}
 >
-  <div class="container search" data-search-config data-base={base} data-main={JSON.stringify(mainPages)}>
+  <div class="container search" data-search-config data-base={base} data-main={JSON.stringify(mainPages)} data-answers={JSON.stringify(answers)}>
     <h1>Buscar no site</h1>
     <form class="search__form" role="search" action="" method="get">
       <label for="q">O que você procura?</label>
@@ -54,6 +60,10 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
       </ul>
     </div>
     <p class="search__status" role="status" aria-live="polite"></p>
+    <section class="search__answers" hidden aria-labelledby="respostas">
+      <h2 id="respostas">O que dizem as leis da cidade</h2>
+      <ol></ol>
+    </section>
     <ol class="search__shortcuts" aria-label="Atalhos"></ol>
     <section class="search__empty" hidden aria-labelledby="vazio-titulo">
       <h2 id="vazio-titulo">Isso ainda não está no Valença no Bolso</h2>
@@ -110,6 +120,7 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
 
 <script>
   import { fold, hasAllWords, keyWords, looksLikeCommerce, shortcutsFor } from '../lib/search-shortcuts';
+  import { answersFor, type LawAnswer } from '../lib/law-answers';
 
   type PagefindData = {
     url: string;
@@ -127,6 +138,9 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
   const root = document.querySelector<HTMLElement>('[data-search-config]')!;
   const base = root.dataset.base!;
   const mainPages = new Set(JSON.parse(root.dataset.main!) as string[]);
+  const lawAnswers = JSON.parse(root.dataset.answers!) as LawAnswer[];
+  const answerBox = document.querySelector<HTMLElement>('.search__answers')!;
+  const answerList = answerBox.querySelector<HTMLElement>('ol')!;
   const input = document.querySelector<HTMLInputElement>('#q')!;
   const status = document.querySelector<HTMLElement>('.search__status')!;
   const shortcutList = document.querySelector<HTMLElement>('.search__shortcuts')!;
@@ -243,6 +257,19 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
     return li;
   }
 
+  function answer(a: LawAnswer) {
+    const li = document.createElement('li');
+    const q = document.createElement('h3');
+    q.textContent = a.question;
+    const p = document.createElement('p');
+    p.textContent = a.answer;
+    const link = document.createElement('a');
+    link.href = `${base}pergunte/#${a.id}`;
+    link.textContent = 'Ver os artigos da lei';
+    li.append(q, p, link);
+    return li;
+  }
+
   function shortcut(s: { path: string; title: string; hint: string }) {
     const li = document.createElement('li');
     const a = document.createElement('a');
@@ -266,7 +293,8 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
 
   async function run(q: string) {
     const id = ++latest;
-    for (const el of [shortcutList, list, lawList]) el.replaceChildren();
+    for (const el of [shortcutList, list, lawList, answerList]) el.replaceChildren();
+    answerBox.hidden = true;
     empty.hidden = true;
     notIt.hidden = true;
     laws.hidden = true;
@@ -277,6 +305,10 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
     // Shortcuts come from a fixed list, so they show at once, even offline.
     const shortcuts = shortcutsFor(q);
     shortcutList.replaceChildren(...shortcuts.map(shortcut));
+    // Ready answers come from the page too, so they also show at once.
+    const ready = answersFor(q, lawAnswers);
+    answerList.replaceChildren(...ready.map(answer));
+    answerBox.hidden = !ready.length;
     status.textContent = 'Buscando…';
     try {
       const pf = await load();
@@ -438,6 +470,43 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
   .search__empty.is-commerce :global(.search__themes),
   .search__empty.is-commerce h3 {
     display: none;
+  }
+  .search__answers {
+    display: grid;
+    gap: var(--s-3);
+    max-width: var(--measure);
+    padding: var(--s-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+  }
+  .search__answers[hidden] {
+    display: none;
+  }
+  .search__answers h2 {
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-soft);
+  }
+  .search__answers ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--s-4);
+  }
+  .search__answers :global(li) {
+    display: grid;
+    gap: var(--s-2);
+  }
+  .search__answers :global(h3) {
+    font-size: var(--text-md);
+  }
+  .search__answers :global(a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
   }
   .search__shortcuts {
     list-style: none;

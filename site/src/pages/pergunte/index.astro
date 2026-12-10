@@ -42,7 +42,7 @@ const cite = (law: string, article: string) => {
     <form class="ask__form" role="search" action="" method="get">
       <label for="q">Sobre o que é sua dúvida?</label>
       <div class="ask__row">
-        <input id="q" name="q" type="search" autocomplete="off" placeholder="Ex.: calçada, barulho, IPTU" />
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="Ex.: calçada, barulho, IPTU" data-base={base} />
         <button type="submit"><Icon name="search" size={18} /> Buscar</button>
       </div>
       <p class="ask__try">
@@ -151,22 +151,31 @@ const cite = (law: string, article: string) => {
   </div>
 </BaseLayout>
 
-<script is:inline define:vars={{ base }}>
-  const input = document.getElementById('q');
-  const status = document.querySelector('.ask__status');
-  const list = document.querySelector('.ask__results');
-  let pagefind;
+<script>
+  import { hasAllWords, keyWords } from '../../lib/search-shortcuts';
+
+  type Data = { url: string; content: string; excerpt: string; meta: { title?: string; where?: string } };
+  type Pagefind = {
+    options(o: object): Promise<void>;
+    search(q: string, o?: object): Promise<{ results: { data(): Promise<Data> }[] }>;
+  };
+  const input = document.querySelector<HTMLInputElement>('#q')!;
+  const base = input.dataset.base!;
+  const status = document.querySelector<HTMLElement>('.ask__status')!;
+  const list = document.querySelector<HTMLElement>('.ask__results')!;
+  const strip = (html?: string) => (html ?? '').replace(/<[^>]+>/g, '');
+  let pagefind: Pagefind | undefined;
   let latest = 0;
 
   async function load() {
     if (!pagefind) {
-      pagefind = await import(`${base}pagefind/pagefind.js`);
+      pagefind = (await import(/* @vite-ignore */ `${base}pagefind/pagefind.js`)) as Pagefind;
       await pagefind.options({ baseUrl: base });
     }
     return pagefind;
   }
 
-  function item(data) {
+  function item(data: Data) {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.href = data.url;
@@ -180,7 +189,7 @@ const cite = (law: string, article: string) => {
     return li;
   }
 
-  async function run(q) {
+  async function run(q: string) {
     const id = ++latest;
     list.replaceChildren();
     if (!q.trim()) {
@@ -190,14 +199,19 @@ const cite = (law: string, article: string) => {
     status.textContent = 'Procurando nas leis…';
     try {
       const pf = await load();
-      const found = await pf.search(q, { filters: { secao: 'Pergunte às leis' } });
-      const data = await Promise.all(found.results.slice(0, 20).map((r) => r.data()));
+      // Same rule as the site search (ADR 0067): small words do not count, and
+      // an article shows only with every word in the same passage.
+      const words = keyWords(q);
+      const found = await pf.search(words.join(' ') || q, { filters: { secao: 'Pergunte às leis' } });
+      const all = await Promise.all(found.results.slice(0, 40).map((r) => r.data()));
       if (id !== latest) return;
-      const n = found.results.length;
+      const passage = (d: Data) => [`${d.meta.title || ''} ${strip(d.excerpt)}`, strip(d.content)];
+      const data = all.filter((d) => passage(d).some((p) => hasAllWords(p, q))).slice(0, 20);
+      const n = data.length;
       status.textContent =
         n === 0
           ? `Nenhum artigo com "${q}". Tente outra palavra, como o nome do imposto ou do lugar.`
-          : `${n} ${n === 1 ? 'artigo fala' : 'artigos falam'} de "${q}"${n > 20 ? '. Mostrando os 20 mais próximos' : ''}.`;
+          : `${n} ${n === 1 ? 'artigo fala' : 'artigos falam'} de "${q}"${''}.`;
       list.replaceChildren(...data.map(item));
     } catch {
       status.textContent = 'A busca não carregou. Tente recarregar a página.';
@@ -208,7 +222,7 @@ const cite = (law: string, article: string) => {
   const initial = params.get('q') || '';
   input.value = initial;
   if (initial) run(initial);
-  let timer;
+  let timer: ReturnType<typeof setTimeout> | undefined;
   const update = () => {
     const url = new URL(location.href);
     if (input.value) url.searchParams.set('q', input.value);
@@ -220,14 +234,14 @@ const cite = (law: string, article: string) => {
     clearTimeout(timer);
     timer = setTimeout(update, 250);
   });
-  document.querySelector('.ask__form').addEventListener('submit', (e) => {
+  document.querySelector('.ask__form')!.addEventListener('submit', (e) => {
     e.preventDefault();
     update();
   });
-  document.querySelectorAll('[data-example]').forEach((a) =>
+  document.querySelectorAll<HTMLElement>('[data-example]').forEach((a) =>
     a.addEventListener('click', (e) => {
       e.preventDefault();
-      input.value = a.dataset.example;
+      input.value = a.dataset.example ?? '';
       update();
     }),
   );
