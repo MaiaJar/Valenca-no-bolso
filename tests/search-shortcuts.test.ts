@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, existsSync } from 'node:fs';
-import { ALL_SHORTCUTS as SHORTCUTS, shortcutsFor } from '../site/src/lib/search-shortcuts.ts';
+import { ALL_SHORTCUTS as SHORTCUTS, keyWords, shortcutsFor } from '../site/src/lib/search-shortcuts.ts';
 
 const first = (q: string) => shortcutsFor(q)[0]?.path;
 
@@ -90,4 +90,21 @@ test('city-rule words lead to Pergunte às leis', () => {
 test('job words lead to the Emprego page', () => {
   assert.equal(shortcutsFor('vagas de emprego')[0]?.path, '/emprego/');
   assert.equal(shortcutsFor('sine')[0]?.path, '/emprego/');
+});
+
+test('traffic fines and protocol lead to Onde resolver', () => {
+  assert.equal(shortcutsFor('multa de parar onde não pode')[0]?.path, '/onde-resolver/#multa-transito');
+  assert.equal(shortcutsFor('multa de estacionamento')[0]?.path, '/onde-resolver/#multa-transito');
+  assert.equal(shortcutsFor('recorrer multa')[0]?.path, '/onde-resolver/#multa-transito');
+  assert.equal(shortcutsFor('abrir protocolo')[0]?.path, '/onde-resolver/#protocolo');
+});
+
+test('small words do not count as search words', () => {
+  assert.deepEqual(keyWords('multa de parar onde não pode'), ['multa', 'parar']);
+});
+
+test('small words in the text never match a search word', async () => {
+  const { hasAllWords } = await import('../site/src/lib/search-shortcuts.ts');
+  assert.equal(hasAllWords('multa para quem lavar a calçada', 'multa de parar'), false);
+  assert.equal(hasAllWords('multa para quem parar o veículo', 'multa de parar'), true);
 });

@@ -109,7 +109,7 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
 </BaseLayout>
 
 <script>
-  import { fold, hasAllWords, looksLikeCommerce, shortcutsFor } from '../lib/search-shortcuts';
+  import { fold, hasAllWords, keyWords, looksLikeCommerce, shortcutsFor } from '../lib/search-shortcuts';
 
   type PagefindData = {
     url: string;
@@ -282,29 +282,38 @@ const mainPages = [...new Set(THEMES.flatMap((t) => t.links.map((l) => href(l.pa
       const pf = await load();
       // Law articles are thousands of short pages and win on word counts, so
       // they are searched apart and shown in their own block (ADR 0059).
-      const [all, lawOnly] = await Promise.all([pf.search(q), pf.search(q, LAW_FILTER)]);
+      // Only the words that carry meaning go to Pagefind: "de", "onde", "pode"
+      // match almost every article and buried the real answer (ADR 0067).
+      const terms = keyWords(q).join(' ') || q;
+      const [all, lawOnly] = await Promise.all([pf.search(terms), pf.search(terms, LAW_FILTER)]);
       const lawIds = new Set(lawOnly.results.map((r) => r.id));
       const pages = all.results.filter((r) => !lawIds.has(r.id));
-      const [practical, legal] = await Promise.all([settle(pages.slice(0, 12)), settle(lawOnly.results.slice(0, 8))]);
+      const [practical, legal] = await Promise.all([settle(pages.slice(0, 12)), settle(lawOnly.results.slice(0, 20))]);
       if (id !== latest) return;
 
       const main = (d: PagefindData) => mainPages.has(d.url.split('#')[0]) && hasAllWords(d.meta.title || '', q);
       const shortcutUrls = new Set(shortcuts.map((s) => `${base}${s.path.replace(/^\//, '').split('#')[0]}`));
-      const candidates = practical.data.filter((d) => !shortcutUrls.has(d.url.split('#')[0]));
+      // The Boletim and the spending pages list thousands of acts and share a
+      // word with almost any search; with a shortcut they are only noise.
+      const archive = (d: PagefindData) => /\/(boletim|dinheiro)\//.test(d.url);
+      const candidates = practical.data.filter(
+        (d) => !shortcutUrls.has(d.url.split('#')[0]) && !(shortcuts.length && archive(d)),
+      );
       const exact = candidates.filter((d) => together(d, q)).sort((a, b) => Number(main(b)) - Number(main(a)));
       const exactLaws = legal.data.filter((d) => together(d, q));
       // With real matches, the near misses are noise; without them, they are
       // shown as "parecidas" below the map.
       const commerce = !shortcuts.length && looksLikeCommerce(q);
       // Below the map, only pages that really mention the shop or service.
-      const shown = exact.length || commerce ? exact : candidates;
+      const shown = exact.length || commerce || shortcuts.length ? exact : candidates;
 
       list.replaceChildren(...shown.map(item));
-      const lawsShown = exactLaws.length ? exactLaws : legal.data;
+      // An article counts only with every word in the same passage; articles
+      // that share one word with the search are not shown (ADR 0067).
+      const lawsShown = exactLaws.slice(0, 8);
       if (lawsShown.length || legal.missing) {
         lawList.replaceChildren(...lawsShown.map(item));
-        const n = exactLaws.length || lawOnly.results.length;
-        lawsSummary.textContent = `Nas leis da cidade: ${plural(n, 'artigo', 'artigos')} com "${q.trim()}"`;
+        lawsSummary.textContent = `Nas leis da cidade: ${plural(exactLaws.length, 'artigo', 'artigos')} com "${q.trim()}"`;
         if (legal.missing) {
           lawsSummary.textContent += legal.data.length
             ? ` (sem internet, ${legal.missing} ficaram de fora)`

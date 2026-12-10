@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-07",
+  "checkedAt": "2026-12-10",
   "intro": "Muita coisa já se resolve pela internet ou pelo telefone. Quando precisa ir pessoalmente, o próprio órgão mostra a unidade e o horário na hora de agendar.",
   "items": [
     {
@@ -8,110 +8,337 @@
       "title": "Carteira de identidade (RG)",
       "summary": "A carteira de identidade é feita pelo Detran-RJ, com agendamento. A primeira via é gratuita.",
       "ways": [
-        { "kind": "online", "label": "Agendar no site do Detran-RJ (Identificação Civil)", "url": "https://www.detran.rj.gov.br" },
-        { "kind": "presencial", "label": "O posto de Valença aparece na lista de postos na hora de agendar." }
+        {
+          "kind": "online",
+          "label": "Agendar no site do Detran-RJ (Identificação Civil)",
+          "url": "https://www.detran.rj.gov.br"
+        },
+        {
+          "kind": "presencial",
+          "label": "O posto de Valença aparece na lista de postos na hora de agendar."
+        }
       ],
-      "words": ["rg", "identidade", "carteira de identidade", "cin"]
+      "words": [
+        "rg",
+        "identidade",
+        "carteira de identidade",
+        "cin"
+      ]
     },
     {
       "id": "cnh",
       "title": "Carteira de motorista (CNH)",
       "summary": "Primeira habilitação, renovação e segunda via são feitas pelo Detran-RJ, com agendamento.",
       "ways": [
-        { "kind": "online", "label": "Serviços de habilitação no site do Detran-RJ", "url": "https://www.detran.rj.gov.br" },
-        { "kind": "presencial", "label": "O posto de Valença aparece na lista de postos na hora de agendar." }
+        {
+          "kind": "online",
+          "label": "Serviços de habilitação no site do Detran-RJ",
+          "url": "https://www.detran.rj.gov.br"
+        },
+        {
+          "kind": "presencial",
+          "label": "O posto de Valença aparece na lista de postos na hora de agendar."
+        }
       ],
-      "words": ["cnh", "habilitacao", "carteira de motorista", "detran", "vistoria", "licenciamento"]
+      "words": [
+        "cnh",
+        "habilitacao",
+        "carteira de motorista",
+        "detran",
+        "vistoria",
+        "licenciamento"
+      ]
     },
     {
       "id": "titulo",
       "title": "Título de eleitor",
       "summary": "Tirar o primeiro título, transferir, mudar o endereço ou ver onde vota pode ser pedido pela internet; a biometria é no cartório eleitoral.",
       "ways": [
-        { "kind": "online", "label": "Autoatendimento eleitoral do TSE", "url": "https://www.tse.jus.br/servicos-eleitorais/autoatendimento-eleitoral" },
-        { "kind": "presencial", "label": "Endereço e telefone do cartório eleitoral de Valença no site do TRE-RJ", "url": "https://www.tre-rj.jus.br/institucional/enderecos-e-telefones/zona-eleitoral-por-municipio/valenca" }
+        {
+          "kind": "online",
+          "label": "Autoatendimento eleitoral do TSE",
+          "url": "https://www.tse.jus.br/servicos-eleitorais/autoatendimento-eleitoral"
+        },
+        {
+          "kind": "presencial",
+          "label": "Endereço e telefone do cartório eleitoral de Valença no site do TRE-RJ",
+          "url": "https://www.tre-rj.jus.br/institucional/enderecos-e-telefones/zona-eleitoral-por-municipio/valenca"
+        }
       ],
-      "words": ["titulo de eleitor", "titulo", "eleitor", "cartorio eleitoral", "biometria", "zona eleitoral", "onde voto"]
+      "words": [
+        "titulo de eleitor",
+        "titulo",
+        "eleitor",
+        "cartorio eleitoral",
+        "biometria",
+        "zona eleitoral",
+        "onde voto"
+      ]
     },
     {
       "id": "cpf",
       "title": "CPF",
       "summary": "O CPF é gratuito. Dá para tirar ou regularizar pela internet; presencialmente, é feito nas agências dos Correios, do Banco do Brasil e da Caixa (com taxa nesses locais).",
       "ways": [
-        { "kind": "online", "label": "Inscrever no CPF (gov.br)", "url": "https://www.gov.br/pt-br/servicos/inscrever-no-cpf" }
+        {
+          "kind": "online",
+          "label": "Inscrever no CPF (gov.br)",
+          "url": "https://www.gov.br/pt-br/servicos/inscrever-no-cpf"
+        }
       ],
-      "words": ["cpf", "receita federal", "regularizar cpf"]
+      "words": [
+        "cpf",
+        "receita federal",
+        "regularizar cpf"
+      ]
     },
     {
       "id": "inss",
       "title": "INSS: aposentadoria, auxílio e benefícios",
       "summary": "Pedidos, perícia, extrato e agendamento são feitos pelo Meu INSS ou pela central 135. Pelo telefone também se marca o atendimento na agência.",
       "ways": [
-        { "kind": "online", "label": "Meu INSS", "url": "https://meu.inss.gov.br" },
-        { "kind": "telefone", "label": "Central do INSS", "phone": "135" }
+        {
+          "kind": "online",
+          "label": "Meu INSS",
+          "url": "https://meu.inss.gov.br"
+        },
+        {
+          "kind": "telefone",
+          "label": "Central do INSS",
+          "phone": "135"
+        }
       ],
-      "words": ["inss", "aposentadoria", "auxilio doenca", "pericia", "beneficio", "bpc", "loas", "pensao"]
+      "words": [
+        "inss",
+        "aposentadoria",
+        "auxilio doenca",
+        "pericia",
+        "beneficio",
+        "bpc",
+        "loas",
+        "pensao"
+      ]
     },
     {
       "id": "trabalho",
       "title": "Carteira de trabalho, seguro-desemprego e vagas",
       "summary": "A carteira de trabalho é digital. O seguro-desemprego é pedido pela internet, e o portal Emprega Brasil mostra vagas do SINE.",
       "ways": [
-        { "kind": "online", "label": "Carteira de Trabalho Digital (gov.br)", "url": "https://www.gov.br/pt-br/servicos/obter-a-carteira-de-trabalho" },
-        { "kind": "online", "label": "Pedir o seguro-desemprego (gov.br)", "url": "https://www.gov.br/pt-br/servicos/solicitar-o-seguro-desemprego" },
-        { "kind": "online", "label": "Vagas no Emprega Brasil (SINE)", "url": "https://empregabrasil.mte.gov.br" },
-        { "kind": "site", "label": "Concursos e cursos da cidade", "path": "/oportunidades/" }
+        {
+          "kind": "online",
+          "label": "Carteira de Trabalho Digital (gov.br)",
+          "url": "https://www.gov.br/pt-br/servicos/obter-a-carteira-de-trabalho"
+        },
+        {
+          "kind": "online",
+          "label": "Pedir o seguro-desemprego (gov.br)",
+          "url": "https://www.gov.br/pt-br/servicos/solicitar-o-seguro-desemprego"
+        },
+        {
+          "kind": "online",
+          "label": "Vagas no Emprega Brasil (SINE)",
+          "url": "https://empregabrasil.mte.gov.br"
+        },
+        {
+          "kind": "site",
+          "label": "Concursos e cursos da cidade",
+          "path": "/oportunidades/"
+        }
       ],
-      "words": ["carteira de trabalho", "ctps", "seguro desemprego", "sine", "emprega brasil"]
+      "words": [
+        "carteira de trabalho",
+        "ctps",
+        "seguro desemprego",
+        "sine",
+        "emprega brasil"
+      ]
     },
     {
       "id": "consumidor",
       "title": "Reclamar de uma empresa (Procon)",
       "summary": "Problema com compra, banco, telefone ou plano: a reclamação pode ser feita pela internet no Consumidor.gov.br ou no Procon do estado.",
       "ways": [
-        { "kind": "online", "label": "Consumidor.gov.br", "url": "https://www.consumidor.gov.br" },
-        { "kind": "online", "label": "Procon-RJ", "url": "https://www.rj.gov.br/procon" }
+        {
+          "kind": "online",
+          "label": "Consumidor.gov.br",
+          "url": "https://www.consumidor.gov.br"
+        },
+        {
+          "kind": "online",
+          "label": "Procon-RJ",
+          "url": "https://www.rj.gov.br/procon"
+        }
       ],
-      "words": ["procon", "reclamar", "reclamacao empresa", "consumidor", "direito do consumidor"]
+      "words": [
+        "procon",
+        "reclamar",
+        "reclamacao empresa",
+        "consumidor",
+        "direito do consumidor"
+      ]
     },
     {
       "id": "defensoria",
       "title": "Advogado de graça (Defensoria Pública)",
       "summary": "Quem não pode pagar advogado é atendido pela Defensoria Pública do Estado, em questões de família, moradia, saúde, consumidor e outras.",
       "ways": [
-        { "kind": "telefone", "label": "Central de atendimento da Defensoria", "phone": "129" },
-        { "kind": "online", "label": "Site da Defensoria Pública do RJ", "url": "https://www.defensoria.rj.def.br" }
+        {
+          "kind": "telefone",
+          "label": "Central de atendimento da Defensoria",
+          "phone": "129"
+        },
+        {
+          "kind": "online",
+          "label": "Site da Defensoria Pública do RJ",
+          "url": "https://www.defensoria.rj.def.br"
+        }
       ],
-      "words": ["defensoria", "advogado gratuito", "advogado de graca", "pensao alimenticia", "divorcio", "justica gratuita"]
+      "words": [
+        "defensoria",
+        "advogado gratuito",
+        "advogado de graca",
+        "pensao alimenticia",
+        "divorcio",
+        "justica gratuita"
+      ]
     },
     {
       "id": "justica",
       "title": "Processos na Justiça (Fórum)",
       "summary": "Valença é sede de comarca do Tribunal de Justiça do RJ. Dá para consultar processos e achar o endereço e o telefone do fórum no site do tribunal.",
       "ways": [
-        { "kind": "online", "label": "Site do Tribunal de Justiça do RJ", "url": "https://www.tjrj.jus.br" }
+        {
+          "kind": "online",
+          "label": "Site do Tribunal de Justiça do RJ",
+          "url": "https://www.tjrj.jus.br"
+        }
       ],
-      "words": ["forum", "processo", "tribunal", "juizado", "pequenas causas"]
+      "words": [
+        "forum",
+        "processo",
+        "tribunal",
+        "juizado",
+        "pequenas causas"
+      ]
     },
     {
       "id": "certidoes",
       "title": "Certidões de nascimento, casamento e óbito",
       "summary": "A segunda via de certidão pode ser pedida pela internet, em qualquer cartório de registro civil do país.",
       "ways": [
-        { "kind": "online", "label": "Registro Civil (Arpen Brasil)", "url": "https://www.registrocivil.org.br" }
+        {
+          "kind": "online",
+          "label": "Registro Civil (Arpen Brasil)",
+          "url": "https://www.registrocivil.org.br"
+        }
       ],
-      "words": ["certidao", "certidao de nascimento", "certidao de casamento", "certidao de obito", "cartorio", "segunda via de certidao", "registro civil"]
+      "words": [
+        "certidao",
+        "certidao de nascimento",
+        "certidao de casamento",
+        "certidao de obito",
+        "cartorio",
+        "segunda via de certidao",
+        "registro civil"
+      ]
     },
     {
       "id": "prefeitura",
       "title": "Serviços da Prefeitura",
       "summary": "IPTU, alvará, obras e reclamações sobre a cidade ficam com a Prefeitura. Os telefones das secretarias e da Ouvidoria estão no site.",
       "ways": [
-        { "kind": "site", "label": "Telefones da Prefeitura e das secretarias", "path": "/telefones/#prefeitura" },
-        { "kind": "site", "label": "Perguntas comuns sobre IPTU, obras e comércio", "path": "/pergunte/" },
-        { "kind": "site", "label": "Como pedir informação à Prefeitura", "path": "/pedir-informacao/" }
+        {
+          "kind": "site",
+          "label": "Telefones da Prefeitura e das secretarias",
+          "path": "/telefones/#prefeitura"
+        },
+        {
+          "kind": "site",
+          "label": "Perguntas comuns sobre IPTU, obras e comércio",
+          "path": "/pergunte/"
+        },
+        {
+          "kind": "site",
+          "label": "Como pedir informação à Prefeitura",
+          "path": "/pedir-informacao/"
+        }
       ],
-      "words": ["segunda via iptu", "alvara", "ouvidoria"]
+      "words": [
+        "segunda via iptu",
+        "alvara",
+        "ouvidoria"
+      ]
+    },
+    {
+      "id": "protocolo",
+      "title": "Abrir protocolo na Prefeitura",
+      "summary": "Requerimentos, defesas e pedidos à Prefeitura entram pelo Protocolo Geral. Desde 2025 cada pedido vira um processo no SEI, o sistema eletrônico da Prefeitura, e segue para o setor responsável. Guarde o número do processo para acompanhar.",
+      "ways": [
+        {
+          "kind": "presencial",
+          "label": "Protocolo Geral no Centro Administrativo (Rua Dr. Figueiredo, 320, Centro). Leve documento com foto, CPF e o pedido escrito, com os documentos que comprovam o que você pede."
+        },
+        {
+          "kind": "site",
+          "label": "Telefones da Prefeitura e das secretarias",
+          "path": "/telefones/#prefeitura"
+        },
+        {
+          "kind": "site",
+          "label": "Para pedir uma informação, use a Lei de Acesso",
+          "path": "/pedir-informacao/"
+        }
+      ],
+      "words": [
+        "protocolo",
+        "abrir protocolo",
+        "protocolo geral",
+        "requerimento",
+        "processo administrativo",
+        "numero do processo",
+        "sei",
+        "peticao",
+        "pedido na prefeitura"
+      ]
+    },
+    {
+      "id": "multa-transito",
+      "title": "Multa de trânsito em Valença (como recorrer)",
+      "summary": "Multa dada pela Guarda Municipal, como a de estacionar em lugar proibido, é do Departamento de Trânsito da Prefeitura. Primeiro vem a defesa prévia, no prazo escrito na notificação. Se for negada, cabe recurso à JARI de Valença e, depois, ao CETRAN-RJ. Multa do Detran, do DER ou da PRF se recorre no órgão que aparece na notificação.",
+      "ways": [
+        {
+          "kind": "presencial",
+          "label": "Entregue a defesa ou o recurso no Protocolo Geral da Prefeitura (Centro Administrativo, Rua Dr. Figueiredo, 320, Centro), com cópia da notificação, da CNH e do documento do carro (CRLV). Peça o número do processo."
+        },
+        {
+          "kind": "online",
+          "label": "Endereço do órgão de trânsito de Valença na lista do Detran-RJ",
+          "url": "https://www.detran.rj.gov.br/infracoes/recursos/convenios-orgaos-e-municipios.html"
+        },
+        {
+          "kind": "site",
+          "label": "Telefones da Prefeitura",
+          "path": "/telefones/#prefeitura"
+        }
+      ],
+      "words": [
+        "multa",
+        "multa de transito",
+        "multa de estacionamento",
+        "estacionar",
+        "estacionamento",
+        "estacionei",
+        "parar",
+        "parei",
+        "local proibido",
+        "recorrer multa",
+        "recurso de multa",
+        "defesa previa",
+        "jari",
+        "auto de infracao",
+        "notificacao de multa",
+        "departamento de transito"
+      ]
     }
   ]
 }

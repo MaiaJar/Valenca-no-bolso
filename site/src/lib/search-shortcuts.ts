@@ -194,7 +194,7 @@ export const SHORTCUTS: Shortcut[] = [
     path: '/pergunte/',
     title: 'Pergunte às leis',
     hint: 'perguntas comuns sobre IPTU, obras, calçada e comércio, e busca nos artigos',
-    words: ['iptu', 'imposto', 'taxa', 'alvara', 'nota fiscal', 'iss', 'itbi', 'codigo de posturas', 'lei', 'calcada', 'som alto', 'barulho', 'terreno baldio', 'muro', 'ambulante', 'cortar arvore', 'queimada', 'habite-se', 'licenca de obra', 'multa'],
+    words: ['iptu', 'imposto', 'taxa', 'alvara', 'nota fiscal', 'iss', 'itbi', 'codigo de posturas', 'lei', 'calcada', 'som alto', 'barulho', 'terreno baldio', 'muro', 'ambulante', 'cortar arvore', 'queimada', 'habite-se', 'licenca de obra'],
   },
   {
     path: '/pedir-informacao/',
@@ -265,7 +265,11 @@ export function looksLikeCommerce(query: string): boolean {
 }
 
 /** Small words that say nothing about what is searched. */
-const STOP = new Set(['de', 'da', 'do', 'das', 'dos', 'em', 'no', 'na', 'nos', 'nas', 'com', 'para', 'pra', 'por', 'uma', 'um', 'the', 'onde', 'qual', 'como', 'tem', 'que']);
+const STOP = new Set([
+  'de', 'da', 'do', 'das', 'dos', 'em', 'no', 'na', 'nos', 'nas', 'ao', 'aos', 'com', 'para', 'pra', 'pro', 'por', 'pelo', 'pela',
+  'uma', 'um', 'os', 'as', 'se', 'eu', 'me', 'meu', 'minha', 'the', 'onde', 'qual', 'quais', 'como', 'quando', 'tem', 'ter',
+  'que', 'nao', 'pode', 'posso', 'preciso', 'quero', 'fazer', 'faco', 'sobre', 'lugar', 'local', 'tomei', 'levei',
+]);
 
 /** Typed words that matter, folded ("Loja da Cem" -> ["loja", "cem"]). */
 export function keyWords(query: string): string[] {
@@ -282,7 +286,8 @@ export function keyWords(query: string): string[] {
  * "loja" at the top and "Cem" in a laboratory name far below (ADR 0064).
  */
 export function hasAllWords(text: string, query: string): boolean {
-  const words = new Set(fold(text).split(/[^a-z0-9]+/));
+  // Small words are never a match: "parar" must not be found in "para" (ADR 0067).
+  const words = new Set(fold(text).split(/[^a-z0-9]+/).filter((x) => !STOP.has(x)));
   const wanted = keyWords(query);
   if (!wanted.length) return false;
   return wanted.every((w) => {
