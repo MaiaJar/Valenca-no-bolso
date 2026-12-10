@@ -248,7 +248,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 146, DE 18 DE JUNHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 300.000,00 para a Gestão do SUS, utilizando recursos obtidos por anulação de dotações orçamentárias anteriores.",
+      "topic": "saude"
     },
     {
       "id": "2107-031",
@@ -264,7 +266,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 148, DE 18 DE JUNHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 787.000,00 para despesas da saúde. Os recursos são provenientes da anulação de outras dotações do orçamento vigente.",
+      "topic": "saude"
     },
     {
       "id": "2107-033",
@@ -272,7 +276,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 149, DE 19 DE JUNHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando providências correlatas.",
+      "summary": "O decreto abre um crédito adicional suplementar no valor de R$ 710.127,73 para os programas de escola em tempo integral e alimentação escolar do ensino fundamental. Os recursos são provenientes do excesso de arrecadação apurado pela Secretaria Municipal de Fazenda.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2107-034",
@@ -353,14 +359,18 @@
       "kind": "law",
       "title": "LEI N.º 3.923/2026",
       "section": "CONTRATOS E CONVÊNIOS",
-      "subject": "Institui e assegura o pagamento da tarifa de transporte coletivo no sistema de ônibus municipal por meio de cartão de débito, cartão de contra crianças e adolescentes, e dá crédito e PIX."
+      "subject": "Institui e assegura o pagamento da tarifa de transporte coletivo no sistema de ônibus municipal por meio de cartão de débito, cartão de contra crianças e adolescentes, e dá crédito e PIX.",
+      "summary": "Esta lei municipal proíbe a nomeação de pessoas condenadas por crimes de violência doméstica, contra crianças e adolescentes ou dignidade sexual para cargos em comissão e funções de confiança. A medida também autoriza o pagamento da passagem dos ônibus municipais por meio de cartão de débito, crédito e PIX.",
+      "topic": "transito-e-transporte"
     },
     {
       "id": "2107-044",
       "page": 21,
       "kind": "law",
       "title": "LEI N.º 3.926/2026",
-      "section": "CONTRATOS E CONVÊNIOS"
+      "section": "CONTRATOS E CONVÊNIOS",
+      "summary": "Esta lei municipal estabelece as regras e os deveres para a manutenção, segurança e manejo responsável de árvores em áreas particulares em Valença. A medida define obrigações para proprietários e posseiros para prevenir riscos e proteger a infraestrutura urbana.",
+      "topic": "meio-ambiente"
     },
     {
       "id": "2107-045",
@@ -368,7 +378,9 @@
       "kind": "law",
       "title": "LEI N.º 3.929/2026",
       "section": "CONTRATOS E CONVÊNIOS",
-      "subject": "Dispõe sobre a preferência de CAPÍTULO II OBJETIVOS E DIRETRIZES."
+      "subject": "Dispõe sobre a preferência de CAPÍTULO II OBJETIVOS E DIRETRIZES.",
+      "summary": "A Lei n.º 3.929 garante preferência de vagas para mulheres em situação de violência doméstica em cursos gratuitos de qualificação técnica e profissional ofertados pelo Município. A norma entra em vigor na data de sua publicação em 02 de junho de 2026.",
+      "topic": "assistencia-social"
     },
     {
       "id": "2107-046",
