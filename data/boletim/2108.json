@@ -105,7 +105,9 @@
       "page": 5,
       "kind": "notice",
       "title": "EDITAL Nº 002/PMV/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o Edital número 002/PMV/2026 pela Prefeitura.",
+      "topic": "administracao"
     },
     {
       "id": "2108-013",
@@ -119,7 +121,9 @@
       "page": 6,
       "kind": "notice",
       "title": "EDITAL Nº 002/PMV/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o edital número 002/PMV/2026 pela Prefeitura de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2108-015",
@@ -140,7 +144,9 @@
       "page": 7,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 002/SMAEES/2026 DA CONVOCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital de convocação exige a apresentação de documentos originais e cópias para evitar a eliminação sumária do processo. Os candidatos devem entregar itens como comprovante de residência recente, certidões e diplomas.",
+      "topic": "administracao"
     },
     {
       "id": "2108-018",
@@ -157,7 +163,9 @@
       "kind": "law",
       "title": "LEI N.º 3.922/2026",
       "section": "LEIS",
-      "subject": "ro."
+      "subject": "ro.",
+      "summary": "A Lei Municipal n.º 3.922/2026 dá o nome de Rua Alvina de Andrade de Oliveira a uma via pública sem nome que começa na Rua Eurico P. Alves e vai até uma rua sem saída.",
+      "topic": "obras-e-urbanismo"
     }
   ]
 }
