@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "edition": 2055,
+  "date": "2026-03-02",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2055.pdf",
+  "otherUrls": [],
+  "pages": 4,
+  "readAt": "2026-12-10",
+  "acts": [
+    {
+      "id": "2055-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO, RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO EM PROPOSTAS, CADASTRADAS NO SISTEMA OFICIAL INVESTSUS/MS E APROVADAS POR ÁREAS TÉCNICAS…",
+      "amountBRL": 46404.0
+    },
+    {
+      "id": "2055-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ESTABELECER CRITÉRIOS E PROCEDIMENTOS PARA A INSTITUIÇÃO, RECEBER OS RECURSOS FINANCEIROS REFERENTES AO INCREMENTO TEMPORÁRIO PARA O CUSTEIO DOS SERVIÇOS DE ATENÇÃO ESPECIALIZADA À SAÚDE, CONFORME PREVISTO EM PROPOSTAS, CADASTRADAS NO SISTEMA OFICIAL INVESTSUS/MS E APROVADAS POR ÁREAS TÉCNICAS…",
+      "amountBRL": 123863.16
+    },
+    {
+      "id": "2055-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE ADITIVO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "PRORROGAÇÃO DO TERMO DE CONTRATO Nº 129/2025, A PARTIR DE 31 DE JANEIRO DE 2026, CUJA A AQUISIÇÃO DE GÊNEROS ALIMENTÍCIOS (PRODUTOS HORTIFRUTIGRANJEIROS) DA AGRICULTURA FAMILIAR PARA A ALIMENTAÇÃO ESCOLAR, PARA ALUNOS DA REDE MUNICIPAL DE ENSINO, VERBA FNDE/ PNAE, POR UM PERÍODO DE 06 (SEIS) MESES,…",
+      "amountBRL": 247313.04
+    },
+    {
+      "id": "2055-004",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE ADITIVO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "PRORROGAÇÃO DO TERMO DE CONTRATO Nº 130/2025, A PARTIR DE 31 DE JANEIRO DE 2026, CUJA A AQUISIÇÃO DE GÊNEROS ALIMENTÍCIOS (PRODUTOS HORTIFRUTIGRANJEIROS) DA AGRICULTURA FAMILIAR PARA A ALIMENTAÇÃO ESCOLAR, PARA ALUNOS DA REDE MUNICIPAL DE ENSINO, VERBA FNDE/ PNAE, POR UM PERÍODO DE 06 (SEIS) MESES,…",
+      "amountBRL": 151420.52
+    },
+    {
+      "id": "2055-005",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PROPOSTA DE PRESTAÇÃO DE SERVIÇOS",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Prestação de serviços técnicos especializados consistentes na análise técnica integral do Plano Municipal de Saneamento Básico do Município de Valença/RJ, incluindo avaliação de conformidade normativa, viabilidade técnica e econômicofinanceira, suporte às consultas públicas e apoio técnico na…",
+      "amountBRL": 62000.0
+    },
+    {
+      "id": "2055-006",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Aquisição de Veículos para Secretaria Municipal de Saúde.",
+      "amountBRL": 146590.0
+    },
+    {
+      "id": "2055-007",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de empresa especializada em captação de preços para a finalidade de instrução processual de forma rápida, eficiente e segura, destinados a atender principalmente o Setor de Compras e Licitações por um período de 12 meses.",
+      "amountBRL": 12750.0
+    },
+    {
+      "id": "2055-008",
+      "page": 4,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES"
+    }
+  ]
+}

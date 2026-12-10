@@ -205,7 +205,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 143, DE 17 DE JUNHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por Excesso de Arrecadação, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 2.130.383,18 para programas de educação e alimentação escolar. Os recursos são provenientes de excesso de arrecadação apurado pela Secretaria Municipal de Fazenda.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2106-026",
@@ -213,7 +215,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 144, DE 17 DE JUNHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 1.000.000,00 para atender despesas de encargos sociais e previdência, utilizando recursos de anulação de dotações do orçamento. A medida entra em vigor na data de sua publicação em 17 de junho de 2026.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2106-027",
@@ -228,7 +232,9 @@
       "page": 16,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital desclassifica um candidato e convoca novos profissionais para o cargo de motorista de transporte escolar na Secretaria Municipal de Educação. Os convocados devem comparecer no dia 18 de junho de 2026, a partir das 14h, na sede da Secretaria para entrega de documentos.",
+      "topic": "educacao"
     },
     {
       "id": "2106-029",
