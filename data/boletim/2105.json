@@ -147,7 +147,11 @@
       "page": 7,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação de processo seletivo da Secretaria Municipal de Educação chama candidatos classificados para cargos como auxiliar, monitor e professores em 17 de junho de 2026 na SME, exigindo a apresentação de documentos originais e cópias.",
+      "topic": "educacao"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-10",
+  "summaryModel": "gemini-flash-lite-latest"
 }
