@@ -82,6 +82,20 @@
       "writtenAt": "2026-12-04"
     },
     {
+      "id": "animais-soltos",
+      "question": "Animais soltos na rua: o que diz a lei?",
+      "topic": "Rua e vizinhança",
+      "answer": "A lei proíbe trazer ou permitir a permanência de animais doentes ou com parasitas em áreas povoadas, exceto com cuidados de higiene para tratamento. A infração a essa regra resulta em multa de 07 UFIVAS.",
+      "cites": [
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-18"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-10"
+    },
+    {
       "id": "muro-cerca-terreno",
       "question": "Preciso construir muro ou cerca no meu terreno?",
       "topic": "Rua e vizinhança",
@@ -334,6 +348,82 @@
       ],
       "model": "gemini-flash-lite-latest",
       "writtenAt": "2026-12-04"
+    },
+    {
+      "id": "estacionar-proibido",
+      "question": "Onde é proibido parar ou estacionar o carro?",
+      "topic": "Rua e vizinhança",
+      "answer": "É proibido parar ou estacionar veículos sobre jardins, gramados, entre pistas, ilhas, rótulas, passeios públicos e privados, faixa de pedestre, ciclovia, ciclo faixa e refúgios. Os veículos de empresas locais de transporte não podem pernoitar estacionados nos logradouros públicos, e os de excursão só podem estacionar em locais indicados.",
+      "cites": [
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-123"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-10"
+    },
+    {
+      "id": "defesa-multa-prefeitura",
+      "question": "Recebi uma multa da Prefeitura: como faço minha defesa?",
+      "topic": "Multas e impostos",
+      "answer": "Para apresentar defesa sobre uma multa, você deve entregar o pedido por escrito, junto com as provas, no setor de protocolo geral da Prefeitura Municipal. No caso de infrações ambientais, o prazo para entrega é de 30 dias contados do recebimento do auto. Para o Código de Posturas, o prazo é de 20 dias ou de 20 dias úteis conforme a seção aplicável.",
+      "cites": [
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-232"
+        },
+        {
+          "law": "codigo-ambiental",
+          "article": "art-202"
+        },
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-246"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-10"
+    },
+    {
+      "id": "entulho-obra",
+      "question": "O que fazer com o entulho de uma obra?",
+      "topic": "Obras",
+      "answer": "As terras excedentes e os restos de materiais de construção e demolição devem ser guardados em caçambas. Em seguida, esses materiais precisam ser removidos por quem gerou a obra para os locais indicados pela prefeitura. É proibido jogar entulhos em vias públicas, fundos de vale e lotes baldios.",
+      "cites": [
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-19"
+        },
+        {
+          "law": "codigo-de-posturas",
+          "article": "art-18"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-10"
+    },
+    {
+      "id": "atraso-imposto",
+      "question": "O que acontece se eu pagar um imposto atrasado?",
+      "topic": "Multas e impostos",
+      "answer": "O pagamento de imposto ou tributo após o vencimento gera acréscimos como atualização monetária, multa, multa de mora e juros de mora. As guias emitidas após a data limite recebem esses acréscimos conforme a lei.",
+      "cites": [
+        {
+          "law": "codigo-tributario",
+          "article": "art-726"
+        },
+        {
+          "law": "codigo-tributario",
+          "article": "art-460"
+        },
+        {
+          "law": "codigo-tributario",
+          "article": "art-729"
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "writtenAt": "2026-12-10"
     },
     {
       "id": "cortar-arvore",
