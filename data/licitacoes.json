@@ -4,21 +4,8 @@
     "label": "Portal Nacional de Contratações Públicas (PNCP)",
     "url": "https://pncp.gov.br/app/editais?status=recebendo_proposta&municipios=3306107"
   },
-  "checkedOn": "2026-12-08",
+  "checkedOn": "2026-12-09",
   "tenders": [
-    {
-      "id": "00394452000103-1-022097/2026",
-      "buyer": "Exército Brasileiro",
-      "modality": "Pregão - Eletrônico",
-      "object": "A aquisição de gêneros alimentícios para o 1º Esquadrão de Cavalaria Leve",
-      "estimatedBRL": 715842.97,
-      "priceRegistry": true,
-      "opens": "2026-11-27T08:00",
-      "closes": "2026-12-09T08:00",
-      "status": "Divulgada no PNCP",
-      "pncpUrl": "https://pncp.gov.br/app/editais/00394452000103/2026/22097",
-      "systemUrl": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=16033805000902026"
-    },
     {
       "id": "29076130000190-1-000402/2026",
       "buyer": "Prefeitura de Valença",
@@ -70,6 +57,19 @@
       "status": "Divulgada no PNCP",
       "pncpUrl": "https://pncp.gov.br/app/editais/29076130000190/2026/387",
       "systemUrl": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=98592105003292026"
+    },
+    {
+      "id": "29076130000190-1-000167/2026",
+      "buyer": "Prefeitura de Valença",
+      "modality": "Pregão - Eletrônico",
+      "object": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA EXECUÇÃO DE SERVIÇOS COMUNS E CONTINUADOS DE ENGENHARIA PARA GARANTIR A FUNCIONALIDADE, HABITABILIDADE, SEGURANÇA, SALUBRIDADE E ZELO DAS UNIDADES DE ENSINO DA REDE PÚBLICA MUNICIPAL DE ENSINO DO MUNICÍPIO DE VALENÇA, a fim de atender a demanda desta Administração Pública na consecução de suas atividades – meio e fim.",
+      "estimatedBRL": 12288824.54,
+      "priceRegistry": true,
+      "opens": "2026-12-09T09:00",
+      "closes": "2026-12-29T10:00",
+      "status": "Divulgada no PNCP",
+      "pncpUrl": "https://pncp.gov.br/app/editais/29076130000190/2026/167",
+      "systemUrl": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/landing?destino=acompanhamento-compra&compra=98592105900442026"
     }
   ]
 }
