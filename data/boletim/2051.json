@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "edition": 2051,
+  "date": "2026-02-20",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2051.pdf",
+  "otherUrls": [],
+  "pages": 6,
+  "readAt": "2026-12-11",
+  "acts": [
+    {
+      "id": "2051-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE RESCISÃO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "RESCISÃO UNILATERAL DA DISPENSA ELETRÔNICA 90028/2025COM A EMPRESA BIDD PRIME COMPANY LTDA, POR CONTA DO DESCUMPRIMENTO INTEGRAL DO CONTRATO E, PELOS SEGUINTES FATOS, SEM JUSTA CAUSA: • Não entrega do material adquirido nos termos do Contrato 174/2025; • Omissão da empresa contratada em prestar…"
+    },
+    {
+      "id": "2051-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO CONVÊNIO DE SUBVENÇÃO SOCIAL",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE INSTRUMENTO TEM COMO OBJETO O REPASSE DE SUBVENÇÃO SOCIAL PARA A INTEGRAÇÃO DE ESFORÇOS ENTRE AS PARTES, PERMITINDO A CONTINUIDADE DOS ATENDIMENTOS MÉDICOS REALIZADOS PELA CONVENIADA NO HOSPITAL POR ELA ADMINISTRADO, HOSPITAL SANTA ISABEL, EM CONSONÂNCIA COM O PLANO DE TRABALHO QUE…",
+      "amountBRL": 50000.0
+    },
+    {
+      "id": "2051-003",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "O objetivo da presente Concorrência Pública Presencial é a Formação de Ata de Registro de Preços para futura e eventual contratação de empresa especializada, visando a execução, sob demanda, de serviços comuns de engenharia, incluindo paisagismo, jardinagem, plantio, corte, poda, conservação,…"
+    },
+    {
+      "id": "2051-004",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE ADIAMENTO DE CONCORRÊNCIA PÚBLICA PRESENCIAL",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2051-005",
+      "page": 4,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA A SECRETARIA MUNICIPAL DE CULTURA E TURISMO, EDITAL N.º 001/PMV/2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2051-006",
+      "page": 4,
+      "kind": "procurement",
+      "title": "HOMOLOGAÇÃO",
+      "section": "PROCESSOS SELETIVOS",
+      "subject": "Resultado final do Processo Seletivo Simplificado - Edital nº 001/PMV/2026. A Secretária Municipal de Cultura e Turismo de Valença-RJ comunica o Resultado Final do Processo Seletivo Simplificado- Edital nº 001/PMV/2026, bem como a sua HOMOLOGAÇÃO conforme estabelece Edital nº 001/PMV/2026."
+    },
+    {
+      "id": "2051-007",
+      "page": 6,
+      "kind": "correction",
+      "title": "ERRATA",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "Errata para corrigir erro matéria na Lei nº 3.853/2025, aprovada na Câmara Municipal de Valença, publicada na data de 10/12/2025, Edição 2019."
+    },
+    {
+      "id": "2051-008",
+      "page": 6,
+      "kind": "law",
+      "title": "LEI N.º 3.853/2025",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "INSTITUI O DIA MUNICIPAL podendo ser realizada pela Comissão relacionada à comunidade PcD da Câmara Municipal."
+    },
+    {
+      "id": "2051-009",
+      "page": 6,
+      "kind": "law",
+      "title": "LEI N.º 3.853/2025",
+      "section": "ATOS DO PODER LEGISLATIVO",
+      "subject": "INSTITUI O DIA MUNICIPAL DA INCLUSÃO DA PESSOA COM DEFICIÊNCIA, A SER CELEBRADO ANUALMENTE EM 21 DE SETEMBRO, E DÁ OUTRAS PROVIDÊNCIAS."
+    }
+  ]
+}

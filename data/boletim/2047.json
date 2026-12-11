@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 1,
+  "edition": 2047,
+  "date": "2026-02-11",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2047.pdf",
+  "otherUrls": [],
+  "pages": 24,
+  "readAt": "2026-12-11",
+  "acts": [
+    {
+      "id": "2047-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE DECISÃO ADMINISTRATIVA",
+      "section": "ATOS DO PODER EXECUTIVO"
+    },
+    {
+      "id": "2047-002",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 4100.0
+    },
+    {
+      "id": "2047-003",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE PROPOSTA DE PRESTAÇÃO DE SERVIÇOS",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Prestação de serviços técnicos especializados consistentes na análise técnica integral do Plano Municipal de Saneamento Básico do Município de Valença/RJ, incluindo avaliação de conformidade normativa, viabilidade técnica e econômico-financeira, suporte às consultas públicas e apoio técnico na…",
+      "amountBRL": 62000.0
+    },
+    {
+      "id": "2047-004",
+      "page": 4,
+      "kind": "correction",
+      "title": "ERRATA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ONDE SE LÊ: Inexigibilidade nº: 021/2026 Objeto: Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais, denominada"
+    },
+    {
+      "id": "2047-005",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Locação, instalação e manutenção de tendas e palcos para",
+      "amountBRL": 15500.0
+    },
+    {
+      "id": "2047-006",
+      "page": 4,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Locação, instalação e manutenção de tendas e palcos para",
+      "amountBRL": 18000.0
+    },
+    {
+      "id": "2047-007",
+      "page": 5,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 005/2026 ( REPUBLICAÇÃO)",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "PRESTAÇÃO DE SERVIÇOS TÉCNICOS ESPECIALIZADOS DE ENGENHARIA, COM FOCO NA ELABORAÇÃO E EXECUÇÃO DE PROJETOS TÉCNICOS DE ARQUITETURA E ENGENHARIA EM SUAS DIVERSAS DISCIPLINAS (ARQUITETÔNICO, ESTRUTURAL, ELÉTRICO, HIDRÁULICO-SANITÁRIO, DRENAGEM, PAVIMENTAÇÃO, CONTENÇÕES, ACESSIBILIDADE, PREVENÇÃO E…",
+      "amountBRL": 9072219.29
+    },
+    {
+      "id": "2047-008",
+      "page": 6,
+      "kind": "procurement",
+      "title": "INEXIGIBILIDADE DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Apresentação de show musical com Jorge Moreno e Banda Sol para o evento “Carnaval Renascendo a História do Carnaval na Cidade de Valença – 2026”, nos dias 15,16 e 17 de Fevereiro de 2026. Favorecida : José Jorge da Silva Pereira.",
+      "amountBRL": 9000.0
+    },
+    {
+      "id": "2047-009",
+      "page": 6,
+      "kind": "procurement",
+      "title": "AVISO DE DISPENSA ELETRÔNICA (SRP) Nº 027/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "O objeto da presente Dispensa Eletrônica é a aquisição de materiais de limpeza, para atendimento `a população que poderá vivenciar situação de vulnerabilidade e risco social em decorrência de fortes chuvas."
+    },
+    {
+      "id": "2047-010",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 007, DE 06 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-011",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA SMPG Nº 008, DE 11 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-012",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 59, DE 19 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-013",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 67, DE 21 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-014",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 22, DE 7 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-015",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 74, DE 22 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-016",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 107, DE 3 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-017",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 104, DE 2 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-018",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 105, DE 3 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-019",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 108, DE 3 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-020",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 109, DE 3 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-021",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 110, DE 3 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-022",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 111, DE 4 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-023",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 113, DE 5 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-024",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 114, DE 5 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-025",
+      "page": 10,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 115, DE 6 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-026",
+      "page": 10,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 116, DE 9 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-027",
+      "page": 10,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 119, DE 9 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-028",
+      "page": 10,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 120, DE 9 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-029",
+      "page": 10,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 117, DE 9 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-030",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 122, DE 9 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-031",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 123, DE 9 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-032",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 126, DE 9 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-033",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 124, DE 9 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-034",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 125, DE 9 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-035",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 127, DE 10 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-036",
+      "page": 12,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 128, DE 10 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-037",
+      "page": 12,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 129, DE 10 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2047-038",
+      "page": 12,
+      "kind": "decree",
+      "title": "DECRETO Nº 06, DE 26 DE JANEIRO DE 2026",
+      "section": "DECRETOS"
+    },
+    {
+      "id": "2047-039",
+      "page": 12,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 130, DE 10 DE FEVEREIRO DE 2026",
+      "section": "DECRETOS"
+    },
+    {
+      "id": "2047-040",
+      "page": 13,
+      "kind": "decree",
+      "title": "DECRETO Nº 10, DE 4 DE FEVEREIRO DE 2026",
+      "section": "DECRETOS",
+      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS."
+    },
+    {
+      "id": "2047-041",
+      "page": 13,
+      "kind": "decree",
+      "title": "DECRETO Nº 11, DE 4 DE FEVEREIRO DE 2026",
+      "section": "DECRETOS",
+      "subject": "DECRETA PONTO FACULTATIVO NOS SETORES DA PREFEITURA DE VALENÇA, DANDO OUTRAS PROVIDÊNCIAS CORRELATAS."
+    },
+    {
+      "id": "2047-042",
+      "page": 14,
+      "kind": "decree",
+      "title": "DECRETO Nº 12, DE 4 DE FEVEREIRO DE 2026",
+      "section": "DECRETOS",
+      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS."
+    },
+    {
+      "id": "2047-043",
+      "page": 14,
+      "kind": "decree",
+      "title": "DECRETO Nº 14, DE 10 DE FEVEREIRO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+    },
+    {
+      "id": "2047-044",
+      "page": 15,
+      "kind": "decree",
+      "title": "DECRETO Nº 15, DE 10 DE FEVEREIRO DE 2026",
+      "section": "DECRETOS",
+      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS."
+    },
+    {
+      "id": "2047-045",
+      "page": 16,
+      "kind": "notice",
+      "title": "EDITAL Nº 001/PMV/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-046",
+      "page": 16,
+      "kind": "selection",
+      "title": "CONVOCAÇÃO N.º 009/SME/2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-047",
+      "page": 18,
+      "kind": "notice",
+      "title": "EDITAL Nº 001/PMV/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-048",
+      "page": 18,
+      "kind": "selection",
+      "title": "CONVOCAÇÃO N.º 009/PMV/2026 DA CONVOCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-049",
+      "page": 19,
+      "kind": "notice",
+      "title": "EDITAL Nº 002/PMV/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-050",
+      "page": 19,
+      "kind": "selection",
+      "title": "CONVOCAÇÃO N.º 003/SMAS/2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-051",
+      "page": 19,
+      "kind": "notice",
+      "title": "EDITAL Nº 002/PMV/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-052",
+      "page": 19,
+      "kind": "selection",
+      "title": "CONVOCAÇÃO N.º 003/SMAS/2026 DA CONVOCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-053",
+      "page": 20,
+      "kind": "notice",
+      "title": "EDITAL Nº 004/PMV/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-054",
+      "page": 20,
+      "kind": "selection",
+      "title": "PÓS-CONVOCAÇÃO N.º 002/SME/2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-055",
+      "page": 20,
+      "kind": "notice",
+      "title": "EDITAL Nº 004/PMV/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-056",
+      "page": 20,
+      "kind": "selection",
+      "title": "PÓS-CONVOCAÇÃO N.º 003/SME/2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-057",
+      "page": 20,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 05, DE 01 DE FEVEREIRO DE 2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-058",
+      "page": 20,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 06, DE 01 DE FEVEREIRO DE 2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-059",
+      "page": 21,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 07, DE 01 DE FEVEREIRO DE 2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-060",
+      "page": 21,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 09, DE 01 DE FEVEREIRO DE 2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-061",
+      "page": 21,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 08, DE 01 DE FEVEREIRO DE 2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-062",
+      "page": 22,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 10, DE 01 DE FEVEREIRO DE 2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-063",
+      "page": 22,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 12, DE 01 DE FEVEREIRO DE 2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-064",
+      "page": 22,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 11, DE 01 DE FEVEREIRO DE 2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-065",
+      "page": 23,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 13, DE 01 DE FEVEREIRO DE 2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-066",
+      "page": 23,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 14, DE 01 DE FEVEREIRO DE 2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-067",
+      "page": 23,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 15, DE 01 DE FEVEREIRO DE 2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-068",
+      "page": 24,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 16, DE 01 DE FEVEREIRO DE 2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-069",
+      "page": 24,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 17, DE 01 DE FEVEREIRO DE 2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2047-070",
+      "page": 24,
+      "kind": "procurement",
+      "title": "AVISO DE DISPENSA EMERGENCIAL DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "amountBRL": 197963.2
+    }
+  ]
+}
