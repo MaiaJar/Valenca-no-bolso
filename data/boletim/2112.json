@@ -113,7 +113,9 @@
       "kind": "law",
       "title": "LEI N.º 3.928/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Institui, no âmbito do Município de Valença/RJ, o Programa Municipal “Luz Já Valença”, destinado ao monitoramento, acompanhamento e articulação institucional voltados à melhoria do fornecimento de energia elétrica no Município, e dá outras providências."
+      "subject": "Institui, no âmbito do Município de Valença/RJ, o Programa Municipal “Luz Já Valença”, destinado ao monitoramento, acompanhamento e articulação institucional voltados à melhoria do fornecimento de energia elétrica no Município, e dá outras providências.",
+      "summary": "A Lei nº 3.928 institui o Programa Municipal Luz Já Valença para monitorar e articular melhorias no fornecimento de energia elétrica. O programa mapeia bairros afetados, registra reclamações e articula demandas junto à concessionária e à ANEEL.",
+      "topic": "obras-e-urbanismo"
     },
     {
       "id": "2112-014",
@@ -141,5 +143,7 @@
       "section": "ATOS DO PODER LEGISLATIVO",
       "subject": "Dispõe sobre a criação da nomenclatura da Rua Arnoldo Fernandes Pentagna, e dá outras providências."
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-11",
+  "summaryModel": "gemini-flash-lite-latest"
 }

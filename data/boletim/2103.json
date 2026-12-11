@@ -53,7 +53,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 126, DE 8 DE JUNHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas.",
+      "summary": "O Decreto número 126 abre um crédito especial de 3 milhões de reais para custeio de média e alta complexidade na saúde. Os recursos são provenientes de repasse do Ministério da Saúde.",
+      "topic": "saude"
     },
     {
       "id": "2103-007",
@@ -132,7 +134,9 @@
       "kind": "law",
       "title": "LEI N.º 3.922/2026",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Dispõe sobre a denominação de via pública no Município de Valença-RJ e dá outras providências."
+      "subject": "Dispõe sobre a denominação de via pública no Município de Valença-RJ e dá outras providências.",
+      "summary": "Esta lei denomina como Rua Alvina de Andrade de Oliveira a via pública sem nome que começa na Rua Eurico P. Alves e vai até a rua sem saída. A prefeitura adotará as providências para a atualização cadastral, endereçamento e sinalização do local.",
+      "topic": "obras-e-urbanismo"
     },
     {
       "id": "2103-017",
@@ -140,7 +144,9 @@
       "kind": "law",
       "title": "LEI N.º 3.925/2026",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Altera dispositivo da Lei Municipal n° 3.860, de 02 de dezembro de 2025, que “Dispõe sobre a Política Municipal dos Direitos da Criança e do Adolescente, regulando o funcionamento do Conselho Municipal dos Direitos da Criança e."
+      "subject": "Altera dispositivo da Lei Municipal n° 3.860, de 02 de dezembro de 2025, que “Dispõe sobre a Política Municipal dos Direitos da Criança e do Adolescente, regulando o funcionamento do Conselho Municipal dos Direitos da Criança e.",
+      "summary": "Esta lei altera a Lei Municipal nº 3.860 de 2025, que trata da Política Municipal dos Direitos da Criança e do Adolescente e do funcionamento do respectivo Conselho Municipal.",
+      "topic": "assistencia-social"
     },
     {
       "id": "2103-018",
@@ -172,7 +178,9 @@
       "kind": "law",
       "title": "LEI N.º 3.939/2026",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 1.000.000,00 (um milhão de reais), e dá outras providências."
+      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 1.000.000,00 (um milhão de reais), e dá outras providências.",
+      "summary": "Esta lei autoriza a abertura de crédito especial no valor de R$ 1.000.000,00 para custeio dos serviços de atenção especializada à saúde. Os recursos são provenientes do Ministério da Saúde.",
+      "topic": "saude"
     },
     {
       "id": "2103-022",
@@ -196,7 +204,9 @@
       "kind": "law",
       "title": "LEI N.º 3.942/2026",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 3.000.000,00 (três milhões de reais), e dá outras providências."
+      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 3.000.000,00 (três milhões de reais), e dá outras providências.",
+      "summary": "A lei autoriza a abertura de crédito especial no valor de R$ 3.000.000,00 para custeio de média e alta complexidade em saúde. Os recursos são provenientes de repasse do Ministério da Saúde.",
+      "topic": "saude"
     },
     {
       "id": "2103-025",

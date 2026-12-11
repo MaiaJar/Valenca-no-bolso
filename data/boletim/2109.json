@@ -354,7 +354,9 @@
       "kind": "law",
       "title": "LEI N.º 3.961/2026",
       "section": "CONTRATOS E CONVÊNIOS",
-      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 500.000,00 (quinhentos mil reais), e dá outras providências."
+      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 500.000,00 (quinhentos mil reais), e dá outras providências.",
+      "summary": "Esta lei autoriza a abertura de crédito especial no valor de R$ 500.000,00 para despesas com atenção especializada, utilizando recursos federais. A medida entra em vigor na data de sua publicação em 18 de junho de 2026.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2109-043",
@@ -386,5 +388,7 @@
       "summary": "Esta lei autoriza o pagamento retroativo da revisão geral anual aos servidores efetivos, empregados públicos, aposentados e pensionistas em duas parcelas pagas em junho e julho de 2026. A medida exclui os ocupantes exclusivamente de cargos em comissão.",
       "topic": "financas-e-orcamento"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-11",
+  "summaryModel": "gemini-flash-lite-latest"
 }

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "edition": 2050,
+  "date": "2026-02-19",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2050.pdf",
+  "otherUrls": [],
+  "pages": 10,
+  "readAt": "2026-12-11",
+  "acts": [
+    {
+      "id": "2050-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "amountBRL": 279000.0
+    },
+    {
+      "id": "2050-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 9000.0
+    },
+    {
+      "id": "2050-003",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 134, DE 11 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2050-004",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 135, DE 11 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2050-005",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 136, DE 11 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2050-006",
+      "page": 5,
+      "kind": "resolution",
+      "title": "RESOLUÇÃO Nº 002/SME/2026",
+      "section": "RESOLUÇÕES",
+      "subject": "Regulamenta as diretrizes para a aplicação da Lei Federal nº 11.738 de 16 de julho de 2008, artigo 2º, §4º, para os professores da Educação Básica da Rede Municipal de Ensino de Valença."
+    },
+    {
+      "id": "2050-007",
+      "page": 7,
+      "kind": "resolution",
+      "title": "RESOLUÇÃO Nº 003/SME/2026",
+      "section": "RESOLUÇÕES",
+      "subject": "Estabelece normas e procedimentos para o cumprimento do Calendário Escolar da Rede Municipal de Ensino."
+    },
+    {
+      "id": "2050-008",
+      "page": 10,
+      "kind": "decree",
+      "title": "DECRETO Nº 21, DE 19 DE FEVEREIRO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+    }
+  ]
+}
