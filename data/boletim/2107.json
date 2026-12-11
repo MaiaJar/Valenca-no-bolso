@@ -292,7 +292,9 @@
       "page": 15,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Divulga o resultado da pós-convocação do processo seletivo da Secretaria Municipal de Educação para cargos como auxiliar, monitor e professor. Também convoca novos candidatos para apresentação de documentos na sede da secretaria no dia 22 de junho de 2026.",
+      "topic": "educacao"
     },
     {
       "id": "2107-036",
@@ -343,7 +345,9 @@
       "kind": "law",
       "title": "LEI N.º 3.918/2026",
       "section": "CONTRATOS E CONVÊNIOS",
-      "subject": "Dispõe sobre mecanismos de § 1º O relatório será apresentado até o quinto dia útil do mês subsequente. § 2º As informações serão disponibilizadas em meio eletrônico transparência, fiscalização e de acesso público no portal oficial do Município. rastreabilidade dos recursos públicos provenientes do…"
+      "subject": "Dispõe sobre mecanismos de § 1º O relatório será apresentado até o quinto dia útil do mês subsequente. § 2º As informações serão disponibilizadas em meio eletrônico transparência, fiscalização e de acesso público no portal oficial do Município. rastreabilidade dos recursos públicos provenientes do…",
+      "summary": "Esta lei estabelece regras de transparência, fiscalização e uso dos recursos arrecadados com o estacionamento rotativo pago. A concessionária deve apresentar relatório mensal até o quinto dia útil para controle dos repasses às entidades.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2107-042",
@@ -388,7 +392,9 @@
       "kind": "law",
       "title": "LEI N.º 3.930/2026",
       "section": "CONTRATOS E CONVÊNIOS",
-      "subject": "Insere no Calendário Oficial do Município a Semana Municipal de Qualidade de Vida da Mulher no."
+      "subject": "Insere no Calendário Oficial do Município a Semana Municipal de Qualidade de Vida da Mulher no.",
+      "summary": "Esta lei institui a Semana Municipal de Qualidade de Vida da Mulher no Climatério, realizada anualmente na semana do dia 18 de março. O evento promove orientação, conscientização e educação em saúde sobre o climatério e a menopausa na rede municipal.",
+      "topic": "saude"
     },
     {
       "id": "2107-047",
@@ -396,7 +402,9 @@
       "kind": "law",
       "title": "LEI N.º 3.932/2026",
       "section": "CONTRATOS E CONVÊNIOS",
-      "subject": "Dispõe sobre a natureza pessoal das obrigações decorrentes dos serviços públicos de abastecimento de água e esgotamento sanitário no Município de Valença, veda práticas abusivas e dá outras providências."
+      "subject": "Dispõe sobre a natureza pessoal das obrigações decorrentes dos serviços públicos de abastecimento de água e esgotamento sanitário no Município de Valença, veda práticas abusivas e dá outras providências.",
+      "summary": "Esta lei define que a conta de água e esgoto é responsabilidade exclusiva de quem usou o serviço, proibindo cobrar dívidas antigas de novos moradores ou impedir novas ligações por causa disso. A empresa tem até 5 dias úteis para emitir uma certidão negativa de débitos quando solicitada.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2107-048",

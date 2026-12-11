@@ -196,7 +196,9 @@
       "page": 15,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "O edital divulga a desclassificação e aprovação de candidatos para o cargo de auxiliar de serviços gerais, além de convocar um candidato para comparecer à Secretaria Municipal de Educação em 15 de junho de 2026. A convocação exige a apresentação de documentos obrigatórios sob pena de eliminação.",
+      "topic": "administracao"
     },
     {
       "id": "2104-025",
@@ -285,5 +287,7 @@
       "summary": "Esta lei proíbe o uso de escapamentos de motocicletas e similares com ruído excessivo ou adulterados em Valença. A medida estabelece sanções administrativas por poluição sonora para condutores e empresas contratantes.",
       "topic": "transito-e-transporte"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-11",
+  "summaryModel": "gemini-flash-lite-latest"
 }

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "edition": 2048,
+  "date": "2026-02-12",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2048.pdf",
+  "otherUrls": [],
+  "pages": 9,
+  "readAt": "2026-12-11",
+  "acts": [
+    {
+      "id": "2048-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de empresa especializada para serviços de assentamento de piso intertravado e meio-fio em blocos de concreto.",
+      "amountBRL": 1100000.0
+    },
+    {
+      "id": "2048-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE ADITIVO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "PRORROGAÇÃO DO TERMO DE CONTRATO Nº 127/2025, A PARTIR DE 31 DE JANEIRO DE 2026, CUJA A AQUISIÇÃO DE GÊNEROS ALIMENTÍCIOS (PRODUTOS HORTIFRUTIGRANJEIROS) DA AGRICULTURA FAMILIAR PARA A ALIMENTAÇÃO ESCOLAR, PARA ALUNOS DA REDE MUNICIPAL DE ENSINO, VERBA FNDE/PNAE, POR UM PERÍODO DE 06 (SEIS) MESES,…",
+      "amountBRL": 247313.04
+    },
+    {
+      "id": "2048-003",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE DISPENSA ELETRÔNICA Nº 028/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "O objeto da presente Dispensa Eletrônica é a contratação de serviço de manutenção corretiva do Sistema Semafórico do município com fornecimento de materiais."
+    }
+  ]
+}
