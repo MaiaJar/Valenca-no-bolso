@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "edition": 2046,
+  "date": "2026-02-09",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_20461.pdf",
+  "otherUrls": [],
+  "pages": 17,
+  "readAt": "2026-12-11",
+  "acts": [
+    {
+      "id": "2046-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de empresa especializada para realização do procedimenti de Sessões de Oxigenoterapia em atendimento a determinação judicial.",
+      "amountBRL": 9600.0
+    },
+    {
+      "id": "2046-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 9000.0
+    },
+    {
+      "id": "2046-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de empresa especializada em agenciamento de profissionais para atividades artísticas e culturais",
+      "amountBRL": 14000.0
+    },
+    {
+      "id": "2046-004",
+      "page": 3,
+      "kind": "correction",
+      "title": "ERRATA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "ONDE SE LÊ: EXTRATO DE CONTRATO (Contrato nº 021/2026) Partes"
+    },
+    {
+      "id": "2046-005",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO RETIFICADOR DE PUBLICAÇÃO DE TERMO ADITIVO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE TERMO ADITIVO TEM POR OBJETIVO A MANUTENÇÃO INTEGRAL DO OBJETO DO CONVÊNIO 07/2023, PERMANECENDO INALTERADAS AS AÇÕES E SERVIÇOS DE SAÚDE ORIGINALMENTE PACTUADOS, BEM COMO A INCORPORAÇÃO DE INCENTIVO FINANCEIRO MUNICIPAL ESPECÍFICO, DESTINADO AO CUSTEIO DA REALIZAÇÃO DE PROCEDIMENTOS COM…",
+      "amountBRL": 1480525.68
+    },
+    {
+      "id": "2046-006",
+      "page": 4,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de EMPRESA ESPECIALIZADA NA REALIZAÇÃO DE EXAMES LABORATORIAIS, visando atender as necessidades da Secretaria Municipal de Saúde."
+    },
+    {
+      "id": "2046-007",
+      "page": 4,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "O objetivo da presente Concorrência Pública Presencial é a Formação de Ata de Registro de Preços para futura e eventual contratação de empresa especializada, visando a execução, sob demanda, de serviços comuns de engenharia, incluindo paisagismo, jardinagem, plantio, corte, poda, conservação,…"
+    },
+    {
+      "id": "2046-008",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 05, DE 5 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2046-009",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 118, DE 9 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2046-010",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 121, DE 9 DE FEVEREIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2046-011",
+      "page": 5,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO ADITIVO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Prorrogação da vigência do Contrato Administrativo nº 022/2025, cujo objeto consiste na prestação de serviços contínuos de manutenção preventiva e corretiva, incluindo limpeza, higienização e eventual reposição de componentes dos aparelhos de ar-condicionado instalados nas dependências da Câmara…",
+      "amountBRL": 53005.78
+    }
+  ]
+}

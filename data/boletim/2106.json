@@ -251,7 +251,9 @@
       "kind": "law",
       "title": "LEI N.º 3.952/2026",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "ALTERA DISPOSITIVOS DA LEI 3.913/2026 QUE DISPÕE SOBRE O PROGRAMA ESCOLA FORTE, E DÁ OUTRAS PROVIDÊNCIAS."
+      "subject": "ALTERA DISPOSITIVOS DA LEI 3.913/2026 QUE DISPÕE SOBRE O PROGRAMA ESCOLA FORTE, E DÁ OUTRAS PROVIDÊNCIAS.",
+      "summary": "Esta lei altera regras do Programa Escola Forte sobre a abertura de contas bancárias e a gestão de recursos financeiros pelas escolas municipais. A medida envolve diretores escolares e associações de pais e mestres.",
+      "topic": "educacao"
     },
     {
       "id": "2106-031",
@@ -261,5 +263,7 @@
       "section": "COMPRAS E LICITAÇÕES",
       "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 7.000.000,00 (sete milhões de reais), e dá outras providências."
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-11",
+  "summaryModel": "gemini-flash-lite-latest"
 }

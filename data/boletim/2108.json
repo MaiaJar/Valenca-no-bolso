@@ -114,7 +114,9 @@
       "page": 5,
       "kind": "selection",
       "title": "PÓS-CONVOCAÇÃO N.º 001/SMAEES/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta pós-convocação divulga o resultado de aprovados e desclassificados em vários cargos municipais. Os candidatos podem conferir suas classificações para funções como assessor, assistente social, psicólogo e outros.",
+      "topic": "administracao"
     },
     {
       "id": "2108-014",
@@ -137,7 +139,9 @@
       "page": 7,
       "kind": "notice",
       "title": "EDITAL Nº 002/PMV/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o Edital número 002/PMV/2026 pela Prefeitura.",
+      "topic": "administracao"
     },
     {
       "id": "2108-017",
@@ -167,5 +171,7 @@
       "summary": "A Lei Municipal n.º 3.922/2026 dá o nome de Rua Alvina de Andrade de Oliveira a uma via pública sem nome que começa na Rua Eurico P. Alves e vai até uma rua sem saída.",
       "topic": "obras-e-urbanismo"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-11",
+  "summaryModel": "gemini-flash-lite-latest"
 }
