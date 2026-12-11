@@ -4,33 +4,20 @@
     "label": "Portal Nacional de Contratações Públicas (PNCP)",
     "url": "https://pncp.gov.br/app/editais?status=recebendo_proposta&municipios=3306107"
   },
-  "checkedOn": "2026-12-09",
+  "checkedOn": "2026-12-10",
   "tenders": [
     {
-      "id": "29076130000190-1-000402/2026",
+      "id": "29076130000190-1-000406/2026",
       "buyer": "Prefeitura de Valença",
       "modality": "Dispensa",
-      "object": "Aquisição de papel A4, na cor branca, destinado ao atendimento das necessidades pedagógicas das escolas, creches e setores administrativos da Secretaria Municipal de Educação de Valença/RJ.",
-      "estimatedBRL": 34080,
+      "object": "Aquisição de filtros purificadores industriais de água destinados ao atendimento das necessidades da Secretaria Municipal de Assistência, Esporte e Envelhecimento Saudável do Município de Valença/RJ e de seus equipamentos públicos, visando garantir o fornecimento de água potável de qualidade aos usuários, servidores e demais frequentadores das unidades.",
+      "estimatedBRL": 4548.84,
       "priceRegistry": false,
-      "opens": "2026-12-07T12:00",
-      "closes": "2026-12-10T08:00",
+      "opens": "2026-12-10T10:00",
+      "closes": "2026-12-15T08:00",
       "status": "Divulgada no PNCP",
-      "pncpUrl": "https://pncp.gov.br/app/editais/29076130000190/2026/402",
-      "systemUrl": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=98592106003512026"
-    },
-    {
-      "id": "29076130000190-1-000388/2026",
-      "buyer": "Prefeitura de Valença",
-      "modality": "Pregão - Eletrônico",
-      "object": "Contratação de empresa especializada para a prestação contínua de serviços de manutenção preventiva e corretiva dos veículos leves e pesados integrantes da frota da Prefeitura Municipal de Valença-RJ, compreendendo o fornecimento integral de mão de obra qualificada, materiais, peças, componentes e acessórios novos, originais ou genuínos.",
-      "estimatedBRL": 5978785.02,
-      "priceRegistry": true,
-      "opens": "2026-11-26T09:55",
-      "closes": "2026-12-10T13:00",
-      "status": "Suspensa",
-      "pncpUrl": "https://pncp.gov.br/app/editais/29076130000190/2026/388",
-      "systemUrl": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=98592105003362026"
+      "pncpUrl": "https://pncp.gov.br/app/editais/29076130000190/2026/406",
+      "systemUrl": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=98592106003542026"
     },
     {
       "id": "39756648000128-1-000003/2026",
