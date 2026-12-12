@@ -52,5 +52,7 @@
       "subject": "Aquisição de material médico hospitalar para atender as demandas do Município.",
       "amountBRL": 6930544.79
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-12",
+  "summaryModel": "gemini-flash-lite-latest"
 }

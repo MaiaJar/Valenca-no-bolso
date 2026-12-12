@@ -100,5 +100,7 @@
       "title": "PORTARIA PMV Nº 429, DE 29 DE MAIO DE 2026",
       "section": "PORTARIAS"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-12",
+  "summaryModel": "gemini-flash-lite-latest"
 }

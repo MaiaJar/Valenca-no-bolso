@@ -285,7 +285,9 @@
       "page": 14,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital desclassifica dois candidatos e convoca outros dois para o cargo de auxiliar de serviços gerais no processo seletivo da prefeitura. Os convocados devem comparecer à Secretaria Municipal de Educação no dia 22 de junho de 2026, levando os documentos exigidos.",
+      "topic": "administracao"
     },
     {
       "id": "2107-035",
@@ -301,7 +303,9 @@
       "page": 17,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este acórdão do Conselho Municipal de Contribuintes nega provimento a recurso e mantém a cobrança da taxa de publicidade para a agência de turismo, devido à falta de comprovação do fim da atividade publicitária.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2107-037",
@@ -422,5 +426,7 @@
       "section": "CONTRATOS E CONVÊNIOS",
       "subject": "Altera a Lei Delegada n°. 21 de ANEXO III ............ SECRETARIA MUNICIPAL DE EDUCAÇÃO (...) -Coordenador Geral do CIMEE - a quem compete chefiar, gerenciar e executar, administrativamente, o projeto municipal de integração entre educação, assistência e saúde dos portadores de necessidades…"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-12",
+  "summaryModel": "gemini-flash-lite-latest"
 }
