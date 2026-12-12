@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "edition": 2037,
+  "date": "2026-01-22",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2037.pdf",
+  "otherUrls": [],
+  "pages": 11,
+  "readAt": "2026-12-12",
+  "acts": [
+    {
+      "id": "2037-001",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE DISPENSA ELETRÔNICA Nº 016/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "O objeto da presente Dispensa Eletrônica é a aquisição de Colchonetes destinadas à concessão de Benefício Eventual, às famílias e indivíduos que se encontram em vulnerabilidade temporária e/ou situação de calamidade, do município de Valença-RJ."
+    },
+    {
+      "id": "2037-002",
+      "page": 3,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 003/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Contratação de empresa especializada para serviços de assentamento de piso intertravado e meio-fio em blocos de concreto sob",
+      "amountBRL": 7842978.96
+    },
+    {
+      "id": "2037-003",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1207, DE 30 DE OUTUBRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2037-004",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1272, DE 10 DE DEZEMBRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2037-005",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1259, DE 4 DE DEZEMBRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2037-006",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1273, DE 10 DE DEZEMBRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2037-007",
+      "page": 5,
+      "kind": "notice",
+      "title": "EDITAL Nº 001/PMV/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2037-008",
+      "page": 5,
+      "kind": "selection",
+      "title": "PÓS-CONVOCAÇÃO N.º 056/SME/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2037-009",
+      "page": 5,
+      "kind": "notice",
+      "title": "EDITAL Nº 001/PMV/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2037-010",
+      "page": 5,
+      "kind": "selection",
+      "title": "PÓS-CONVOCAÇÃO N.º 057/SME/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2037-011",
+      "page": 10,
+      "kind": "procurement",
+      "title": "HOMOLOGAÇÃO",
+      "section": "PROCESSOS SELETIVOS",
+      "subject": "Resultado final do Processo Seletivo Simplificado- Edital nº 003/PMV/2025. 0 15 16 0 6,5 7,5 0 4 5 0 2 3 1 0,5 2,5 1 0 2 0 0,5 1,5 A Secretária Municipal de Educação de Valença-RJ comunica o Resultado Final do Processo Seletivo Simplificado- Edital nº 003/PMV/2025 , bem como a sua HOMOLOGAÇÃO…"
+    },
+    {
+      "id": "2037-012",
+      "page": 10,
+      "kind": "notice",
+      "title": "EDITAL Nº 004/PMV/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2037-013",
+      "page": 10,
+      "kind": "selection",
+      "title": "CONVOCAÇÃO N.º 001/SME/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2037-014",
+      "page": 11,
+      "kind": "notice",
+      "title": "EDITAL Nº 004/PMV/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2037-015",
+      "page": 11,
+      "kind": "selection",
+      "title": "CONVOCAÇÃO N.º 001/SME/2025",
+      "section": "PROCESSOS SELETIVOS"
+    }
+  ]
+}

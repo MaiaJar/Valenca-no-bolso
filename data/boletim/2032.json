@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "edition": 2032,
+  "date": "2026-01-13",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2032.pdf",
+  "otherUrls": [],
+  "pages": 6,
+  "readAt": "2026-12-12",
+  "acts": [
+    {
+      "id": "2032-001",
+      "page": 3,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2032-002",
+      "page": 5,
+      "kind": "selection",
+      "title": "CONVOCAÇÃO PARA PROVA PRÁTICA",
+      "section": "PROCESSOS SELETIVOS"
+    }
+  ]
+}

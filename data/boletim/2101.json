@@ -80,5 +80,7 @@
       "subject": "Vigia",
       "amountBRL": 2066.99
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-12",
+  "summaryModel": "gemini-flash-lite-latest"
 }
