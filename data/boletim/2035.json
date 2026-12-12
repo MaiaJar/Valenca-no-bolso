@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "edition": 2035,
+  "date": "2026-01-19",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2035.pdf",
+  "otherUrls": [],
+  "pages": 16,
+  "readAt": "2026-12-12",
+  "acts": [
+    {
+      "id": "2035-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "REPASSE DE RECURSOS ORIUNDOS DA PORTARIA GM/MS N° 9.624 DE 22 DE DEZEMBRO DE 2025, DESTINADOS A ASSISTÊNCIA FINANCEIRA COMPLEMANTAR DA UNIÃO DESTINADA AO CUMPRIMENTO DO PISO SALARIAL NACIONAL DE ENFERMEIROS TÉCNICOS E AUXILIARES DE ENFERMAGEM E PARTEIRAS.",
+      "amountBRL": 474806.61
+    },
+    {
+      "id": "2035-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "REPASSE DE RECURSOS ORIUNDOS DA PORTARIA GM/MS N° 9.624 DE 22 DE DEZEMBRO DE 2025, DESTINADOS A ASSISTÊNCIA FINANCEIRA COMPLEMANTAR DA UNIÃO DESTINADA AO CUMPRIMENTO DO PISO SALARIAL NACIONAL DE ENFERMEIROS TÉCNICOS E AUXILIARES DE ENFERMAGEM E PARTEIRAS.",
+      "amountBRL": 19851.0
+    },
+    {
+      "id": "2035-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "REPASSE DE RECURSOS ORIUNDOS DA PORTARIA GM/MS N° 9.624 DE 22 DE DEZEMBRO DE 2025, DESTINADOS A ASSISTÊNCIA FINANCEIRA COMPLEMANTAR DA UNIÃO DESTINADA AO CUMPRIMENTO DO PISO SALARIAL NACIONAL DE ENFERMEIROS TÉCNICOS E AUXILIARES DE ENFERMAGEM E PARTEIRAS.",
+      "amountBRL": 35940.79
+    },
+    {
+      "id": "2035-004",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE REPASSE",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "REPASSE DE RECURSOS ORIUNDOS DA PORTARIA GM/MS N° 9.624 DE 22 DE DEZEMBRO DE 2025, DESTINADOS A ASSISTÊNCIA FINANCEIRA COMPLEMANTAR DA UNIÃO DESTINADA AO CUMPRIMENTO DO PISO SALARIAL NACIONAL DE ENFERMEIROS TÉCNICOS E AUXILIARES DE ENFERMAGEM E PARTEIRAS.",
+      "amountBRL": 29048.55
+    },
+    {
+      "id": "2035-005",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DO 5° TERMO ADITIVO AO CONVÊNIO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "CONSTITUI O OBJETO DO 5° TERMO ADITIVO AO CONVÊNIO N° 414/2023 A PRORROGAÇÃO DA VIGÊNCIA DO CONVÊNIO, BEM COMO A REVISÃO DO PLANO DE TRABALHO INICIALMENTE PACTUADO, EM DECORRÊNCIA DE AJUSTES OPERACIONAIS.",
+      "amountBRL": 13879613.53
+    },
+    {
+      "id": "2035-006",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA REALIZAÇÃO DE EXAME DE ECOENDOSCOPIA COM PESQUISA DE HP, EM ATENDIMENTO A DETERMINAÇÃO JUDICIAL."
+    },
+    {
+      "id": "2035-007",
+      "page": 11,
+      "kind": "correction",
+      "title": "ERRATA",
+      "section": "PORTARIAS",
+      "subject": "Errata para corrigir erro material na Portaria nº. 37, de 14 de janeiro de 2026, publicada no Boletim Oficial Edição Nº. 2034, datado de 16/01/2026, página 15. ONDE SE LÊ: ...junto à Secretaria Municipal de Assistência Social, Esporte"
+    },
+    {
+      "id": "2035-008",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 37, DE 14 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2035-009",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1215, DE 4 DE NOVEMBRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2035-010",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1182, DE 21 DE OUTUBRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2035-011",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 27, DE 9 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2035-012",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1213, DE 4 DE NOVEMBRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2035-013",
+      "page": 12,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 55, DE 16 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    }
+  ]
+}

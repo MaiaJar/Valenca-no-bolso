@@ -169,7 +169,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 137, DE 10 DE JUNHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando.",
+      "summary": "O decreto abre um crédito adicional suplementar de R$ 50.000,00 para a manutenção do Fundo Municipal de Assistência Social. O valor é proveniente de anulação de dotação do orçamento em vigor.",
+      "topic": "assistencia-social"
     },
     {
       "id": "2102-022",
@@ -184,21 +186,27 @@
       "page": 18,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital divulga o resultado de pós-convocação e a nova convocação de candidatos para entrega de documentos no processo seletivo da Secretaria Municipal de Educação. Os convocados devem comparecer no dia 12 de junho de 2026, a partir das 9h30, na sede da Secretaria.",
+      "topic": "educacao"
     },
     {
       "id": "2102-024",
       "page": 20,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Secretaria Municipal de Educação convoca candidatos aprovados em processo seletivo a apresentar documentos originais e cópias. A lista inclui identidade, comprovante de residência recente, diplomas e certidões.",
+      "topic": "educacao"
     },
     {
       "id": "2102-025",
       "page": 21,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL ENVELHECIMENTO SAUDÁVEL",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi aberto um processo seletivo simplificado para a Secretaria Municipal de Envelhecimento Saudável. O edital traz as regras para a seleção de profissionais.",
+      "topic": "administracao"
     },
     {
       "id": "2102-026",
@@ -212,21 +220,29 @@
       "page": 23,
       "kind": "selection",
       "title": "RESULTADO FINAL AUXILIAR DE CUIDADOR (MASCULINO)",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Divulga o resultado final do processo seletivo para os cargos de auxiliar de cuidador, auxiliar de serviços diversos e cozinheira. A publicação apresenta a classificação dos candidatos participantes.",
+      "topic": "administracao"
     },
     {
       "id": "2102-028",
       "page": 25,
       "kind": "selection",
       "title": "RESULTADO FINAL",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Divulga o resultado final do processo seletivo para os cargos de facilitador de artesanato, gestor do trabalho social e instrutor de esporte. O documento apresenta a classificação e a pontuação obtida pelos candidatos.",
+      "topic": "administracao"
     },
     {
       "id": "2102-029",
       "page": 27,
       "kind": "selection",
       "title": "RESULTADO FINAL",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Divulga o resultado final do processo seletivo para os cargos de motorista, operador de cadastro único, orientador social e psicólogo.",
+      "topic": "administracao"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-12",
+  "summaryModel": "gemini-flash-lite-latest"
 }

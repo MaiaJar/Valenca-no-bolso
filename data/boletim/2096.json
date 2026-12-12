@@ -192,7 +192,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 115, DE 26 DE MAIO DE 2026",
       "section": "DECRETOS",
-      "subject": "DECRETA PONTO FACULTATIVO NOS SETORES DA PREFEITURA DE VALENÇA, DANDO OUTRAS PROVIDÊNCIAS CORRELATAS."
+      "subject": "DECRETA PONTO FACULTATIVO NOS SETORES DA PREFEITURA DE VALENÇA, DANDO OUTRAS PROVIDÊNCIAS CORRELATAS.",
+      "summary": "Decreto decreta ponto facultativo nos setores da Prefeitura Municipal e no Instituto Previdenciário no dia 5 de junho de 2026, exceto para serviços essenciais.",
+      "topic": "administracao"
     },
     {
       "id": "2096-026",
@@ -200,14 +202,18 @@
       "kind": "decree",
       "title": "DECRETO Nº 114, DE 26 DE MAIO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "O decreto abre um crédito adicional suplementar no valor de R$ 70.000,00 para a gestão do SUS-RH, com recursos obtidos por anulação de dotações do orçamento. A medida entra em vigor na data de sua publicação, produzindo efeitos a partir de 26 de maio de 2026.",
+      "topic": "saude"
     },
     {
       "id": "2096-027",
       "page": 13,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital convoca candidatos classificados no processo seletivo da Secretaria Municipal de Educação para comparecerem no dia 29 de maio de 2026, a partir das 9h30min, na sede da Secretaria, para apresentação de documentos obrigatórios. O não comparecimento resultará na eliminação do candidato.",
+      "topic": "educacao"
     }
   ]
 }

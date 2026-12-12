@@ -63,7 +63,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 127, DE 8 DE JUNHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas.",
+      "summary": "O decreto abre um crédito especial de R$ 600.000,00 para despesas de saúde, utilizando recursos do Ministério da Saúde. A medida entra em vigor em 8 de junho de 2026.",
+      "topic": "saude"
     },
     {
       "id": "2103-008",
@@ -214,7 +216,9 @@
       "kind": "law",
       "title": "LEI N.º 3.943/2026",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 600.000,00 (seiscentos mil reais) e dá outras providências."
+      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 600.000,00 (seiscentos mil reais) e dá outras providências.",
+      "summary": "Esta lei autoriza a abertura de um crédito especial no valor de R$ 600.000,00 para despesas na área de saúde. Os recursos são provenientes do Ministério da Saúde.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2103-026",
@@ -270,7 +274,9 @@
       "kind": "law",
       "title": "LEI N.º 3.950/2026",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 503.052,38 (quinhentos e três mil, cinquenta e dois reais e trinta e oito centavos), e dá outras providências."
+      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 503.052,38 (quinhentos e três mil, cinquenta e dois reais e trinta e oito centavos), e dá outras providências.",
+      "summary": "A lei autoriza a abertura de um crédito especial no valor de R$ 503.052,38 com recursos federais da Política Nacional Aldir Blanc. O montante será destinado a despesas da Secretaria de Cultura.",
+      "topic": "cultura-e-turismo"
     }
   ]
 }

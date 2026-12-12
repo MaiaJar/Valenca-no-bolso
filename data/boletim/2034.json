@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "edition": 2034,
+  "date": "2026-01-16",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2034.pdf",
+  "otherUrls": [],
+  "pages": 27,
+  "readAt": "2026-12-12",
+  "acts": [
+    {
+      "id": "2034-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Locação de imóvel situado na Rua Barão de Santa Mônica, nº 615, Barão de Juparanã, Valença/RJ, destinado a atividades de natação para a população local, por um período de 12 meses.",
+      "amountBRL": 21600.0
+    },
+    {
+      "id": "2034-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de serviços para elaboração e execução de projeto técnico de Regularização Fundiária na área de intervenção",
+      "amountBRL": 485000.0
+    },
+    {
+      "id": "2034-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO DE COLABORAÇÃO TÉCNICA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "mútua colaboração para a execução conjunta"
+    },
+    {
+      "id": "2034-004",
+      "page": 3,
+      "kind": "procurement",
+      "title": "AVISO DE LICITAÇÃO - Republicação",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "AQUISIÇÃO DE RECARGA DE GÁS LIQUEFEITO DE PETRÓLEO – GLP (GÁS DE COZINHA), acondicionado em cilindros de P-13 (botijão de 13 kg) e P-45 kg, bem como a AQUISIÇÃO DE CILINDROS (VASILHAMES) DE 13 kg, destinados ao atendimento das escolas e creches da Rede Municipal de Ensino, conforme cronograma e…"
+    },
+    {
+      "id": "2034-005",
+      "page": 4,
+      "kind": "notice",
+      "title": "EDITAL DE CREDENCIAMENTO Nº 001/2025",
+      "section": "EDITAIS"
+    },
+    {
+      "id": "2034-006",
+      "page": 6,
+      "kind": "decree",
+      "title": "DECRETO Nº 194, DE 30 DE SETEMBRO DE 2025",
+      "section": "DECRETOS",
+      "subject": "presidido por Vanessa Porto Meirelles. Ementa: “Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+    },
+    {
+      "id": "2034-007",
+      "page": 7,
+      "kind": "decree",
+      "title": "DECRETO Nº 272, DE 17 DE DEZEMBRO DE 2025",
+      "section": "DECRETOS",
+      "subject": "ALTERA O ART. 54, DO calculados com base no que trata art. 55 c/c 59, I da LC 241/2021, fixados através do sistema eletrônico ASPPREV , conforme consta no processo nº VLC – 020518/000044/2025, com valor de R$ DECRETO MUNICIPAL Nº. 168, 2.277,00 (dois mil, duzentos e setenta e sete reais). DE 21 DE…"
+    },
+    {
+      "id": "2034-008",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 03, DE 12 DE JANEIRO DE 2026",
+      "section": "DECRETOS"
+    },
+    {
+      "id": "2034-009",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA Nº 04, DE 12 DE JANEIRO DE 2026",
+      "section": "DECRETOS"
+    },
+    {
+      "id": "2034-010",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA SME Nº 001, DE 16 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-011",
+      "page": 8,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-012",
+      "page": 8,
+      "kind": "correction",
+      "title": "ERRATA",
+      "section": "PORTARIAS",
+      "subject": "Errata para corrigir erro material na Portaria nº. 14, de 5 de janeiro de 2026, publicada no Boletim Oficial Edição Nº. 2033, datado de 14/01/2026, página 5/6. ONDE SE LÊ: III – Denise de Jesus Silva Souza, Secretário(a)"
+    },
+    {
+      "id": "2034-013",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 14, DE 5 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-014",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1005, DE 19 DE AGOSTO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-015",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1063, DE 9 DE SETEMBRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-016",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1094, DE 19 DE SETEMBRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-017",
+      "page": 9,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1158, DE 9 DE OUTUBRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-018",
+      "page": 10,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1162, DE 9 DE OUTUBRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-019",
+      "page": 10,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1279, DE 16 DE DEZEMBRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-020",
+      "page": 10,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1265, DE 8 DE DEZEMBRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-021",
+      "page": 10,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1295, DE 22 DE DEZEMBRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-022",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1299, DE 29 DE DEZEMBRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-023",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 01, DE 5 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-024",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 15, DE 7 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-025",
+      "page": 11,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 17, DE 7 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-026",
+      "page": 12,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 18, DE 7 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-027",
+      "page": 12,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 24, DE 8 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-028",
+      "page": 12,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 19, DE 7 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-029",
+      "page": 12,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 26, DE 9 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-030",
+      "page": 13,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 27, DE 9 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-031",
+      "page": 13,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 29, DE 9 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-032",
+      "page": 13,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 31, DE 12 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-033",
+      "page": 14,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 32, DE 12 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-034",
+      "page": 14,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 34, DE 13 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-035",
+      "page": 14,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 35, DE 13 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-036",
+      "page": 14,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 36, DE 14 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-037",
+      "page": 15,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 37, DE 14 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-038",
+      "page": 15,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 45, DE 15 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-039",
+      "page": 15,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 46, DE 15 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-040",
+      "page": 15,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 47, DE 15 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-041",
+      "page": 16,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 48, DE 15 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-042",
+      "page": 16,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 56, DE 16 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-043",
+      "page": 16,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 58, DE 16 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2034-044",
+      "page": 17,
+      "kind": "law",
+      "title": "LEI N.º 3.877/2025",
+      "section": "ATOS DO PODER LEGISLATIVO"
+    }
+  ]
+}

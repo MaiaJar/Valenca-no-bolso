@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "edition": 2041,
+  "date": "2026-01-30",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2041.pdf",
+  "otherUrls": [],
+  "pages": 82,
+  "readAt": "2026-12-12",
+  "acts": [
+    {
+      "id": "2041-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Fornecimento de licenças de uso de software de gestão pública desenvolvido em ambiente em ambiente WEB/CLOUD, incluindo sistemas informatizados, serviços de migração, implantação, customização, capacitação de usuários, suporte técnico contínuo, manutenção corretiva, preventiva e evolutiva,…",
+      "amountBRL": 10403964.0
+    },
+    {
+      "id": "2041-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO Carlos José Ramos de Jesus Santos",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Locação de imóvel situado na Praça Portugal, nº 399, Bairro Fátima, Valença/RJ, para funcionamento do CRAS CENTRO.",
+      "amountBRL": 36000.0
+    },
+    {
+      "id": "2041-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE RECONHECIMENTO DE DÍVIDA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO O RECONHECIMENTO FORMAL DA DÍVIDA CONTRAÍDA PELO MUNICÍPIO EM RAZÃO DA PRESTAÇÃO DE SERVIÇOS DE HOME CARE PELO CREDOR, EM FAVOR DA PACIENTE ZENILDA ALVES DOS REIS, DEVIDAMENTE COMPROVADOS MEDIANTE NOTAS FISCAIS EMITIDAS E DE ATESTO FORMAL DOS FISCAIS DO CONTRATO…",
+      "amountBRL": 26056.3
+    },
+    {
+      "id": "2041-004",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE RECONHECIMENTO DE DÍVIDA",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "O PRESENTE TERMO TEM POR OBJETO O RECONHECIMENTO FORMAL DA DÍVIDA CONTRAÍDA PELO MUNICÍPIO EM RAZÃO DA PRESTAÇÃO DE SERVIÇOS DE HOME CARE PELO CREDOR, EM FAVOR DA PACIENTE ANGELA MARIA MONTEIRO LIMA, DEVIDAMENTE COMPROVADOS MEDIANTE NOTAS FISCAIS EMITIDAS E DE ATESTO FORMAL DOS FISCAIS DO CONTRATO…",
+      "amountBRL": 89787.81
+    },
+    {
+      "id": "2041-005",
+      "page": 4,
+      "kind": "procurement",
+      "title": "ATA DE REGISTRO DE PREÇOS Nº 004/2026",
+      "section": "COMPRAS E LICITAÇÕES",
+      "subject": "Aquisição de gêneros alimentícios para atender às necessidades dos usuários do Centro de Atenção Psicossocial (CAPS II e CAPS"
+    },
+    {
+      "id": "2041-006",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 23, DE 7 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-007",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 28, DE 9 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-008",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 44, DE 14 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-009",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 30, DE 12 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-010",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 54, DE 16 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-011",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 43, DE 14 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-012",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 66, DE 20 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-013",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 72, DE 21 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-014",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 73, DE 21 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-015",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 71, DE 21 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-016",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 77, DE 26 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-017",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 79, DE 26 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-018",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 80, DE 26 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-019",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 92, DE 27 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-020",
+      "page": 6,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 93, DE 28 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-021",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 94, DE 28 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-022",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 95, DE 28 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-023",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 97, DE 28 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-024",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 99, DE 29 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-025",
+      "page": 7,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 96, DE 28 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-026",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 100, DE 29 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-027",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 101, DE 29 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-028",
+      "page": 8,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 102, DE 30 DE JANEIRO DE 2026",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2041-029",
+      "page": 8,
+      "kind": "decree",
+      "title": "DECRETO Nº 01, DE 5 DE JANEIRO DE 2026",
+      "section": "DECRETOS",
+      "subject": "AUTORIZA O SECRETÁRIO MUNICIPAL DE CULTURA E TURISMO A AS-."
+    },
+    {
+      "id": "2041-030",
+      "page": 9,
+      "kind": "decree",
+      "title": "DECRETO Nº 03, DE 21 DE JANEIRO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Dispõe sobre os procedimentos a) extratos bancários das contas vinculadas à respectiva fonte de recursos; para solicitação, análise e abertura b) Balanço Patrimonial do exercício anterior; de créditos adicionais no âmbito da Administração Pública Municipal c) demonstrativo de Restos a Pagar…"
+    },
+    {
+      "id": "2041-031",
+      "page": 10,
+      "kind": "decree",
+      "title": "DECRETO Nº 04, DE 22 DE JANEIRO DE 2026",
+      "section": "DECRETOS",
+      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS."
+    },
+    {
+      "id": "2041-032",
+      "page": 11,
+      "kind": "decree",
+      "title": "DECRETO Nº 05, DE 22 DE JANEIRO DE 2026",
+      "section": "DECRETOS",
+      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS."
+    },
+    {
+      "id": "2041-033",
+      "page": 11,
+      "kind": "decree",
+      "title": "DECRETO Nº 07, DE 26 DE JANEIRO DE 2026",
+      "section": "DECRETOS"
+    },
+    {
+      "id": "2041-034",
+      "page": 12,
+      "kind": "decree",
+      "title": "DECRETO Nº 08, DE 26 DE JANEIRO DE 2026",
+      "section": "DECRETOS",
+      "subject": "Torna sem efeito a abertura de Crédito Adicional Suplementar e dá outras providências."
+    },
+    {
+      "id": "2041-035",
+      "page": 13,
+      "kind": "decree",
+      "title": "DECRETO Nº 09, DE 28 DE JANEIRO DE 2026",
+      "section": "DECRETOS",
+      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS."
+    },
+    {
+      "id": "2041-036",
+      "page": 14,
+      "kind": "notice",
+      "title": "EDITAL Nº 003/PMV/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2041-037",
+      "page": 14,
+      "kind": "selection",
+      "title": "PÓS-CONVOCAÇÃO N.º 001/SME/2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2041-038",
+      "page": 15,
+      "kind": "notice",
+      "title": "EDITAL Nº 003/PMV/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2041-039",
+      "page": 15,
+      "kind": "selection",
+      "title": "CONVOCAÇÃO N.º 002/SME/2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2041-040",
+      "page": 16,
+      "kind": "notice",
+      "title": "EDITAL Nº 003/PMV/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2041-041",
+      "page": 16,
+      "kind": "selection",
+      "title": "CONVOCAÇÃO N.º 002/PMV/2026 DA CONVOCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2041-042",
+      "page": 16,
+      "kind": "notice",
+      "title": "EDITAL Nº 004/PMV/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2041-043",
+      "page": 16,
+      "kind": "selection",
+      "title": "PÓS-CONVOCAÇÃO N.º 001/SME/2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2041-044",
+      "page": 17,
+      "kind": "notice",
+      "title": "EDITAL Nº 004/PMV/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2041-045",
+      "page": 17,
+      "kind": "selection",
+      "title": "CONVOCAÇÃO N.º 001/SME/2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2041-046",
+      "page": 17,
+      "kind": "notice",
+      "title": "EDITAL Nº 004/PMV/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2041-047",
+      "page": 17,
+      "kind": "selection",
+      "title": "CONVOCAÇÃO N.º 002/SME/2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2041-048",
+      "page": 18,
+      "kind": "notice",
+      "title": "EDITAL Nº 001/PMV/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2041-049",
+      "page": 18,
+      "kind": "selection",
+      "title": "PÓS-CONVOCAÇÃO N.º 001/SME/2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2041-050",
+      "page": 21,
+      "kind": "notice",
+      "title": "EDITAL Nº 001/PMV/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2041-051",
+      "page": 21,
+      "kind": "selection",
+      "title": "CONVOCAÇÃO N.º 004/SME/2026",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2041-052",
+      "page": 24,
+      "kind": "notice",
+      "title": "EDITAL Nº 001/PMV/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2041-053",
+      "page": 24,
+      "kind": "selection",
+      "title": "CONVOCAÇÃO N.º 004/PMV/2026 E CONVOCAÇÃO N.º 005/PMV/2026 DA CONVOCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2041-054",
+      "page": 24,
+      "kind": "notice",
+      "title": "EDITAL Nº 001/PMV/2025",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2041-055",
+      "page": 24,
+      "kind": "selection",
+      "title": "CONVOCAÇÃO N.º 005/SME/2026 - REMANESCENTE",
+      "section": "PROCESSOS SELETIVOS"
+    }
+  ]
+}

@@ -151,7 +151,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 117, DE 28 DE MAIO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas.",
+      "summary": "O decreto abre um crédito adicional suplementar de R$ 1.041.372,24 para despesas com fisioterapia e saúde da mulher no centro especializado. Os recursos utilizados provêm do superávit financeiro do exercício anterior.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2100-020",
@@ -159,35 +161,45 @@
       "kind": "decree",
       "title": "DECRETO Nº 118, DE 28 DE MAIO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 1.562.058,36 para despesas com fisioterapia e saúde da mulher. Os recursos são provenientes de superávit financeiro do exercício anterior.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2100-021",
       "page": 8,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital desclassifica um candidato e convoca novos participantes para o cargo de auxiliar de serviços gerais no processo seletivo da prefeitura. Os convocados devem comparecer à SME no dia 08 de junho de 2026, a partir das 9h15, portando todos os documentos exigidos.",
+      "topic": "administracao"
     },
     {
       "id": "2100-022",
       "page": 9,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Divulga o resultado de convocações do processo seletivo da Secretaria Municipal de Educação para cargos como professor, auxiliar de serviços educacionais e monitor de creche. O ato informa quem foi aprovado, desclassificado ou desistente.",
+      "topic": "educacao"
     },
     {
       "id": "2100-023",
       "page": 11,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital divulga o resultado de pós-convocação e a nova convocação de candidatos para cargos da Secretaria Municipal de Educação. Os convocados devem comparecer à sede da secretaria no dia 09 de junho de 2026, a partir das 9h30, portando os documentos obrigatórios.",
+      "topic": "educacao"
     },
     {
       "id": "2100-024",
       "page": 13,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital convoca candidatos aprovados no processo seletivo da Secretaria Municipal de Educação a apresentarem documentos pessoais e comprovantes de escolaridade para contratação. O não comparecimento com a documentação exigida resulta em eliminação sumária.",
+      "topic": "educacao"
     },
     {
       "id": "2100-025",
@@ -269,5 +281,7 @@
       "subject": "Aquisição de 01 (um) nobreak com capacidade mínima de 3200VA, destinado ao atendimento das demandas operacionais e administrativas da Câmara Municipal de Valença/RJ .",
       "amountBRL": 6250.0
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-12",
+  "summaryModel": "gemini-flash-lite-latest"
 }
