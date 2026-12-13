@@ -124,7 +124,9 @@
       "page": 6,
       "kind": "selection",
       "title": "EDITAL DE CONVOCAÇÃO Nº 01/2026/SMPG PREFEITURA MUNICIPAL DE VALENÇA SECRETARIA MUNICIPAL DE PLANEJAMENTO E GESTÃO AUDIÊNCIAS PÚBLICAS VIRTUAIS PARA APRESENTAÇÃO DA REVISÃO DO PLANO MUNICIPAL DE SANEAMENTO BÁSICO (PMSB) DO MUNICÍPIO DE VALENÇA/RJ",
-      "section": "EDITAIS"
+      "section": "EDITAIS",
+      "summary": "A Prefeitura convoca a sociedade para audiências públicas virtuais sobre a revisão do Plano Municipal de Saneamento Básico. Os encontros apresentarão o diagnóstico e receberão contribuições da população.",
+      "topic": "meio-ambiente"
     },
     {
       "id": "2090-015",
@@ -148,5 +150,7 @@
       "section": "PORTARIAS",
       "subject": "Considerando equívoco ocorrido na elaboração e publicação da Lei Orçamentária Anual para o exercício de 2026-Lei 3.855 de 2025, especificamente no Projeto/Atividade 2437 – Fiscalização do Transporte Escolar e Coletivo na Zona"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-13",
+  "summaryModel": "gemini-flash-lite-latest"
 }

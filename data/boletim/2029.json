@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "edition": 2029,
+  "date": "2026-01-07",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_20291.pdf",
+  "otherUrls": [],
+  "pages": 13,
+  "readAt": "2026-12-13",
+  "acts": [
+    {
+      "id": "2029-001",
+      "page": 3,
+      "kind": "personnel",
+      "title": "EXTRATO DE REPUBLICAÇÃO DE TERMO ADITIVO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2029-002",
+      "page": 3,
+      "kind": "personnel",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE RESCISÃO DE CONTRATO DE TRABALHO POR PRAZO DETERMINADO",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2029-003",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE TERMO DE PAGAMENTO POR INDENIZAÇÃO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "O PRESENTE INSTRUMENTO CONTRATUAL RECONHECE A ADMINISTRAÇÃO SEU DEVER DE INDENIZAR A CONTRATADA VALOR DEVIDAMENTE APURADO E DECORRENTE DA EXECUÇÃO DE SERVIÇO DE ENFERMAGEM EM ÂMBITO DOMICILIAR (HOME CARE), EM FAVOR DA PACIENTE JUDICIAL N° 0001261- 31.2022.8.19.0064 – MARIA ALICE LASNAU ANTONIO",
+      "amountBRL": 16767.08
+    },
+    {
+      "id": "2029-004",
+      "page": 5,
+      "kind": "contract",
+      "title": "EXTRATO DE TERMO DE CONFISSÃO DE DÍVIDA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "RECONHECIMENTO DE OBRIGAÇÃO INDENIZATÓRIA DECORRENTE DA PRESTAÇÃO EFETIVA E CONTÍNUA DOS SERVIÇOS DE LIMPEZA URBANA E MANEJO DE RESÍDUOS SÓLIDOS NO MUNICÍPIO DE VALENÇA, REALIZADOS NO PERÍODO DE 13/12/2025 A 25/12/2025, COM FUNDAMENTO NO ART. 149 DA LEI Nº 14.133/2021.",
+      "amountBRL": 613055.64
+    },
+    {
+      "id": "2029-005",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PREVI VALENÇA Nº 01, de 06/01/2026",
+      "section": "CONTRATOS E CONVÊNIOS"
+    },
+    {
+      "id": "2029-006",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 20, DE 7 DE JANEIRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2029-007",
+      "page": 5,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 21, DE 7 DE JANEIRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2029-008",
+      "page": 6,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA, EDITAL Nº 003/PMV/2025",
+      "section": "PORTARIAS"
+    }
+  ]
+}
