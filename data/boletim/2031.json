@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "edition": 2031,
+  "date": "2026-01-12",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_2031.pdf",
+  "otherUrls": [],
+  "pages": 4,
+  "readAt": "2026-12-13",
+  "acts": [
+    {
+      "id": "2031-001",
+      "page": 3,
+      "kind": "selection",
+      "title": "CONVOCAÇÃO AVISO DE LICITAÇÃO",
+      "section": "COMPRAS E LICITAÇÕES"
+    },
+    {
+      "id": "2031-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de empresa especializada na prestação de serviços de atendimento domiciliar (home care), com equipe multidisciplinar, em regime de execução indireta, para atendimento a pacientes do Município de Valença-RJ, conforme demanda da Secretaria Municipal de Saúde, decorrentes de mandado…",
+      "amountBRL": 378990.0
+    },
+    {
+      "id": "2031-003",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1182, DE 21 DE OUTUBRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2031-004",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1226, DE 11 DE NOVEMBRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2031-005",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1202, DE 27 DE OUTUBRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2031-006",
+      "page": 4,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1228, DE 11 DE NOVEMBRO DE 2025",
+      "section": "PORTARIAS"
+    }
+  ]
+}

@@ -93,5 +93,7 @@
       "title": "PORTARIA PMV Nº 381, DE 15 DE MAIO DE 2026",
       "section": "PORTARIAS"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-13",
+  "summaryModel": "gemini-flash-lite-latest"
 }
