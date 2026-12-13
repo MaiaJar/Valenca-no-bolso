@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "edition": 2028,
+  "date": "2026-01-05",
+  "url": "https://gestor.valenca.rj.gov.br/uploads/files/valenca/BO_20281_E9ZHh9n.pdf",
+  "otherUrls": [],
+  "pages": 56,
+  "readAt": "2026-12-13",
+  "acts": [
+    {
+      "id": "2028-001",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE CONTRATO",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Contratação de empresa especializada para realização de exames laboratoriais.",
+      "amountBRL": 88144.03
+    },
+    {
+      "id": "2028-002",
+      "page": 3,
+      "kind": "contract",
+      "title": "EXTRATO DE PUBLICAÇÃO DE CONVÊNIO DE COOPERAÇÃO TÉCNICA E FINANCEIRA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "TERMO DE CONVÊNIO DE COOPERAÇÃO TÉCNICA E FINANCEIRA (N° 00732051/2025), VISANDO A COMPLEMENTAÇÃO FINANCEIRA PARA TRATAMENTO ONCOLÓGICO, RELATIVO À PRESTAÇÃO DOS SERVIÇOS MÉDICOS NECESSÁRIOS AO TRATAMENTO DO CÂNCER, QUE PODE INCLUIR DESDE CONSULTAS AMBULATORIAIS, ATÉ O FORNECIMENTO DE…",
+      "amountBRL": 200000.0
+    },
+    {
+      "id": "2028-003",
+      "page": 3,
+      "kind": "correction",
+      "title": "ERRATA",
+      "section": "CONTRATOS E CONVÊNIOS",
+      "subject": "Solicito correção por erro de digitação da publicação do extrato publicado no Boletim Oficial página 03 de 30/12/2025 onde se lê Proc. 12.99/2025 o correto é 12.199/2025."
+    },
+    {
+      "id": "2028-004",
+      "page": 8,
+      "kind": "selection",
+      "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2028-005",
+      "page": 20,
+      "kind": "resolution",
+      "title": "PARECER TÉCNICO DO CONSELHO MUNICIPAL DE ASSISTÊNCIA SOCIAL – CMAS",
+      "section": "PROCESSOS SELETIVOS"
+    },
+    {
+      "id": "2028-006",
+      "page": 56,
+      "kind": "ordinance",
+      "title": "PORTARIA PMV Nº 1288, DE 19 DE DEZEMBRO DE 2025",
+      "section": "PORTARIAS"
+    },
+    {
+      "id": "2028-007",
+      "page": 56,
+      "kind": "correction",
+      "title": "ERRATA",
+      "section": "DECRETOS",
+      "subject": "Errata para corrigir erro material, no Decreto Nº. 245, de 18 de novembro de 2025, publicado no Boletim Oficial Edição Nº. 2027, datado de 30/12/2025, página 7"
+    },
+    {
+      "id": "2028-008",
+      "page": 56,
+      "kind": "decree",
+      "title": "DECRETO Nº 245, DE 18 DE NOVEMBRO DE 2025",
+      "section": "DECRETOS",
+      "subject": "AUTORIZA O SECRETÁRIO MUNICIPAL DE CULTURA E TURISMO A ASSINAR TERMO DE AUTORIZAÇÃO DE USO DE ESPEAÇO PÚBLICO E DÁ OUTRAS PROVIDÊNCIAS."
+    }
+  ]
+}
