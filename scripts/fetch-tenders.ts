@@ -17,6 +17,11 @@ const today = now.slice(0, 10);
 // Proposals can stay open for months; a year ahead covers them.
 const until = `${Number(today.slice(0, 4)) + 1}${today.slice(5, 7)}${today.slice(8, 10)}`;
 
+// The PNCP answers 503 for a few minutes at a time, mostly early in the
+// morning. Five tries 30 s, 1, 2 and 4 min apart ride out most of those
+// windows (about 7.5 min in all) and stay inside the job's timeout.
+const RETRY_DELAYS_MS = [30_000, 60_000, 120_000, 240_000];
+
 async function page(n: number) {
   const url = `${PNCP_PROPOSALS_API}?dataFinal=${until}&codigoMunicipioIbge=${VALENCA_IBGE}&pagina=${n}&tamanhoPagina=50`;
   for (let attempt = 1; ; attempt++) {
@@ -27,8 +32,9 @@ async function page(n: number) {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return RawPage.parse(await res.json());
     } catch (e) {
-      if (attempt === 3) throw new Error(`${url}: ${e}`);
-      await new Promise((r) => setTimeout(r, 5000 * attempt));
+      if (attempt > RETRY_DELAYS_MS.length) throw new Error(`${url}: ${e}`);
+      console.error(`PNCP page ${n}, try ${attempt} failed (${e}); trying again.`);
+      await new Promise((r) => setTimeout(r, RETRY_DELAYS_MS[attempt - 1]));
     }
   }
 }
