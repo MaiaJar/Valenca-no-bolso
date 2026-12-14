@@ -27,7 +27,10 @@ from . import fetch
 SITE = "https://valenca.rj.gov.br"
 OUT = Path(__file__).resolve().parents[3] / "data" / "city-news.json"
 SCHEMA_VERSION = 1
-SEARCHES = {"jobs": ["sine"], "bus": ["ônibus", "transporte coletivo"]}
+# "transporte" alone also finds titles such as "Transporte entre Valença e
+# Conservatória tem horários alterados", which say neither "ônibus" nor
+# "transporte coletivo"; bus_notices still filters what is really about buses.
+SEARCHES = {"jobs": ["sine"], "bus": ["ônibus", "transporte"]}
 BUS_DAYS = 30
 
 

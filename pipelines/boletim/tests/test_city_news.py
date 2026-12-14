@@ -40,3 +40,10 @@ def test_recent_bus_notices_only():
                             "url": "https://valenca.rj.gov.br/todas-as-noticias/n1", "summary": "Os horários dos ônibus mudaram.",
                             "video": True}]
     assert data["jobs"] is None
+
+
+def test_bus_search_finds_titles_without_onibus():
+    # A Prefeitura post titled "Transporte entre Valença, Conservatória e Santa
+    # Isabel tem horários alterados" was missed because no search term matched it.
+    title = cn.fold("Transporte entre Valença, Conservatória e Santa Isabel tem horários alterados")
+    assert any(cn.fold(term) in title for term in cn.SEARCHES["bus"])
