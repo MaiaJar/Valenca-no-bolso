@@ -27,8 +27,8 @@ jobs:
       YEAR: ${{ inputs.year || '2025' }}
       CONTACTS_YEAR: ${{ inputs.contacts_year || '2024' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
       - name: Download the microdata
         working-directory: pipelines/boletim
         run: |
@@ -45,7 +45,7 @@ jobs:
           extra=()
           if [ -f "$RUNNER_TEMP/contatos.zip" ]; then extra=(--contacts-zip "$RUNNER_TEMP/contatos.zip" --contacts-year "$CONTACTS_YEAR"); fi
           uv run python -m boletim.cli schools --year "$YEAR" --zip "$RUNNER_TEMP/censo.zip" "${extra[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with: { node-version-file: .nvmrc, cache: npm }
       - name: Check the data contract
         run: npm ci && npm run validate
