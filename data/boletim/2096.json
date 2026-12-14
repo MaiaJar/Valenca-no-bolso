@@ -217,5 +217,7 @@
       "summary": "Este edital convoca candidatos classificados no processo seletivo da Secretaria Municipal de Educação para comparecerem no dia 29 de maio de 2026, a partir das 9h30min, na sede da Secretaria, para apresentação de documentos obrigatórios. O não comparecimento resultará na eliminação do candidato.",
       "topic": "educacao"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-14",
+  "summaryModel": "gemini-flash-lite-latest"
 }
