@@ -166,6 +166,13 @@ export function laws(editions: BoletimEdition[]): LawEntry[] {
  */
 export const QUIET_DAYS = 14;
 
+/**
+ * Since November 2026 the Prefeitura publishes the Boletim on its
+ * transparency portal instead of the 2026 page (Ouvidoria, 14/12/2026;
+ * ADR 0069). The list there is loaded by JavaScript, so it is linked, not read yet.
+ */
+export const TRANSPARENCY_BOLETIM_URL = 'https://portaltransparencia.valenca.rj.gov.br/?serv=3477';
+
 /** Whole days between two ISO dates (YYYY-MM-DD), counted in calendar days. */
 export function daysBetween(from: string, to: string): number {
   return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);

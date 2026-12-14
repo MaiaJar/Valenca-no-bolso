@@ -10,7 +10,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/common/Icon.astro';
 import FollowFeed from '../components/common/FollowFeed.astro';
 import { formatDate } from '../lib/format';
-import { brl, daysBetween, editionMonths, explanation, groupActs, latest, presentGroups, pdfPage, QUIET_DAYS, readable, TOPIC_LABELS } from '../lib/boletim';
+import { brl, daysBetween, editionMonths, explanation, groupActs, latest, presentGroups, pdfPage, QUIET_DAYS, readable, TRANSPARENCY_BOLETIM_URL, TOPIC_LABELS } from '../lib/boletim';
 import sourceRaw from '../../../data/boletim-source.json';
 import { BoletimSourceSchema } from '../schemas/boletim-source';
 
@@ -51,9 +51,10 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
         <Icon name="alert" />
         <span>
           Até {formatDate(source.checkedAt)}, a Prefeitura estava há <strong>{quietDays} dias</strong> sem colocar edição
-          nova na página do Boletim: a última é a nº {source.latest.edition}, de {formatDate(source.latest.date)}. Decretos, editais e
-          convocações publicados depois disso podem estar só em outras páginas do portal ou nas redes da Prefeitura. Se
-          você precisa de um ato recente, dá para{' '}
+          nova na página do Boletim: a última é a nº {source.latest.edition}, de {formatDate(source.latest.date)}. Segundo a
+          Ouvidoria, as edições mais novas passaram a sair no{' '}
+          <a href={TRANSPARENCY_BOLETIM_URL} rel="noopener">Portal da Transparência, em "Boletins Oficiais do Município"</a>.
+          Este site ainda não lê as edições de lá. Se você não achar o ato que procura, dá para{' '}
           <a href={`${import.meta.env.BASE_URL}pedir-informacao/`}>pedir a informação à Prefeitura</a>.
         </span>
       </p>
