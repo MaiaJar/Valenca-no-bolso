@@ -245,8 +245,18 @@
     {
       "id": "prefeitura",
       "title": "Serviços da Prefeitura",
-      "summary": "IPTU, alvará, obras e reclamações sobre a cidade ficam com a Prefeitura. Os telefones das secretarias e da Ouvidoria estão no site.",
+      "summary": "IPTU, alvará, obras e reclamações sobre a cidade ficam com a Prefeitura. Alguns serviços já saem pela internet: o portal ECAC e a consulta do boleto do IPTU pela Princesinha. Os telefones das secretarias e da Ouvidoria estão no site.",
       "ways": [
+        {
+          "kind": "online",
+          "label": "Portal ECAC: serviços e procurações eletrônicas (como acessar, na notícia da Prefeitura)",
+          "url": "https://valenca.rj.gov.br/todas-as-noticias/c2c578ec-7ab3-45ff-bd0a-c68ae3dbc450"
+        },
+        {
+          "kind": "online",
+          "label": "Boleto do IPTU pela Princesinha (como usar, na notícia da Prefeitura)",
+          "url": "https://valenca.rj.gov.br/todas-as-noticias/ec3408c3-e5d0-4a96-9084-1848d007f8fa"
+        },
         {
           "kind": "site",
           "label": "Telefones da Prefeitura e das secretarias",
@@ -266,7 +276,11 @@
       "words": [
         "segunda via iptu",
         "alvara",
-        "ouvidoria"
+        "ouvidoria",
+        "ecac",
+        "procuracao eletronica",
+        "boleto iptu",
+        "princesinha"
       ]
     },
     {
