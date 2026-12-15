@@ -186,5 +186,7 @@
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE ASSISTÊNCIA, ESPORTE E ENVELHECIMENTO SAUDÁVEL, EDITAL N.º 002/PMV/2026 CLASSIFICAÇÃO PRELIMINAR",
       "section": "PROCESSOS SELETIVOS"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-15",
+  "summaryModel": "gemini-flash-lite-latest"
 }
