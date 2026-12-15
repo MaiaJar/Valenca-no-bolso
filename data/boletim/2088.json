@@ -73,7 +73,11 @@
       "kind": "decree",
       "title": "DECRETO Nº 102, DE 11 DE MAIO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar de R$ 1.000.000,00 para a pavimentação de ruas e espaços públicos, utilizando recursos de anulação da limpeza pública.",
+      "topic": "financas-e-orcamento"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-15",
+  "summaryModel": "gemini-flash-lite-latest"
 }
