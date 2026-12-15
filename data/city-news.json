@@ -3,7 +3,7 @@
   "source": {
     "label": "Notícias da Prefeitura de Valença",
     "url": "https://valenca.rj.gov.br/todas-as-noticias",
-    "checkedAt": "2026-12-07"
+    "checkedAt": "2026-12-15"
   },
   "jobs": {
     "title": "SINE Valença atualiza lista de vagas e realiza entrevistas para nova empresa",
@@ -17,6 +17,13 @@
     ]
   },
   "bus": [
+    {
+      "title": "Transporte entre Valença, Conservatória e Santa Isabel tem horários alterados",
+      "date": "2026-12-07",
+      "url": "https://valenca.rj.gov.br/todas-as-noticias/dd18bb04-00af-4705-8f7c-ffb09341b136",
+      "summary": "Devido à interdição de um trecho da estrada após as fortes chuvas, os horários dos ônibus entre Valença, Conservatória e Santa Isabel foram temporariamente alterados.",
+      "video": true
+    },
     {
       "title": "Transporte coletivo entre Valença, Conservatória e Santa Isabel terá horários temporariamente alterados",
       "date": "2026-12-07",
