@@ -163,7 +163,9 @@
       "page": 22,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital divulga o resultado de pós-convocações e convoca candidatos para o processo seletivo da Secretaria Municipal de Educação, marcando apresentações de documentos para o dia 14 de maio de 2026 na Secretaria.",
+      "topic": "educacao"
     },
     {
       "id": "2089-020",
@@ -186,7 +188,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 105, DE 12 DE MAIO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 1.473.058,60 para despesas voltadas à educação, utilizando recursos de anulação de dotações do orçamento em vigor.",
+      "topic": "educacao"
     },
     {
       "id": "2089-023",
