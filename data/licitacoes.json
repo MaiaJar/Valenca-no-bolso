@@ -4,21 +4,8 @@
     "label": "Portal Nacional de Contratações Públicas (PNCP)",
     "url": "https://pncp.gov.br/app/editais?status=recebendo_proposta&municipios=3306107"
   },
-  "checkedOn": "2026-12-16",
+  "checkedOn": "2026-12-17",
   "tenders": [
-    {
-      "id": "39756648000128-1-000003/2026",
-      "buyer": "Câmara Municipal de Valença",
-      "modality": "Pregão - Eletrônico",
-      "object": "Aquisição de 01 (um) veículo automóvel tipo sedã, zero quilômetro, 4 portas, 5 ocupantes, cor branca, motor flex, transmissão automática, potência mínima de 98 cv, porta-malas mínimo de 460 litros, com garantia de fábrica, para a frota oficial da Câmara Municipal de Valença/RJ, conforme especificações mínimas do Termo de Referência.",
-      "estimatedBRL": 117970,
-      "priceRegistry": false,
-      "opens": "2026-12-04T08:00",
-      "closes": "2026-12-17T10:00",
-      "status": "Divulgada no PNCP",
-      "pncpUrl": "https://pncp.gov.br/app/editais/39756648000128/2026/3",
-      "systemUrl": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=93117505000032026"
-    },
     {
       "id": "29076130000190-1-000387/2026",
       "buyer": "Prefeitura de Valença",
