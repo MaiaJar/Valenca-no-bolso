@@ -184,7 +184,9 @@
       "page": 9,
       "kind": "decree",
       "title": "DECRETO Nº 89, DE 13 DE ABRIL DE 2026",
-      "section": "DECRETOS"
+      "section": "DECRETOS",
+      "summary": "Este decreto estabelece o novo fluxo para tramitação de processos de adiantamento e prestação de contas na administração municipal. A prestação de contas passa a ter prazo de até sessenta dias e os pagamentos serão feitos exclusivamente por depósito bancário.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2087-024",
@@ -222,5 +224,7 @@
       "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 490.561,84 para a Secretaria de Fazenda. Os recursos vêm da anulação de dotações do orçamento da educação.",
       "topic": "financas-e-orcamento"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-17",
+  "summaryModel": "gemini-flash-lite-latest"
 }
