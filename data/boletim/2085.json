@@ -264,5 +264,7 @@
       "subject": "Contratação de seguro automotivo anual, com cobertura contra colisão, incêndio, roubo/furto, danos a terceiros, assistência 24 horas e demais garantias previstas em apólice, destinado ao veículo oficial Fiat Cronos Precision 1.3 8V CVT Flex, ano/modelo 2023/2024, placa SRA5G74, integrante da frota…",
       "amountBRL": 6965.42
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-17",
+  "summaryModel": "gemini-flash-lite-latest"
 }

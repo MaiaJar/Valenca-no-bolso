@@ -45,7 +45,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 125, DE 8 DE JUNHO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Especial dando providências correlatas.",
+      "summary": "Este decreto abre um crédito especial no valor de R$ 1.000.000,00 para despesas na Secretaria de Saúde, com recursos do Ministério da Saúde. A medida entra em vigor na data de sua publicação em 8 de junho de 2026.",
+      "topic": "saude"
     },
     {
       "id": "2103-006",
@@ -174,7 +176,9 @@
       "kind": "law",
       "title": "LEI N.º 3.938/2026",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "DE TARSO PEREIRA CORRÊA DA SILVA PREFEITO “Dispõe sobre abertura de Crédito Especial até o valor de R$ 500.000,00 (quinhentos mil reais), e dá outras providências."
+      "subject": "DE TARSO PEREIRA CORRÊA DA SILVA PREFEITO “Dispõe sobre abertura de Crédito Especial até o valor de R$ 500.000,00 (quinhentos mil reais), e dá outras providências.",
+      "summary": "A Lei Municipal autorizou a abertura de crédito especial no valor de R$ 500.000,00 para despesas na área de saúde. Os recursos são provenientes do Ministério da Saúde.",
+      "topic": "saude"
     },
     {
       "id": "2103-021",
@@ -192,7 +196,9 @@
       "kind": "law",
       "title": "LEI N.º 3.940/2026",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 6.000.000,00 (seis milhões de reais), e dá outras providências."
+      "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 6.000.000,00 (seis milhões de reais), e dá outras providências.",
+      "summary": "Esta lei autoriza a abertura de crédito especial de seis milhões de reais para despesas com atenção especializada à saúde. Os recursos são provenientes do Ministério da Saúde.",
+      "topic": "saude"
     },
     {
       "id": "2103-023",

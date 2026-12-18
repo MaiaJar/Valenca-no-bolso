@@ -199,5 +199,7 @@
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
       "section": "PROCESSOS SELETIVOS"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-17",
+  "summaryModel": "gemini-flash-lite-latest"
 }
