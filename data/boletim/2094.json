@@ -430,5 +430,7 @@
       "subject": "Contratação de empresa especializada para realização da revisão periódica programada do veículo oficial FIAT CRONOS DRIVE 1.3 AT FLEX AP, ano/modelo 2024, placa TUV0C57/RJ, pertencente à frota institucional da Câmara Municipal de Valença/RJ.",
       "amountBRL": 2477.61
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-18",
+  "summaryModel": "gemini-flash-lite-latest"
 }
