@@ -82,5 +82,7 @@
       "title": "PORTARIA SMPG Nº 022, DE 10 DE ABRIL DE 2026",
       "section": "PORTARIAS"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-18",
+  "summaryModel": "gemini-flash-lite-latest"
 }

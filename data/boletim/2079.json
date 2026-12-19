@@ -83,5 +83,7 @@
       "subject": "Aquisição de materiais destinados à manutenção dos aparelhos de ar-condicionado da Câmara Municipal de Valença/RJ, compreendendo o fornecimento de gases refrigerantes R410A, R32 e R22, conforme especificações constantes no pro cesso administrativo.",
       "amountBRL": 4900.99
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-18",
+  "summaryModel": "gemini-flash-lite-latest"
 }
