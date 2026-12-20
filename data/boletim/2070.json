@@ -62,7 +62,11 @@
       "kind": "decree",
       "title": "DECRETO Nº. 74, DE 30 DE MARÇO",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre DE 2026 a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre DE 2026 a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 71.041,25 para despesas do Fundo Municipal. Os recursos são obtidos por meio de anulação de outras dotações do orçamento em vigor.",
+      "topic": "financas-e-orcamento"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-19",
+  "summaryModel": "gemini-flash-lite-latest"
 }

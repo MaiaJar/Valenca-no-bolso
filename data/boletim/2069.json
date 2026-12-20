@@ -71,7 +71,11 @@
       "page": 8,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Prefeitura convoca quatro candidatos aprovados no processo seletivo para o cargo de Professor I das disciplinas de Ciências e Matemática. Os convocados devem comparecer à Secretaria Municipal de Educação no dia 1 de abril de 2026 para a apresentação da documentação obrigatória.",
+      "topic": "educacao"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-19",
+  "summaryModel": "gemini-flash-lite-latest"
 }

@@ -212,21 +212,27 @@
       "kind": "decree",
       "title": "DECRETO Nº 88, DE 13 DE ABRIL DE 2026",
       "section": "DECRETOS",
-      "subject": "Regulamenta os procedimentos de análise dos processos administrativos de §2º. A dispensa de análise deverá ser registrada nos autos mediante despacho fundamentado da Comissão. §3º . Quando houver indícios de divergência entre o valor declarado e o valor de mercado a Comissão deverá realizar ITBI, a…"
+      "subject": "Regulamenta os procedimentos de análise dos processos administrativos de §2º. A dispensa de análise deverá ser registrada nos autos mediante despacho fundamentado da Comissão. §3º . Quando houver indícios de divergência entre o valor declarado e o valor de mercado a Comissão deverá realizar ITBI, a…",
+      "summary": "Este decreto regulamenta a atuação da Comissão de Avaliação de ITBI e define os critérios para a análise de processos e concessão de gratificação mensal de R$ 1.500,00 aos seus membros. O contribuinte tem o prazo de 10 dias úteis para impugnar eventuais decisões de divergência de valores.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2076-028",
       "page": 12,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "O edital divulga resultados de pós-convocação e novas convocações para o processo seletivo da Secretaria Municipal de Educação. Os candidatos convocados devem comparecer à Secretaria Municipal de Educação em 16/04/2026, com os documentos exigidos.",
+      "topic": "educacao"
     },
     {
       "id": "2076-029",
       "page": 14,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital convoca candidatos aprovados em processo seletivo da Secretaria Municipal de Educação para apresentarem documentos pessoais e comprovantes exigidos. Os candidatos convocados devem entregar os documentos listados para evitar a eliminação do certame.",
+      "topic": "educacao"
     },
     {
       "id": "2076-030",
@@ -252,7 +258,9 @@
       "kind": "law",
       "title": "LEI N.º 3.904/2026",
       "section": "PORTARIAS",
-      "subject": "Complementar mencionada no caput deste artigo. § 2°. É vedado ao referido cargo o desempenho de qualquer função-fim de representação judicial e extrajudicial da autarquia previdenciária."
+      "subject": "Complementar mencionada no caput deste artigo. § 2°. É vedado ao referido cargo o desempenho de qualquer função-fim de representação judicial e extrajudicial da autarquia previdenciária.",
+      "summary": "A lei sancionada autoriza a abertura de crédito especial no valor de R$ 972.800,00 para financiar unidades de terapia intensiva adulta e pediátrica. Os recursos são provenientes da Resolução SES-RJ n° 3.116/2023.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2076-033",
@@ -268,7 +276,9 @@
       "kind": "law",
       "title": "LEI N.º 3.908/2026",
       "section": "PORTARIAS",
-      "subject": "Autoriza o Município de Valença/ RJ a estabelecer, firmar e celebrar Termo de Convênio de Cooperação ou Consórcio com o Município atividades ou serviços decorrentes do Termo de Convênio de Cooperação ou Consórcio de que trata esta Lei, os Municipios poderão promover a celebração de termos aditivos…"
+      "subject": "Autoriza o Município de Valença/ RJ a estabelecer, firmar e celebrar Termo de Convênio de Cooperação ou Consórcio com o Município atividades ou serviços decorrentes do Termo de Convênio de Cooperação ou Consórcio de que trata esta Lei, os Municipios poderão promover a celebração de termos aditivos…",
+      "summary": "Esta lei autoriza a Prefeitura a firmar convênio de cooperação ou consórcio com o município de Rio Preto para realizar ações e serviços de interesse comum. A medida permite a gestão associada de serviços públicos e a transferência de encargos, pessoal e bens para o desenvolvimento regional.",
+      "topic": "administracao"
     },
     {
       "id": "2076-035",
@@ -276,7 +286,9 @@
       "kind": "law",
       "title": "LEI N.º 3.912/2026",
       "section": "PORTARIAS",
-      "subject": "Altera o símbolo de referência do cargo em comissão de Subprefeito dos distritos previsto na estrutura administrativa trazida pela Lei Delegada nº. 21/2025."
+      "subject": "Altera o símbolo de referência do cargo em comissão de Subprefeito dos distritos previsto na estrutura administrativa trazida pela Lei Delegada nº. 21/2025.",
+      "summary": "Esta lei altera o símbolo de referência do cargo em comissão de Subprefeito dos distritos na estrutura administrativa municipal. A medida define o cargo como CC4 para as subprefeituras de Barão de Juparanã, Santa Isabel do Rio Preto, Parapeúna, Pentagna e Conservatória.",
+      "topic": "administracao"
     },
     {
       "id": "2076-036",
@@ -286,5 +298,7 @@
       "section": "PORTARIAS",
       "subject": "Dispõe sobre a forma de provimento dos cargos de Direção Geral e Direção Adjunta do Centro Integrado Municipal de Educação Especial – CIMEE e altera a Lei Municipal nº 3.559, de 19 de dezembro de 2023, dando outras providências."
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-19",
+  "summaryModel": "gemini-flash-lite-latest"
 }
