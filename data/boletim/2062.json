@@ -45,14 +45,18 @@
       "page": 4,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Secretaria Municipal de Educação divulgou o resultado de pós-convocação do processo seletivo e convocou novos candidatos para cargos na área educacional. Os convocados devem comparecer à Secretaria no dia 17 de março de 2026, a partir das 14h, levando os documentos exigidos.",
+      "topic": "educacao"
     },
     {
       "id": "2062-006",
       "page": 6,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Prefeitura convoca candidatos do processo seletivo da Secretaria Municipal de Educação para apresentação de documentos no dia 17 de março de 2026, a partir das 14h45min. O não comparecimento ou a falta de documentos causa a eliminação do candidato.",
+      "topic": "educacao"
     },
     {
       "id": "2062-007",

@@ -49,7 +49,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 47, DE 18 DE MARÇO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 991.766,71 para atender a despesas com componentes de cirurgia eletiva. Os recursos utilizados provêm do superávit financeiro do exercício anterior.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2065-006",
@@ -57,7 +59,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 48, DE 18 DE MARÇO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 1.421.316,77 para custear despesas de média e alta complexidade em saúde. Os recursos utilizados provêm do superávit financeiro do exercício anterior.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2065-007",
@@ -65,7 +69,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 49, DE 18 DE MARÇO DE 2026",
       "section": "DECRETOS",
-      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS”. VALENÇA , ESTADO DO RIO DE JANEIRO, ELEITO E EMPOSSADO, USANDO DE SUAS ATRIBUIÇÕES LEGAIS E CONSIDERANDO O QUE DISPÕE A LEI Nº. 3.855, DE 27 DE NOVEMBRO DE 2025 E,."
+      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS”. VALENÇA , ESTADO DO RIO DE JANEIRO, ELEITO E EMPOSSADO, USANDO DE SUAS ATRIBUIÇÕES LEGAIS E CONSIDERANDO O QUE DISPÕE A LEI Nº. 3.855, DE 27 DE NOVEMBRO DE 2025 E,.",
+      "summary": "Este decreto abre crédito adicional suplementar no valor de R$ 180.000,00 para a promoção de eventos esportivos, utilizando recursos obtidos pela anulação de dotações voltadas à construção, reforma ou ampliação de infraestruturas esportivas.",
+      "topic": "esporte-e-lazer"
     },
     {
       "id": "2065-008",
@@ -81,7 +87,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 51, DE 18 DE MARÇO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 250.116,00 para atender a despesas da Secretaria de Saúde. Os recursos utilizados são provenientes do superávit financeiro do exercício anterior.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2065-010",
@@ -89,7 +97,11 @@
       "kind": "decree",
       "title": "DECRETO Nº 52, DE 18 DE MARÇO DE 2026",
       "section": "DECRETOS",
-      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS."
+      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 1.500.000,00 para o serviço da dívida interna. Os recursos vêm da anulação de outras dotações do orçamento em vigor.",
+      "topic": "financas-e-orcamento"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-20",
+  "summaryModel": "gemini-flash-lite-latest"
 }
