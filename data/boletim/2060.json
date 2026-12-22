@@ -137,28 +137,38 @@
       "page": 6,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Divulga o resultado da pós-convocação e a nova convocação de candidatos do processo seletivo da Secretaria Municipal de Educação. Os convocados devem comparecer à sede da Secretaria no dia 12 de março de 2026, com a documentação exigida.",
+      "topic": "educacao"
     },
     {
       "id": "2060-017",
       "page": 8,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Secretaria Municipal de Educação convoca candidatos do processo seletivo para apresentação de documentos no dia 12 de março de 2026, às 10h45 e 11h, na sede da secretaria. A ausência de apresentação dos documentos exigidos resultará em eliminação sumária.",
+      "topic": "educacao"
     },
     {
       "id": "2060-018",
       "page": 9,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Divulga o resultado da pós-convocação do processo seletivo simplificado para diversos cargos temporários da prefeitura. O ato informa a situação de aprovação, desclassificação ou desistência dos candidatos.",
+      "topic": "administracao"
     },
     {
       "id": "2060-019",
       "page": 11,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital divulga o resultado de pós-convocação do processo seletivo simplificado para cargos como pedreiro, auxiliar de serviços gerais, pintor e soldador. Os candidatos podem conferir suas situações de aprovado, desclassificado ou desistente.",
+      "topic": "administracao"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-21",
+  "summaryModel": "gemini-flash-lite-latest"
 }

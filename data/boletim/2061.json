@@ -87,14 +87,18 @@
       "page": 7,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A convocação do processo seletivo da Secretaria Municipal de Assistência Social marca a apresentação de documentos no dia 16 de março de 2026, às 9h, na sede da secretaria. Candidatos devem entregar originais e cópias de documentos pessoais, comprovantes e certidões sob risco de eliminação.",
+      "topic": "assistencia-social"
     },
     {
       "id": "2061-011",
       "page": 8,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Secretaria Municipal de Educação convoca um candidato aprovado para o cargo de motorista de transporte escolar para comparecer no dia 10 de março de 2026, às 8h30min, levando documentos originais e cópias.",
+      "topic": "educacao"
     },
     {
       "id": "2061-012",
