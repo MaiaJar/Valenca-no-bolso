@@ -108,7 +108,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 24, DE 26 DE FEVEREIRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Valor Unitário Valor Total R$ 70.300,00 R$ 70.300,00 Ementa: “Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+      "subject": "Valor Unitário Valor Total R$ 70.300,00 R$ 70.300,00 Ementa: “Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas.",
+      "summary": "O decreto abre um crédito adicional suplementar no valor de R$ 115.384,69 para a construção do pórtico da entrada da cidade. Os recursos utilizados provêm do superávit financeiro apurado no exercício anterior.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2058-013",
@@ -116,7 +118,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 25, DE 27 DE FEVEREIRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 350.835,00 para atender a despesas vinculadas à Resolução SES-RJ. Os recursos utilizados são provenientes do superávit financeiro apurado no exercício anterior.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2058-014",
@@ -132,7 +136,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 27, DE 27 DE FEVEREIRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar de R$ 208.488,00 para custeio dos serviços da APS, utilizando superávit financeiro do exercício anterior.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2058-016",
@@ -148,7 +154,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 29, DE 27 DE FEVEREIRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas.",
+      "summary": "O decreto abre um crédito adicional suplementar no valor de R$ 1.000.000,00 para custeio dos serviços de atenção primária à saúde, utilizando recursos de superávit financeiro.",
+      "topic": "saude"
     },
     {
       "id": "2058-018",
@@ -156,7 +164,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 30, DE 27 DE FEVEREIRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas.",
+      "summary": "O decreto abre um crédito adicional suplementar no valor de R$ 5.143.608,58 para atender despesas da saúde utilizando o superávit financeiro do exercício anterior.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2058-019",
@@ -172,7 +182,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 32, DE 27 DE FEVEREIRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 132.226,24 para a manutenção do fundo correspondente. Os recursos utilizados são provenientes do superávit financeiro do exercício anterior.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2058-021",
@@ -196,7 +208,9 @@
       "kind": "decree",
       "title": "DECRETO Nº. 35 , DE 3 DE MARÇO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 700.000,00 para despesas com pensões e benefícios do RPPS. Os recursos são obtidos por meio de anulação de dotações do orçamento atual.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2058-024",
@@ -362,7 +376,9 @@
       "kind": "law",
       "title": "LEI N.º 3.886/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "ALTERA À LEI Nº. 1.849, DE 16 DE MARÇO DE 2000, QUE DISPÕE SOBRE ADIANTAMENTO PARA DESPESAS MIÚDAS E DE PRONTO PAGAMENTO, E DÁ OUTRAS PROVIDÊNCIAS."
+      "subject": "ALTERA À LEI Nº. 1.849, DE 16 DE MARÇO DE 2000, QUE DISPÕE SOBRE ADIANTAMENTO PARA DESPESAS MIÚDAS E DE PRONTO PAGAMENTO, E DÁ OUTRAS PROVIDÊNCIAS.",
+      "summary": "Esta lei altera regras sobre adiantamento para despesas miúdas e de pronto pagamento na Prefeitura de Valença. Os valores passam a ser depositados em conta bancária específica do servidor credenciado.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2058-047",
