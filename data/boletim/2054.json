@@ -243,7 +243,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 16, DE 12 DE FEVEREIRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 140.951,45 para a manutenção da Secretaria de Serviços Públicos. Os recursos utilizados são provenientes de superávit financeiro do exercício anterior.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2054-034",
@@ -251,7 +253,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 17, DE 12 DE FEVEREIRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 40.000,00 para atender despesas de aposentadorias e pensões do RPPS. Os recursos são obtidos por meio da anulação de dotações do orçamento atual.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2054-035",
@@ -259,7 +263,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 18, DE 12 DE FEVEREIRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas."
+      "subject": "Dispõe sobre a abertura de Crédito Adicional Suplementar por superávit financeiro dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 2.461.303,07 para financiar programas de alimentação escolar. Os recursos vêm do superávit financeiro do exercício anterior.",
+      "topic": "educacao"
     },
     {
       "id": "2054-036",

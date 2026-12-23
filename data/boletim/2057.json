@@ -75,14 +75,18 @@
       "page": 5,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE CULTURA E TURISMO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "O edital divulga o resultado da pós-convocação do processo seletivo simplificado da Secretaria Municipal de Cultura e Turismo. Os candidatos para diversos cargos culturais e musicais foram aprovados.",
+      "topic": "cultura-e-turismo"
     },
     {
       "id": "2057-009",
       "page": 6,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Divulga o resultado da pós-convocação do processo seletivo simplificado da Secretaria Municipal de Educação para o cargo de Professor II. Foram preenchidas vagas no Centro de Educação Infantil Theresinha Souza do Vale e na Escola Municipal Zeferina do Nascimento Fernandes.",
+      "topic": "educacao"
     },
     {
       "id": "2057-010",
@@ -103,14 +107,18 @@
       "page": 12,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Divulga o resultado da pós-convocação do processo seletivo da Secretaria Municipal de Educação para diversos cargos. O edital apresenta a situação de aprovação, desclassificação ou desistência dos candidatos.",
+      "topic": "educacao"
     },
     {
       "id": "2057-013",
       "page": 14,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Divulga o resultado da pós-convocação e de vagas remanescentes do processo seletivo simplificado da Secretaria Municipal de Educação. O edital contempla cargos como professor, monitor de creche e auxiliar de serviços educacionais.",
+      "topic": "educacao"
     }
   ]
 }

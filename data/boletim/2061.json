@@ -73,7 +73,9 @@
       "page": 7,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital de pós-convocação do processo seletivo da Secretaria Municipal de Assistência Social desclassificou duas candidatas ao cargo de auxiliar de cuidador.",
+      "topic": "assistencia-social"
     },
     {
       "id": "2061-009",
@@ -105,7 +107,9 @@
       "page": 9,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital convoca candidatos aprovados no processo seletivo para entrega de documentos na Secretaria Municipal de Educação em 12 de março de 2026. A ausência na data marcada resultará na eliminação do candidato.",
+      "topic": "administracao"
     },
     {
       "id": "2061-013",
@@ -136,5 +140,7 @@
       "title": "PORTARIA PMV Nº 209, DE 12 DE MARÇO DE 2026",
       "section": "PORTARIAS"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-22",
+  "summaryModel": "gemini-flash-lite-latest"
 }

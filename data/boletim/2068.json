@@ -1705,7 +1705,9 @@
       "page": 30,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "O Conselho Municipal de Contribuintes emitiu acórdão negando provimento a recurso voluntário e mantendo a cobrança da taxa de publicidade devido à ausência de prova da cessação do fato gerador.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2068-241",
@@ -1767,5 +1769,7 @@
       "summary": "O decreto abre um crédito especial no valor de R$ 723.352,00 em 25 de março de 2026 para atender a despesas vinculadas a um contrato de repasse. Os recursos são oriundos da mesma operação federal.",
       "topic": "financas-e-orcamento"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-22",
+  "summaryModel": "gemini-flash-lite-latest"
 }
