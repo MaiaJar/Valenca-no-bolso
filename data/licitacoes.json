@@ -4,21 +4,8 @@
     "label": "Portal Nacional de Contratações Públicas (PNCP)",
     "url": "https://pncp.gov.br/app/editais?status=recebendo_proposta&municipios=3306107"
   },
-  "checkedOn": "2026-12-21",
+  "checkedOn": "2026-12-23",
   "tenders": [
-    {
-      "id": "29076130000190-1-000387/2026",
-      "buyer": "Prefeitura de Valença",
-      "modality": "Pregão - Eletrônico",
-      "object": "Aquisição de insumos, equipamentos e medicamentos voltados ao cuidado com o paciente, bem como de materiais de expediente para atender o Programa em Casa, através do Serviço de Atendimento Domiciliar - SAD.",
-      "estimatedBRL": 128146.46,
-      "priceRegistry": true,
-      "opens": "2026-12-09T08:00",
-      "closes": "2026-12-22T13:00",
-      "status": "Divulgada no PNCP",
-      "pncpUrl": "https://pncp.gov.br/app/editais/29076130000190/2026/387",
-      "systemUrl": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=98592105003292026"
-    },
     {
       "id": "29076130000190-1-000167/2026",
       "buyer": "Prefeitura de Valença",
