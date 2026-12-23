@@ -182,14 +182,18 @@
       "page": 6,
       "kind": "notice",
       "title": "EDITAL Nº 003/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o edital número 003 de 2025 pela Prefeitura Municipal de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2056-023",
       "page": 6,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 004/SME/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação chama candidatos aprovados nos cargos de pedreiro, auxiliar de serviços diversos e pintor para comparecerem com os documentos obrigatórios nos dias 05 e 06 de março de 2026. O não comparecimento resulta na eliminação do processo.",
+      "topic": "administracao"
     },
     {
       "id": "2056-024",
@@ -203,21 +207,27 @@
       "page": 6,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 004/PMV/2026 DA CONVOCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação chama candidatos para apresentação de documentos na Secretaria Municipal de Educação às 9h ou 11h45min, sob pena de eliminação. Devem ser entregues originais e cópias de documentos pessoais, certidões, comprovantes e declarações exigidas.",
+      "topic": "administracao"
     },
     {
       "id": "2056-026",
       "page": 7,
       "kind": "notice",
       "title": "EDITAL Nº 001/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o edital número 001 do ano de 2025 pela Prefeitura Municipal de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2056-027",
       "page": 7,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 013/SME/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação chama candidatos aprovados em concurso público para cargos da Secretaria Municipal de Educação em 05/03/2026. O não comparecimento com a documentação obrigatória no local marcado resulta na eliminação.",
+      "topic": "educacao"
     },
     {
       "id": "2056-028",
