@@ -200,7 +200,9 @@
       "page": 6,
       "kind": "notice",
       "title": "EDITAL Nº 003/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o edital número 003 de 2025 pela Prefeitura de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2056-025",
@@ -241,7 +243,11 @@
       "page": 8,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 013/PMV/2026 DA CONVOCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Prefeitura Municipal de Valença convoca candidatos para apresentar documentos originais e cópias, sob pena de eliminação sumária.",
+      "topic": "administracao"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-23",
+  "summaryModel": "gemini-flash-lite-latest"
 }

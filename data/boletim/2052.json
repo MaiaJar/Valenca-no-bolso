@@ -82,14 +82,18 @@
       "page": 6,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE CULTURA E TURISMO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação chama candidatos aprovados no processo seletivo da Secretaria Municipal de Cultura e Turismo para apresentação de documentos em 26 de fevereiro de 2026, no Centro Cultural Juliana Maia. O não comparecimento elimina o candidato do certame.",
+      "topic": "cultura-e-turismo"
     },
     {
       "id": "2052-011",
       "page": 8,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE CULTURA E TURISMO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Secretaria Municipal de Cultura e Turismo convoca candidatos aprovados em processo seletivo para apresentarem documentos pessoais, comprovantes e declarações. O não comparecimento com a documentação original e cópia resulta em eliminação sumária.",
+      "topic": "cultura-e-turismo"
     },
     {
       "id": "2052-012",
@@ -98,5 +102,7 @@
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE",
       "section": "PROCESSOS SELETIVOS"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-23",
+  "summaryModel": "gemini-flash-lite-latest"
 }

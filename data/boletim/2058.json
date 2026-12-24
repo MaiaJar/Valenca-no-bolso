@@ -366,7 +366,9 @@
       "kind": "law",
       "title": "LEI N.º 3.883/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Dispõe sobre a aplicação, no âmbito do Município de Valença/ RJ, do direito à prioridade na matrícula e transferência de matrícula de filhos ou dependentes de mulheres vítimas de violência doméstica e familiar, previsto na Lei Federal nº 13.882/2019, que."
+      "subject": "Dispõe sobre a aplicação, no âmbito do Município de Valença/ RJ, do direito à prioridade na matrícula e transferência de matrícula de filhos ou dependentes de mulheres vítimas de violência doméstica e familiar, previsto na Lei Federal nº 13.882/2019, que.",
+      "summary": "A Lei n.º 3.883/2026 garante prioridade na matrícula e na transferência escolar na rede pública municipal para filhos de mulheres vítimas de violência doméstica. A medida exige a apresentação de comprovantes como boletim de ocorrência ou medida protetiva.",
+      "topic": "educacao"
     },
     {
       "id": "2058-045",
@@ -392,7 +394,9 @@
       "kind": "law",
       "title": "LEI N.º 3.887/2026",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "Autoriza o Poder Executivo Municipal a realizar concurso público para provimento de cargos de Professor da Rede Municipal de Ensino e dá outras providências."
+      "subject": "Autoriza o Poder Executivo Municipal a realizar concurso público para provimento de cargos de Professor da Rede Municipal de Ensino e dá outras providências.",
+      "summary": "Esta lei autoriza a Prefeitura a realizar concurso público para preencher vagas de professor na rede municipal de ensino. A medida afeta profissionais da educação interessados em ingressar no serviço público municipal.",
+      "topic": "educacao"
     },
     {
       "id": "2058-048",
@@ -422,5 +426,7 @@
       "section": "ATOS DO PODER LEGISLATIVO",
       "subject": "Dispõe sobre a criação da nomenclatura da Rua Flavio Kopke da Silva, e dá outras José do Canteiro, no Bairro do providências."
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-23",
+  "summaryModel": "gemini-flash-lite-latest"
 }
