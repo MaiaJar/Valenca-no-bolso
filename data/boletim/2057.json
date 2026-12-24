@@ -93,14 +93,18 @@
       "page": 7,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital divulga o resultado de pós-convocação do processo seletivo da Secretaria Municipal de Educação para cargos como professor, cozinheira e auxiliar. Informa também que a vaga para a Escola Municipal Zeferina do Nascimento Fernandes não foi preenchida.",
+      "topic": "educacao"
     },
     {
       "id": "2057-011",
       "page": 9,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital divulga o resultado de convocações para cargos da Secretaria Municipal de Educação. O documento apresenta candidatos aprovados, desclassificados e desistentes em várias funções.",
+      "topic": "educacao"
     },
     {
       "id": "2057-012",
@@ -120,5 +124,7 @@
       "summary": "Divulga o resultado da pós-convocação e de vagas remanescentes do processo seletivo simplificado da Secretaria Municipal de Educação. O edital contempla cargos como professor, monitor de creche e auxiliar de serviços educacionais.",
       "topic": "educacao"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-23",
+  "summaryModel": "gemini-flash-lite-latest"
 }

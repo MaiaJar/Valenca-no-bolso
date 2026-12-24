@@ -44,7 +44,9 @@
       "page": 4,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA A SECRETARIA MUNICIPAL DE CULTURA E TURISMO, EDITAL N.º 001/PMV/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Prefeitura abriu o processo seletivo simplificado Edital n.º 001/PMV/2026 para a Secretaria Municipal de Cultura e Turismo.",
+      "topic": "cultura-e-turismo"
     },
     {
       "id": "2051-006",
@@ -68,7 +70,9 @@
       "kind": "law",
       "title": "LEI N.º 3.853/2025",
       "section": "ATOS DO PODER LEGISLATIVO",
-      "subject": "INSTITUI O DIA MUNICIPAL podendo ser realizada pela Comissão relacionada à comunidade PcD da Câmara Municipal."
+      "subject": "INSTITUI O DIA MUNICIPAL podendo ser realizada pela Comissão relacionada à comunidade PcD da Câmara Municipal.",
+      "summary": "Esta lei institui o Dia Municipal da Inclusão da Pessoa com Deficiência, a ser celebrado anualmente em 21 de setembro. A medida afeta moradores e entidades voltadas aos direitos das pessoas com deficiência.",
+      "topic": "assistencia-social"
     },
     {
       "id": "2051-009",
@@ -78,5 +82,7 @@
       "section": "ATOS DO PODER LEGISLATIVO",
       "subject": "INSTITUI O DIA MUNICIPAL DA INCLUSÃO DA PESSOA COM DEFICIÊNCIA, A SER CELEBRADO ANUALMENTE EM 21 DE SETEMBRO, E DÁ OUTRAS PROVIDÊNCIAS."
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-23",
+  "summaryModel": "gemini-flash-lite-latest"
 }

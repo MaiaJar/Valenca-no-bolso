@@ -169,7 +169,11 @@
       "page": 9,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO,",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação do processo seletivo da Secretaria Municipal de Educação chama candidatos para apresentação de documentos no dia 26 de fevereiro de 2026, às 13h30, na sede da secretaria.",
+      "topic": "educacao"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-23",
+  "summaryModel": "gemini-flash-lite-latest"
 }
