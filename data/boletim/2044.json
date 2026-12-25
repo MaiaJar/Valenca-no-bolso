@@ -146,5 +146,7 @@
       "subject": "Contratação de empresa especializada na prestação de serviços de atendimento domiciliar (Home Care), com",
       "amountBRL": 378990.0
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-24",
+  "summaryModel": "gemini-flash-lite-latest"
 }

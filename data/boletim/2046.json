@@ -97,5 +97,7 @@
       "subject": "Prorrogação da vigência do Contrato Administrativo nº 022/2025, cujo objeto consiste na prestação de serviços contínuos de manutenção preventiva e corretiva, incluindo limpeza, higienização e eventual reposição de componentes dos aparelhos de ar-condicionado instalados nas dependências da Câmara…",
       "amountBRL": 53005.78
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-24",
+  "summaryModel": "gemini-flash-lite-latest"
 }

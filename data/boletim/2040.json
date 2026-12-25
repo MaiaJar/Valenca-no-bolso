@@ -137,5 +137,7 @@
       "subject": "Contratação de seguro automotivo anual para o veículo oficial Fiat Cronos Drive 1.3 8V CVT conforme apólice em anexo.",
       "amountBRL": 7745.59
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-24",
+  "summaryModel": "gemini-flash-lite-latest"
 }
