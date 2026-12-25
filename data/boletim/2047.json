@@ -285,7 +285,9 @@
       "page": 12,
       "kind": "decree",
       "title": "DECRETO Nº 06, DE 26 DE JANEIRO DE 2026",
-      "section": "DECRETOS"
+      "section": "DECRETOS",
+      "summary": "Este decreto designa dois servidores para atuarem como fiscais setorial e administrativo no processo VLC-020514/000120/2026, sem acréscimo de vencimentos. A medida entra em vigor em 10 de fevereiro de 2026.",
+      "topic": "administracao"
     },
     {
       "id": "2047-039",
@@ -300,7 +302,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 10, DE 4 DE FEVEREIRO DE 2026",
       "section": "DECRETOS",
-      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS."
+      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS.",
+      "summary": "Este decreto abre um crédito adicional suplementar de R$ 900.000,00 para a Gestão do SUS. Os recursos são destinados a despesas com pessoal e equipamentos, vindos de anulação de outras dotações do orçamento.",
+      "topic": "saude"
     },
     {
       "id": "2047-041",
@@ -308,7 +312,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 11, DE 4 DE FEVEREIRO DE 2026",
       "section": "DECRETOS",
-      "subject": "DECRETA PONTO FACULTATIVO NOS SETORES DA PREFEITURA DE VALENÇA, DANDO OUTRAS PROVIDÊNCIAS CORRELATAS."
+      "subject": "DECRETA PONTO FACULTATIVO NOS SETORES DA PREFEITURA DE VALENÇA, DANDO OUTRAS PROVIDÊNCIAS CORRELATAS.",
+      "summary": "Este decreto estabelece ponto facultativo nos setores da Prefeitura e no Instituto Previdenciário nos dias 16 e 18 de fevereiro de 2026, devido ao carnaval, exceto para serviços essenciais.",
+      "topic": "administracao"
     },
     {
       "id": "2047-042",
@@ -316,7 +322,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 12, DE 4 DE FEVEREIRO DE 2026",
       "section": "DECRETOS",
-      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS."
+      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS.",
+      "summary": "O decreto abre um crédito adicional suplementar no valor de R$ 100.000,00 para a Secretaria de Fazenda. O valor é obtido por anulação de dotações do orçamento vigente.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2047-043",
@@ -332,7 +340,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 15, DE 10 DE FEVEREIRO DE 2026",
       "section": "DECRETOS",
-      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS."
+      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 376.000,00 para despesas do programa GSUAS IGDSUAS. Os recursos vêm da anulação de outras dotações do orçamento municipal.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2047-045",
@@ -360,42 +370,54 @@
       "page": 18,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 009/PMV/2026 DA CONVOCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação exige que candidatos apresentem documentos pessoais e comprovantes na Secretaria Municipal de Educação em horários específicos, sob pena de eliminação. Os convocados devem levar originais e cópias de certidões, documentos de identidade, comprovantes de residência e diplomas.",
+      "topic": "administracao"
     },
     {
       "id": "2047-049",
       "page": 19,
       "kind": "notice",
       "title": "EDITAL Nº 002/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Publica o edital número 002/PMV/2025 da Prefeitura de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2047-050",
       "page": 19,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 003/SMAS/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Secretaria Municipal de Assistência Social convoca candidatos aprovados para os cargos de auxiliar de cuidador e gestor de trabalho social a comparecerem no dia 12 de fevereiro de 2026 com os documentos obrigatórios. A ausência causará a eliminação do processo.",
+      "topic": "assistencia-social"
     },
     {
       "id": "2047-051",
       "page": 19,
       "kind": "notice",
       "title": "EDITAL Nº 002/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o edital número 002/PMV/2025 da Prefeitura de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2047-052",
       "page": 19,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 003/SMAS/2026 DA CONVOCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Secretaria Municipal de Assistência Social convoca candidatos para apresentação de documentos e comprovação de requisitos a partir das 14h.",
+      "topic": "assistencia-social"
     },
     {
       "id": "2047-053",
       "page": 20,
       "kind": "notice",
       "title": "EDITAL Nº 004/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Publicado o Edital número 004 de 2025 da Prefeitura de Valença sem informações detalhadas no texto disponível.",
+      "topic": "administracao"
     },
     {
       "id": "2047-054",
@@ -409,14 +431,18 @@
       "page": 20,
       "kind": "notice",
       "title": "EDITAL Nº 004/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o Edital número 004/PMV/2025 pela Prefeitura de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2047-056",
       "page": 20,
       "kind": "selection",
       "title": "PÓS-CONVOCAÇÃO N.º 003/SME/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Este edital convoca um candidato para o cargo de motorista de transporte escolar. A vaga é destinada a cotista negro ou pardo.",
+      "topic": "educacao"
     },
     {
       "id": "2047-057",
@@ -517,5 +543,7 @@
       "section": "COMPRAS E LICITAÇÕES",
       "amountBRL": 197963.2
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-24",
+  "summaryModel": "gemini-flash-lite-latest"
 }

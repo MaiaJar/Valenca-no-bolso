@@ -141,7 +141,9 @@
       "page": 6,
       "kind": "notice",
       "title": "EDITAL Nº 001/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o Edital número 001/PMV/2025 pela Prefeitura de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2049-017",
@@ -173,7 +175,9 @@
       "page": 9,
       "kind": "notice",
       "title": "EDITAL Nº 002/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o Edital número 002 PMV 2025 pela Prefeitura de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2049-021",
@@ -196,7 +200,9 @@
       "page": 9,
       "kind": "selection",
       "title": "PÓS-CONVOCAÇÃO N.º 003/SMAS/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Secretaria Municipal de Assistência Social convocou candidatos aprovados para os cargos de auxiliar de cuidador masculino e feminino, além de gestor de trabalho social.",
+      "topic": "assistencia-social"
     },
     {
       "id": "2049-024",
@@ -228,7 +234,9 @@
       "page": 9,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 004/SMAS/2026 DA CONVOCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação da Secretaria Municipal de Assistencia Social divulga o resultado de candidatos e exige a apresentação de documentos originais e cópias às 9h na sede da secretaria sob pena de eliminação. Os candidatos devem apresentar documentos pessoais, comprovantes de residência, escolaridade e certidões exigidas no edital.",
+      "topic": "assistencia-social"
     },
     {
       "id": "2049-028",
