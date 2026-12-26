@@ -228,7 +228,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 03, DE 21 DE JANEIRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre os procedimentos a) extratos bancários das contas vinculadas à respectiva fonte de recursos; para solicitação, análise e abertura b) Balanço Patrimonial do exercício anterior; de créditos adicionais no âmbito da Administração Pública Municipal c) demonstrativo de Restos a Pagar…"
+      "subject": "Dispõe sobre os procedimentos a) extratos bancários das contas vinculadas à respectiva fonte de recursos; para solicitação, análise e abertura b) Balanço Patrimonial do exercício anterior; de créditos adicionais no âmbito da Administração Pública Municipal c) demonstrativo de Restos a Pagar…",
+      "summary": "Este decreto regulamenta os procedimentos para solicitação e abertura de créditos adicionais na administração municipal, exigindo o envio de documentos e formulários por meio do Sistema Eletrônico de Informações. A medida define as regras para o uso de recursos como superávit financeiro e excesso de arrecadação.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2041-031",
@@ -244,14 +246,18 @@
       "kind": "decree",
       "title": "DECRETO Nº 05, DE 22 DE JANEIRO DE 2026",
       "section": "DECRETOS",
-      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS."
+      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS.",
+      "summary": "Este decreto abre crédito adicional suplementar no valor de R$ 80.000,00 para a manutenção da COMDEVALE, utilizando recursos de anulação de dotação da Secretaria de Desenvolvimento Econômico, Indústria, Comércio e Serviços. A medida entra em vigor em 22 de janeiro de 2026.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2041-033",
       "page": 11,
       "kind": "decree",
       "title": "DECRETO Nº 07, DE 26 DE JANEIRO DE 2026",
-      "section": "DECRETOS"
+      "section": "DECRETOS",
+      "summary": "Este decreto proíbe a venda e o consumo de bebidas em garrafas e copos de vidro em ruas e praças da sede e dos distritos durante o Carnaval e o pré-carnaval, entre os dias 6 de fevereiro e 17 de fevereiro de 2026. A medida também determina a interdição temporária de vias públicas para a realização do evento.",
+      "topic": "seguranca"
     },
     {
       "id": "2041-034",
@@ -259,7 +265,9 @@
       "kind": "decree",
       "title": "DECRETO Nº 08, DE 26 DE JANEIRO DE 2026",
       "section": "DECRETOS",
-      "subject": "Torna sem efeito a abertura de Crédito Adicional Suplementar e dá outras providências."
+      "subject": "Torna sem efeito a abertura de Crédito Adicional Suplementar e dá outras providências.",
+      "summary": "Este decreto torna sem efeito a abertura de crédito adicional suplementar no valor de trinta e cinco mil reais, conforme o Decreto número 194 de 2025. A medida entra em vigor na data de sua publicação.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2041-035",
@@ -267,28 +275,36 @@
       "kind": "decree",
       "title": "DECRETO Nº 09, DE 28 DE JANEIRO DE 2026",
       "section": "DECRETOS",
-      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS."
+      "subject": "EMENTA: “DISPÕE SOBRE A ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR, DANDO PROVIDÊNCIAS CORRELATAS.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 10.000,00 para a manutenção do Conselho Tutelar. Os recursos são obtidos por meio da anulação de dotações do próprio orçamento.",
+      "topic": "financas-e-orcamento"
     },
     {
       "id": "2041-036",
       "page": 14,
       "kind": "notice",
       "title": "EDITAL Nº 003/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Prefeitura de Valença publicou o Edital número 003 de 2025. O documento traz novas disposições oficiais para o município.",
+      "topic": "administracao"
     },
     {
       "id": "2041-037",
       "page": 14,
       "kind": "selection",
       "title": "PÓS-CONVOCAÇÃO N.º 001/SME/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Divulga o resultado de pós-convocação da Secretaria Municipal de Educação para diversos cargos operacionais, como pedreiro, pintor e auxiliar de serviços gerais. A relação detalha a situação de aprovação ou desclassificação dos candidatos.",
+      "topic": "educacao"
     },
     {
       "id": "2041-038",
       "page": 15,
       "kind": "notice",
       "title": "EDITAL Nº 003/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Prefeitura de Valenca publicou o Edital numero 003 de 2025.",
+      "topic": "administracao"
     },
     {
       "id": "2041-039",
@@ -302,56 +318,72 @@
       "page": 16,
       "kind": "notice",
       "title": "EDITAL Nº 003/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o edital número 003/PMV/2025 pela Prefeitura de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2041-041",
       "page": 16,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 002/PMV/2026 DA CONVOCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Trata-se de uma convocação para apresentar documentos pessoais, comprovantes e certidões sob pena de eliminação. Os candidatos convocados devem entregar os itens originais e cópias exigidos.",
+      "topic": "administracao"
     },
     {
       "id": "2041-042",
       "page": 16,
       "kind": "notice",
       "title": "EDITAL Nº 004/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o edital número 004/PMV/2025 pela Prefeitura de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2041-043",
       "page": 16,
       "kind": "selection",
       "title": "PÓS-CONVOCAÇÃO N.º 001/SME/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta pós-convocação divulga o resultado da seleção para motorista de transporte escolar, informando candidatos aprovados e desclassificados. O ato é da Secretaria Municipal de Educação.",
+      "topic": "educacao"
     },
     {
       "id": "2041-044",
       "page": 17,
       "kind": "notice",
       "title": "EDITAL Nº 004/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Publicado o Edital número 004/PMV/2025 pela Prefeitura de Valença sem informações detalhadas no texto disponível.",
+      "topic": "administracao"
     },
     {
       "id": "2041-045",
       "page": 17,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 001/SME/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação chama motoristas de transporte escolar classificados para comparecer à Secretaria Municipal de Educação em 03 de fevereiro de 2026, com horários específicos para cada candidato. O não comparecimento resultará na eliminação do processo.",
+      "topic": "educacao"
     },
     {
       "id": "2041-046",
       "page": 17,
       "kind": "notice",
       "title": "EDITAL Nº 004/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o edital número 004 por PMV em 2025.",
+      "topic": "administracao"
     },
     {
       "id": "2041-047",
       "page": 17,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 002/SME/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação exige que candidatos apresentem originais e cópias de documentos pessoais e comprovantes de escolaridade ou experiência, sob pena de eliminação. A entrega deve seguir os prazos e regras do processo.",
+      "topic": "administracao"
     },
     {
       "id": "2041-048",
@@ -372,7 +404,9 @@
       "page": 21,
       "kind": "notice",
       "title": "EDITAL Nº 001/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "O Edital número 001/PMV/2025 foi publicado no Boletim Oficial da Prefeitura de Valença sem conter o texto descritivo do seu teor.",
+      "topic": "administracao"
     },
     {
       "id": "2041-051",
@@ -386,14 +420,18 @@
       "page": 24,
       "kind": "notice",
       "title": "EDITAL Nº 001/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o Edital número 001/PMV/2025 pela Prefeitura de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2041-053",
       "page": 24,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 004/PMV/2026 E CONVOCAÇÃO N.º 005/PMV/2026 DA CONVOCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "O ato convoca candidatos para apresentarem documentos originais e cópias, sob pena de eliminação do concurso.",
+      "topic": "administracao"
     },
     {
       "id": "2041-054",

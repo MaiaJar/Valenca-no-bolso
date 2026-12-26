@@ -93,21 +93,27 @@
       "page": 7,
       "kind": "notice",
       "title": "EDITAL Nº 003/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o edital número 003 de 2025 pela Prefeitura Municipal de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2038-013",
       "page": 7,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 001/SME/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação chama candidatos aprovados nos cargos de pedreiro, auxiliar de serviços diversos, pintor, bombeiro hidráulico e soldador para comparecerem no dia 26 de janeiro de 2026 na Secretaria Municipal de Educação. O não comparecimento com a documentação exigida resultará na eliminação do processo.",
+      "topic": "administracao"
     },
     {
       "id": "2038-014",
       "page": 8,
       "kind": "notice",
       "title": "EDITAL Nº 003/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Prefeitura de Valença publicou o edital número 003/PMV/2025 no Boletim Oficial.",
+      "topic": "administracao"
     },
     {
       "id": "2038-015",

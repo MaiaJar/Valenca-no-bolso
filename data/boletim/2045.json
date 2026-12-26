@@ -121,7 +121,9 @@
       "page": 9,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE CULTURA E TURISMO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Prefeitura de Valença publicou edital de processo seletivo simplificado para contratação temporária de profissionais na Secretaria Municipal de Cultura e Turismo. O contrato terá duração de seis meses, podendo ser prorrogado por igual período.",
+      "topic": "cultura-e-turismo"
     },
     {
       "id": "2045-015",
@@ -209,5 +211,7 @@
       "subject": "Agente Administrativo C",
       "amountBRL": 46759.11
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-25",
+  "summaryModel": "gemini-flash-lite-latest"
 }

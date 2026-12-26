@@ -184,7 +184,9 @@
       "page": 9,
       "kind": "selection",
       "title": "PÓS-CONVOCAÇÃO N.º 002/SMAS/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação chama o sétimo colocado no processo seletivo para o cargo de operador de cadastro único na Secretaria Municipal de Assistência Social.",
+      "topic": "assistencia-social"
     },
     {
       "id": "2049-022",
@@ -247,5 +249,7 @@
       "subject": "Contratação emergencial de empresa especializada para execução de serviços corretivos no sistema de cobertura (telhado) do galpão anexo ao prédio da Câmara Municipal de Valença/RJ, incluindo fornecimento de materiais, mão de obra, equipamentos e insumos, com a finalidade de cessar infiltrações e…",
       "amountBRL": 197963.2
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-25",
+  "summaryModel": "gemini-flash-lite-latest"
 }
