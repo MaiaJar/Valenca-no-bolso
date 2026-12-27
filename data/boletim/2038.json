@@ -120,14 +120,18 @@
       "page": 8,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 001/PMV/2026 DA CONVOCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Prefeitura de Valença convoca candidatos para apresentação de documentos na Secretaria Municipal de Educação em horários específicos. Os convocados devem entregar originais e cópias de documentos pessoais, comprovantes e certidões exigidas sob pena de eliminação.",
+      "topic": "administracao"
     },
     {
       "id": "2038-016",
       "page": 9,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE CULTURA E TURISMO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "O edital torna público o processo seletivo simplificado para contratação temporária de profissionais pela Secretaria Municipal de Cultura e Turismo, com atuação em projeto cultural no distrito de Conservatória e arredores.",
+      "topic": "cultura-e-turismo"
     },
     {
       "id": "2038-017",

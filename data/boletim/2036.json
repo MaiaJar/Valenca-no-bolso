@@ -108,7 +108,9 @@
       "page": 5,
       "kind": "notice",
       "title": "EDITAL Nº 001/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o Edital número 001/PMV/2025 pela Prefeitura de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2036-014",
@@ -122,28 +124,36 @@
       "page": 9,
       "kind": "notice",
       "title": "EDITAL Nº 001/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o Edital número 001/PMV/2025 pela Prefeitura de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2036-016",
       "page": 9,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 002/SME/2026 - REMANESCENTE",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Esta convocação chama professores candidatos a vagas remanescentes para comparecerem no dia 28 de janeiro de 2026 à Secretaria Municipal de Educação para a escolha de vagas. Os horários de comparecimento são às 13h e às 13h30min, sendo obrigatória a apresentação dos documentos exigidos em edital.",
+      "topic": "educacao"
     },
     {
       "id": "2036-017",
       "page": 10,
       "kind": "notice",
       "title": "EDITAL Nº 001/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o edital de número 001/PMV/2025 pela Prefeitura de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2036-018",
       "page": 10,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 001/PMV/2026 e CONVOCAÇÃO N.º 002/PMV/2026",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Prefeitura de Valença convoca candidatos aprovados para apresentarem documentos pessoais, comprovantes e certidões sob pena de eliminação.",
+      "topic": "administracao"
     },
     {
       "id": "2036-019",
@@ -179,5 +189,7 @@
       "subject": "Fornecimento de água tratada às dependências da Câmara Municipal de Valença/RJ.",
       "amountBRL": 4900.0
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-26",
+  "summaryModel": "gemini-flash-lite-latest"
 }

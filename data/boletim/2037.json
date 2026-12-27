@@ -57,7 +57,9 @@
       "page": 5,
       "kind": "notice",
       "title": "EDITAL Nº 001/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o Edital número 001/PMV/2025 pela Prefeitura de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2037-008",
@@ -78,7 +80,9 @@
       "page": 5,
       "kind": "selection",
       "title": "PÓS-CONVOCAÇÃO N.º 057/SME/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Divulga a pós-convocação e a classificação final de processos seletivos simplificados para os cargos de auxiliar de serviços educacionais, pedreiro e auxiliar de serviços gerais. O ato apresenta as pontuações e listas de candidatos aprovados e desclassificados.",
+      "topic": "administracao"
     },
     {
       "id": "2037-011",
@@ -93,28 +97,38 @@
       "page": 10,
       "kind": "notice",
       "title": "EDITAL Nº 004/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o Edital número 004/PMV/2025 pela Prefeitura de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2037-013",
       "page": 10,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 001/SME/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Secretaria Municipal de Educação convoca motoristas de transporte escolar classificados para apresentação de documentos no dia 27 de janeiro de 2025. O não comparecimento resulta na eliminação do candidato.",
+      "topic": "educacao"
     },
     {
       "id": "2037-014",
       "page": 11,
       "kind": "notice",
       "title": "EDITAL Nº 004/PMV/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Foi publicado o Edital número 004/PMV/2025 pela Prefeitura de Valença.",
+      "topic": "administracao"
     },
     {
       "id": "2037-015",
       "page": 11,
       "kind": "selection",
       "title": "CONVOCAÇÃO N.º 001/SME/2025",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Secretaria Municipal de Educação convoca candidatos para apresentação de documentos em 27 de janeiro de 2025. A ausência de comparecimento ou de documentos implicará eliminação sumária.",
+      "topic": "educacao"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-26",
+  "summaryModel": "gemini-flash-lite-latest"
 }

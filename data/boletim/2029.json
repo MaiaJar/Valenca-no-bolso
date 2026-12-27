@@ -65,7 +65,11 @@
       "page": 6,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA CONTRATAÇÃO POR TEMPO DETERMINADO PARA OS CARGOS DE PEDREIRO, AUXILIAR DE SERVIÇOS DIVERSOS/GERAIS, ELETRICISTA, CARPINTEIRO, BOMBEIRO HIDRÁULICO, SOLDADOR E PINTOR PARA PREFEITURA MUNICIPAL DE VALENÇA, EDITAL Nº 003/PMV/2025",
-      "section": "PORTARIAS"
+      "section": "PORTARIAS",
+      "summary": "A Prefeitura de Valenca abre edital para processo seletivo simplificado visando contratacoes temporarias em diversos cargos operacionais. As inscrições gratuitas ocorrem de 13 a 15 de janeiro de 2026, das 9h às 16h, na Secretaria Municipal de Educacao.",
+      "topic": "administracao"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-26",
+  "summaryModel": "gemini-flash-lite-latest"
 }

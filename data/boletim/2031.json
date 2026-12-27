@@ -51,5 +51,7 @@
       "title": "PORTARIA PMV Nº 1228, DE 11 DE NOVEMBRO DE 2025",
       "section": "PORTARIAS"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-26",
+  "summaryModel": "gemini-flash-lite-latest"
 }

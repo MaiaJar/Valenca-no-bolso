@@ -81,7 +81,9 @@
       "kind": "decree",
       "title": "DECRETO Nº. 02, DE 9 DE JANEIRO",
       "section": "DECRETOS",
-      "subject": "Dispõe sobre DE 2026 a abertura de Crédito Adicional Suplementar, dando providências correlatas."
+      "subject": "Dispõe sobre DE 2026 a abertura de Crédito Adicional Suplementar, dando providências correlatas.",
+      "summary": "Este decreto abre um crédito adicional suplementar no valor de R$ 2.090.000,00 para financiar a alimentação escolar em várias etapas de ensino. Os recursos vêm da anulação de outras dotações do orçamento vigente.",
+      "topic": "educacao"
     },
     {
       "id": "2030-010",
@@ -187,5 +189,7 @@
       "section": "ATOS DO PODER LEGISLATIVO",
       "subject": "Dispõe sobre abertura de Crédito Especial até o valor de R$ 140.000,00 (cento e quarenta mil reais), e dá outras providências."
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-26",
+  "summaryModel": "gemini-flash-lite-latest"
 }

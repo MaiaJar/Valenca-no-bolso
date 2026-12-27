@@ -38,7 +38,9 @@
       "page": 8,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "A Prefeitura de Valença lançou edital de processo seletivo simplificado para contratação temporária de profissionais pela Secretaria Municipal de Educação. O contrato terá duração de um ano, podendo ser prorrogado por igual período.",
+      "topic": "educacao"
     },
     {
       "id": "2028-005",
@@ -70,5 +72,7 @@
       "section": "DECRETOS",
       "subject": "AUTORIZA O SECRETÁRIO MUNICIPAL DE CULTURA E TURISMO A ASSINAR TERMO DE AUTORIZAÇÃO DE USO DE ESPEAÇO PÚBLICO E DÁ OUTRAS PROVIDÊNCIAS."
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-26",
+  "summaryModel": "gemini-flash-lite-latest"
 }

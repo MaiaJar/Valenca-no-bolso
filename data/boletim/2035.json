@@ -110,5 +110,7 @@
       "title": "PORTARIA PMV Nº 55, DE 16 DE JANEIRO DE 2026",
       "section": "PORTARIAS"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-26",
+  "summaryModel": "gemini-flash-lite-latest"
 }
