@@ -12,7 +12,9 @@
       "page": 3,
       "kind": "selection",
       "title": "PROCESSO SELETIVO SIMPLIFICADO PARA SECRETARIA MUNICIPAL DE EDUCAÇÃO",
-      "section": "PROCESSOS SELETIVOS"
+      "section": "PROCESSOS SELETIVOS",
+      "summary": "Divulga a classificação preliminar da ampla concorrência e da cota para negros e pardos do processo seletivo para motorista de transporte escolar da Secretaria Municipal de Educação.",
+      "topic": "educacao"
     },
     {
       "id": "2032-002",
@@ -23,5 +25,7 @@
       "summary": "Convoca candidatos para a realização de prova prática nos dias 15 e 16 de janeiro, a partir das 7h ou 13h, na SME.",
       "topic": "administracao"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-27",
+  "summaryModel": "gemini-flash-lite-latest"
 }
