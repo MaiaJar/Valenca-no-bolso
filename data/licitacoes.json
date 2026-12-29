@@ -4,20 +4,6 @@
     "label": "Portal Nacional de Contratações Públicas (PNCP)",
     "url": "https://pncp.gov.br/app/editais?status=recebendo_proposta&municipios=3306107"
   },
-  "checkedOn": "2026-12-28",
-  "tenders": [
-    {
-      "id": "29076130000190-1-000167/2026",
-      "buyer": "Prefeitura de Valença",
-      "modality": "Pregão - Eletrônico",
-      "object": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA EXECUÇÃO DE SERVIÇOS COMUNS E CONTINUADOS DE ENGENHARIA PARA GARANTIR A FUNCIONALIDADE, HABITABILIDADE, SEGURANÇA, SALUBRIDADE E ZELO DAS UNIDADES DE ENSINO DA REDE PÚBLICA MUNICIPAL DE ENSINO DO MUNICÍPIO DE VALENÇA, a fim de atender a demanda desta Administração Pública na consecução de suas atividades – meio e fim.",
-      "estimatedBRL": 12288824.54,
-      "priceRegistry": true,
-      "opens": "2026-12-09T09:00",
-      "closes": "2026-12-29T10:00",
-      "status": "Divulgada no PNCP",
-      "pncpUrl": "https://pncp.gov.br/app/editais/29076130000190/2026/167",
-      "systemUrl": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/landing?destino=acompanhamento-compra&compra=98592105900442026"
-    }
-  ]
+  "checkedOn": "2026-12-29",
+  "tenders": []
 }
