@@ -158,5 +158,7 @@
       "subject": "Contratação de serviços técnicos especializados de engenharia civil para a realização de vistoria do telhado do galpão/prédio anexo da Câmara Municipal de Valença/RJ, incluindo a elaboração de relatório técnico com diagnóstico e especificação dos materiais necessários, acompanhamento técnico da…",
       "amountBRL": 9500.0
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-29",
+  "summaryModel": "gemini-flash-lite-latest"
 }
