@@ -256,7 +256,9 @@
       "kind": "law",
       "title": "LEI N.º 3.946/2026",
       "section": "COMPRAS E LICITAÇÕES",
-      "subject": "TARSO PEREIRA CORRÊA DA SILVA PREFEITO “Dispõe sobre abertura de Crédito Especial até o valor de R$ 300.00,00 (trezentos mil reais) e dá outras providências."
+      "subject": "TARSO PEREIRA CORRÊA DA SILVA PREFEITO “Dispõe sobre abertura de Crédito Especial até o valor de R$ 300.00,00 (trezentos mil reais) e dá outras providências.",
+      "summary": "Esta lei autoriza a abertura de crédito especial no valor de R$ 300.000,00 para custeio de serviços de atenção especializada à saúde. Os recursos são provenientes do Ministério da Saúde.",
+      "topic": "saude"
     },
     {
       "id": "2103-029",
@@ -292,5 +294,7 @@
       "summary": "A lei autoriza a abertura de um crédito especial no valor de R$ 503.052,38 com recursos federais da Política Nacional Aldir Blanc. O montante será destinado a despesas da Secretaria de Cultura.",
       "topic": "cultura-e-turismo"
     }
-  ]
+  ],
+  "summarizedAt": "2026-12-31",
+  "summaryModel": "gemini-flash-lite-latest"
 }
