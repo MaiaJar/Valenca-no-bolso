@@ -34,8 +34,8 @@
       ]
     },
     {
-      "value": "16 a 18/12",
-      "label": "envio dos títulos",
+      "value": "04/01/2027",
+      "label": "resultado preliminar dos títulos",
       "sourceIds": [
         "edital"
       ]
@@ -69,7 +69,7 @@
     {
       "title": "Gabarito definitivo e resultado preliminar da prova objetiva",
       "start": "2026-12-09",
-      "sourceId": "edital"
+      "sourceId": "pagina-oficial"
     },
     {
       "title": "Imagem da folha de respostas",
@@ -86,12 +86,12 @@
     {
       "title": "Resultado definitivo da prova objetiva",
       "start": "2026-12-14",
-      "sourceId": "edital"
+      "sourceId": "pagina-oficial"
     },
     {
       "title": "Convocação para envio dos títulos",
       "start": "2026-12-15",
-      "sourceId": "edital"
+      "sourceId": "pagina-oficial"
     },
     {
       "title": "Envio dos títulos",
@@ -192,7 +192,7 @@
       "title": "Página oficial do concurso",
       "publisher": "Instituto Quadrix",
       "kind": "site",
-      "url": "https://quadrix.org.br/informacoes/3073/"
+      "url": "https://quadrix.org.br/concurso/3073-prefeitura-municipal-de-valenca"
     }
   ],
   "verifiedAt": "2026-12-02",
